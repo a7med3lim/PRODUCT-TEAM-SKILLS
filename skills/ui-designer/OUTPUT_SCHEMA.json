@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/ui-designer/output.schema.json",
+  "title": "ui-specification Output Schema",
+  "description": "Machine-readable projection (ui-specification.json) of ui-designer's primary artifact: visual direction, component mapping, screen specs, design tokens, and UI rules.",
+  "type": "object",
+  "required": [
+    "artifact_type", "skill", "version", "project_id", "created_at", "status",
+    "visual_direction", "component_mapping", "screen_specs", "design_tokens", "ui_rules"
+  ],
+  "properties": {
+    "artifact_type": { "const": "ui-specification" },
+    "skill": { "const": "ui-designer" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+
+    "mode": {
+      "type": "string",
+      "enum": ["audit", "foundation-creation"],
+      "description": "Copied from design-intelligence-report.mode; determines reuse_mode."
+    },
+
+    "visual_direction": {
+      "type": "object",
+      "required": ["tone", "style_references", "source"],
+      "properties": {
+        "tone": { "type": "string", "minLength": 1 },
+        "style_references": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "source": {
+          "type": "string",
+          "description": "Explicit pointer to the design-intelligence-report element this direction is grounded in.",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "component_mapping": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["screen_id", "ux_need", "components", "source"],
+        "properties": {
+          "screen_id": { "type": "string", "minLength": 1 },
+          "ux_need": { "type": "string", "minLength": 1 },
+          "components": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "source": {
+            "type": "string",
+            "enum": ["existing-system", "foundation-strategy"]
+          },
+          "gap": {
+            "type": "boolean",
+            "default": false,
+            "description": "True if no covering component exists; must also be escalated, not silently recorded."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+
+    "screen_specs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["screen_id", "name", "layout", "content_blocks", "component_instances", "default_state"],
+        "properties": {
+          "screen_id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "layout": { "type": "string", "minLength": 1 },
+          "content_blocks": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "component_instances": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["component", "config"],
+              "properties": {
+                "component": { "type": "string" },
+                "config": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "default_state": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+
+    "design_tokens": {
+      "type": "object",
+      "required": ["color", "spacing", "typography"],
+      "properties": {
+        "color": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/token" }
+        },
+        "spacing": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/token" }
+        },
+        "typography": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/token" }
+        },
+        "radius": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/token" }
+        },
+        "elevation": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/token" }
+        },
+        "breakpoints": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/token" }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "ui_rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["component", "states", "responsive", "accessibility"],
+        "properties": {
+          "component": { "type": "string", "minLength": 1 },
+          "states": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["default", "hover", "focus", "active", "disabled", "error", "loading", "empty"]
+            },
+            "minItems": 1
+          },
+          "responsive": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["breakpoint", "behavior"],
+              "properties": {
+                "breakpoint": { "type": "string" },
+                "behavior": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "accessibility": {
+            "type": "object",
+            "required": ["requirements", "source"],
+            "properties": {
+              "requirements": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "source": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "token": {
+      "type": "object",
+      "required": ["name", "value", "source"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "value": { "type": "string", "minLength": 1 },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Pointer into design-intelligence-report identifying where this token came from."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/ux-researcher/input.schema.json",
+  "title": "ux-researcher Input Schema",
+  "description": "Input contract for the ux-researcher skill: the task-assignment plus the prd and (optional) business-analysis artifacts it consumes, as routed by orchestrator.",
+  "type": "object",
+  "required": ["project_id", "project_type", "prd"],
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Identifier of the active project, supplied by orchestrator."
+    },
+    "project_type": {
+      "type": "string",
+      "enum": [
+        "Idea",
+        "PRD",
+        "Existing Product",
+        "Existing Design System",
+        "Feature Request",
+        "Redesign"
+      ],
+      "description": "Canonical project type classified by project-intake; ux-researcher must not re-classify it."
+    },
+    "task_assignment": {
+      "type": "object",
+      "description": "Routing envelope from orchestrator's task-assignment artifact.",
+      "properties": {
+        "artifact_type": { "const": "task-assignment" },
+        "assigned_skill": { "const": "ux-researcher" },
+        "invocation_reason": {
+          "type": "string",
+          "description": "Why this invocation is happening, e.g. 'initial-run', 'change-request', 'conflict-resolution'."
+        },
+        "reference_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Related artifact/change-request/decision-record ids relevant to this invocation."
+        }
+      },
+      "additionalProperties": true
+    },
+    "prd": {
+      "type": "object",
+      "description": "The prd artifact JSON projection produced by product-manager.",
+      "required": ["artifact_type", "skill", "version", "project_id", "created_at", "status"],
+      "properties": {
+        "artifact_type": { "const": "prd" },
+        "skill": { "const": "product-manager" },
+        "version": { "type": "string" },
+        "project_id": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "in_review", "approved", "superseded"]
+        },
+        "goals": { "type": "array", "items": { "type": "string" } },
+        "target_users": { "type": "array", "items": { "type": "string" } },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "description": { "type": "string" },
+              "flows": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "business_analysis": {
+      "type": "object",
+      "description": "Optional business-analysis artifact JSON projection produced by business-analyst.",
+      "properties": {
+        "artifact_type": { "const": "business-analysis" },
+        "skill": { "const": "business-analyst" },
+        "version": { "type": "string" },
+        "project_id": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "in_review", "approved", "superseded"]
+        },
+        "stakeholders": { "type": "array", "items": { "type": "string" } },
+        "goals": { "type": "array", "items": { "type": "string" } },
+        "risks": { "type": "array", "items": { "type": "string" } },
+        "opportunities": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "knowledge_packs": {
+      "type": "array",
+      "description": "Optional references into supplied knowledge packs relevant to this project.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pack_path": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "prior_ux_research_package": {
+      "type": "object",
+      "description": "Optional prior version of ux-research-package for the same project_id, supplied on re-invocation.",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

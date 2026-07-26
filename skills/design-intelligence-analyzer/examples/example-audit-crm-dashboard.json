@@ -1,0 +1,53 @@
+{
+  "artifact_type": "design-intelligence-report",
+  "skill": "design-intelligence-analyzer",
+  "version": "1.0.0",
+  "project_id": "proj-4417",
+  "created_at": "2026-06-02T09:30:00Z",
+  "status": "draft",
+  "mode": "audit",
+  "mode_rationale": "project_context.project_type == 'Existing Design System' — the client's CRM dashboard has a documented internal system ('Northwind UI') supplied at intake. Per DECISION_RULES.md, this maps deterministically to Audit.",
+  "confidence": "high",
+  "open_questions": [
+    {
+      "question": "Two components ('DataTable' and 'GridTable') appear to serve the same purpose with divergent APIs; insufficient evidence to determine if this is intentional or drift. Flagged for ui-designer follow-up.",
+      "kind": "evidence-gap"
+    }
+  ],
+  "audit_payload": {
+    "components": [
+      { "name": "Button", "description": "Primary/secondary/tertiary variants", "evidence": ["Northwind UI component registry"] },
+      { "name": "Input", "description": "Text, number, select variants", "evidence": ["Northwind UI component registry"] },
+      { "name": "DataTable", "description": "Sortable/filterable table", "evidence": ["Northwind UI component registry"] },
+      { "name": "GridTable", "description": "Grid-based tabular display, overlapping purpose with DataTable", "evidence": ["Northwind UI component registry"] },
+      { "name": "Modal", "description": "Standard dialog", "evidence": ["Northwind UI component registry"] },
+      { "name": "Toast", "description": "Transient notification", "evidence": ["Northwind UI component registry"] },
+      { "name": "Sidebar Nav", "description": "Primary navigation", "evidence": ["Northwind UI component registry"] }
+    ],
+    "tokens": [
+      { "name": "color.*", "description": "24 color tokens", "evidence": ["Northwind UI token JSON export"] },
+      { "name": "space.*", "description": "8-point spacing scale", "evidence": ["Northwind UI token JSON export"] },
+      { "name": "type.*", "description": "6 type sizes", "evidence": ["Northwind UI token JSON export"] }
+    ],
+    "variables": [
+      { "name": "theme.light", "description": "Light theme mapping", "evidence": ["Northwind UI theme config"] },
+      { "name": "theme.dark", "description": "Dark theme mapping, partial coverage", "evidence": ["Northwind UI theme config"] },
+      { "name": "brand.northwind", "description": "Brand-level variable set", "evidence": ["Northwind UI theme config"] }
+    ],
+    "patterns": [
+      { "name": "Filter-and-table list view", "description": "Standard list screen pattern", "evidence": ["Northwind UI pattern library docs"] },
+      { "name": "Record detail drawer", "description": "Slide-over detail pattern", "evidence": ["Northwind UI pattern library docs"] },
+      { "name": "Bulk-action toolbar", "description": "Multi-select action bar", "evidence": ["Northwind UI pattern library docs"] }
+    ],
+    "libraries": [
+      { "name": "Northwind UI", "description": "Internal React component library", "evidence": ["package registry reference in intake notes"] }
+    ],
+    "maturity_assessment": "Mature core (buttons, inputs, tokens are consistent and well-documented); weaker at the pattern layer, where DataTable and GridTable show unresolved duplication.",
+    "consistency_score": 78,
+    "gaps": [
+      "DataTable/GridTable duplication not resolved in documentation.",
+      "No documented empty-state or error-state patterns despite being used inconsistently across screens per intake notes.",
+      "Dark theme token coverage is partial (some components have no theme.dark mapping)."
+    ]
+  }
+}

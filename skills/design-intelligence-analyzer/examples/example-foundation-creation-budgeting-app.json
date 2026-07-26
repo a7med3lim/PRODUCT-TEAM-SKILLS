@@ -1,0 +1,61 @@
+{
+  "artifact_type": "design-intelligence-report",
+  "skill": "design-intelligence-analyzer",
+  "version": "1.0.0",
+  "project_id": "proj-9042",
+  "created_at": "2026-07-20T14:05:00Z",
+  "status": "draft",
+  "mode": "foundation-creation",
+  "mode_rationale": "project_context.project_type == 'Idea' — no existing product and no design system of any kind exists yet. Per DECISION_RULES.md, Idea maps deterministically to Foundation Creation.",
+  "confidence": "medium",
+  "open_questions": [
+    {
+      "question": "ux-research-package does not yet exist; UX-context grounding drawn from project-context intake notes only. Recommend re-validating token/spacing choices once ux-researcher delivers persona and usability findings.",
+      "kind": "evidence-gap"
+    },
+    {
+      "question": "Brand tone ('bold, energetic') from business-analysis tends toward saturated color; knowledge/accessibility AA contrast floor constrains saturation at the token level. Resolved by capping saturation, not overriding contrast — flagged for orchestrator awareness, non-blocking.",
+      "kind": "grounding-conflict"
+    }
+  ],
+  "foundation_creation_payload": {
+    "grounding_sources_used": [
+      { "source": "business-analysis", "influenced": "Target audience (first-time earners, 18-24), brand tone (approachable, non-intimidating, quietly energetic), regulatory posture (fintech, must convey trust)." },
+      { "source": "ux-context", "influenced": "Mobile-first, short-session usage pattern; audience reports money-related anxiety." },
+      { "source": "platform", "influenced": "Mobile web + iOS native, per project-context.platform_signal." },
+      { "source": "knowledge/industries", "influenced": "Fintech pattern set requiring visible transaction status and trust indicators as load-bearing functional patterns." },
+      { "source": "knowledge/accessibility", "influenced": "WCAG AA contrast floor on all color tokens; minimum 44px touch targets; reduced-motion default." }
+    ],
+    "token_starting_points": {
+      "color": [
+        { "name": "color.brand.primary", "value": "#2F6F5E", "grounding_source": "business-analysis" },
+        { "name": "color.semantic.success", "value": "#1E7A4C", "grounding_source": "knowledge/industries" },
+        { "name": "color.semantic.warning", "value": "#B35B00", "grounding_source": "knowledge/accessibility" }
+      ],
+      "typography": [
+        { "name": "type.scale.base", "value": "16px / 1.5 line-height", "grounding_source": "ux-context" }
+      ],
+      "spacing": [
+        { "name": "space.touch-target-min", "value": "44px", "grounding_source": "knowledge/accessibility" }
+      ],
+      "radius": [
+        { "name": "radius.md", "value": "12px", "grounding_source": "business-analysis" }
+      ],
+      "elevation": [],
+      "motion": [
+        { "name": "motion.duration.default", "value": "150ms", "grounding_source": "knowledge/accessibility" },
+        { "name": "motion.reduce-motion", "value": "respects OS setting", "grounding_source": "knowledge/accessibility" }
+      ]
+    },
+    "component_philosophy": "Trust-and-clarity-first, calm-toned, mobile-thumb-optimized. Components default to generous spacing and rounded surfaces while transaction-status and balance components remain high-contrast and unambiguous. No dense data-table-style components in v1.",
+    "visual_direction_rationale": "The brand wants approachable and non-intimidating but the audience and industry both demand visible trust signals; resolution is a calm base palette with higher-contrast treatment reserved for money-critical UI rather than applying intensity everywhere.",
+    "accessibility_baseline": "All color tokens verified against WCAG AA contrast minimums (4.5:1 text, 3:1 large text/UI components); all interactive targets meet 44px minimum; motion tokens respect OS-level reduce-motion preference by default.",
+    "grounding_conflicts": [
+      {
+        "sources_in_conflict": ["business-analysis", "knowledge/accessibility"],
+        "description": "Brand direction leaned toward higher-saturation 'energetic' color; accessibility contrast floor required desaturating to remain AA-compliant. Resolved by favoring accessibility as the hard floor and expressing 'energetic' through motion/illustration instead of raw saturation.",
+        "blocking": false
+      }
+    ]
+  }
+}

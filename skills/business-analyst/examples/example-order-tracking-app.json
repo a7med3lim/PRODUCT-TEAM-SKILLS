@@ -1,0 +1,124 @@
+{
+  "artifact_type": "business-analysis",
+  "skill": "business-analyst",
+  "version": "1.0.0",
+  "project_id": "proj-8841",
+  "created_at": "2026-07-25T09:15:00Z",
+  "status": "draft",
+  "problem_analysis": {
+    "problem_statement": "Customers lack self-service visibility into the status of their orders, which drives avoidable inbound support contact volume and contributes to customer dissatisfaction with the delivery experience.",
+    "root_cause_chain": [
+      "Customers cannot see order status without contacting support.",
+      "Support is the only channel that surfaces warehouse/logistics status today.",
+      "Warehouse status data exists internally but has never been exposed to customers."
+    ],
+    "consequence_of_inaction": "Support ticket volume and cost continue to scale linearly with order volume, and customer dissatisfaction with delivery visibility persists as a retention risk, with no self-service alternative offered to the market before a competitor closes the gap."
+  },
+  "business_goals": [
+    {
+      "goal": "Reduce order-status support ticket volume",
+      "metric_type": "cost_reduction_ticket_volume",
+      "target": null,
+      "priority": "primary"
+    },
+    {
+      "goal": "Improve customer satisfaction with delivery visibility",
+      "metric_type": "csat_or_nps",
+      "target": null,
+      "priority": "primary"
+    },
+    {
+      "goal": "Reduce average handle time for remaining support contacts",
+      "metric_type": "cost_reduction_handle_time",
+      "target": null,
+      "priority": "secondary"
+    }
+  ],
+  "stakeholders": [
+    {
+      "name_or_role": "VP, Customer Ops (requester)",
+      "category": "decision_maker",
+      "interest_level": "high",
+      "influence_level": "high",
+      "stake_description": "Owns the support-cost outcome and sponsors the project"
+    },
+    {
+      "name_or_role": "Customers",
+      "category": "user",
+      "interest_level": "high",
+      "influence_level": "medium",
+      "stake_description": "Want visibility into their own orders without calling support"
+    },
+    {
+      "name_or_role": "Support agents",
+      "category": "affected_party",
+      "interest_level": "medium",
+      "influence_level": "medium",
+      "stake_description": "Workload shifts if ticket volume drops; possible performance-metric conflict"
+    },
+    {
+      "name_or_role": "Warehouse / logistics ops",
+      "category": "affected_party",
+      "interest_level": "medium",
+      "influence_level": "high",
+      "stake_description": "Source-of-truth for status data; must expose it reliably"
+    },
+    {
+      "name_or_role": "IT / Security",
+      "category": "influencer",
+      "interest_level": "medium",
+      "influence_level": "high",
+      "stake_description": "New customer-facing surface introduces new risk surface to review"
+    },
+    {
+      "name_or_role": "Finance",
+      "category": "influencer",
+      "interest_level": "low",
+      "influence_level": "medium",
+      "stake_description": "Interested in cost-of-build vs. support-savings business case"
+    }
+  ],
+  "stakeholder_conflicts": [
+    "Support agents may be evaluated in part on ticket volume; a project designed to reduce that volume could be perceived as reducing their team's visible contribution, creating an incentive conflict worth surfacing to the sponsor before rollout."
+  ],
+  "risks": [
+    {
+      "risk": "Warehouse systems may not expose real-time status, causing the tracking experience to show stale data and increase distrust rather than reduce it",
+      "category": "operational",
+      "likelihood": "medium",
+      "impact": "high",
+      "blocking": false
+    },
+    {
+      "risk": "Customers may not discover or adopt the self-service option without active promotion, limiting ticket-reduction impact",
+      "category": "adoption",
+      "likelihood": "medium",
+      "impact": "medium",
+      "blocking": false
+    },
+    {
+      "risk": "New customer-facing data surface has not yet been reviewed by IT/Security for exposure risk",
+      "category": "compliance",
+      "likelihood": "medium",
+      "impact": "medium",
+      "blocking": true
+    }
+  ],
+  "opportunities": [
+    {
+      "opportunity": "The same order-status data pipeline could power proactive delay notifications, a differentiator beyond simple status lookup",
+      "sizing": "medium",
+      "rationale": "Extends the customer-satisfaction goal into a proactive experience rather than a reactive lookup tool"
+    },
+    {
+      "opportunity": "Aggregated status-query data could reveal systemic delivery bottlenecks worth fixing at the logistics level",
+      "sizing": "small",
+      "rationale": "Turns a customer-facing feature into an internal operational-improvement signal"
+    }
+  ],
+  "open_questions": [
+    "No baseline support-ticket volume or cost-per-ticket was supplied; targets for the primary goals cannot be quantified until this is provided.",
+    "No current CSAT/NPS baseline for delivery experience was supplied.",
+    "IT/Security has not yet reviewed the proposed customer-facing data exposure — this blocks final risk sign-off and should be scheduled before scope is finalized."
+  ]
+}

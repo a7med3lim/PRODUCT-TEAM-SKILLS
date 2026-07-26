@@ -1,0 +1,74 @@
+{
+  "artifact_type": "ux-decision-record",
+  "skill": "ux-architect",
+  "version": "0.1.0",
+  "project_id": "{{project_id}}",
+  "created_at": "{{iso_8601_timestamp}}",
+  "status": "draft",
+
+  "information_architecture": {
+    "nodes": [
+      {
+        "id": "{{node_id}}",
+        "label": "{{node_label}}",
+        "parent_id": null,
+        "description": "{{node_description}}",
+        "screen_ids": ["{{screen_id}}"]
+      }
+    ]
+  },
+
+  "user_flows": [
+    {
+      "id": "{{flow_id}}",
+      "name": "{{flow_name}}",
+      "trigger": "{{trigger}}",
+      "traces_to": {
+        "prd_feature_ids": ["{{feature_id}}"],
+        "research_finding_refs": ["{{insight_id}}"],
+        "assumption_note": "{{only_if_inferred}}"
+      },
+      "steps": [
+        {
+          "step_id": "{{step_id}}",
+          "screen_id": "{{screen_id}}",
+          "action": "{{action}}",
+          "is_decision_point": false,
+          "branches": []
+        }
+      ],
+      "exit_conditions": [
+        { "type": "success", "description": "{{description}}" }
+      ]
+    }
+  ],
+
+  "navigation": {
+    "primary": {
+      "type": "{{tab-bar|sidebar|top-nav|hamburger-menu}}",
+      "items": [
+        { "label": "{{label}}", "screen_id": "{{screen_id}}", "state_conditions": [] }
+      ]
+    },
+    "secondary": [],
+    "reuses_existing_pattern": false
+  },
+
+  "screen_inventory": [
+    {
+      "id": "{{screen_id}}",
+      "name": "{{screen_name}}",
+      "purpose": "{{purpose}}",
+      "user_flow_ids": ["{{flow_id}}"]
+    }
+  ],
+
+  "ux_rules": {
+    "error_handling": [{ "id": "{{rule_id}}", "context": "global", "rule": "{{rule}}" }],
+    "empty_states": [{ "id": "{{rule_id}}", "context": "global", "rule": "{{rule}}" }],
+    "loading_states": [{ "id": "{{rule_id}}", "context": "global", "rule": "{{rule}}" }],
+    "validation": [{ "id": "{{rule_id}}", "context": "global", "rule": "{{rule}}" }],
+    "confirmation_and_undo": [],
+    "permission_gated_states": []
+  }
+}

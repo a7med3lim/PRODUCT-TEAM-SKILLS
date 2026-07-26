@@ -1,0 +1,83 @@
+{
+  "artifact_type": "business-analysis",
+  "skill": "business-analyst",
+  "version": "{{version}}",
+  "project_id": "{{project_id}}",
+  "created_at": "{{created_at}}",
+  "status": "{{status}}",
+  "problem_analysis": {
+    "problem_statement": "{{problem_statement}}",
+    "root_cause_chain": [
+      "{{root_cause_step_1}}",
+      "{{root_cause_step_2}}",
+      "{{root_cause_step_3}}"
+    ],
+    "consequence_of_inaction": "{{consequence_of_inaction}}"
+  },
+  "business_goals": [
+    {
+      "goal": "{{goal_1}}",
+      "metric_type": "{{metric_type_1}}",
+      "target": "{{target_1}}",
+      "priority": "primary"
+    },
+    {
+      "goal": "{{goal_2}}",
+      "metric_type": "{{metric_type_2}}",
+      "target": null,
+      "priority": "secondary"
+    }
+  ],
+  "stakeholders": [
+    {
+      "name_or_role": "{{stakeholder_1}}",
+      "category": "decision_maker",
+      "interest_level": "high",
+      "influence_level": "high",
+      "stake_description": "{{stake_description_1}}"
+    },
+    {
+      "name_or_role": "{{stakeholder_2}}",
+      "category": "user",
+      "interest_level": "high",
+      "influence_level": "medium",
+      "stake_description": "{{stake_description_2}}"
+    },
+    {
+      "name_or_role": "{{stakeholder_3}}",
+      "category": "affected_party",
+      "interest_level": "medium",
+      "influence_level": "low",
+      "stake_description": "{{stake_description_3}}"
+    }
+  ],
+  "stakeholder_conflicts": [
+    "{{conflict_1}}"
+  ],
+  "risks": [
+    {
+      "risk": "{{risk_1}}",
+      "category": "operational",
+      "likelihood": "medium",
+      "impact": "high",
+      "blocking": false
+    },
+    {
+      "risk": "{{risk_2}}",
+      "category": "adoption",
+      "likelihood": "medium",
+      "impact": "medium",
+      "blocking": false
+    }
+  ],
+  "opportunities": [
+    {
+      "opportunity": "{{opportunity_1}}",
+      "sizing": "medium",
+      "rationale": "{{rationale_1}}"
+    }
+  ],
+  "open_questions": [
+    "{{open_question_1}}"
+  ]
+}

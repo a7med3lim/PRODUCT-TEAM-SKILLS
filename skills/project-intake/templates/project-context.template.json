@@ -1,0 +1,34 @@
+{
+  "artifact_type": "project-context",
+  "skill": "project-intake",
+  "version": 1,
+  "project_id": "<project_id>",
+  "created_at": "<ISO-8601 timestamp>",
+  "status": "draft",
+  "project_type": "<idea|prd|existing_product|existing_design_system|feature_request|redesign|unknown>",
+  "classification": {
+    "confidence": "<high|medium|low>",
+    "rationale": "<explanation citing specific evidence from raw_request_excerpt>"
+  },
+  "product_goal": "<what the product/feature is meant to achieve, or 'unknown'>",
+  "target_users": [
+    "<user role/segment>"
+  ],
+  "platforms": [
+    "<web|ios|android|desktop|api|cross-platform|unknown>"
+  ],
+  "existing_assets": [
+    {
+      "type": "<e.g. live_product|repo|prd|design_file|brand_guide>",
+      "description": "<short description>",
+      "reference": "<link/text reference, if any>"
+    }
+  ],
+  "mvp_scope_notes": "<requester's stated MVP boundary, raw signal only>",
+  "design_system_status": "<none|informal|documented|unknown>",
+  "raw_request_excerpt": "<faithful excerpt or summary of the original request>",
+  "open_questions": [
+    "<question>"
+  ],
+  "notes": "<optional free text>"
+}

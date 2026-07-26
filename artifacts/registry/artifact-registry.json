@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "registry_version": "1.0",
+  "description": "Authoritative machine-readable catalog of every artifact family in the AI Product Team Skills System. Every artifact ships as <name>.md + <name>.json (see PROJECT_CONSTITUTION.md principle 3).",
+  "artifacts": [
+    {
+      "name": "workflow-plan",
+      "owner_skill": "orchestrator",
+      "producer": "orchestrator",
+      "consumers": ["project-lifecycle-manager", "human"],
+      "version": "1.0",
+      "schema_location": "skills/orchestrator/OUTPUT_SCHEMA.json",
+      "description": "Selected workflow, execution order, and skill assignments for the current project."
+    },
+    {
+      "name": "task-assignment",
+      "owner_skill": "orchestrator",
+      "producer": "orchestrator",
+      "consumers": ["invoked-skill (per assignment)"],
+      "version": "1.0",
+      "schema_location": "skills/orchestrator/OUTPUT_SCHEMA.json",
+      "description": "Single instruction to one skill: task, upstream artifacts, project/version context."
+    },
+    {
+      "name": "project-status",
+      "owner_skill": "orchestrator",
+      "producer": "orchestrator",
+      "consumers": ["human", "project-lifecycle-manager"],
+      "version": "1.0",
+      "schema_location": "skills/orchestrator/OUTPUT_SCHEMA.json",
+      "description": "Current project state: active workflow, completed/pending steps, pending approvals, open conflicts."
+    },
+    {
+      "name": "project-context",
+      "owner_skill": "project-intake",
+      "producer": "project-intake",
+      "consumers": ["orchestrator", "business-analyst", "design-intelligence-analyzer", "technology-advisor", "product-manager", "ux-researcher", "ux-architect", "ui-designer"],
+      "version": "1.0",
+      "schema_location": "skills/project-intake/OUTPUT_SCHEMA.json",
+      "description": "Classified project type, product goal, target users, platforms, existing assets, MVP scope notes, design system status."
+    },
+    {
+      "name": "mvp-plan",
+      "owner_skill": "project-lifecycle-manager",
+      "producer": "project-lifecycle-manager",
+      "consumers": ["orchestrator", "product-manager"],
+      "version": "1.0",
+      "schema_location": "skills/project-lifecycle-manager/OUTPUT_SCHEMA.json",
+      "description": "Staged MVP tracking (MVP 1..N), each with scope and status."
+    },
+    {
+      "name": "change-request",
+      "owner_skill": "project-lifecycle-manager",
+      "producer": "project-lifecycle-manager",
+      "consumers": ["orchestrator", "product-manager", "ux-architect", "ui-designer"],
+      "version": "1.0",
+      "numbered": true,
+      "numbering_pattern": "change-request-<n>",
+      "schema_location": "skills/project-lifecycle-manager/OUTPUT_SCHEMA.json",
+      "description": "A single requested change and its impact analysis against existing artifacts."
+    },
+    {
+      "name": "decision-record",
+      "owner_skill": "project-lifecycle-manager",
+      "producer": "project-lifecycle-manager",
+      "consumers": ["all-skills"],
+      "version": "1.0",
+      "numbered": true,
+      "numbering_pattern": "decision-record-<n>",
+      "schema_location": "skills/project-lifecycle-manager/OUTPUT_SCHEMA.json",
+      "description": "A recorded decision, including accept/reject outcomes for technology-recommendation."
+    },
+    {
+      "name": "approval-log",
+      "owner_skill": "project-lifecycle-manager",
+      "producer": "project-lifecycle-manager",
+      "consumers": ["orchestrator", "human"],
+      "version": "1.0",
+      "schema_location": "skills/project-lifecycle-manager/OUTPUT_SCHEMA.json",
+      "description": "History of human approval events across all approval gates."
+    },
+    {
+      "name": "design-intelligence-report",
+      "owner_skill": "design-intelligence-analyzer",
+      "producer": "design-intelligence-analyzer",
+      "consumers": ["product-manager", "ux-architect", "ui-designer"],
+      "version": "1.0",
+      "modes": ["audit", "recovery", "foundation-creation", "strategy"],
+      "schema_location": "skills/design-intelligence-analyzer/OUTPUT_SCHEMA.json",
+      "description": "Mode-selected design intelligence: system audit, system recovery, grounded foundation creation, or platform/library strategy."
+    },
+    {
+      "name": "technology-recommendation",
+      "owner_skill": "technology-advisor",
+      "producer": "technology-advisor",
+      "consumers": ["product-manager", "ui-designer"],
+      "version": "1.0",
+      "advisory_only": true,
+      "schema_location": "skills/technology-advisor/OUTPUT_SCHEMA.json",
+      "description": "Advisory-only recommendation (framework, UI library, architecture) with Recommendation/Reason/Alternative/Trade-offs; acceptance recorded as a decision-record."
+    },
+    {
+      "name": "business-analysis",
+      "owner_skill": "business-analyst",
+      "producer": "business-analyst",
+      "consumers": ["product-manager", "ux-researcher", "design-intelligence-analyzer"],
+      "version": "1.0",
+      "schema_location": "skills/business-analyst/OUTPUT_SCHEMA.json",
+      "description": "Problem analysis, business goals, stakeholders, risks, opportunities."
+    },
+    {
+      "name": "prd",
+      "owner_skill": "product-manager",
+      "producer": "product-manager",
+      "consumers": ["ux-researcher", "ux-architect", "ui-designer", "orchestrator"],
+      "version": "1.0",
+      "file_naming_override": "PRD.md / PRD.json",
+      "schema_location": "skills/product-manager/OUTPUT_SCHEMA.json",
+      "description": "Product strategy, MVP 1-4 staged scope, prioritized features, user stories, acceptance criteria."
+    },
+    {
+      "name": "ux-research-package",
+      "owner_skill": "ux-researcher",
+      "producer": "ux-researcher",
+      "consumers": ["ux-architect", "product-manager (feedback loop via orchestrator)"],
+      "version": "1.0",
+      "schema_location": "skills/ux-researcher/OUTPUT_SCHEMA.json",
+      "description": "User needs, personas, pain points, confidence-tagged research insights."
+    },
+    {
+      "name": "ux-decision-record",
+      "owner_skill": "ux-architect",
+      "producer": "ux-architect",
+      "consumers": ["ui-designer"],
+      "version": "1.0",
+      "schema_location": "skills/ux-architect/OUTPUT_SCHEMA.json",
+      "description": "Information architecture, user flows, navigation, screen inventory, UX rules."
+    },
+    {
+      "name": "ui-specification",
+      "owner_skill": "ui-designer",
+      "producer": "ui-designer",
+      "consumers": ["orchestrator", "human", "figma-hand-off-package (packaging step)"],
+      "version": "1.0",
+      "schema_location": "skills/ui-designer/OUTPUT_SCHEMA.json",
+      "description": "Visual direction, component mapping, screen specs, design tokens, UI rules; always traceable to design-intelligence-report."
+    },
+    {
+      "name": "figma-hand-off-package",
+      "owner_skill": "ui-designer",
+      "producer": "ui-designer",
+      "consumers": ["external-figma-build-tooling", "human"],
+      "version": "1.0",
+      "schema_location": null,
+      "location": "templates/figma-hand-off/00-ai-design-instructions .. 08-figma-build-instructions",
+      "description": "Populated, build-ready hand-off package derived from an approved ui-specification. Not a .md/.json pair."
+    }
+  ]
+}

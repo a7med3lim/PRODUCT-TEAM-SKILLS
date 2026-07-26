@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/product-manager/output.schema.json",
+  "title": "prd (product-manager output schema)",
+  "description": "JSON projection of the prd artifact (PRD.json) produced by product-manager.",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "skill",
+    "version",
+    "project_id",
+    "created_at",
+    "status",
+    "product_strategy_summary",
+    "prioritized_features",
+    "mvp_plan",
+    "user_stories"
+  ],
+  "properties": {
+    "artifact_type": { "const": "prd" },
+    "skill": { "const": "product-manager" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "in_review", "approved", "superseded"]
+    },
+    "product_strategy_summary": { "type": "string", "minLength": 1 },
+    "prioritized_features": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "priority_rank", "priority_rationale", "linked_goal_ids"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "priority_rank": { "type": "integer", "minimum": 1 },
+          "priority_rationale": { "type": "string", "minLength": 1 },
+          "linked_goal_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "mvp_plan": {
+      "type": "object",
+      "required": ["mvp_1", "mvp_2", "mvp_3", "mvp_4"],
+      "properties": {
+        "mvp_1": { "$ref": "#/$defs/mvp_stage" },
+        "mvp_2": { "$ref": "#/$defs/mvp_stage" },
+        "mvp_3": { "$ref": "#/$defs/mvp_stage" },
+        "mvp_4": { "$ref": "#/$defs/mvp_stage" }
+      },
+      "additionalProperties": false
+    },
+    "user_stories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "feature_id", "as_a", "i_want", "so_that", "acceptance_criteria"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "feature_id": { "type": "string", "minLength": 1 },
+          "as_a": { "type": "string", "minLength": 1 },
+          "i_want": { "type": "string", "minLength": 1 },
+          "so_that": { "type": "string", "minLength": 1 },
+          "acceptance_criteria": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["given", "when", "then"],
+              "properties": {
+                "given": { "type": "string", "minLength": 1 },
+                "when": { "type": "string", "minLength": 1 },
+                "then": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "technology_decision": {
+      "type": ["object", "null"],
+      "properties": {
+        "accepted": { "type": "boolean" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "decision_record_ref": { "type": "string" }
+      },
+      "required": ["accepted", "rationale"]
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["description", "blocking"],
+        "properties": {
+          "description": { "type": "string", "minLength": 1 },
+          "blocking": { "type": "boolean" }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "mvp_stage": {
+      "type": "object",
+      "required": ["goal", "feature_ids"],
+      "properties": {
+        "goal": { "type": "string", "minLength": 1 },
+        "feature_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

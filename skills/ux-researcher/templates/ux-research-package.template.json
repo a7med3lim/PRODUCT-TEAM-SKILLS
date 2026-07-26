@@ -1,0 +1,53 @@
+{
+  "artifact_type": "ux-research-package",
+  "skill": "ux-researcher",
+  "version": "0.1.0",
+  "project_id": "{{project_id}}",
+  "created_at": "{{iso_8601_timestamp}}",
+  "status": "draft",
+  "evidence_disclosure": "{{Statement that this package is synthesized from the prd, business-analysis, and named knowledge packs, not live/primary user research, unless primary research data was explicitly supplied.}}",
+  "user_needs": [
+    {
+      "id": "UN-1",
+      "statement": "{{As a [user], I need [capability] so that [outcome].}}",
+      "source": "{{prd feature / business-analysis item}}"
+    }
+  ],
+  "personas": [
+    {
+      "id": "P-1",
+      "name": "{{Persona Name}}",
+      "role_context": "{{one-line descriptor}}",
+      "goals": ["{{goal 1}}", "{{goal 2}}"],
+      "frustrations": ["{{frustration 1}}", "{{frustration 2}}"],
+      "context_of_use": {
+        "device": "{{device}}",
+        "environment": "{{environment}}",
+        "frequency_of_use": "{{frequency}}",
+        "technical_proficiency": "{{proficiency}}"
+      },
+      "assumptions": ["{{any inferred trait not directly evidenced}}"]
+    }
+  ],
+  "pain_points": [
+    {
+      "id": "PP-1",
+      "description": "{{description}}",
+      "severity": "medium",
+      "affected_personas": ["P-1"],
+      "linked_flow": "{{prd flow/feature name or null}}",
+      "unlinked_reason": "{{required only if linked_flow is null}}"
+    }
+  ],
+  "research_insights": [
+    {
+      "id": "RI-1",
+      "statement": "{{insight statement}}",
+      "confidence": "medium",
+      "evidence_basis": "{{what this is derived from}}",
+      "design_implication": "{{optional note for ux-architect}}"
+    }
+  ],
+  "prd_feedback": [],
+  "open_gaps": []
+}

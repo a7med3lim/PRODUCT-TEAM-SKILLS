@@ -1,0 +1,49 @@
+{
+  "artifact_type": "technology-recommendation",
+  "skill": "technology-advisor",
+  "version": "0.1.0",
+  "project_id": "proj-2201",
+  "created_at": "2026-03-02T09:15:00Z",
+  "status": "draft",
+  "analysis": {
+    "platform": {
+      "signal": "Web (desktop + responsive mobile browser, no native app planned)",
+      "confidence": "high"
+    },
+    "product_type": { "signal": "Idea" },
+    "scale": {
+      "signal": "Early-stage SaaS, expects a few hundred customers in year one, uncertain growth curve",
+      "confidence": "medium"
+    },
+    "team_needs": {
+      "signal": "2 full-stack engineers, strong JS/TypeScript, no dedicated DevOps",
+      "confidence": "high"
+    }
+  },
+  "recommendations": {
+    "framework": {
+      "recommendation": "React with Next.js",
+      "reason": "Web platform with no native constraint, small JS/TS-fluent team with no DevOps capacity, and an Idea-stage SaaS product that needs to ship an MVP fast while leaving room to add server-rendered marketing pages, auth, and API routes in the same codebase.",
+      "alternative": "SvelteKit — leaner runtime, less boilerplate, faster to learn for a 2-person team.",
+      "trade_offs": "Next.js carries more conceptual overhead (routing conventions, rendering modes) and a heavier client bundle than SvelteKit. That cost is outweighed here by React/Next.js's larger hiring pool and ecosystem, which matters once this team needs to hire past its current two engineers.",
+      "confidence": "high"
+    },
+    "ui_library": {
+      "recommendation": "shadcn/ui + Tailwind CSS",
+      "reason": "Copy-in component model (not an npm dependency) gives a 2-person team full control without needing a dedicated design-systems function; Tailwind's utility approach keeps velocity high for an Idea-stage product where the UI will change quickly during early iteration.",
+      "alternative": "Material UI — more components out of the box, faster initial scaffolding.",
+      "trade_offs": "shadcn/ui requires the team to own and maintain the copied component code directly, which is more upfront effort than importing a packaged library. That cost is acceptable given the team's stated comfort with JS/TS and the product's need for a distinctive, easily-restyled UI rather than an out-of-the-box Material look.",
+      "confidence": "high"
+    },
+    "architecture": {
+      "recommendation": "Single deployable modular monolith (Next.js app + managed Postgres), deployed to a low-ops platform (e.g., Vercel + a managed DB provider)",
+      "reason": "Scale signal (a few hundred customers in year one, uncertain growth) does not justify microservices; a 2-person team with no DevOps capacity needs a low-ops deployment story more than horizontal scalability it doesn't yet need.",
+      "alternative": "Microservices split (separate auth, billing, core-app services) — better long-term scalability and team-ownership boundaries.",
+      "trade_offs": "The modular monolith will need deliberate internal module boundaries to avoid becoming unmanageable if the product succeeds and the team grows; a later decomposition into services is a real, deferred cost, not one avoided outright. Given current scale and team size, deferring that cost is the right trade.",
+      "confidence": "medium"
+    }
+  },
+  "open_questions": [
+    "Year-one growth trajectory is uncertain; if customer count could exceed low-thousands within 12 months, architecture confidence should be revisited with product-manager."
+  ]
+}

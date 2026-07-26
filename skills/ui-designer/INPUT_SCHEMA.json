@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/ui-designer/input.schema.json",
+  "title": "ui-designer Input Schema",
+  "description": "Input contract for the ui-designer skill: task-assignment envelope plus ux-decision-record, design-intelligence-report, and optional technology-recommendation, business-analysis, and prd.",
+  "type": "object",
+  "required": ["task_assignment", "ux_decision_record", "design_intelligence_report"],
+  "properties": {
+    "task_assignment": {
+      "type": "object",
+      "required": ["project_id", "assigned_skill"],
+      "properties": {
+        "project_id": { "type": "string", "minLength": 1 },
+        "assigned_skill": { "const": "ui-designer" },
+        "assigned_at": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": true
+    },
+    "ux_decision_record": {
+      "type": "object",
+      "required": ["artifact_type", "status", "project_id", "screen_inventory", "navigation", "user_flows", "ux_rules"],
+      "properties": {
+        "artifact_type": { "const": "ux-decision-record" },
+        "status": { "const": "approved" },
+        "project_id": { "type": "string", "minLength": 1 },
+        "information_architecture": { "type": "object" },
+        "navigation": { "type": "object" },
+        "user_flows": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "screen_inventory": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["screen_id", "name"],
+            "properties": {
+              "screen_id": { "type": "string" },
+              "name": { "type": "string" },
+              "purpose": { "type": "string" },
+              "related_flow_ids": { "type": "array", "items": { "type": "string" } }
+            },
+            "additionalProperties": true
+          }
+        },
+        "ux_rules": {
+          "type": "array",
+          "items": { "type": "object" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "design_intelligence_report": {
+      "type": "object",
+      "required": ["artifact_type", "status", "project_id", "mode"],
+      "properties": {
+        "artifact_type": { "const": "design-intelligence-report" },
+        "status": { "const": "approved" },
+        "project_id": { "type": "string", "minLength": 1 },
+        "mode": {
+          "type": "string",
+          "enum": ["audit", "recovery", "foundation-creation", "strategy"]
+        },
+        "existing_system_inventory": {
+          "type": "object",
+          "description": "Present when mode == audit or recovery: documented components and tokens.",
+          "properties": {
+            "components": { "type": "array", "items": { "type": "object" } },
+            "tokens": { "type": "object" }
+          }
+        },
+        "foundation_strategy": {
+          "type": "object",
+          "description": "Present when mode == foundation-creation or strategy: approved component vocabulary, token set, and visual direction.",
+          "properties": {
+            "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+            "components": { "type": "array", "items": { "type": "object" } },
+            "tokens": { "type": "object" },
+            "visual_direction": { "type": "object" }
+          }
+        },
+        "accessibility_guidance": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "technology_recommendation": {
+      "type": "object",
+      "description": "Optional. Advisory only.",
+      "properties": {
+        "artifact_type": { "const": "technology-recommendation" },
+        "project_id": { "type": "string" },
+        "ui_library": { "type": "string" },
+        "framework": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "business_analysis": {
+      "type": "object",
+      "description": "Optional, passed through for Figma Hand-Off stage 01 context only.",
+      "additionalProperties": true
+    },
+    "prd": {
+      "type": "object",
+      "description": "Optional, passed through for condensed context only.",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

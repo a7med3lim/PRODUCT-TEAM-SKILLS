@@ -1,0 +1,33 @@
+{
+  "workflow_id": "ui-only",
+  "name": "UI Only",
+  "purpose": "Produce a ui-specification (and Figma Hand-Off package) directly from an already-approved ux-decision-record, without re-running product/UX definition.",
+  "when_to_use": "Any project_type, selected when the user request explicitly scopes the deliverable to UI only AND an approved ux-decision-record already exists for this project_id. orchestrator rejects this selection if no approved ux-decision-record exists.",
+  "trigger_project_types": ["idea", "prd", "existing_product", "existing_design_system", "feature_request", "redesign"],
+  "requires_explicit_scope_override": true,
+  "precondition": "approved ux-decision-record must already exist for project_id",
+  "required_inputs": ["raw_user_request", "explicit_ui_only_scope_statement", "approved_ux_decision_record_ref"],
+  "skills_involved": [
+    "orchestrator",
+    "project-intake",
+    "project-lifecycle-manager",
+    "design-intelligence-analyzer",
+    "technology-advisor",
+    "ui-designer"
+  ],
+  "execution_order": [
+    { "step": 1, "skill": "project-intake", "produces": ["project-context"] },
+    { "step": 2, "skill": "design-intelligence-analyzer", "mode": "per project-context.design_system_status, optionally strategy", "parallel_with": ["technology-advisor"], "produces": ["design-intelligence-report"] },
+    { "step": 2, "skill": "technology-advisor", "condition": "technology context missing", "parallel_with": ["design-intelligence-analyzer"], "produces": ["technology-recommendation"] },
+    { "step": 3, "skill": "ui-designer", "produces": ["ui-specification", "figma-hand-off-package"], "human_approval_after": true, "terminal": true }
+  ],
+  "human_approval_points": ["after ui-specification (sole gate)"],
+  "generated_artifacts": [
+    "project-context",
+    "design-intelligence-report",
+    "technology-recommendation",
+    "ui-specification",
+    "figma-hand-off-package"
+  ],
+  "explicitly_excluded_skills": ["business-analyst", "product-manager", "ux-researcher", "ux-architect"]
+}

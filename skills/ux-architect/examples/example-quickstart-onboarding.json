@@ -1,0 +1,79 @@
+{
+  "artifact_type": "ux-decision-record",
+  "skill": "ux-architect",
+  "version": "0.1.0",
+  "project_id": "proj-quickstart-001",
+  "created_at": "2026-07-20T10:00:00Z",
+  "status": "in_review",
+
+  "information_architecture": {
+    "nodes": [
+      { "id": "ia-root", "label": "App", "parent_id": null, "description": "Root of the app.", "screen_ids": [] },
+      { "id": "ia-onboarding", "label": "Onboarding", "parent_id": "ia-root", "description": "First-run guided setup.", "screen_ids": ["scr-welcome", "scr-account-setup", "scr-first-checklist"] },
+      { "id": "ia-home", "label": "Home", "parent_id": "ia-root", "description": "Ongoing home base.", "screen_ids": ["scr-dashboard"] }
+    ]
+  },
+
+  "user_flows": [
+    {
+      "id": "flow-onboarding",
+      "name": "First-Run Onboarding",
+      "trigger": "User opens the app for the first time after install/signup.",
+      "traces_to": {
+        "prd_feature_ids": ["feat-guided-onboarding"],
+        "research_finding_refs": ["insight-3"],
+        "assumption_note": "3-screen cap is a direct design constraint derived from insight-3, not an inferred assumption."
+      },
+      "steps": [
+        { "step_id": "step-1", "screen_id": "scr-welcome", "action": "View value proposition, tap Continue", "is_decision_point": false, "branches": [] },
+        { "step_id": "step-2", "screen_id": "scr-account-setup", "action": "Enter workspace name + invite (optional)", "is_decision_point": true, "branches": [
+          { "condition": "has_team=true", "next_step_id": "step-3a" },
+          { "condition": "has_team=false", "next_step_id": "step-3b" }
+        ]},
+        { "step_id": "step-3a", "screen_id": "scr-account-setup", "action": "Send invite, tap Continue", "is_decision_point": false, "branches": [] },
+        { "step_id": "step-3b", "screen_id": "scr-account-setup", "action": "Skip invite, tap Continue", "is_decision_point": false, "branches": [] },
+        { "step_id": "step-4", "screen_id": "scr-first-checklist", "action": "Complete first checklist item", "is_decision_point": false, "branches": [] }
+      ],
+      "exit_conditions": [
+        { "type": "success", "description": "User reaches scr-dashboard with at least one checklist item done." },
+        { "type": "abandon", "description": "User closes app before step-4; tracked, not blocked." }
+      ]
+    }
+  ],
+
+  "navigation": {
+    "primary": {
+      "type": "tab-bar",
+      "items": [
+        { "label": "Home", "screen_id": "scr-dashboard", "state_conditions": ["authenticated"] },
+        { "label": "Checklist", "screen_id": "scr-first-checklist", "state_conditions": ["authenticated"] }
+      ]
+    },
+    "secondary": [],
+    "reuses_existing_pattern": false
+  },
+
+  "screen_inventory": [
+    { "id": "scr-welcome", "name": "Welcome", "purpose": "Communicate value proposition, start onboarding.", "user_flow_ids": ["flow-onboarding"] },
+    { "id": "scr-account-setup", "name": "Account Setup", "purpose": "Capture workspace name, optional team invite.", "user_flow_ids": ["flow-onboarding"] },
+    { "id": "scr-first-checklist", "name": "First Checklist", "purpose": "Drive first-value action.", "user_flow_ids": ["flow-onboarding"] },
+    { "id": "scr-dashboard", "name": "Dashboard", "purpose": "Ongoing home base after onboarding.", "user_flow_ids": ["flow-onboarding"] }
+  ],
+
+  "ux_rules": {
+    "error_handling": [
+      { "id": "rule-err-1", "context": "scr-account-setup", "rule": "Invalid workspace name shows an inline error under the field; does not block navigation away from the screen." }
+    ],
+    "empty_states": [
+      { "id": "rule-empty-1", "context": "scr-dashboard", "rule": "Before any checklist item is complete, the dashboard shows the checklist as the primary panel, not a generic empty state." }
+    ],
+    "loading_states": [
+      { "id": "rule-load-1", "context": "global", "rule": "Any action over 400ms shows an inline spinner on the triggering control, never a full-screen blocker during onboarding." }
+    ],
+    "validation": [
+      { "id": "rule-val-1", "context": "scr-account-setup", "rule": "Workspace name required, 2-40 characters; invite email optional but validated as email format if provided." }
+    ],
+    "confirmation_and_undo": [],
+    "permission_gated_states": []
+  }
+}

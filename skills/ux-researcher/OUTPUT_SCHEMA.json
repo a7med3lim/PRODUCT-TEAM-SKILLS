@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/ux-researcher/output.schema.json",
+  "title": "ux-researcher Output Schema",
+  "description": "JSON projection of the ux-research-package artifact produced by ux-researcher.",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "skill",
+    "version",
+    "project_id",
+    "created_at",
+    "status",
+    "evidence_disclosure",
+    "user_needs",
+    "personas",
+    "pain_points",
+    "research_insights",
+    "prd_feedback",
+    "open_gaps"
+  ],
+  "properties": {
+    "artifact_type": { "const": "ux-research-package" },
+    "skill": { "const": "ux-researcher" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "in_review", "approved", "superseded"]
+    },
+    "evidence_disclosure": {
+      "type": "string",
+      "description": "Mandatory statement that this package is synthesized from supplied inputs and knowledge packs, not live/primary user research, unless primary research data was explicitly supplied (in which case it names what was supplied)."
+    },
+    "user_needs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "statement", "source"],
+        "properties": {
+          "id": { "type": "string" },
+          "statement": { "type": "string" },
+          "source": {
+            "type": "string",
+            "description": "The prd feature/goal or business-analysis item this need traces to."
+          }
+        }
+      }
+    },
+    "personas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "goals", "frustrations", "context_of_use"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "role_context": { "type": "string" },
+          "goals": { "type": "array", "items": { "type": "string" } },
+          "frustrations": { "type": "array", "items": { "type": "string" } },
+          "context_of_use": {
+            "type": "object",
+            "properties": {
+              "device": { "type": "string" },
+              "environment": { "type": "string" },
+              "frequency_of_use": { "type": "string" },
+              "technical_proficiency": { "type": "string" }
+            },
+            "additionalProperties": true
+          },
+          "assumptions": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Traits inferred rather than directly evidenced."
+          }
+        }
+      }
+    },
+    "pain_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "severity", "affected_personas", "linked_flow"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" },
+          "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+          "affected_personas": { "type": "array", "items": { "type": "string" } },
+          "linked_flow": {
+            "type": ["string", "null"],
+            "description": "Name of the prd flow/feature this pain point is tied to, or null if unlinked."
+          },
+          "unlinked_reason": {
+            "type": "string",
+            "description": "Required when linked_flow is null."
+          }
+        }
+      }
+    },
+    "research_insights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "statement", "confidence", "evidence_basis"],
+        "properties": {
+          "id": { "type": "string" },
+          "statement": { "type": "string" },
+          "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+          "evidence_basis": {
+            "type": "string",
+            "description": "What the insight is derived from, e.g. 'prd feature description', 'business-analysis stakeholder notes', 'knowledge/industries/<domain>', 'inferred pattern, no direct evidence supplied'."
+          },
+          "design_implication": {
+            "type": "string",
+            "description": "Optional note on what this suggests for ux-architect."
+          }
+        }
+      }
+    },
+    "prd_feedback": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "rationale"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" },
+          "rationale": { "type": "string" }
+        }
+      }
+    },
+    "open_gaps": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}

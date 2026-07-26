@@ -1,0 +1,26 @@
+{
+  "artifact_type": "change-request",
+  "skill": "project-lifecycle-manager",
+  "version": "{{version}}",
+  "project_id": "{{project_id}}",
+  "created_at": "{{created_at}}",
+  "status": "{{draft|in_review|approved|superseded}}",
+  "sequence_number": "{{n}}",
+  "title": "{{short title}}",
+  "description": "{{precise, field-level description}}",
+  "requested_by": "{{name/role/skill}}",
+  "target_artifacts": ["{{artifact name}}"],
+  "impact_analysis": {
+    "affected_artifacts": ["{{artifact name}}"],
+    "affected_skills": ["{{skill name}}"],
+    "affected_mvp_stage": "{{stage name}}",
+    "estimated_rework_scope": "{{small|medium|large with justification}}",
+    "recommended_routing": "{{recommendation text}}"
+  },
+  "cr_status": "{{draft|in_review|approved|rejected|applied}}",
+  "resolution": {
+    "decided_by": "{{orchestrator|human name}}",
+    "decision_at": "{{ISO 8601 datetime}}",
+    "outcome_notes": "{{rationale}}"
+  }
+}

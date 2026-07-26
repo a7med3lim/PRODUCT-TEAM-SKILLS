@@ -1,0 +1,33 @@
+{
+  "artifact_type": "mvp-plan",
+  "skill": "project-lifecycle-manager",
+  "version": "{{version}}",
+  "project_id": "{{project_id}}",
+  "created_at": "{{created_at}}",
+  "status": "{{draft|in_review|approved|superseded}}",
+  "stages": [
+    {
+      "name": "MVP 1",
+      "scope_summary": "{{scope summary}}",
+      "status": "{{planned|in_progress|shipped|superseded}}",
+      "target_version": "{{e.g. 1.0.0}}",
+      "depends_on": []
+    },
+    {
+      "name": "MVP 2",
+      "scope_summary": "{{scope summary}}",
+      "status": "{{planned|in_progress|shipped|superseded}}",
+      "target_version": "{{e.g. 2.0.0}}",
+      "depends_on": ["MVP 1"]
+    }
+  ],
+  "current_version": "{{current_version}}",
+  "version_history": [
+    {
+      "version": "{{version}}",
+      "cut_at": "{{ISO 8601 datetime}}",
+      "summary_of_change": "{{what changed}}",
+      "closes_stage": "{{stage name or empty string}}"
+    }
+  ]
+}

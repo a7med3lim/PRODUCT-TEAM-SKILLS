@@ -1,0 +1,42 @@
+{
+  "workflow_id": "redesign",
+  "name": "Redesign",
+  "purpose": "Carry an intentional overhaul of an existing product's UX/UI through re-analysis, re-architecture, and re-specification, superseding prior ux-decision-record/ui-specification artifacts.",
+  "when_to_use": "project-context.project_type == 'redesign'.",
+  "trigger_project_types": ["redesign"],
+  "required_inputs": ["raw_user_request", "redesign_motivation", "existing_assets", "prior_artifacts_if_any"],
+  "skills_involved": [
+    "orchestrator",
+    "project-intake",
+    "project-lifecycle-manager",
+    "business-analyst",
+    "design-intelligence-analyzer",
+    "technology-advisor",
+    "product-manager",
+    "ux-researcher",
+    "ux-architect",
+    "ui-designer"
+  ],
+  "execution_order": [
+    { "step": 1, "skill": "project-intake", "produces": ["project-context"] },
+    { "step": 2, "skill": "business-analyst", "produces": ["business-analysis"] },
+    { "step": 3, "skill": "design-intelligence-analyzer", "mode": "audit|recovery (+ optional strategy addendum)", "parallel_with": ["technology-advisor"], "produces": ["design-intelligence-report"] },
+    { "step": 3, "skill": "technology-advisor", "condition": "technology context missing from project-context", "parallel_with": ["design-intelligence-analyzer"], "produces": ["technology-recommendation"] },
+    { "step": 4, "skill": "product-manager", "produces": ["prd"], "human_approval_after": true },
+    { "step": 5, "skill": "ux-researcher", "note": "surfaces pain points with current UX", "produces": ["ux-research-package"] },
+    { "step": 6, "skill": "ux-architect", "note": "supersedes prior ux-decision-record via project-lifecycle-manager once approved", "produces": ["ux-decision-record"], "human_approval_after": true },
+    { "step": 7, "skill": "ui-designer", "note": "supersedes prior ui-specification once approved", "produces": ["ui-specification", "figma-hand-off-package"], "human_approval_after": true }
+  ],
+  "human_approval_points": ["after prd", "after ux-decision-record", "after ui-specification"],
+  "generated_artifacts": [
+    "project-context",
+    "business-analysis",
+    "design-intelligence-report",
+    "technology-recommendation",
+    "prd",
+    "ux-research-package",
+    "ux-decision-record",
+    "ui-specification",
+    "figma-hand-off-package"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "workflow_id": "figma-handoff",
+  "name": "Figma Hand-Off (Packaging Only)",
+  "purpose": "Re-populate or populate for the first time the Figma Hand-Off package from an already-approved ui-specification, without re-running any design work.",
+  "when_to_use": "Any project_type, selected when the user explicitly asks for the Figma Hand-Off package to be produced/refreshed AND an approved ui-specification already exists for this project_id.",
+  "trigger_project_types": ["idea", "prd", "existing_product", "existing_design_system", "feature_request", "redesign"],
+  "requires_explicit_scope_override": true,
+  "precondition": "approved ui-specification must already exist for project_id",
+  "required_inputs": ["raw_user_request", "approved_ui_specification_ref"],
+  "skills_involved": ["ui-designer"],
+  "consulted_only": ["project-lifecycle-manager"],
+  "execution_order": [
+    { "step": 1, "skill": "ui-designer", "note": "no new design decisions; re-reads approved ui-specification and (re)populates all 9 hand-off stages", "produces": ["figma-hand-off-package"], "terminal": true }
+  ],
+  "human_approval_points": [],
+  "conditional_human_gate": "only if the referenced ui-specification is not the current approved version",
+  "generated_artifacts": ["figma-hand-off-package"]
+}

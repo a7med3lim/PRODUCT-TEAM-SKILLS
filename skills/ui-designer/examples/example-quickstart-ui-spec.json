@@ -1,0 +1,90 @@
+{
+  "artifact_type": "ui-specification",
+  "skill": "ui-designer",
+  "version": "0.1.0",
+  "project_id": "proj-quickstart-001",
+  "created_at": "2026-07-21T09:00:00Z",
+  "status": "in_review",
+  "mode": "foundation-creation",
+
+  "visual_direction": {
+    "tone": "calm, confidence-building, minimal-friction",
+    "style_references": ["shadcn/ui default theme"],
+    "source": "design-intelligence-report.foundation_creation_payload.visual_principles"
+  },
+
+  "component_mapping": [
+    { "screen_id": "scr-welcome", "ux_need": "value-prop display + single CTA", "components": ["Card", "Button"], "source": "foundation-strategy", "gap": false },
+    { "screen_id": "scr-account-setup", "ux_need": "form input + optional invite", "components": ["Input", "Label", "Button", "InlineAlert"], "source": "foundation-strategy", "gap": false },
+    { "screen_id": "scr-first-checklist", "ux_need": "checklist progress", "components": ["Checklist", "ProgressBar"], "source": "foundation-strategy", "gap": false },
+    { "screen_id": "scr-dashboard", "ux_need": "home summary", "components": ["Card", "Tabs"], "source": "foundation-strategy", "gap": false }
+  ],
+
+  "screen_specs": [
+    {
+      "screen_id": "scr-welcome", "name": "Welcome", "layout": "centered single-column, max-width 480px",
+      "content_blocks": ["headline", "subhead", "illustration", "primary CTA"],
+      "component_instances": [{ "component": "Button", "config": "variant=primary,size=lg" }],
+      "default_state": "static, no loading/error state on entry"
+    },
+    {
+      "screen_id": "scr-account-setup", "name": "Account Setup", "layout": "centered single-column form, max-width 480px",
+      "content_blocks": ["workspace-name field", "optional invite field", "continue button"],
+      "component_instances": [
+        { "component": "Input", "config": "workspace_name,required" },
+        { "component": "Input", "config": "invite_email,optional" },
+        { "component": "Button", "config": "variant=primary" }
+      ],
+      "default_state": "empty form, Continue disabled until workspace_name valid"
+    },
+    {
+      "screen_id": "scr-first-checklist", "name": "First Checklist", "layout": "centered single-column, checklist card",
+      "content_blocks": ["checklist title", "1 checklist item", "progress indicator"],
+      "component_instances": [
+        { "component": "ProgressBar", "config": "value=0/1" },
+        { "component": "Checklist", "config": "single-item" }
+      ],
+      "default_state": "unchecked, progress at 0%"
+    },
+    {
+      "screen_id": "scr-dashboard", "name": "Dashboard", "layout": "app shell with tab-bar, content area",
+      "content_blocks": ["checklist summary card (if incomplete)", "primary content tabs"],
+      "component_instances": [
+        { "component": "Card", "config": "checklist-summary" },
+        { "component": "Tabs", "config": "home-tabs" }
+      ],
+      "default_state": "checklist summary shown while any checklist item is incomplete"
+    }
+  ],
+
+  "design_tokens": {
+    "color": [
+      { "name": "color.primary", "value": "#2563EB", "source": "design-intelligence-report.foundation_creation_payload.tokens.color.primary" },
+      { "name": "color.error", "value": "#DC2626", "source": "design-intelligence-report.foundation_creation_payload.tokens.color.error" }
+    ],
+    "spacing": [
+      { "name": "spacing.md", "value": "16px", "source": "design-intelligence-report.foundation_creation_payload.tokens.spacing.md" }
+    ],
+    "typography": [
+      { "name": "typography.body", "value": "Inter, 16px/24px", "source": "design-intelligence-report.foundation_creation_payload.tokens.typography.body" }
+    ],
+    "radius": [],
+    "elevation": [],
+    "breakpoints": []
+  },
+
+  "ui_rules": [
+    {
+      "component": "Button",
+      "states": ["default", "hover", "focus", "active", "disabled", "loading"],
+      "responsive": [{ "breakpoint": "<=480px", "behavior": "full-width" }],
+      "accessibility": { "requirements": ["visible focus ring", "min 44x44px touch target"], "source": "knowledge/accessibility via design-intelligence-report" }
+    },
+    {
+      "component": "Input",
+      "states": ["default", "focus", "error", "disabled"],
+      "responsive": [{ "breakpoint": "<=480px", "behavior": "full-width" }],
+      "accessibility": { "requirements": ["associated <label>", "error announced via aria-describedby"], "source": "knowledge/accessibility via design-intelligence-report" }
+    }
+  ]
+}

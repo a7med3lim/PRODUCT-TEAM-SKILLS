@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/design-intelligence-analyzer/output.schema.json",
+  "title": "design-intelligence-report Output Schema",
+  "description": "Output contract for the design-intelligence-analyzer skill's design-intelligence-report artifact (.json projection). mode selects which payload is populated.",
+  "type": "object",
+  "required": [
+    "artifact_type", "skill", "version", "project_id", "created_at", "status",
+    "mode", "mode_rationale", "confidence", "open_questions"
+  ],
+  "properties": {
+    "artifact_type": { "const": "design-intelligence-report" },
+    "skill": { "const": "design-intelligence-analyzer" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+    "mode": { "type": "string", "enum": ["audit", "recovery", "foundation-creation", "strategy"] },
+    "mode_rationale": { "type": "string", "minLength": 1 },
+    "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question", "kind"],
+        "properties": {
+          "question": { "type": "string" },
+          "kind": { "type": "string", "enum": ["evidence-gap", "grounding-conflict", "accessibility-blocking", "other"] }
+        },
+        "additionalProperties": true
+      }
+    },
+    "audit_payload": {
+      "type": "object",
+      "required": ["components", "tokens", "variables", "patterns", "libraries", "maturity_assessment", "consistency_score", "gaps"],
+      "properties": {
+        "components": { "type": "array", "items": { "$ref": "#/$defs/inventoryItem" } },
+        "tokens": { "type": "array", "items": { "$ref": "#/$defs/inventoryItem" } },
+        "variables": { "type": "array", "items": { "$ref": "#/$defs/inventoryItem" } },
+        "patterns": { "type": "array", "items": { "$ref": "#/$defs/inventoryItem" } },
+        "libraries": { "type": "array", "items": { "$ref": "#/$defs/inventoryItem" } },
+        "maturity_assessment": { "type": "string" },
+        "consistency_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "gaps": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "recovery_payload": {
+      "type": "object",
+      "required": ["existing_screens_reviewed", "repeated_components", "inconsistency_catalog", "proposed_de_facto_system", "consolidation_recommendations"],
+      "properties": {
+        "existing_screens_reviewed": { "type": "array", "items": { "type": "string" } },
+        "repeated_components": { "type": "array", "items": { "$ref": "#/$defs/inventoryItem" } },
+        "inconsistency_catalog": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["purpose", "variants_found", "evidence"],
+            "properties": {
+              "purpose": { "type": "string" },
+              "variants_found": { "type": "array", "items": { "type": "string" } },
+              "evidence": { "type": "array", "items": { "type": "string" } }
+            },
+            "additionalProperties": false
+          }
+        },
+        "proposed_de_facto_system": { "type": "string" },
+        "consolidation_recommendations": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "foundation_creation_payload": {
+      "type": "object",
+      "required": ["grounding_sources_used", "token_starting_points", "component_philosophy", "visual_direction_rationale", "accessibility_baseline", "grounding_conflicts"],
+      "properties": {
+        "grounding_sources_used": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source", "influenced"],
+            "properties": {
+              "source": { "type": "string", "enum": ["business-analysis", "ux-context", "platform", "knowledge/industries", "knowledge/accessibility"] },
+              "influenced": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "token_starting_points": {
+          "type": "object",
+          "properties": {
+            "color": { "type": "array", "items": { "$ref": "#/$defs/groundedItem" } },
+            "typography": { "type": "array", "items": { "$ref": "#/$defs/groundedItem" } },
+            "spacing": { "type": "array", "items": { "$ref": "#/$defs/groundedItem" } },
+            "radius": { "type": "array", "items": { "$ref": "#/$defs/groundedItem" } },
+            "elevation": { "type": "array", "items": { "$ref": "#/$defs/groundedItem" } },
+            "motion": { "type": "array", "items": { "$ref": "#/$defs/groundedItem" } }
+          },
+          "additionalProperties": false
+        },
+        "component_philosophy": { "type": "string" },
+        "visual_direction_rationale": { "type": "string" },
+        "accessibility_baseline": { "type": "string" },
+        "grounding_conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["sources_in_conflict", "description", "blocking"],
+            "properties": {
+              "sources_in_conflict": { "type": "array", "items": { "type": "string" } },
+              "description": { "type": "string" },
+              "blocking": { "type": "boolean" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "strategy_payload": { "$ref": "#/$defs/strategyPayload" },
+    "strategy_addendum": { "$ref": "#/$defs/strategyPayload" }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    { "if": { "properties": { "mode": { "const": "audit" } } }, "then": { "required": ["audit_payload"] } },
+    { "if": { "properties": { "mode": { "const": "recovery" } } }, "then": { "required": ["recovery_payload"] } },
+    { "if": { "properties": { "mode": { "const": "foundation-creation" } } }, "then": { "required": ["foundation_creation_payload"] } },
+    { "if": { "properties": { "mode": { "const": "strategy" } } }, "then": { "required": ["strategy_payload"] } }
+  ],
+  "$defs": {
+    "inventoryItem": {
+      "type": "object",
+      "required": ["name", "evidence"],
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "evidence": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "groundedItem": {
+      "type": "object",
+      "required": ["name", "value", "grounding_source"],
+      "properties": {
+        "name": { "type": "string" },
+        "value": { "type": "string" },
+        "grounding_source": { "type": "string", "enum": ["business-analysis", "ux-context", "platform", "knowledge/industries", "knowledge/accessibility"] }
+      },
+      "additionalProperties": false
+    },
+    "strategyPayload": {
+      "type": "object",
+      "required": ["platform_recommendation", "ui_library_recommendation", "design_approach_recommendation"],
+      "properties": {
+        "platform_recommendation": { "type": "object", "required": ["value", "rationale"], "properties": { "value": { "type": "string" }, "rationale": { "type": "string" } }, "additionalProperties": false },
+        "ui_library_recommendation": { "type": "object", "required": ["value", "rationale"], "properties": { "value": { "type": "string" }, "rationale": { "type": "string" } }, "additionalProperties": false },
+        "design_approach_recommendation": { "type": "object", "required": ["value", "rationale"], "properties": { "value": { "type": "string" }, "rationale": { "type": "string" } }, "additionalProperties": false },
+        "technology_recommendation_alignment_note": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

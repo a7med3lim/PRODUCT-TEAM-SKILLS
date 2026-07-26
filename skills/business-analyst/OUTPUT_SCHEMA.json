@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/business-analyst/output.schema.json",
+  "title": "business-analysis Output Schema",
+  "description": "JSON projection of the business-analysis artifact produced by business-analyst.",
+  "type": "object",
+  "required": [
+    "artifact_type", "skill", "version", "project_id", "created_at", "status",
+    "problem_analysis", "business_goals", "stakeholders", "stakeholder_conflicts",
+    "risks", "opportunities", "open_questions"
+  ],
+  "properties": {
+    "artifact_type": { "const": "business-analysis" },
+    "skill": { "const": "business-analyst" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+    "problem_analysis": {
+      "type": "object",
+      "required": ["problem_statement", "root_cause_chain", "consequence_of_inaction"],
+      "properties": {
+        "problem_statement": { "type": "string", "minLength": 1 },
+        "root_cause_chain": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "consequence_of_inaction": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "business_goals": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["goal", "metric_type", "target", "priority"],
+        "properties": {
+          "goal": { "type": "string" },
+          "metric_type": { "type": "string" },
+          "target": { "type": ["string", "number", "null"] },
+          "priority": { "type": "string", "enum": ["primary", "secondary"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "stakeholders": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name_or_role", "category", "interest_level", "influence_level", "stake_description"],
+        "properties": {
+          "name_or_role": { "type": "string" },
+          "category": { "type": "string", "enum": ["decision_maker", "user", "influencer", "affected_party"] },
+          "interest_level": { "type": "string", "enum": ["low", "medium", "high"] },
+          "influence_level": { "type": "string", "enum": ["low", "medium", "high"] },
+          "stake_description": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "stakeholder_conflicts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["risk", "category", "likelihood", "impact", "blocking"],
+        "properties": {
+          "risk": { "type": "string" },
+          "category": {
+            "type": "string",
+            "enum": ["market", "operational", "compliance", "adoption", "financial", "technical_adjacent"]
+          },
+          "likelihood": { "type": "string", "enum": ["low", "medium", "high"] },
+          "impact": { "type": "string", "enum": ["low", "medium", "high"] },
+          "blocking": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["opportunity", "sizing", "rationale"],
+        "properties": {
+          "opportunity": { "type": "string" },
+          "sizing": { "type": "string", "enum": ["small", "medium", "large"] },
+          "rationale": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

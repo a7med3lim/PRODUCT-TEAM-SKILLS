@@ -1,0 +1,42 @@
+{
+  "workflow_id": "existing-prd",
+  "name": "Existing PRD",
+  "purpose": "Carry a supplied PRD through UX and UI design to an approved, Figma-hand-off-ready UI specification.",
+  "when_to_use": "project-context.project_type == 'prd'. A PRD document is supplied as input.",
+  "trigger_project_types": ["prd"],
+  "required_inputs": ["raw_user_request", "supplied_prd_content"],
+  "skills_involved": [
+    "orchestrator",
+    "project-intake",
+    "project-lifecycle-manager",
+    "business-analyst",
+    "design-intelligence-analyzer",
+    "technology-advisor",
+    "product-manager",
+    "ux-researcher",
+    "ux-architect",
+    "ui-designer"
+  ],
+  "execution_order": [
+    { "step": 1, "skill": "project-intake", "produces": ["project-context"] },
+    { "step": 2, "skill": "business-analyst", "produces": ["business-analysis"] },
+    { "step": 3, "skill": "design-intelligence-analyzer", "mode": "audit|recovery|foundation-creation (per project-context.design_system_status)", "parallel_with": ["technology-advisor"], "produces": ["design-intelligence-report"] },
+    { "step": 3, "skill": "technology-advisor", "condition": "technology context missing from project-context", "parallel_with": ["design-intelligence-analyzer"], "produces": ["technology-recommendation"] },
+    { "step": 4, "skill": "product-manager", "note": "reconciles supplied PRD into the prd artifact shape", "produces": ["prd"], "human_approval_after": true },
+    { "step": 5, "skill": "ux-researcher", "produces": ["ux-research-package"] },
+    { "step": 6, "skill": "ux-architect", "produces": ["ux-decision-record"], "human_approval_after": true },
+    { "step": 7, "skill": "ui-designer", "produces": ["ui-specification", "figma-hand-off-package"], "human_approval_after": true }
+  ],
+  "human_approval_points": ["after prd (incl. fidelity to supplied source PRD)", "after ux-decision-record", "after ui-specification"],
+  "generated_artifacts": [
+    "project-context",
+    "business-analysis",
+    "design-intelligence-report",
+    "technology-recommendation",
+    "prd",
+    "ux-research-package",
+    "ux-decision-record",
+    "ui-specification",
+    "figma-hand-off-package"
+  ]
+}

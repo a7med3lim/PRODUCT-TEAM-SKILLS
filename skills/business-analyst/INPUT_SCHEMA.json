@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/business-analyst/input.schema.json",
+  "title": "business-analyst Input Schema",
+  "description": "Input contract for the business-analyst skill: a task-assignment envelope carrying project-context from project-intake, plus optional continuation artifacts.",
+  "type": "object",
+  "required": ["task_assignment", "project_context"],
+  "properties": {
+    "task_assignment": {
+      "type": "object",
+      "description": "Invocation envelope from orchestrator.",
+      "required": ["task_id", "project_id", "assigned_skill"],
+      "properties": {
+        "task_id": { "type": "string" },
+        "project_id": { "type": "string" },
+        "assigned_skill": { "const": "business-analyst" },
+        "reason": { "type": "string", "description": "Why this skill was invoked now, e.g. 'initial-run' or 'change-request-3'." }
+      },
+      "additionalProperties": true
+    },
+    "project_context": {
+      "type": "object",
+      "description": "The project-context artifact produced by project-intake.",
+      "required": ["project_id", "project_type", "raw_request"],
+      "properties": {
+        "project_id": { "type": "string" },
+        "project_type": {
+          "type": "string",
+          "enum": ["idea", "prd", "existing_product", "existing_design_system", "feature_request", "redesign"]
+        },
+        "raw_request": { "type": "string", "minLength": 1 },
+        "industry": { "type": "string" },
+        "domain": { "type": "string" },
+        "existing_prd": { "type": ["object", "string", "null"] },
+        "existing_product_summary": { "type": ["string", "null"] },
+        "stakeholder_hints": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "known_metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "value": { "type": ["string", "number"] }
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "prior_business_analysis": {
+      "type": ["object", "null"],
+      "description": "A previously emitted business-analysis.json, present on re-invocation."
+    },
+    "change_request": {
+      "type": ["object", "null"],
+      "description": "A change-request-<n> artifact from project-lifecycle-manager, when this run is change-driven."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/orchestrator/output.schema.json",
+  "title": "orchestrator Output Schema",
+  "description": "Union schema for the orchestrator's three artifacts: workflow-plan, task-assignment, project-status. Each instance is exactly one of these, selected by artifact_type.",
+  "oneOf": [
+    { "$ref": "#/$defs/workflowPlan" },
+    { "$ref": "#/$defs/taskAssignment" },
+    { "$ref": "#/$defs/projectStatus" }
+  ],
+  "$defs": {
+    "envelope": {
+      "type": "object",
+      "properties": {
+        "artifact_type": { "type": "string" },
+        "skill": { "type": "string", "const": "orchestrator" },
+        "version": { "type": "string" },
+        "project_id": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] }
+      },
+      "required": ["artifact_type", "skill", "version", "project_id", "created_at", "status"]
+    },
+    "workflowPlan": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "properties": {
+            "artifact_type": { "const": "workflow-plan" },
+            "project_type": {
+              "type": "string",
+              "enum": [
+                "Idea",
+                "PRD",
+                "Existing Product",
+                "Existing Design System",
+                "Feature Request",
+                "Redesign"
+              ]
+            },
+            "steps": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "step_id": { "type": "string" },
+                  "skill": { "type": "string" },
+                  "required_inputs": { "type": "array", "items": { "type": "string" } },
+                  "produces": { "type": "array", "items": { "type": "string" } },
+                  "condition": { "type": "string" },
+                  "parallel_group": { "type": ["string", "null"] },
+                  "gate_after": { "type": "boolean" }
+                },
+                "required": ["step_id", "skill", "required_inputs", "produces", "condition", "gate_after"]
+              }
+            },
+            "rationale": { "type": "string" }
+          },
+          "required": ["project_type", "steps", "rationale"]
+        }
+      ]
+    },
+    "taskAssignment": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "properties": {
+            "artifact_type": { "const": "task-assignment" },
+            "task_assignment_id": { "type": "string" },
+            "assigned_skill": {
+              "type": "string",
+              "enum": [
+                "project-intake",
+                "project-lifecycle-manager",
+                "design-intelligence-analyzer",
+                "technology-advisor",
+                "business-analyst",
+                "product-manager",
+                "ux-researcher",
+                "ux-architect",
+                "ui-designer"
+              ]
+            },
+            "workflow_step_id": { "type": "string" },
+            "objective": { "type": "string" },
+            "inputs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "artifact_type": { "type": "string" },
+                  "reference": { "type": "string" },
+                  "status": { "type": "string" }
+                },
+                "required": ["artifact_type", "reference"]
+              }
+            },
+            "expected_output": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "constraints": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": [
+            "task_assignment_id",
+            "assigned_skill",
+            "workflow_step_id",
+            "objective",
+            "inputs",
+            "expected_output"
+          ]
+        }
+      ]
+    },
+    "projectStatus": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "properties": {
+            "artifact_type": { "const": "project-status" },
+            "phase": {
+              "type": "string",
+              "enum": [
+                "intake",
+                "discovery",
+                "product_definition",
+                "ux",
+                "ui",
+                "handoff",
+                "complete"
+              ]
+            },
+            "artifacts_produced": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "artifact_type": { "type": "string" },
+                  "skill": { "type": "string" },
+                  "status": { "type": "string" },
+                  "version": { "type": "string" }
+                },
+                "required": ["artifact_type", "skill", "status", "version"]
+              }
+            },
+            "pending_assignments": { "type": "array", "items": { "type": "string" } },
+            "pending_approvals": { "type": "array", "items": { "type": "string" } },
+            "blockers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "reason": { "type": "string" },
+                  "blocking_step_id": { "type": "string" }
+                },
+                "required": ["reason", "blocking_step_id"]
+              }
+            },
+            "open_conflicts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "raised_by_skill": { "type": "string" },
+                  "disputed_artifact_type": { "type": "string" },
+                  "objection": { "type": "string" }
+                },
+                "required": ["raised_by_skill", "disputed_artifact_type", "objection"]
+              }
+            }
+          },
+          "required": [
+            "phase",
+            "artifacts_produced",
+            "pending_assignments",
+            "pending_approvals",
+            "blockers",
+            "open_conflicts"
+          ]
+        }
+      ]
+    }
+  }
+}

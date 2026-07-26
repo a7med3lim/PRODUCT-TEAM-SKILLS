@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/project-lifecycle-manager/input.schema.json",
+  "title": "project-lifecycle-manager Input Schema",
+  "description": "task-assignment payload accepted by project-lifecycle-manager.",
+  "type": "object",
+  "required": ["project_id", "event_type", "event_payload"],
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Identifier of the project this lifecycle event applies to."
+    },
+    "event_type": {
+      "type": "string",
+      "enum": ["init", "change_request", "decision", "approval", "version_cut"]
+    },
+    "event_payload": {
+      "type": "object",
+      "description": "Shape depends on event_type; validated structurally per branch below."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free-text context carried into the artifact for traceability."
+    },
+    "prior_artifact_refs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Names of prior artifacts this event relates to or supersedes."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "event_type": { "const": "init" } } },
+      "then": {
+        "properties": {
+          "event_payload": {
+            "type": "object",
+            "required": ["project_context_ref"],
+            "properties": {
+              "project_context_ref": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "change_request" } } },
+      "then": {
+        "properties": {
+          "event_payload": {
+            "type": "object",
+            "required": ["title", "description", "requested_by", "target_artifacts"],
+            "properties": {
+              "title": { "type": "string" },
+              "description": { "type": "string" },
+              "requested_by": { "type": "string" },
+              "target_artifacts": {
+                "type": "array",
+                "items": { "type": "string" },
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "decision" } } },
+      "then": {
+        "properties": {
+          "event_payload": {
+            "type": "object",
+            "required": ["decision_statement", "options_considered", "decision_owner"],
+            "properties": {
+              "decision_statement": { "type": "string" },
+              "options_considered": {
+                "type": "array",
+                "items": { "type": "string" },
+                "minItems": 1
+              },
+              "decision_owner": { "type": "string" },
+              "source_recommendation_ref": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "approval" } } },
+      "then": {
+        "properties": {
+          "event_payload": {
+            "type": "object",
+            "required": ["artifact_ref", "approver", "gate_name", "outcome"],
+            "properties": {
+              "artifact_ref": { "type": "string" },
+              "approver": { "type": "string" },
+              "gate_name": { "type": "string" },
+              "outcome": {
+                "type": "string",
+                "enum": ["approved", "rejected", "deferred"]
+              },
+              "conditions": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "version_cut" } } },
+      "then": {
+        "properties": {
+          "event_payload": {
+            "type": "object",
+            "required": ["target_mvp_stage"],
+            "properties": {
+              "target_mvp_stage": { "type": "string" },
+              "forced_bump": {
+                "type": "string",
+                "enum": ["major", "minor", "patch"]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/technology-advisor/input.schema.json",
+  "title": "technology-advisor Input Schema",
+  "description": "Input contract for technology-advisor: the task-assignment payload routed by orchestrator, carrying project-context and optionally business-analysis.",
+  "type": "object",
+  "required": ["task_assignment"],
+  "properties": {
+    "task_assignment": {
+      "type": "object",
+      "required": ["project_id", "project_context"],
+      "properties": {
+        "project_id": { "type": "string", "minLength": 1 },
+        "project_context": {
+          "type": "object",
+          "description": "The project-context artifact produced by project-intake.",
+          "required": ["project_id", "project_type"],
+          "properties": {
+            "project_id": { "type": "string", "minLength": 1 },
+            "project_type": {
+              "type": "string",
+              "enum": [
+                "Idea",
+                "PRD",
+                "Existing Product",
+                "Existing Design System",
+                "Feature Request",
+                "Redesign"
+              ]
+            },
+            "description": { "type": "string" },
+            "platform": { "type": "string" },
+            "scale": { "type": "string" },
+            "team_needs": { "type": "string" },
+            "existing_stack": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "business_analysis": {
+          "type": ["object", "null"],
+          "description": "Optional business-analysis artifact produced by business-analyst.",
+          "properties": {
+            "project_id": { "type": "string" },
+            "market_context": { "type": "string" },
+            "growth_expectations": { "type": "string" },
+            "organizational_constraints": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "prior_technology_recommendation": {
+          "type": ["object", "null"],
+          "description": "Optional prior technology-recommendation for this project_id, supplied on re-invocation after a material project-context change.",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

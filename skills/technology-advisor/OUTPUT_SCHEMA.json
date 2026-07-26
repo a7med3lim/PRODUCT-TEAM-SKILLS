@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/technology-advisor/output.schema.json",
+  "title": "technology-advisor Output Schema",
+  "description": "Schema for the technology-recommendation artifact (.json projection) produced by technology-advisor.",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "skill",
+    "version",
+    "project_id",
+    "created_at",
+    "status",
+    "analysis",
+    "recommendations"
+  ],
+  "properties": {
+    "artifact_type": { "const": "technology-recommendation" },
+    "skill": { "const": "technology-advisor" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "in_review", "approved", "superseded"]
+    },
+    "analysis": {
+      "type": "object",
+      "required": ["platform", "product_type", "scale", "team_needs"],
+      "properties": {
+        "platform": { "$ref": "#/$defs/axis" },
+        "product_type": {
+          "type": "object",
+          "required": ["signal"],
+          "properties": {
+            "signal": {
+              "type": "string",
+              "enum": [
+                "Idea",
+                "PRD",
+                "Existing Product",
+                "Existing Design System",
+                "Feature Request",
+                "Redesign"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "scale": { "$ref": "#/$defs/axis" },
+        "team_needs": { "$ref": "#/$defs/axis" }
+      },
+      "additionalProperties": false
+    },
+    "recommendations": {
+      "type": "object",
+      "required": ["framework", "ui_library", "architecture"],
+      "properties": {
+        "framework": { "$ref": "#/$defs/recommendationItem" },
+        "ui_library": { "$ref": "#/$defs/recommendationItem" },
+        "architecture": { "$ref": "#/$defs/recommendationItem" }
+      },
+      "additionalProperties": false
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "axis": {
+      "type": "object",
+      "required": ["signal", "confidence"],
+      "properties": {
+        "signal": { "type": "string", "minLength": 1 },
+        "confidence": { "type": "string", "enum": ["high", "medium", "low"] }
+      },
+      "additionalProperties": false
+    },
+    "recommendationItem": {
+      "type": "object",
+      "description": "Every recommendation item must carry all four parts: recommendation, reason, alternative, trade_offs.",
+      "required": ["recommendation", "reason", "alternative", "trade_offs", "confidence"],
+      "properties": {
+        "recommendation": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "alternative": { "type": "string", "minLength": 1 },
+        "trade_offs": { "type": "string", "minLength": 1 },
+        "confidence": { "type": "string", "enum": ["high", "medium", "low"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

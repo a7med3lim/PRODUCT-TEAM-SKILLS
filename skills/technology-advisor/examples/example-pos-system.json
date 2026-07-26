@@ -1,0 +1,49 @@
+{
+  "artifact_type": "technology-recommendation",
+  "skill": "technology-advisor",
+  "version": "0.1.0",
+  "project_id": "proj-2229",
+  "created_at": "2026-05-18T11:05:00Z",
+  "status": "draft",
+  "analysis": {
+    "platform": {
+      "signal": "Embedded/touch — fixed point-of-sale terminals, touchscreen only, intermittent store-network connectivity",
+      "confidence": "high"
+    },
+    "product_type": { "signal": "Feature Request" },
+    "scale": {
+      "signal": "~200 store terminals, must keep operating during network outages, syncs to central backend when online",
+      "confidence": "high"
+    },
+    "team_needs": {
+      "signal": "4-engineer embedded/frontend team, existing experience with the current POS codebase (React Native based)",
+      "confidence": "high"
+    }
+  },
+  "recommendations": {
+    "framework": {
+      "recommendation": "React Native (consistent with the existing POS codebase), with a dedicated touch-first component layer",
+      "reason": "Product Type is Feature Request against an existing product — the team's existing React Native investment and platform-specific device integrations (receipt printers, card readers) make consistency with the incumbent stack the dominant factor, not a fresh framework choice.",
+      "alternative": "A from-scratch native (Swift/Kotlin per platform) rewrite — could offer tighter hardware integration and performance.",
+      "trade_offs": "Staying on React Native avoids a costly rewrite and preserves the team's existing hardware-integration code, but caps peripheral performance/access to what React Native's bridge and existing native modules support. Given this is a Feature Request, not a platform overhaul, that ceiling is acceptable.",
+      "confidence": "high"
+    },
+    "ui_library": {
+      "recommendation": "A touch-optimized custom component kit (large hit targets, high-contrast states, no hover-dependent interactions), built on top of the existing design tokens rather than a general-purpose web/mobile UI library",
+      "reason": "Standard component libraries (Material UI, Ant Design, shadcn/ui) assume mouse/keyboard or general mobile touch patterns; a fixed POS terminal needs oversized tap targets, glove/queue-speed interaction tolerance, and zero reliance on hover or fine-pointer precision — none of which general-purpose libraries optimize for by default.",
+      "alternative": "React Native Paper (Material-based RN component library) — faster to adopt, broad community support.",
+      "trade_offs": "A custom touch-optimized kit costs more upfront engineering time than adopting React Native Paper, but a general-purpose Material component set would need heavy per-component overrides to meet POS ergonomics anyway — building custom from the start avoids fighting the library's defaults at checkout-critical touch points.",
+      "confidence": "medium"
+    },
+    "architecture": {
+      "recommendation": "Offline-first architecture — local transaction queue with conflict-free sync to the central backend when connectivity is available, local-first data store on-device",
+      "reason": "Platform signal is explicit about intermittent store-network connectivity and the requirement to keep operating during outages; a standard online-only client-server architecture would fail the core operational requirement of a POS terminal.",
+      "alternative": "Online-only architecture with a graceful \"offline mode\" banner and blocked checkout — simpler to build and reason about.",
+      "trade_offs": "Offline-first architecture is materially more complex (conflict resolution, local queue management, eventual-consistency sync) than an online-only design, and increases QA surface area. That complexity is a required cost here, not optional — checkout cannot be allowed to fail when the store network drops.",
+      "confidence": "high"
+    }
+  },
+  "open_questions": [
+    "None outstanding for this feature scope; confirm with product-manager whether payment-card processing must also function fully offline or can queue for online settlement."
+  ]
+}

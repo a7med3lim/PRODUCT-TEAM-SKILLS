@@ -1,0 +1,65 @@
+{
+  "artifact_type": "prd",
+  "skill": "product-manager",
+  "version": "{{version}}",
+  "project_id": "{{project_id}}",
+  "created_at": "{{created_at}}",
+  "status": "{{status}}",
+  "product_strategy_summary": "{{product_strategy_summary}}",
+  "prioritized_features": [
+    {
+      "id": "{{feature_id}}",
+      "name": "{{feature_name}}",
+      "description": "{{feature_description}}",
+      "priority_rank": "{{priority_rank}}",
+      "priority_rationale": "{{priority_rationale}}",
+      "linked_goal_ids": ["{{goal_id}}"]
+    }
+  ],
+  "mvp_plan": {
+    "mvp_1": {
+      "goal": "{{mvp_1_goal}}",
+      "feature_ids": ["{{feature_id}}"]
+    },
+    "mvp_2": {
+      "goal": "{{mvp_2_goal}}",
+      "feature_ids": ["{{feature_id}}"]
+    },
+    "mvp_3": {
+      "goal": "{{mvp_3_goal}}",
+      "feature_ids": ["{{feature_id}}"]
+    },
+    "mvp_4": {
+      "goal": "{{mvp_4_goal}}",
+      "feature_ids": ["{{feature_id}}"]
+    }
+  },
+  "user_stories": [
+    {
+      "id": "{{story_id}}",
+      "feature_id": "{{feature_id}}",
+      "as_a": "{{as_a}}",
+      "i_want": "{{i_want}}",
+      "so_that": "{{so_that}}",
+      "acceptance_criteria": [
+        {
+          "given": "{{given}}",
+          "when": "{{when}}",
+          "then": "{{then}}"
+        }
+      ]
+    }
+  ],
+  "technology_decision": {
+    "accepted": "{{technology_decision_accepted}}",
+    "rationale": "{{technology_decision_rationale}}",
+    "decision_record_ref": "{{decision_record_ref}}"
+  },
+  "open_questions": [
+    {
+      "description": "{{open_question_description}}",
+      "blocking": "{{blocking}}"
+    }
+  ],
+  "assumptions": ["{{assumption}}"]
+}

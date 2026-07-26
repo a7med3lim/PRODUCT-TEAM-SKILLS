@@ -1,0 +1,58 @@
+{
+  "artifact_type": "design-intelligence-report",
+  "skill": "design-intelligence-analyzer",
+  "version": "1.0.0",
+  "project_id": "<project_id>",
+  "created_at": "<ISO-8601 timestamp>",
+  "status": "draft",
+  "mode": "audit | recovery | foundation-creation | strategy",
+  "mode_rationale": "<why this mode was selected, tied to project_context.project_type>",
+  "confidence": "high | medium | low",
+  "open_questions": [
+    { "question": "<text>", "kind": "evidence-gap | grounding-conflict | accessibility-blocking | other" }
+  ],
+  "audit_payload": {
+    "components": [ { "name": "<name>", "description": "<text>", "evidence": ["<ref>"] } ],
+    "tokens": [ { "name": "<name>", "description": "<text>", "evidence": ["<ref>"] } ],
+    "variables": [ { "name": "<name>", "description": "<text>", "evidence": ["<ref>"] } ],
+    "patterns": [ { "name": "<name>", "description": "<text>", "evidence": ["<ref>"] } ],
+    "libraries": [ { "name": "<name>", "description": "<text>", "evidence": ["<ref>"] } ],
+    "maturity_assessment": "<text>",
+    "consistency_score": 0,
+    "gaps": ["<text>"]
+  },
+  "recovery_payload": {
+    "existing_screens_reviewed": ["<screen ref>"],
+    "repeated_components": [ { "name": "<name>", "description": "<text>", "evidence": ["<ref>"] } ],
+    "inconsistency_catalog": [
+      { "purpose": "<text>", "variants_found": ["<text>"], "evidence": ["<ref>"] }
+    ],
+    "proposed_de_facto_system": "<text, explicitly labeled inferred>",
+    "consolidation_recommendations": ["<text>"]
+  },
+  "foundation_creation_payload": {
+    "grounding_sources_used": [
+      { "source": "business-analysis | ux-context | platform | knowledge/industries | knowledge/accessibility", "influenced": "<text>" }
+    ],
+    "token_starting_points": {
+      "color": [ { "name": "<name>", "value": "<value>", "grounding_source": "<source>" } ],
+      "typography": [ { "name": "<name>", "value": "<value>", "grounding_source": "<source>" } ],
+      "spacing": [ { "name": "<name>", "value": "<value>", "grounding_source": "<source>" } ],
+      "radius": [ { "name": "<name>", "value": "<value>", "grounding_source": "<source>" } ],
+      "elevation": [ { "name": "<name>", "value": "<value>", "grounding_source": "<source>" } ],
+      "motion": [ { "name": "<name>", "value": "<value>", "grounding_source": "<source>" } ]
+    },
+    "component_philosophy": "<text>",
+    "visual_direction_rationale": "<text>",
+    "accessibility_baseline": "<text>",
+    "grounding_conflicts": [
+      { "sources_in_conflict": ["<source>"], "description": "<text>", "blocking": false }
+    ]
+  },
+  "strategy_payload": {
+    "platform_recommendation": { "value": "<value>", "rationale": "<text>" },
+    "ui_library_recommendation": { "value": "<value>", "rationale": "<text>" },
+    "design_approach_recommendation": { "value": "<value>", "rationale": "<text>" },
+    "technology_recommendation_alignment_note": "<text>"
+  }
+}

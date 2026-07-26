@@ -1,0 +1,38 @@
+{
+  "artifact_type": "technology-recommendation",
+  "skill": "technology-advisor",
+  "version": "0.1.0",
+  "project_id": "{{project_id}}",
+  "created_at": "{{created_at}}",
+  "status": "draft",
+  "analysis": {
+    "platform": { "signal": "{{platform_signal}}", "confidence": "{{platform_confidence}}" },
+    "product_type": { "signal": "{{product_type_signal}}" },
+    "scale": { "signal": "{{scale_signal}}", "confidence": "{{scale_confidence}}" },
+    "team_needs": { "signal": "{{team_needs_signal}}", "confidence": "{{team_needs_confidence}}" }
+  },
+  "recommendations": {
+    "framework": {
+      "recommendation": "{{framework_recommendation}}",
+      "reason": "{{framework_reason}}",
+      "alternative": "{{framework_alternative}}",
+      "trade_offs": "{{framework_trade_offs}}",
+      "confidence": "{{framework_confidence}}"
+    },
+    "ui_library": {
+      "recommendation": "{{ui_library_recommendation}}",
+      "reason": "{{ui_library_reason}}",
+      "alternative": "{{ui_library_alternative}}",
+      "trade_offs": "{{ui_library_trade_offs}}",
+      "confidence": "{{ui_library_confidence}}"
+    },
+    "architecture": {
+      "recommendation": "{{architecture_recommendation}}",
+      "reason": "{{architecture_reason}}",
+      "alternative": "{{architecture_alternative}}",
+      "trade_offs": "{{architecture_trade_offs}}",
+      "confidence": "{{architecture_confidence}}"
+    }
+  },
+  "open_questions": []
+}

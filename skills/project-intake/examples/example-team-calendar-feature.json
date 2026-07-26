@@ -1,0 +1,36 @@
+{
+  "artifact_type": "project-context",
+  "skill": "project-intake",
+  "version": 1,
+  "project_id": "proj-2026-0142",
+  "created_at": "2026-07-25T14:02:00Z",
+  "status": "in_review",
+  "project_type": "feature_request",
+  "classification": {
+    "confidence": "high",
+    "rationale": "The requester explicitly describes a shipped iOS task management app with an established user base ('already have a task management app on iOS with about 40k users') and asks for one discrete, additive capability ('add a shared team calendar view'), bounded to a single release. No PRD document was supplied, no overhaul of existing flows was requested, and no documented design system was referenced - only an informal, consistent visual style. These signals are non-contradictory and map cleanly to Feature Request per DECISION_RULES.md rule 4."
+  },
+  "product_goal": "Add a shared team calendar view to the existing task management app so teams can see task deadlines and events in a unified calendar layout.",
+  "target_users": [
+    "Existing task management app users (approx. 40k, general base)",
+    "Team leads/managers who need visibility into team-wide scheduling (inferred, unconfirmed)"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "existing_assets": [
+    {
+      "type": "live_product",
+      "description": "Existing iOS task management app with ~40k users",
+      "reference": "Not attached - referenced only by description"
+    }
+  ],
+  "mvp_scope_notes": "Requester wants the feature 'scoped small enough to ship in one release' - an explicit constraint on breadth, not a defined feature list. Authoritative MVP definition to be produced by product-manager and staged by project-lifecycle-manager via mvp-plan.",
+  "design_system_status": "informal",
+  "raw_request_excerpt": "We already have a task management app on iOS with about 40k users. We want to add a shared team calendar view. No formal design system, but the app has a consistent visual style. Would like this scoped small enough to ship in one release.",
+  "open_questions": [
+    "Is Android in scope for this feature, or iOS-only for v1?",
+    "Does 'shared team calendar' mean all users see all tasks, or is visibility scoped to specific teams/roles?"
+  ],
+  "notes": ""
+}

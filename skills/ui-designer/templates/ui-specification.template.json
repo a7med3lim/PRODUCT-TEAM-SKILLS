@@ -1,0 +1,56 @@
+{
+  "artifact_type": "ui-specification",
+  "skill": "ui-designer",
+  "version": "0.1.0",
+  "project_id": "{{project_id}}",
+  "created_at": "{{iso_8601_timestamp}}",
+  "status": "draft",
+  "mode": "{{audit|foundation-creation}}",
+
+  "visual_direction": {
+    "tone": "{{tone}}",
+    "style_references": ["{{style_reference}}"],
+    "source": "{{pointer_into_design_intelligence_report}}"
+  },
+
+  "component_mapping": [
+    {
+      "screen_id": "{{screen_id}}",
+      "ux_need": "{{ux_need}}",
+      "components": ["{{component_name}}"],
+      "source": "{{existing-system|foundation-strategy}}",
+      "gap": false
+    }
+  ],
+
+  "screen_specs": [
+    {
+      "screen_id": "{{screen_id}}",
+      "name": "{{screen_name}}",
+      "layout": "{{layout}}",
+      "content_blocks": ["{{content_block}}"],
+      "component_instances": [
+        { "component": "{{component_name}}", "config": "{{config}}" }
+      ],
+      "default_state": "{{default_state}}"
+    }
+  ],
+
+  "design_tokens": {
+    "color": [{ "name": "{{token_name}}", "value": "{{token_value}}", "source": "{{source}}" }],
+    "spacing": [{ "name": "{{token_name}}", "value": "{{token_value}}", "source": "{{source}}" }],
+    "typography": [{ "name": "{{token_name}}", "value": "{{token_value}}", "source": "{{source}}" }],
+    "radius": [],
+    "elevation": [],
+    "breakpoints": []
+  },
+
+  "ui_rules": [
+    {
+      "component": "{{component_name}}",
+      "states": ["default", "hover", "focus", "disabled"],
+      "responsive": [{ "breakpoint": "{{breakpoint}}", "behavior": "{{behavior}}" }],
+      "accessibility": { "requirements": ["{{requirement}}"], "source": "{{source}}" }
+    }
+  ]
+}

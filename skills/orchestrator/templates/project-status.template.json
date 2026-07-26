@@ -1,0 +1,32 @@
+{
+  "artifact_type": "project-status",
+  "skill": "orchestrator",
+  "version": "{{version}}",
+  "project_id": "{{project_id}}",
+  "created_at": "{{created_at}}",
+  "status": "approved",
+  "phase": "{{intake|discovery|product_definition|ux|ui|handoff|complete}}",
+  "artifacts_produced": [
+    {
+      "artifact_type": "{{e.g. project-context}}",
+      "skill": "{{e.g. project-intake}}",
+      "status": "{{approved}}",
+      "version": "{{1}}"
+    }
+  ],
+  "pending_assignments": ["{{task_assignment_id references currently outstanding}}"],
+  "pending_approvals": ["{{artifact references awaiting a human decision at a gate}}"],
+  "blockers": [
+    {
+      "reason": "{{why progress is stalled}}",
+      "blocking_step_id": "{{step_id}}"
+    }
+  ],
+  "open_conflicts": [
+    {
+      "raised_by_skill": "{{skill name}}",
+      "disputed_artifact_type": "{{artifact type}}",
+      "objection": "{{summary of the objection}}"
+    }
+  ]
+}

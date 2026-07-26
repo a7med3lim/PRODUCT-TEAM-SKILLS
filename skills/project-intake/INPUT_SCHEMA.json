@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/project-intake/input.schema.json",
+  "title": "project-intake Input Schema",
+  "description": "task-assignment payload consumed by project-intake to produce project-context.",
+  "type": "object",
+  "properties": {
+    "raw_request": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The requester's original text describing what they want."
+    },
+    "attachments": {
+      "type": "array",
+      "description": "Supplementary text materials supplied alongside the raw request.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Short name for the attachment, e.g. 'PRD draft' or 'brand guide excerpt'."
+          },
+          "content": {
+            "type": "string",
+            "description": "Text content of the attachment. project-intake does not fetch external URLs."
+          }
+        },
+        "required": ["label", "content"],
+        "additionalProperties": false
+      }
+    },
+    "requester_context": {
+      "type": "object",
+      "description": "Optional metadata orchestrator already has about the requester/organization.",
+      "properties": {
+        "organization": { "type": "string" },
+        "industry": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "prior_project_context": {
+      "type": "object",
+      "description": "Previous project-context.json content, present only on re-invocation.",
+      "additionalProperties": true
+    },
+    "change_request_excerpt": {
+      "type": "string",
+      "description": "Text of the change-request-<n> that triggered re-intake. Required if prior_project_context is present."
+    }
+  },
+  "required": ["raw_request"],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "required": ["prior_project_context"]
+      },
+      "then": {
+        "required": ["prior_project_context", "change_request_excerpt"]
+      }
+    }
+  ]
+}

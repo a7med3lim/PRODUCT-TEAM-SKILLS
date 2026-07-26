@@ -1,0 +1,48 @@
+# Workflow: ui-only
+
+## Purpose
+
+Produce a `ui-specification` (and Figma Hand-Off package) directly from an already-approved
+`ux-decision-record`, without re-running product/UX definition — for visual refreshes, a new
+platform target for an existing UX structure, or cases where UX work was completed outside this
+system but conforms to the `ux-decision-record` schema.
+
+## When to Use
+
+Not tied to a single `project_type`. Selected when the raw user request explicitly scopes the
+deliverable to UI only **and** an approved `ux-decision-record` already exists for this
+`project_id` (supplied directly, or retrieved via `project-lifecycle-manager`). If no approved
+`ux-decision-record` exists, `orchestrator` must reject this workflow selection and route to a
+full or `ux-only` workflow instead — `ui-designer` never fabricates UX structure.
+
+## Required Inputs
+
+- The raw user request with explicit UI-only scope statement.
+- An approved `ux-decision-record` for this `project_id`.
+- `project-context` (for platform/design-system-status context).
+
+## Skills Involved (in order)
+
+1. `project-intake` — produces or confirms `project-context`.
+2. `design-intelligence-analyzer` (mode per `design_system_status`; may run in **Design Strategy
+   Mode** if the UI-only request includes a platform or UI-library change) — produces
+   `design-intelligence-report`.
+3. `technology-advisor` (conditional) — produces `technology-recommendation`.
+4. `ui-designer` — consumes the existing `ux-decision-record`, `design-intelligence-report`,
+   `technology-recommendation`; produces `ui-specification` and populates the Figma Hand-Off
+   package. **Human approval gate.**
+
+`business-analyst`, `product-manager`, `ux-researcher`, `ux-architect` are **not** invoked.
+
+## Execution Order
+
+Sequential, with steps 2/3 parallel.
+
+## Human Approval Points
+
+- After `ui-specification` (this workflow's sole and terminal approval gate).
+
+## Generated Artifacts
+
+`project-context` (confirmed), `design-intelligence-report`, `technology-recommendation`
+(conditional), `ui-specification`, populated Figma Hand-Off package.

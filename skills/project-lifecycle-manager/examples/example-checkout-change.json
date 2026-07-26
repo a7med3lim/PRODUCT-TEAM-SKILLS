@@ -1,0 +1,26 @@
+{
+  "artifact_type": "change-request",
+  "skill": "project-lifecycle-manager",
+  "version": "1.0.0",
+  "project_id": "proj-shopnow-01",
+  "created_at": "2026-06-02T14:10:00Z",
+  "status": "approved",
+  "sequence_number": 4,
+  "title": "Simplify checkout payment step for returning users",
+  "description": "On the checkout payment step, remove the card-number, expiry, and CVC input fields for users with a saved card on file; replace with a single saved-card selector component defaulting to their most-recently-used card. New/guest users keep the existing three-field form.",
+  "requested_by": "Head of Growth (via orchestrator)",
+  "target_artifacts": ["ui-specification"],
+  "impact_analysis": {
+    "affected_artifacts": ["ux-decision-record", "ui-specification", "prd"],
+    "affected_skills": ["ux-architect", "ui-designer", "product-manager"],
+    "affected_mvp_stage": "MVP 1",
+    "estimated_rework_scope": "Medium — one new component, one modified flow branch, one new acceptance criterion; no backend/architecture change implied.",
+    "recommended_routing": "MVP 1 is shipped, so a human approval gate is required before rework. Route to product-manager for a scope decision, then to a human for approval, then flag ux-architect and ui-designer for rework via orchestrator."
+  },
+  "cr_status": "applied",
+  "resolution": {
+    "decided_by": "orchestrator (human-approved)",
+    "decision_at": "2026-06-05T09:00:00Z",
+    "outcome_notes": "Approved: growth impact justified touching a shipped MVP stage. product-manager added one acceptance criterion to prd; ux-architect and ui-designer completed rework; re-approved post-rework."
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "artifact_type": "ux-research-package",
+  "skill": "ux-researcher",
+  "version": "0.1.0",
+  "project_id": "proj-2026-0417-retailstock",
+  "created_at": "2026-07-25T09:15:00Z",
+  "status": "draft",
+  "evidence_disclosure": "This package is synthesized entirely from the supplied prd (feature: 'bulk CSV import for inventory records') and business-analysis (stakeholder interview notes and risk register). No live user research was conducted or supplied for this project. All personas and insights are inferred from written context and general UX knowledge of bulk-import patterns, not from direct observation of this product's users.",
+  "user_needs": [
+    {
+      "id": "UN-1",
+      "statement": "As a small retail operator, I need to update many inventory records at once so that I don't lose time on manual re-entry.",
+      "source": "prd feature: bulk CSV import for inventory records"
+    },
+    {
+      "id": "UN-2",
+      "statement": "As a small retail operator with limited technical background, I need clear feedback when an import fails so that I can fix the problem myself without contacting support.",
+      "source": "business-analysis risk: target users have varying technical comfort"
+    },
+    {
+      "id": "UN-3",
+      "statement": "As a stakeholder concerned with data integrity, I need bad rows to be rejected without corrupting existing inventory records.",
+      "source": "business-analysis risk register: data integrity during bulk operations"
+    }
+  ],
+  "personas": [
+    {
+      "id": "P-1",
+      "name": "Priya, Small Retail Operator",
+      "role_context": "Owns and runs a single-location retail store; handles inventory updates herself between customer-facing tasks.",
+      "goals": [
+        "Minimize time spent on admin tasks",
+        "Keep stock counts accurate without hiring dedicated staff"
+      ],
+      "frustrations": [
+        "Current spreadsheet-based workflow is slow and error-prone",
+        "Has previously lost track of stock after a bad manual edit"
+      ],
+      "context_of_use": {
+        "device": "shared shop laptop, occasionally a tablet",
+        "environment": "noisy, interruption-heavy shop floor",
+        "frequency_of_use": "a few times per week, in short bursts",
+        "technical_proficiency": "moderate"
+      },
+      "assumptions": [
+        "Technical proficiency inferred as a midpoint of the 'varying technical comfort' range stated in business-analysis, not a directly stated single level"
+      ]
+    },
+    {
+      "id": "P-2",
+      "name": "Devon, Multi-Location Inventory Coordinator",
+      "role_context": "Manages stock across 3-5 store locations for a small chain; imports on behalf of individual store managers.",
+      "goals": [
+        "Batch-process imports from multiple sources reliably",
+        "Avoid re-verifying every row manually"
+      ],
+      "frustrations": [
+        "No visibility into which specific rows failed in a bulk operation today",
+        "Currently reconciles failures by hand"
+      ],
+      "context_of_use": {
+        "device": "desktop, office environment",
+        "environment": "low interruption",
+        "frequency_of_use": "daily",
+        "technical_proficiency": "high"
+      },
+      "assumptions": [
+        "Persona inferred from business-analysis stakeholder list mention of 'operations coordinators across store locations'; not explicitly described in prd feature text, so confidence is lower than for Priya"
+      ]
+    }
+  ],
+  "pain_points": [
+    {
+      "id": "PP-1",
+      "description": "Manual re-entry of inventory records is slow and error-prone.",
+      "severity": "high",
+      "affected_personas": ["P-1", "P-2"],
+      "linked_flow": "bulk CSV import for inventory records",
+      "unlinked_reason": ""
+    },
+    {
+      "id": "PP-2",
+      "description": "A single malformed row can silently block or corrupt an entire import batch.",
+      "severity": "high",
+      "affected_personas": ["P-1", "P-2"],
+      "linked_flow": "bulk CSV import for inventory records",
+      "unlinked_reason": ""
+    },
+    {
+      "id": "PP-3",
+      "description": "No per-row error feedback exists today, making failures hard to self-diagnose.",
+      "severity": "medium",
+      "affected_personas": ["P-1"],
+      "linked_flow": null,
+      "unlinked_reason": "business-analysis notes this as a general current-state complaint not yet tied to the new import feature's design"
+    }
+  ],
+  "research_insights": [
+    {
+      "id": "RI-1",
+      "statement": "Given mixed technical comfort among target users, the import flow should accept partial success (import valid rows, clearly flag invalid ones) rather than failing the entire batch on one bad row.",
+      "confidence": "medium",
+      "evidence_basis": "business-analysis stakeholder interview notes on variable technical comfort, combined with a general UX pattern for bulk-import error handling; no direct user data on this product's actual failure tolerance was supplied.",
+      "design_implication": "ux-architect should design the import flow with a distinct validation/preview step before commit, and a per-row error summary on partial failure."
+    },
+    {
+      "id": "RI-2",
+      "statement": "Because Priya's persona context suggests frequent shop-floor interruptions, the import flow should allow safely pausing/resuming or should complete in a single short interaction rather than requiring a long uninterrupted session.",
+      "confidence": "low",
+      "evidence_basis": "inferred from context_of_use assumptions about the shop-floor environment; no direct evidence in prd or business-analysis about session length or interruption tolerance.",
+      "design_implication": "flag for ux-architect as a hypothesis to validate, not a settled requirement."
+    }
+  ],
+  "prd_feedback": [
+    {
+      "id": "PF-1",
+      "description": "The prd describes bulk import only from the single-operator perspective, but business-analysis stakeholder notes imply a second, materially different user (multi-location coordinator, P-2) with a higher-volume, higher-frequency use pattern.",
+      "rationale": "Recommend product-manager consider whether multi-location import scope (e.g., per-location tagging, batch-of-batches) needs explicit mention in the prd, rather than being handled as an edge case of the single-operator flow. Routed to orchestrator for review with product-manager."
+    }
+  ],
+  "open_gaps": [
+    "No data on actual current import/error volume - recommend usability testing or support-ticket analysis before finalizing error-handling thresholds.",
+    "No confirmation of whether Devon-type multi-location users are in MVP scope or a later phase; flagged in PRD Feedback above.",
+    "No accessibility context supplied for this project; recommend consulting knowledge/accessibility explicitly in the next revision if the import UI will include complex file-upload interactions."
+  ]
+}

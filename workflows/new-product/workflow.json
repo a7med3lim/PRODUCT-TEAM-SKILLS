@@ -1,0 +1,42 @@
+{
+  "workflow_id": "new-product",
+  "name": "New Product",
+  "purpose": "Carry a raw product idea with no existing PRD, product, or design system through the full team pipeline to an approved, Figma-hand-off-ready UI specification.",
+  "when_to_use": "project-context.project_type == 'idea'. No existing product, PRD, or design system supplied.",
+  "trigger_project_types": ["idea"],
+  "required_inputs": ["raw_user_request"],
+  "skills_involved": [
+    "orchestrator",
+    "project-intake",
+    "project-lifecycle-manager",
+    "business-analyst",
+    "design-intelligence-analyzer",
+    "technology-advisor",
+    "product-manager",
+    "ux-researcher",
+    "ux-architect",
+    "ui-designer"
+  ],
+  "execution_order": [
+    { "step": 1, "skill": "project-intake", "produces": ["project-context"] },
+    { "step": 2, "skill": "business-analyst", "produces": ["business-analysis"] },
+    { "step": 3, "skill": "design-intelligence-analyzer", "mode": "foundation-creation", "parallel_with": ["technology-advisor"], "produces": ["design-intelligence-report"] },
+    { "step": 3, "skill": "technology-advisor", "condition": "technology context missing from project-context", "parallel_with": ["design-intelligence-analyzer"], "produces": ["technology-recommendation"] },
+    { "step": 4, "skill": "product-manager", "produces": ["prd"], "human_approval_after": true },
+    { "step": 5, "skill": "ux-researcher", "produces": ["ux-research-package"] },
+    { "step": 6, "skill": "ux-architect", "produces": ["ux-decision-record"], "human_approval_after": true },
+    { "step": 7, "skill": "ui-designer", "produces": ["ui-specification", "figma-hand-off-package"], "human_approval_after": true }
+  ],
+  "human_approval_points": ["after prd", "after ux-decision-record", "after ui-specification"],
+  "generated_artifacts": [
+    "project-context",
+    "business-analysis",
+    "design-intelligence-report",
+    "technology-recommendation",
+    "prd",
+    "ux-research-package",
+    "ux-decision-record",
+    "ui-specification",
+    "figma-hand-off-package"
+  ]
+}

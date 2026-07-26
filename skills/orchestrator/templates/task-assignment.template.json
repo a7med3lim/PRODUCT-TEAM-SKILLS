@@ -1,0 +1,21 @@
+{
+  "artifact_type": "task-assignment",
+  "skill": "orchestrator",
+  "version": "{{version}}",
+  "project_id": "{{project_id}}",
+  "created_at": "{{created_at}}",
+  "status": "approved",
+  "task_assignment_id": "{{task_assignment_id}}",
+  "assigned_skill": "{{one of the nine invokable roster skills}}",
+  "workflow_step_id": "{{step_id from current workflow-plan}}",
+  "objective": "{{what artifact must this skill produce, for what purpose}}",
+  "inputs": [
+    {
+      "artifact_type": "{{e.g. project-context}}",
+      "reference": "{{pointer/URI to the artifact instance}}",
+      "status": "{{approved|in_review}}"
+    }
+  ],
+  "expected_output": ["{{artifact_type(s) expected back}}"],
+  "constraints": ["{{binding decision-record-<n> or prior human feedback, if any}}"]
+}

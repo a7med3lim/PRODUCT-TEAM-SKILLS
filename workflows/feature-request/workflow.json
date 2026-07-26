@@ -1,0 +1,38 @@
+{
+  "workflow_id": "feature-request",
+  "name": "Feature Request",
+  "purpose": "Add or change a discrete piece of functionality on an existing product using the change-request mechanism instead of a full pipeline re-run.",
+  "when_to_use": "project-context.project_type == 'feature_request'.",
+  "trigger_project_types": ["feature_request"],
+  "required_inputs": ["raw_user_request", "existing_project_id_if_any"],
+  "skills_involved": [
+    "orchestrator",
+    "project-intake",
+    "project-lifecycle-manager",
+    "business-analyst",
+    "product-manager",
+    "ux-architect",
+    "ui-designer"
+  ],
+  "execution_order": [
+    { "step": 1, "skill": "project-intake", "produces": ["project-context"] },
+    { "step": 2, "skill": "project-lifecycle-manager", "produces": ["change-request"], "note": "impact analysis of affected artifacts/screens/flows" },
+    { "step": 3, "skill": "business-analyst", "condition": "feature has non-trivial business/risk implications", "produces": ["business-analysis"] },
+    { "step": 4, "skill": "product-manager", "produces": ["prd"], "human_approval_after": true },
+    { "step": 5, "skill": "ux-architect", "note": "updates only affected portions", "produces": ["ux-decision-record"], "human_approval_after": true },
+    { "step": 6, "skill": "ui-designer", "note": "updates only affected portions; re-populates only affected hand-off stages", "produces": ["ui-specification", "figma-hand-off-package"], "human_approval_after": true },
+    { "step": 7, "skill": "project-lifecycle-manager", "note": "creates new version once approvals land" }
+  ],
+  "human_approval_points": ["after updated prd", "after updated ux-decision-record", "after updated ui-specification"],
+  "generated_artifacts": [
+    "project-context",
+    "change-request",
+    "business-analysis",
+    "prd",
+    "ux-decision-record",
+    "ui-specification",
+    "figma-hand-off-package"
+  ],
+  "skipped_by_default": ["ux-researcher", "design-intelligence-analyzer"],
+  "skip_condition": "invoked by orchestrator only if change-request impact analysis reveals a research or design-system gap"
+}
