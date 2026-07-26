@@ -198,6 +198,7 @@ Other starting points: [existing PRD](docs/quick-start/02-existing-prd.md) ·
 | [`artifacts/registry/`](artifacts/registry/artifact-registry.md) | Full catalog of every artifact any skill produces |
 | [`docs/release/`](docs/release/release-readiness-report.md) | v1.0.0 release audit: architecture integrity, user journey, workspace model, AI hand-off flow |
 | [`docs/skills-system/`](docs/skills-system/README.md) | Packaging/distribution layer: what a skill is, how skills communicate, install methods, agent discovery |
+| [`runtime/`](runtime/README.md) | Runtime & installation specification: pipeline architecture, execution/installation lifecycles, runtime components, AI-tool adapters, compatibility matrix, error handling, future CLI (specification only — no runtime code exists yet) |
 | [`skills/index.json`](skills/index.json) · [`package-manifest.json`](package-manifest.json) | Machine-readable skill catalog and package metadata |
 | [`PROJECT_CONSTITUTION.md`](PROJECT_CONSTITUTION.md) | The 8 immutable governance principles |
 

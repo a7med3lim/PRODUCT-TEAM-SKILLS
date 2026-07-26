@@ -5,6 +5,12 @@ runtime layout for where a host application or user might store the artifacts a 
 produces. It does not create any new folders in this repository, does not change any skill's
 `ARTIFACT_RULES.md`, and does not make this layout mandatory.
 
+> **See also:** [`runtime/workspace-generator.md`](../../runtime/workspace-generator.md) (Phase
+> 4.5) presents this same layout plus additional runtime-operational folders
+> (`approvals/`, `history/`, `logs/`, `exports/`) as part of the broader runtime specification
+> layer. That document builds on this one — the artifact-to-folder mapping below remains the
+> source of truth for the folders it covers.
+
 ## Why This Exists
 
 The framework is intentionally host-agnostic: `architecture/artifact-flow.md` states that
