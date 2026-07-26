@@ -1,0 +1,45 @@
+{
+  "name": "orchestrator",
+  "version": "0.1.0",
+  "role": "AI Product Director",
+  "description": "Routes incoming requests, selects the workflow, sequences and assigns skills, tracks project state, manages human approval gates, and resolves conflicts between skills.",
+  "inputs": [
+    "project-context.md",
+    "project-context.json",
+    "mvp-plan.md",
+    "mvp-plan.json",
+    "change-request.md",
+    "change-request.json",
+    "approval-log.md",
+    "approval-log.json",
+    "prd.md",
+    "prd.json",
+    "ui-specification.md",
+    "ui-specification.json"
+  ],
+  "outputs": [
+    "workflow-plan.md",
+    "workflow-plan.json",
+    "task-assignment.md",
+    "task-assignment.json",
+    "project-status.md",
+    "project-status.json"
+  ],
+  "next_skills": [
+    "project-intake"
+  ],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/orchestrator/SKILL.md",
+    "input_schema": "skills/orchestrator/INPUT_SCHEMA.json",
+    "output_schema": "skills/orchestrator/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  }
+}

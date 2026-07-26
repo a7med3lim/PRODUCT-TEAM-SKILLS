@@ -5,6 +5,37 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to the versioning strategy described in [`docs/VERSIONING.md`](docs/VERSIONING.md).
 
+## [1.1.0] — Phase 4 complete (Agent Skills Packaging & Distribution Layer)
+
+### Added
+
+- **Phase 4 — Agent Skills Packaging & Distribution Layer:** a packaging and distribution layer
+  added on top of the frozen v1.0.0 architecture, with no changes to any skill's responsibilities,
+  workflow definitions, artifact ownership, or `PROJECT_CONSTITUTION.md`.
+  - `skill-manifest.json`, `README.md`, and a `references/` pointer folder added to all 10 skill
+    folders, additive alongside the existing 18 canonical contract files (untouched).
+  - `skills/index.json` — repo-wide skill discovery catalog (name, role, description, category,
+    dependencies, outputs, per-skill manifest/definition/doc pointers).
+  - `package-manifest.json` (repo root) — package-level metadata: version, available
+    skills/workflows, installation methods, compatible agents.
+  - Hybrid distribution model implemented: `docs/installation/install-full-team.md` (default, all
+    10 skills) and `docs/installation/install-single-skill.md` (advanced, one skill at a time).
+  - `docs/installation/cursor.md` — new tool guide; `docs/installation/README.md` updated to
+    index it alongside the existing five tool guides and the two installation methods.
+  - `docs/skills-system/` — conceptual documentation: what a skill is, how skills communicate,
+    how users install skills, how AI agents discover skills.
+  - `examples/new-user-installation-journey/` — worked example tracing discovery through
+    installation to a first completed project (`new-product` workflow, restaurant SaaS scenario).
+
+### Notes
+
+- All new `inputs`/`outputs`/`next_skills` metadata in `skill-manifest.json` files was derived
+  mechanically from the existing `artifacts/registry/artifact-registry.json` — no responsibility
+  was invented or reassigned.
+- No file under `skills/*/` (the 18 canonical files), `workflows/`, `artifacts/registry/`,
+  `architecture/`, or `PROJECT_CONSTITUTION.md` was modified. Verified by file-timestamp check
+  against the v1.0.0 release.
+
 ## [1.0.0] — Phase 3.5 complete (first public release)
 
 ### Added

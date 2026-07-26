@@ -1,0 +1,32 @@
+{
+  "name": "business-analyst",
+  "version": "0.1.0",
+  "role": "Business Analyst",
+  "description": "Turns the raw request into a structured business problem: problem analysis, business goals, stakeholders, risks, and opportunities.",
+  "inputs": [
+    "project-context.md",
+    "project-context.json"
+  ],
+  "outputs": [
+    "business-analysis.md",
+    "business-analysis.json"
+  ],
+  "next_skills": [
+    "design-intelligence-analyzer",
+    "technology-advisor"
+  ],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/business-analyst/SKILL.md",
+    "input_schema": "skills/business-analyst/INPUT_SCHEMA.json",
+    "output_schema": "skills/business-analyst/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  }
+}

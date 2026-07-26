@@ -1,0 +1,28 @@
+{
+  "name": "project-intake",
+  "version": "0.1.0",
+  "role": "Intake Analyst",
+  "description": "Classifies an incoming request into one of the six canonical project types and captures product goal, target users, platform, existing assets, MVP scope, and design system status.",
+  "inputs": [],
+  "outputs": [
+    "project-context.md",
+    "project-context.json"
+  ],
+  "next_skills": [
+    "business-analyst"
+  ],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/project-intake/SKILL.md",
+    "input_schema": "skills/project-intake/INPUT_SCHEMA.json",
+    "output_schema": "skills/project-intake/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "project-lifecycle-manager",
+  "version": "0.1.0",
+  "role": "Program/Release Manager",
+  "description": "Owns MVP staging, versioning, change requests, decision records, and approval history across a project's lifecycle. The system's persistent decision/approval ledger.",
+  "inputs": [
+    "workflow-plan.md",
+    "workflow-plan.json",
+    "project-status.md",
+    "project-status.json"
+  ],
+  "outputs": [
+    "mvp-plan.md",
+    "mvp-plan.json",
+    "change-request.md",
+    "change-request.json",
+    "decision-record.md",
+    "decision-record.json",
+    "approval-log.md",
+    "approval-log.json"
+  ],
+  "next_skills": [],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/project-lifecycle-manager/SKILL.md",
+    "input_schema": "skills/project-lifecycle-manager/INPUT_SCHEMA.json",
+    "output_schema": "skills/project-lifecycle-manager/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  }
+}

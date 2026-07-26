@@ -45,6 +45,26 @@
 All of the above. See [`CHANGELOG.md`](CHANGELOG.md) and
 [`docs/release/release-readiness-report.md`](docs/release/release-readiness-report.md).
 
+## Phase 4 — Agent Skills Packaging & Distribution Layer ✓ Complete
+
+- Added a portable packaging layer on top of the frozen v1.0.0 architecture: per-skill
+  `skill-manifest.json`, package-level `README.md`, and a `references/` pointer folder for all
+  10 skills, additive alongside the existing 18 canonical contract files.
+- Added `skills/index.json` (repo-wide skill discovery) and `package-manifest.json` (repo-root
+  package metadata).
+- Implemented the hybrid distribution model: Full Team installation (default) and Single Skill
+  installation (advanced) — `docs/installation/install-full-team.md`,
+  `docs/installation/install-single-skill.md`.
+- Added a Cursor installation guide and `docs/skills-system/` conceptual documentation (what a
+  skill is, how skills communicate, how users install skills, how AI agents discover skills).
+- No skill responsibility, workflow definition, artifact ownership, or governance rule changed —
+  verified by file-timestamp audit against the v1.0.0 release.
+
+## v1.1.0 — Packaging & Distribution Release
+
+All of Phase 4, on top of the unchanged v1.0.0 architecture. See [`CHANGELOG.md`](CHANGELOG.md)
+and [`RELEASE_NOTES_v1.1.0.md`](RELEASE_NOTES_v1.1.0.md).
+
 ## Future Phases (planned, not yet scoped in detail)
 
 - **Knowledge & Playbook Content** — populate `knowledge/` (design systems, UI libraries, UX
@@ -52,7 +72,8 @@ All of the above. See [`CHANGELOG.md`](CHANGELOG.md) and
   `playbooks/` (startup, saas, ecommerce, fintech, healthcare, education, gaming, pos) with real
   reference content, rather than the structural placeholders they currently hold.
 - **Model-Agnostic Validation** — validate the framework end to end against each supported model
-  (Claude, ChatGPT, Gemini, Qwen, representative open-source/local models), and record findings.
+  (Claude, ChatGPT, Gemini, Qwen, Cursor, representative open-source/local models), and record
+  findings, including validating the Phase 4 packaging layer's single-skill installation path.
 - **Community Extensions** — grow `extensions/custom-skills/`, `custom-workflows/`,
   `custom-playbooks/`, and `custom-knowledge/` through community contributions under the process
   in `CONTRIBUTING.md` and `PROJECT_CONSTITUTION.md` principle 8.

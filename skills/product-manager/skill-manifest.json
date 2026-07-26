@@ -1,0 +1,41 @@
+{
+  "name": "product-manager",
+  "version": "0.1.0",
+  "role": "Product Manager",
+  "description": "Owns product strategy, MVP 1-4 definition, feature prioritization, user stories, and acceptance criteria. Authors the PRD.",
+  "inputs": [
+    "project-context.md",
+    "project-context.json",
+    "mvp-plan.md",
+    "mvp-plan.json",
+    "change-request.md",
+    "change-request.json",
+    "design-intelligence-report.md",
+    "design-intelligence-report.json",
+    "technology-recommendation.md",
+    "technology-recommendation.json",
+    "business-analysis.md",
+    "business-analysis.json"
+  ],
+  "outputs": [
+    "prd.md",
+    "prd.json"
+  ],
+  "next_skills": [
+    "ux-researcher"
+  ],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/product-manager/SKILL.md",
+    "input_schema": "skills/product-manager/INPUT_SCHEMA.json",
+    "output_schema": "skills/product-manager/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  }
+}

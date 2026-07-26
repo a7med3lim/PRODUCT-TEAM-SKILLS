@@ -1,0 +1,66 @@
+{
+  "package_name": "ai-product-team-skills-system",
+  "display_name": "AI Product Team Skills System",
+  "version": "1.1.0",
+  "description": "A model-agnostic AI Skills Framework that turns any capable AI model into a complete product team.",
+  "license": "MIT",
+  "repository": "https://github.com/a7med3lim/PRODUCT-TEAM-SKILLS",
+  "distribution_model": "hybrid",
+  "installation_methods": [
+    {
+      "id": "full-team",
+      "name": "Full Team Installation",
+      "default": true,
+      "description": "Install all 10 skills as a complete product team.",
+      "skills": "see default_team in skills/index.json",
+      "guide": "docs/installation/install-full-team.md"
+    },
+    {
+      "id": "single-skill",
+      "name": "Individual Skill Installation",
+      "default": false,
+      "description": "Install one skill on its own for a narrower task, supplying its declared inputs manually.",
+      "guide": "docs/installation/install-single-skill.md"
+    }
+  ],
+  "available_skills": 10,
+  "available_workflows": 8,
+  "skills_index": "skills/index.json",
+  "artifact_registry": "artifacts/registry/artifact-registry.json",
+  "workflows_directory": "workflows/",
+  "governance": "PROJECT_CONSTITUTION.md",
+  "compatible_agents": [
+    {
+      "id": "claude",
+      "guide": "docs/installation/claude-code.md"
+    },
+    {
+      "id": "chatgpt",
+      "guide": "docs/installation/chatgpt.md"
+    },
+    {
+      "id": "gemini",
+      "guide": "docs/installation/gemini.md"
+    },
+    {
+      "id": "qwen",
+      "guide": "docs/installation/qwen.md"
+    },
+    {
+      "id": "local-models",
+      "guide": "docs/installation/local-models.md"
+    },
+    {
+      "id": "cursor",
+      "guide": "docs/installation/cursor.md"
+    }
+  ],
+  "extension_points": [
+    "extensions/custom-skills/",
+    "extensions/custom-workflows/",
+    "extensions/custom-playbooks/",
+    "extensions/custom-knowledge/"
+  ],
+  "documentation_entry_point": "README.md",
+  "skill_definition_entry_point": "skills/orchestrator/SKILL.md"
+}

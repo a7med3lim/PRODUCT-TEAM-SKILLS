@@ -1,0 +1,40 @@
+{
+  "name": "ui-designer",
+  "version": "0.1.0",
+  "role": "UI Designer",
+  "description": "Owns visual direction, component mapping, screen specifications, design tokens, and UI rules. Produces the Figma Hand-Off package.",
+  "inputs": [
+    "project-context.md",
+    "project-context.json",
+    "change-request.md",
+    "change-request.json",
+    "design-intelligence-report.md",
+    "design-intelligence-report.json",
+    "technology-recommendation.md",
+    "technology-recommendation.json",
+    "prd.md",
+    "prd.json",
+    "ux-decision-record.md",
+    "ux-decision-record.json"
+  ],
+  "outputs": [
+    "ui-specification.md",
+    "ui-specification.json",
+    "figma-hand-off/ (00-08 stage folders)"
+  ],
+  "next_skills": [],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/ui-designer/SKILL.md",
+    "input_schema": "skills/ui-designer/INPUT_SCHEMA.json",
+    "output_schema": "skills/ui-designer/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  }
+}

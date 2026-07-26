@@ -1,0 +1,31 @@
+{
+  "name": "technology-advisor",
+  "version": "0.1.0",
+  "role": "Principal Technical Advisor",
+  "description": "Recommends framework, UI library, and architecture choices, always paired with Reason/Alternative/Trade-offs. Advisory only -- never holds decision authority.",
+  "inputs": [
+    "project-context.md",
+    "project-context.json"
+  ],
+  "outputs": [
+    "technology-recommendation.md",
+    "technology-recommendation.json"
+  ],
+  "next_skills": [
+    "product-manager"
+  ],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/technology-advisor/SKILL.md",
+    "input_schema": "skills/technology-advisor/INPUT_SCHEMA.json",
+    "output_schema": "skills/technology-advisor/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  }
+}

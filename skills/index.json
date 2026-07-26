@@ -1,0 +1,173 @@
+{
+  "$schema_note": "Skill discovery index for the AI Product Team Skills System. Read by a host AI tool (or a human) to enumerate available skills without opening every skill folder.",
+  "generated_from": "artifacts/registry/artifact-registry.json and each skill's skill-manifest.json \u2014 no data here is invented independently of those sources.",
+  "default_team": [
+    "orchestrator",
+    "project-intake",
+    "project-lifecycle-manager",
+    "business-analyst",
+    "design-intelligence-analyzer",
+    "technology-advisor",
+    "product-manager",
+    "ux-researcher",
+    "ux-architect",
+    "ui-designer"
+  ],
+  "skills": [
+    {
+      "name": "orchestrator",
+      "role": "AI Product Director",
+      "description": "Routes requests, selects workflows, sequences skills, tracks project state, manages human approval gates, resolves conflicts.",
+      "category": "coordination",
+      "dependencies": [
+        "project-context"
+      ],
+      "outputs": [
+        "workflow-plan",
+        "task-assignment",
+        "project-status"
+      ],
+      "manifest": "skills/orchestrator/skill-manifest.json",
+      "definition": "skills/orchestrator/SKILL.md",
+      "doc_page": "docs/skills/orchestrator.md"
+    },
+    {
+      "name": "project-intake",
+      "role": "Intake Analyst",
+      "description": "Classifies incoming requests into the six canonical project types and produces the Project Context Artifact.",
+      "category": "coordination",
+      "dependencies": [],
+      "outputs": [
+        "project-context"
+      ],
+      "manifest": "skills/project-intake/skill-manifest.json",
+      "definition": "skills/project-intake/SKILL.md",
+      "doc_page": "docs/skills/project-intake.md"
+    },
+    {
+      "name": "project-lifecycle-manager",
+      "role": "Program/Release Manager",
+      "description": "Owns MVP staging, versioning, change requests, decision records, and approval history.",
+      "category": "coordination",
+      "dependencies": [
+        "workflow-plan"
+      ],
+      "outputs": [
+        "mvp-plan",
+        "change-request",
+        "decision-record",
+        "approval-log"
+      ],
+      "manifest": "skills/project-lifecycle-manager/skill-manifest.json",
+      "definition": "skills/project-lifecycle-manager/SKILL.md",
+      "doc_page": "docs/skills/project-lifecycle-manager.md"
+    },
+    {
+      "name": "business-analyst",
+      "role": "Business Analyst",
+      "description": "Problem analysis, business goals, stakeholders, risks, and opportunities.",
+      "category": "product",
+      "dependencies": [
+        "project-context"
+      ],
+      "outputs": [
+        "business-analysis"
+      ],
+      "manifest": "skills/business-analyst/skill-manifest.json",
+      "definition": "skills/business-analyst/SKILL.md",
+      "doc_page": "docs/skills/business-analyst.md"
+    },
+    {
+      "name": "design-intelligence-analyzer",
+      "role": "Design Systems Strategist",
+      "description": "Design system audit, recovery, grounded foundation creation, or platform/UI-library strategy, by mode.",
+      "category": "design-intelligence",
+      "dependencies": [
+        "project-context",
+        "business-analysis"
+      ],
+      "outputs": [
+        "design-intelligence-report"
+      ],
+      "manifest": "skills/design-intelligence-analyzer/skill-manifest.json",
+      "definition": "skills/design-intelligence-analyzer/SKILL.md",
+      "doc_page": "docs/skills/design-intelligence-analyzer.md"
+    },
+    {
+      "name": "technology-advisor",
+      "role": "Principal Technical Advisor",
+      "description": "Advisory-only framework/UI-library/architecture recommendations with Reason/Alternative/Trade-offs.",
+      "category": "advisory",
+      "dependencies": [
+        "project-context"
+      ],
+      "outputs": [
+        "technology-recommendation"
+      ],
+      "manifest": "skills/technology-advisor/skill-manifest.json",
+      "definition": "skills/technology-advisor/SKILL.md",
+      "doc_page": "docs/skills/technology-advisor.md"
+    },
+    {
+      "name": "product-manager",
+      "role": "Product Manager",
+      "description": "Product strategy, MVP 1-4 definition, prioritization, user stories, acceptance criteria; authors the PRD.",
+      "category": "product",
+      "dependencies": [
+        "business-analysis"
+      ],
+      "outputs": [
+        "prd"
+      ],
+      "manifest": "skills/product-manager/skill-manifest.json",
+      "definition": "skills/product-manager/SKILL.md",
+      "doc_page": "docs/skills/product-manager.md"
+    },
+    {
+      "name": "ux-researcher",
+      "role": "UX Researcher",
+      "description": "User needs, personas, pain points, and confidence-tagged research insights.",
+      "category": "ux",
+      "dependencies": [
+        "prd"
+      ],
+      "outputs": [
+        "ux-research-package"
+      ],
+      "manifest": "skills/ux-researcher/skill-manifest.json",
+      "definition": "skills/ux-researcher/SKILL.md",
+      "doc_page": "docs/skills/ux-researcher.md"
+    },
+    {
+      "name": "ux-architect",
+      "role": "UX Architect",
+      "description": "Information architecture, user flows, navigation, screen inventory, UX rules.",
+      "category": "ux",
+      "dependencies": [
+        "ux-research-package"
+      ],
+      "outputs": [
+        "ux-decision-record"
+      ],
+      "manifest": "skills/ux-architect/skill-manifest.json",
+      "definition": "skills/ux-architect/SKILL.md",
+      "doc_page": "docs/skills/ux-architect.md"
+    },
+    {
+      "name": "ui-designer",
+      "role": "UI Designer",
+      "description": "Visual direction, component mapping, screen specs, design tokens; produces the Figma Hand-Off package.",
+      "category": "ui",
+      "dependencies": [
+        "ux-decision-record"
+      ],
+      "outputs": [
+        "ui-specification",
+        "figma-hand-off-package"
+      ],
+      "manifest": "skills/ui-designer/skill-manifest.json",
+      "definition": "skills/ui-designer/SKILL.md",
+      "doc_page": "docs/skills/ui-designer.md"
+    }
+  ]
+}

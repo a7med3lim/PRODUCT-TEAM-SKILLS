@@ -16,24 +16,37 @@ system always breaks down into the same two steps:
    accepting custom context or skills. This step differs by tool, which is why each tool below
    has its own guide.
 
-Every guide covers the same five sections — Prerequisites, Installation, Repository Setup, How
-to Load the Skills, How to Start the First Workflow — so you can compare tools directly, plus a
-Common Mistakes section specific to that tool's quirks.
+Every tool guide covers the same five sections — Prerequisites, Installation, Repository Setup,
+How to Load the Skills, How to Start the First Workflow — so you can compare tools directly, plus
+a Common Mistakes section specific to that tool's quirks.
 
-## Guides
+Separately from *which tool* you use, there are two *installation methods* — see
+[install-full-team.md](install-full-team.md) (the default: load all 10 skills) and
+[install-single-skill.md](install-single-skill.md) (advanced: load one skill on its own). Pick
+your tool guide below, then follow whichever installation method fits your goal.
+
+## Tool Guides
 
 | Tool | Guide | Loading mechanism (short version) |
 |---|---|---|
 | Claude Code | [claude-code.md](claude-code.md) | Open the repo as a Claude Code project; point it at `skills/orchestrator/SKILL.md`, optionally via a `CLAUDE.md` pointer |
+| Cursor | [cursor.md](cursor.md) | Open the repo as a Cursor workspace; point it at `skills/orchestrator/SKILL.md`, optionally via a `.cursor/rules` pointer |
 | ChatGPT | [chatgpt.md](chatgpt.md) | Upload skill files to a Project or Custom GPT, or paste them into a conversation |
 | Gemini | [gemini.md](gemini.md) | Attach skill files via Gemini's file upload or a Gem's custom instructions |
 | Qwen | [qwen.md](qwen.md) | Upload/paste skill files into a Qwen chat, or feed them via API/local tooling |
 | Local models (Ollama, LM Studio, vLLM, etc.) | [local-models.md](local-models.md) | Load skill files into the model's context window through your local chat UI or API, sized to that model's context limit |
 
-## Which guide should I use?
+## Installation Methods
 
-Use whichever AI tool you already work in. The underlying repo content is identical for all
-five — only the mechanism for getting `skills/orchestrator/SKILL.md` (and the rest of the skill
+| Method | Guide | Use when |
+|---|---|---|
+| Full Team (default) | [install-full-team.md](install-full-team.md) | You want the complete Product → UX → UI → Handoff pipeline, orchestrated automatically |
+| Single Skill (advanced) | [install-single-skill.md](install-single-skill.md) | You only need one skill's contract, and will supply its inputs and approvals yourself |
+
+## Which tool guide should I use?
+
+Use whichever AI tool you already work in. The underlying repo content is identical across all
+six — only the mechanism for getting `skills/orchestrator/SKILL.md` (and the rest of the skill
 files a workflow needs) in front of the model changes. If your tool isn't listed and it accepts
 pasted or uploaded text as context, the ChatGPT or Gemini guide's manual copy/paste approach will
 generalize to it.

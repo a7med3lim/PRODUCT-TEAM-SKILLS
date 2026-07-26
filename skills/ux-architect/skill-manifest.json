@@ -1,0 +1,39 @@
+{
+  "name": "ux-architect",
+  "version": "0.1.0",
+  "role": "UX Architect",
+  "description": "Owns information architecture, user flows, navigation, screen inventory, and UX rules. Authors the UX Decision Record.",
+  "inputs": [
+    "project-context.md",
+    "project-context.json",
+    "change-request.md",
+    "change-request.json",
+    "design-intelligence-report.md",
+    "design-intelligence-report.json",
+    "prd.md",
+    "prd.json",
+    "ux-research-package.md",
+    "ux-research-package.json"
+  ],
+  "outputs": [
+    "ux-decision-record.md",
+    "ux-decision-record.json"
+  ],
+  "next_skills": [
+    "ui-designer"
+  ],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/ux-architect/SKILL.md",
+    "input_schema": "skills/ux-architect/INPUT_SCHEMA.json",
+    "output_schema": "skills/ux-architect/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  }
+}

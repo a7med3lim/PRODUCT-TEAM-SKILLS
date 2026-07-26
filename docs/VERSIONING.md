@@ -18,6 +18,12 @@ mature is the overall framework**, not any one skill.
   (`PROJECT_CONSTITUTION.md`, the artifact registry, `architecture/`) is in place, and the
   public-facing contribution/community surface (`CONTRIBUTING.md`, `.github/`, `SECURITY.md`,
   `SUPPORT.md`, this doc, and `docs/RELEASE_PROCESS.md`) is complete.
+- **`v1.1.0`** adds the Agent Skills Packaging & Distribution Layer (Phase 4) on top of the
+  unchanged v1.0.0 architecture: per-skill `skill-manifest.json`/`README.md`/`references/`,
+  `skills/index.json`, `package-manifest.json`, the hybrid full-team/single-skill installation
+  model, a Cursor installation guide, and `docs/skills-system/`. This is a Minor bump: purely
+  additive, no existing skill contract, workflow definition, artifact ownership, or
+  `PROJECT_CONSTITUTION.md` principle changed.
 - Future repo-level versions follow standard semver against that baseline:
   - **Patch** (`1.0.x`): documentation fixes, broken-link fixes, non-structural clarifications
     across the repo that don't change any contract.

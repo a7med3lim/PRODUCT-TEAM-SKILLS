@@ -1,0 +1,35 @@
+{
+  "name": "ux-researcher",
+  "version": "0.1.0",
+  "role": "UX Researcher",
+  "description": "Surfaces user needs, personas, pain points, and confidence-tagged research insights synthesized from upstream artifacts.",
+  "inputs": [
+    "project-context.md",
+    "project-context.json",
+    "business-analysis.md",
+    "business-analysis.json",
+    "prd.md",
+    "prd.json"
+  ],
+  "outputs": [
+    "ux-research-package.md",
+    "ux-research-package.json"
+  ],
+  "next_skills": [
+    "ux-architect"
+  ],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/ux-researcher/SKILL.md",
+    "input_schema": "skills/ux-researcher/INPUT_SCHEMA.json",
+    "output_schema": "skills/ux-researcher/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  }
+}

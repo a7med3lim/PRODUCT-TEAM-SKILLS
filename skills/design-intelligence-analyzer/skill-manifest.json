@@ -1,0 +1,33 @@
+{
+  "name": "design-intelligence-analyzer",
+  "version": "0.1.0",
+  "role": "Design Systems Strategist",
+  "description": "Audits an existing design system, recovers implicit patterns from an existing product, creates a grounded design foundation, or sets platform/UI-library strategy, depending on mode.",
+  "inputs": [
+    "project-context.md",
+    "project-context.json",
+    "business-analysis.md",
+    "business-analysis.json"
+  ],
+  "outputs": [
+    "design-intelligence-report.md",
+    "design-intelligence-report.json"
+  ],
+  "next_skills": [
+    "product-manager"
+  ],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/design-intelligence-analyzer/SKILL.md",
+    "input_schema": "skills/design-intelligence-analyzer/INPUT_SCHEMA.json",
+    "output_schema": "skills/design-intelligence-analyzer/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  }
+}

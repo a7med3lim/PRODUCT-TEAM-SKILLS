@@ -3,9 +3,11 @@
 **A model-agnostic AI Skills Framework that turns any capable AI model into a complete product
 team.**
 
-> v1.0.0 — Phase 1 (Foundation), Phase 2 (Skill Intelligence), Phase 2.5 (Architecture
-> Governance), Phase 3 (Documentation & Release), and Phase 3.5 (Final Release Audit) are
-> complete. This is the first public release. See [`docs/release/release-readiness-report.md`](docs/release/release-readiness-report.md).
+> v1.1.0 — Phase 1 (Foundation), Phase 2 (Skill Intelligence), Phase 2.5 (Architecture
+> Governance), Phase 3 (Documentation & Release), Phase 3.5 (Final Release Audit), and Phase 4
+> (Agent Skills Packaging & Distribution Layer) are complete. See
+> [`RELEASE_NOTES_v1.1.0.md`](RELEASE_NOTES_v1.1.0.md) and
+> [Release History](#release-history) below.
 
 ## Vision
 
@@ -158,10 +160,14 @@ There's no build step or package to install — this is a repository of skill de
 into the AI tool you're already using.
 
 1. Clone or download this repository.
-2. Point your AI tool at it and tell it to read [`skills/orchestrator/SKILL.md`](skills/orchestrator/SKILL.md)
-   first — that's the framework's entry point.
-3. Follow the tool-specific guide for how your model loads custom context:
+2. Choose an installation method: [Full Team](docs/installation/install-full-team.md) (default —
+   all 10 skills) or [Single Skill](docs/installation/install-single-skill.md) (advanced — one
+   skill on its own). See [`skills/index.json`](skills/index.json) for the full skill catalog.
+3. Point your AI tool at [`skills/orchestrator/SKILL.md`](skills/orchestrator/SKILL.md) (Full
+   Team) or the specific skill's `SKILL.md` (Single Skill) — that's the framework's entry point.
+4. Follow the tool-specific guide for how your model loads custom context:
    [Claude Code](docs/installation/claude-code.md) ·
+   [Cursor](docs/installation/cursor.md) ·
    [ChatGPT](docs/installation/chatgpt.md) ·
    [Gemini](docs/installation/gemini.md) ·
    [Qwen](docs/installation/qwen.md) ·
@@ -191,6 +197,8 @@ Other starting points: [existing PRD](docs/quick-start/02-existing-prd.md) ·
 | [`architecture/`](architecture/) | Source-of-truth architecture docs (system overview, dependency map, workflow map, artifact flow) |
 | [`artifacts/registry/`](artifacts/registry/artifact-registry.md) | Full catalog of every artifact any skill produces |
 | [`docs/release/`](docs/release/release-readiness-report.md) | v1.0.0 release audit: architecture integrity, user journey, workspace model, AI hand-off flow |
+| [`docs/skills-system/`](docs/skills-system/README.md) | Packaging/distribution layer: what a skill is, how skills communicate, install methods, agent discovery |
+| [`skills/index.json`](skills/index.json) · [`package-manifest.json`](package-manifest.json) | Machine-readable skill catalog and package metadata |
 | [`PROJECT_CONSTITUTION.md`](PROJECT_CONSTITUTION.md) | The 8 immutable governance principles |
 
 ## Examples
@@ -203,12 +211,22 @@ Complete worked projects, from user input through every artifact to final output
 [`examples/redesign/`](examples/redesign/) ·
 [`examples/feature-request/`](examples/feature-request/).
 
+## Release History
+
+| Version | Phase(s) | Summary |
+|---|---|---|
+| **v1.1.0** (current) | Phase 4 | Agent Skills Packaging & Distribution Layer — per-skill manifests, `skills/index.json`, `package-manifest.json`, hybrid full-team/single-skill install, Cursor guide, `docs/skills-system/`. Purely additive on top of v1.0.0; no architecture change. See [`RELEASE_NOTES_v1.1.0.md`](RELEASE_NOTES_v1.1.0.md). |
+| v1.0.0 | Phases 1–3.5 | First public release — foundation, all 10 skills' intelligence, governance layer, full documentation, and a final release audit. See [`RELEASE_NOTES_v1.0.0.md`](RELEASE_NOTES_v1.0.0.md). |
+
+Full history: [`CHANGELOG.md`](CHANGELOG.md).
+
 ## Roadmap
 
-See [`ROADMAP.md`](ROADMAP.md). Summary: Phases 1–3.5 (foundation, skill intelligence,
-governance, documentation, and final release audit) are complete as of this v1.0.0 release.
-Future phases focus on populating `knowledge/` and `playbooks/` with real content packs, and
-validating the framework end to end against each supported model.
+See [`ROADMAP.md`](ROADMAP.md). Summary: Phases 1–4 (foundation, skill intelligence, governance,
+documentation, final release audit, and the packaging/distribution layer) are complete as of this
+v1.1.0 release. Future phases focus on populating `knowledge/` and `playbooks/` with real content
+packs, and validating the framework end to end against each supported model and installation
+path.
 
 ## Contributing
 
