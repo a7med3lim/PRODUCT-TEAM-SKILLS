@@ -3,28 +3,91 @@
   "name": "Figma Hand-Off (Packaging Only)",
   "purpose": "Re-populate or populate for the first time the Figma Hand-Off package from an already-approved ui-specification, without re-running any design work.",
   "when_to_use": "Any project_type, selected when the user explicitly asks for the Figma Hand-Off package to be produced/refreshed AND an approved ui-specification already exists for this project_id.",
-  "trigger_project_types": ["idea", "prd", "existing_product", "existing_design_system", "feature_request", "redesign"],
+  "trigger_project_types": [
+    "idea",
+    "prd",
+    "existing_product",
+    "existing_design_system",
+    "feature_request",
+    "redesign"
+  ],
   "requires_explicit_scope_override": true,
   "precondition": "approved ui-specification must already exist for project_id",
-  "required_inputs": ["raw_user_request", "approved_ui_specification_ref"],
-  "skills_involved": ["ui-designer"],
-  "consulted_only": ["project-lifecycle-manager"],
+  "required_inputs": [
+    "raw_user_request",
+    "approved_ui_specification_ref"
+  ],
+  "skills_involved": [
+    "ui-designer",
+    "design-prompt-generator"
+  ],
+  "consulted_only": [
+    "project-lifecycle-manager"
+  ],
   "governed_lifecycle_note": "This workflow adds no new approval gate (per docs/governance-wiring-plan.md Section 2: 'figma-handoff needs no change'). Its single step produces figma-hand-off-package, not ui-specification, so it does not match the Constitution Section 8 gate list; the lifecycle_stages array below carries only stages 1, 2, and 7 for consistency with other workflows' notation. The workflow's own conditional_human_gate mechanic, below, is unchanged.",
   "execution_order": [
     {
       "step": 1,
+      "skill": "design-prompt-generator",
+      "note": "reads the already-approved ui-specification referenced by approved_ui_specification_ref; produces the execution prompt consumed by ui-designer's packaging step",
+      "produces": [
+        "design-generation-prompt"
+      ],
+      "lifecycle_stages": [
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "design-prompt-generator",
+          "produces": "design-generation-prompt"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "design-prompt-generator",
+          "reference": "skills/design-prompt-generator/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "next_step": 2
+        }
+      ]
+    },
+    {
+      "step": 2,
       "skill": "ui-designer",
       "note": "no new design decisions; re-reads approved ui-specification and (re)populates all 9 hand-off stages",
-      "produces": ["figma-hand-off-package"],
+      "produces": [
+        "figma-hand-off-package"
+      ],
       "terminal": true,
       "lifecycle_stages": [
-        { "stage": 1, "name": "Skill Execution", "actor": "ui-designer", "produces": "figma-hand-off-package" },
-        { "stage": 2, "name": "Self Review", "actor": "ui-designer", "reference": "skills/ui-designer/QUALITY_CHECKLIST.md" },
-        { "stage": 7, "name": "Next Skill Handoff", "actor": "orchestrator", "next_step": "complete" }
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "ui-designer",
+          "produces": "figma-hand-off-package"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "ui-designer",
+          "reference": "skills/ui-designer/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "next_step": "complete"
+        }
       ]
     }
   ],
   "human_approval_points": [],
   "conditional_human_gate": "only if the referenced ui-specification is not the current approved version",
-  "generated_artifacts": ["figma-hand-off-package"]
+  "generated_artifacts": [
+    "design-generation-prompt",
+    "figma-hand-off-package"
+  ]
 }

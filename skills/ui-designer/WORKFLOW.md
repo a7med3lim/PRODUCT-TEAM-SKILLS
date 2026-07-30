@@ -50,9 +50,14 @@ Figma Hand-Off package.
     `project_id`, `created_at`, `status: draft`).
 
 11. **Populate the Figma Hand-Off package** (repo-root `templates/figma-hand-off/`), one write per
-    stage, each derived strictly from the `ui-specification` content just composed:
-    - `00-ai-design-instructions` — build-agent-facing instructions: mode, reuse rules, and a
-      pointer to the exact source of truth (existing system name, or Foundation Strategy id).
+    stage. Stages `01`–`08` are each derived strictly from the `ui-specification` content just
+    composed; stage `00` is populated from `design-generation-prompt` — produced by
+    `design-prompt-generator` from this now-approved `ui-specification`, consumed here via
+    `task-assignment`, never authored by `ui-designer` directly:
+    - `00-ai-design-instructions` — the mode-selected (`reuse-existing`/`new-foundation`/
+      `extend-existing`), execution-ready AI design instruction from
+      `design-generation-prompt.design_intent`/`prompt_directives`/`constraints`, placed
+      verbatim into this stage.
     - `01-business-context` — condensed business goals/stakeholders relevant to visual/UI decisions,
       drawn from `business-analysis` as passed through `task-assignment`.
     - `02-ux-context` — condensed IA/flows/navigation summary from `ux-decision-record`.

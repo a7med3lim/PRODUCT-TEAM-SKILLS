@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/design-prompt-generator/input.schema.json",
+  "title": "design-prompt-generator Input Schema",
+  "description": "Input contract for the design-prompt-generator skill: a task-assignment envelope carrying project-context and an approved ui-specification, plus optional grounding context.",
+  "type": "object",
+  "required": ["task_assignment", "project_context", "ui_specification"],
+  "properties": {
+    "task_assignment": {
+      "type": "object",
+      "description": "Invocation envelope from orchestrator.",
+      "required": ["task_id", "project_id", "assigned_skill"],
+      "properties": {
+        "task_id": { "type": "string" },
+        "project_id": { "type": "string" },
+        "assigned_skill": { "const": "design-prompt-generator" },
+        "reason": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "project_context": {
+      "type": "object",
+      "description": "Relevant fields from project-context, primarily design_system_status.",
+      "required": ["design_system_status"],
+      "properties": {
+        "design_system_status": {
+          "type": "string",
+          "enum": ["none", "informal", "documented", "unknown"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "ui_specification": {
+      "type": "object",
+      "description": "The approved ui-specification this prompt is generated from.",
+      "required": ["artifact_type", "project_id", "version", "status", "json_content"],
+      "properties": {
+        "artifact_type": { "const": "ui-specification" },
+        "project_id": { "type": "string" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "status": { "const": "approved" },
+        "json_content": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "design_intelligence_report": {
+      "type": ["object", "null"],
+      "description": "Optional grounding context for mode refinement and directive sourcing."
+    },
+    "ux_decision_record": {
+      "type": ["object", "null"],
+      "description": "Optional supporting context for directive phrasing."
+    },
+    "technology_recommendation": {
+      "type": ["object", "null"],
+      "description": "Optional supporting context so directives don't conflict with an accepted technology choice."
+    },
+    "target_engines": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Explicit list of design engines to produce engine_adaptations entries for. Empty/omitted means target-agnostic core only."
+    }
+  },
+  "additionalProperties": false
+}

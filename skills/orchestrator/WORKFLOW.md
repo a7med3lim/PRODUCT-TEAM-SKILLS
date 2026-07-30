@@ -156,6 +156,36 @@ directly, and the human remains the sole authority who can render an approval ou
        producing skill and does not treat this as approved or rejected. A future turn re-enters at
        6.5 once the human actually responds.
 
+6.8. **Design Prompt Generator invocation (UI Specification gate only).** When the gate that just
+     resolved `approved`/`approved_with_conditions` at 6.7 is the UI Specification gate (i.e. the
+     artifact is `ui-specification`, produced by `ui-designer`), assign `design-prompt-generator`
+     before treating the Figma Hand-Off packaging step as unblocked:
+     - Assemble a `task-assignment` for `design-prompt-generator` carrying the now-approved
+       `ui-specification` and, when available, `design-intelligence-report`/`ux-decision-record`/
+       `technology-recommendation`. Receive `design-generation-prompt` back.
+     - **`design-prompt-generator` is a transformation layer, not a design authority.** It
+       consumes the approved `ui-specification` and produces `design-generation-prompt` — a
+       mode-selected, execution-ready instruction that prepares the specification for Figma
+       execution/hand-off. It does not revise, extend, or re-decide anything `ui-designer` already
+       decided, and it does not replace any `ui-designer` responsibility (visual direction,
+       component mapping, tokens, screen specs, or authorship of the Figma Hand-Off package
+       itself remain `ui-designer`'s alone).
+     - **This step introduces no new approval gate, no new audit stage, and no human approval
+       checkpoint.** `design-generation-prompt` carries `approval_required: false`,
+       `audit_required: false` in `artifacts/registry/artifact-registry.json` — `orchestrator`
+       does not route it to 6.1–6.5 the way a gated artifact is routed; it proceeds directly to
+       step 4 once received, same as any other non-gated step's output (e.g.
+       `design-intelligence-analyzer`'s `design-intelligence-report`).
+     - Only once `design-generation-prompt` is received does `orchestrator` assign `ui-designer`'s
+       Figma Hand-Off packaging step (which now consumes both `ui-specification` and
+       `design-generation-prompt`) as unblocked at step 4. The real execution order for this
+       portion of the workflow is therefore: `ui-designer` (→ `ui-specification`, gated) →
+       `design-prompt-generator` (→ `design-generation-prompt`, not gated) → `ui-designer` (→
+       `figma-hand-off-package`, not a separate gate).
+     - This sub-step does not apply to any other gate (Business Analysis, Product Management, UX
+       Research, UX Architecture) — it is specific to the artifact chain that follows
+       `ui-specification`.
+
 ## 7. Resolve conflict
 
 7.1. Receive the conflicting skill's objection and the disputed upstream artifact reference.

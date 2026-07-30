@@ -18,6 +18,7 @@
     "product-manager",
     "ux-architect",
     "ui-designer",
+    "design-prompt-generator",
     "audit-agent",
     "approval-agent"
   ],
@@ -291,8 +292,7 @@
       "skill": "ui-designer",
       "note": "updates only affected portions; re-populates only affected hand-off stages",
       "produces": [
-        "ui-specification",
-        "figma-hand-off-package"
+        "ui-specification"
       ],
       "human_approval_after": true,
       "lifecycle_stages": [
@@ -359,6 +359,60 @@
     },
     {
       "step": 7,
+      "skill": "design-prompt-generator",
+      "produces": [
+        "design-generation-prompt"
+      ],
+      "lifecycle_stages": [
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "design-prompt-generator",
+          "produces": "design-generation-prompt"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "design-prompt-generator",
+          "reference": "skills/design-prompt-generator/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "next_step": 8
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "skill": "ui-designer",
+      "produces": [
+        "figma-hand-off-package"
+      ],
+      "lifecycle_stages": [
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "ui-designer",
+          "produces": "figma-hand-off-package"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "ui-designer",
+          "reference": "skills/ui-designer/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "next_step": 9
+        }
+      ]
+    },
+    {
+      "step": 9,
       "skill": "project-lifecycle-manager",
       "note": "creates new version once approvals land",
       "lifecycle_stages": [
@@ -396,6 +450,7 @@
     "prd",
     "ux-decision-record",
     "ui-specification",
+    "design-generation-prompt",
     "figma-hand-off-package",
     "audit-report",
     "approval-package",

@@ -15,7 +15,7 @@
     "audit-agent",
     "approval-agent"
   ],
-  "default_team_note": "audit-agent and approval-agent were added in a Phase 1 skills-foundation evolution (see each skill's VERSION.md changelog). Neither is yet wired into orchestrator's sequencing logic or any workflow.json gate list — that wiring is a separate, not-yet-made change to orchestrator and workflows/.",
+  "default_team_note": "audit-agent and approval-agent were added in a Phase 1 skills-foundation evolution (see each skill's VERSION.md changelog). Neither is yet wired into orchestrator's sequencing logic or any workflow.json gate list — that wiring is a separate, not-yet-made change to orchestrator and workflows/. design-prompt-generator was added in Phase 4.1.2 (see its VERSION.md changelog) and is likewise deliberately NOT included in default_team below — it is not yet wired into orchestrator's sequencing logic or any workflow.json step; see docs/design-prompt-generator-workflow-impact.md for the recommended, not-yet-authorized placement.",
   "skills": [
     {
       "name": "orchestrator",
@@ -171,6 +171,21 @@
       "manifest": "skills/ui-designer/skill-manifest.json",
       "definition": "skills/ui-designer/SKILL.md",
       "doc_page": "docs/skills/ui-designer.md"
+    },
+    {
+      "name": "design-prompt-generator",
+      "role": "Design Execution Bridge Engineer",
+      "description": "Transforms an approved ui-specification (plus optional design-intelligence-report/ux-decision-record/technology-recommendation context) into a mode-selected, execution-ready AI design instruction for external design-generation tools.",
+      "category": "design-execution-bridge",
+      "dependencies": [
+        "ui-specification"
+      ],
+      "outputs": [
+        "design-generation-prompt"
+      ],
+      "manifest": "skills/design-prompt-generator/skill-manifest.json",
+      "definition": "skills/design-prompt-generator/SKILL.md",
+      "doc_page": "skills/design-prompt-generator/README.md"
     },
     {
       "name": "audit-agent",

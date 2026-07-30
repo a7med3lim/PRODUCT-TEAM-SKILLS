@@ -44,15 +44,19 @@ full Audit → Approval → Human Approval → Project Lifecycle Manager Record 
 
 - **Full pipeline** (`new-product`, `existing-prd`, `existing-product`, `redesign`): intake →
   business-analyst → design-intelligence-analyzer/technology-advisor → product-manager →
-  ux-researcher → ux-architect → ui-designer → hand-off. Five human approval gates (see
-  "Per-Gate Governed Flow," below), implemented in each of these four workflows' `workflow.json`.
+  ux-researcher → ux-architect → ui-designer → design-prompt-generator → hand-off. Five human
+  approval gates (see "Per-Gate Governed Flow," below), implemented in each of these four
+  workflows' `workflow.json`; `design-prompt-generator`'s step is non-gated (see "Design Prompt
+  Generator: A Non-Gated Transformation Step," below).
 - **Change-scoped** (`feature-request`): intake → change-request/impact-analysis → (conditional
-  business-analyst) → product-manager → ux-architect → ui-designer → new version. Skips
-  `ux-researcher` and `design-intelligence-analyzer` by default; orchestrator adds them back only
-  if impact analysis surfaces a gap.
+  business-analyst) → product-manager → ux-architect → ui-designer → design-prompt-generator →
+  new version. Skips `ux-researcher` and `design-intelligence-analyzer` by default; orchestrator
+  adds them back only if impact analysis surfaces a gap.
 - **Partial-scope** (`ux-only`, `ui-only`, `figma-handoff`): explicit user-requested subsets of
-  the full pipeline, not tied to any single project type. Each ends at its own terminal approval
-  gate rather than continuing to `ui-specification`/hand-off.
+  the full pipeline, not tied to any single project type. `ux-only` ends at its own terminal
+  approval gate (`ux-decision-record`) without ever reaching `ui-specification`. `ui-only` and
+  `figma-handoff` both continue through `design-prompt-generator` to hand-off, same as the
+  full-pipeline workflows — `ui-only` after its sole gate, `figma-handoff` with no gate at all.
 
 ## Parallel Execution
 
@@ -103,6 +107,24 @@ Every `workflows/*/workflow.json` file's `execution_order` carries this exact 7-
 a `lifecycle_stages` array per step (the full sequence for gated steps; stages 1, 2, and 7 only
 for non-gated steps). `orchestrator/WORKFLOW.md` Step 6 specifies the same sequence as its own
 execution steps 6.1–6.7.
+
+## Design Prompt Generator: A Non-Gated Transformation Step
+
+Every workflow that reaches an approved `ui-specification` (all eight except `ux-only`) now runs
+`design-prompt-generator` as one additional step immediately after the UI Specification gate and
+before the Figma Hand-Off packaging step: `ui-designer` (produces `ui-specification`, gated) →
+`design-prompt-generator` (produces `design-generation-prompt`, **not** gated) → `ui-designer`
+(populates `figma-hand-off-package`, **not** a separate gate). This step:
+
+- Does **not** own UI design decisions — it transforms `ui-specification`'s already-approved
+  content, never originates one.
+- Does **not** create `ui-specification` — that remains `ui-designer`'s sole artifact.
+- Does **not** require human approval — `design-generation-prompt`'s registry entry carries
+  `approval_required: false`.
+- Introduces **no** new governance gate — the gate counts in "The Five Governed Approval Gates"
+  and "Human Approval Points," below, are unchanged from before this step existed.
+
+See `skill-dependency-map.md`'s "Design Prompt Generator" section for the full dependency detail.
 
 ## The Five Governed Approval Gates
 

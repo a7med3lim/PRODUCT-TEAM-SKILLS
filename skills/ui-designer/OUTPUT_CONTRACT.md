@@ -49,7 +49,7 @@ files inside `skills/ui-designer/`:
 
 | Stage | Content `ui-designer` writes |
 |---|---|
-| `00-ai-design-instructions` | Mode (`audit`/`foundation-creation`), reuse rules, pointer to source of truth |
+| `00-ai-design-instructions` | Populated from `design-generation-prompt` (produced by `design-prompt-generator` from the approved `ui-specification`) — not authored by `ui-designer` directly; `ui-designer` places this upstream artifact's content into the stage, the same way it places `design-intelligence-report` content into stage `03` below. |
 | `01-business-context` | Condensed business goals/stakeholders relevant to UI, from `business-analysis` |
 | `02-ux-context` | Condensed IA/flows/navigation summary from `ux-decision-record` |
 | `03-design-system-scan` | Existing system inventory or Foundation Strategy inventory, verbatim from `design-intelligence-report` |
@@ -60,8 +60,14 @@ files inside `skills/ui-designer/`:
 | `08-figma-build-instructions` | Build sequencing: screen order, component build order, dependencies |
 
 Each stage's content is a direct derivation of the corresponding `ui-specification` section — never
-a separate, independently-authored source of truth. If `ui-specification` changes, the corresponding
-hand-off stage content must be regenerated to match.
+a separate, independently-authored source of truth. **The one exception is stage `00`**, whose
+content is a direct derivation of `design-generation-prompt` (owned by `design-prompt-generator`,
+itself derived from the approved `ui-specification` — see `docs/design-prompt-generator-impact-report.md`
+and `docs/design-prompt-generator-governance-decision.md`); `ui-designer` places that upstream
+artifact's content into stage `00`, it does not author the mode/reuse-rules content itself. If
+`ui-specification` changes, the corresponding hand-off stage content must be regenerated to match;
+stage `00` is regenerated when `design-generation-prompt` is regenerated against the new
+`ui-specification` version.
 
 ## Templates and examples
 

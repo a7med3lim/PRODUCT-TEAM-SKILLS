@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "design-prompt-generator-readiness-audit",
+  "phase": "4.1.2-audit",
+  "mode": "read_only",
+  "scope": "Review the completed Phase 4.1.2 design-prompt-generator implementation against six governance dimensions.",
+  "constitution_compatibility": {
+    "constitution_modified": false,
+    "section_9_change_management_sequence_followed": {
+      "proposal": "docs/design-prompt-generator-impact-report.md (Phase 4.1)",
+      "review_approval": "explicit human approval message",
+      "implementation": "docs/design-prompt-generator-implementation-report.md (Phase 4.1.2)",
+      "steps_skipped": "none"
+    },
+    "section_10_extension_rules_elements_supplied": {
+      "mission": true,
+      "responsibilities_with_non_responsibilities": true,
+      "inputs": true,
+      "outputs": true,
+      "artifact_ownership": true,
+      "review_rules": true,
+      "handoff_rules": true,
+      "approval_rules": true
+    },
+    "verdict": "compatible"
+  },
+  "architecture_freeze_compatibility": {
+    "architecture_dir_diff": "none",
+    "workflows_dir_diff": "none",
+    "pre_existing_skills_diff": "none",
+    "changes_made": "additive only: new skill directory, one new registry entry, one new skills/index.json entry (default_team unchanged), package skill-count increment",
+    "verdict": "compatible",
+    "note": "Freeze protects the existing v1.0 surface, not total skill count, per the interpretation already surfaced for human confirmation in docs/design-prompt-generator-impact-report.md Section 1."
+  },
+  "orchestrator_awareness": {
+    "grep_skills_orchestrator_for_new_skill_name": "no matches",
+    "handoff_targets_includes_new_skill": false,
+    "handoff_targets_current": ["project-lifecycle-manager", "project-intake", "business-analyst", "design-intelligence-analyzer", "technology-advisor", "product-manager", "ux-researcher", "ux-architect", "ui-designer", "audit-agent", "approval-agent"],
+    "workflow_md_or_decision_rules_reference_new_skill": false,
+    "skills_index_default_team_includes_new_skill": false,
+    "finding": "Orchestrator has zero awareness of this skill and cannot currently select, assign, or route a task-assignment to it."
+  },
+  "artifact_governance": {
+    "total_artifacts": 21,
+    "duplicate_names": "none",
+    "ownership_conflicts": "none",
+    "design_generation_prompt_governance": {
+      "owner_skill": "design-prompt-generator",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
+    },
+    "skill_manifest_artifacts_matches_registry_ownership": true,
+    "verdict": "consistent_and_conflict_free_but_provisional",
+    "provisional_note": "Governance fields derived from artifact content, not yet from an actual workflow position, since none exists yet. Should be re-confirmed once wired into a real workflow step."
+  },
+  "skill_responsibility_boundaries": {
+    "responsibilities_out_of_scope_pointers_resolve_to_real_skills": true,
+    "other_skills_reference_new_skill": false,
+    "pre_existing_skills_byte_identical_to_pre_phase_state": true,
+    "ui_designer_figma_handoff_ownership_unchanged": true,
+    "verdict": "no_conflicts_detected",
+    "noted_asymmetry": "Consumption relationship (ui-designer consumes design-generation-prompt) is documented only in the new skill's own files, not yet reflected back in ui-designer's files, since ui-designer was correctly not touched this phase."
+  },
+  "workflow_integration_readiness": {
+    "orchestrator_knows_skill_exists": false,
+    "orchestrator_can_route_to_it": false,
+    "requires_handoff_target_updates": true,
+    "requires_handoff_target_updates_detail": "skills/orchestrator/skill-manifest.json handoff_targets would need design-prompt-generator appended (additive); ui-designer's COLLABORATION_RULES.md/ARTIFACT_RULES.md would need an additive acknowledgment of consuming design-generation-prompt. Neither has been made.",
+    "requires_workflow_changes": true,
+    "requires_workflow_changes_detail": "Additive lifecycle_stages step needed in new-product/existing-prd/existing-product/redesign/feature-request per docs/design-prompt-generator-workflow-impact.md; open question for ui-only/figma-handoff. None made; none authorized this phase.",
+    "should_remain_deferred_to_phase_4_1_3": true,
+    "deferral_rationale": "The skill is complete, internally consistent, and additive, but its integration into the live pipeline is a distinct, separately-scoped decision — the same boundary the originating Phase 4.1.2 task itself drew by explicitly forbidding workflow.json changes."
+  },
+  "final_verdict": "NOT READY",
+  "final_verdict_label": "NOT READY FOR WORKFLOW INTEGRATION",
+  "final_verdict_rationale": "Dimensions 1-5 (Constitution, Architecture Freeze, Artifact Governance, Skill Responsibility Boundaries) all confirm the implementation is correct, additive, and non-conflicting. The NOT READY verdict reflects Dimension 6 alone: orchestrator has no awareness of, and no routing path to, design-prompt-generator, and no workflow.json references it, by design per this phase's own restriction. Wiring orchestrator's handoff_targets, WORKFLOW.md/DECISION_RULES.md invocation logic, and the affected workflow.json files' lifecycle_stages remains the sole blocking gap, recommended to be scoped as Phase 4.1.3."
+}

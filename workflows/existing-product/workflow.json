@@ -23,6 +23,7 @@
     "ux-researcher",
     "ux-architect",
     "ui-designer",
+    "design-prompt-generator",
     "audit-agent",
     "approval-agent"
   ],
@@ -398,8 +399,7 @@
       "skill": "ui-designer",
       "note": "reuses audited system verbatim in audit mode",
       "produces": [
-        "ui-specification",
-        "figma-hand-off-package"
+        "ui-specification"
       ],
       "human_approval_after": true,
       "lifecycle_stages": [
@@ -460,6 +460,60 @@
           "name": "Next Skill Handoff",
           "actor": "orchestrator",
           "condition": "approval-decision.outcome in [approved, approved_with_conditions]",
+          "next_step": 8
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "skill": "design-prompt-generator",
+      "produces": [
+        "design-generation-prompt"
+      ],
+      "lifecycle_stages": [
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "design-prompt-generator",
+          "produces": "design-generation-prompt"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "design-prompt-generator",
+          "reference": "skills/design-prompt-generator/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "next_step": 9
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "skill": "ui-designer",
+      "produces": [
+        "figma-hand-off-package"
+      ],
+      "lifecycle_stages": [
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "ui-designer",
+          "produces": "figma-hand-off-package"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "ui-designer",
+          "reference": "skills/ui-designer/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
           "next_step": "complete"
         }
       ]
@@ -481,6 +535,7 @@
     "ux-research-package",
     "ux-decision-record",
     "ui-specification",
+    "design-generation-prompt",
     "figma-hand-off-package",
     "audit-report",
     "approval-package",

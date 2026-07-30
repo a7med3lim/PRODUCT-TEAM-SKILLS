@@ -46,9 +46,13 @@ invoke `ux-researcher` by default, so it has no UX Research gate (see "Skills In
    flows, screens, nav entries), per the change-request's impact analysis. *(Full 7-stage
    sequence — governed gate.)*
 6. `ui-designer` — updates only the affected portions of `ui-specification`, reusing existing
-   components/tokens per the existing system, and re-populates only the affected Figma Hand-Off
-   stages. *(Full 7-stage sequence — governed gate.)*
-7. `project-lifecycle-manager` — creates the new version once all approvals land. *(Stages 1, 2,
+   components/tokens per the existing system. *(Full 7-stage sequence — governed gate.)*
+7. `design-prompt-generator` — consumes the now-approved (updated) `ui-specification`; produces
+   `design-generation-prompt`. **Not a governed gate** — a transformation of already-approved
+   content, no new human approval. *(Stages 1, 2, 7 only.)*
+8. `ui-designer` — consumes `ui-specification` and `design-generation-prompt`; re-populates only
+   the affected Figma Hand-Off stages. **Not a separately governed gate.** *(Stages 1, 2, 7 only.)*
+9. `project-lifecycle-manager` — creates the new version once all approvals land. *(Stages 1, 2,
    7 only.)*
 
 `ux-researcher` and `design-intelligence-analyzer` are **not** invoked by default for a feature
@@ -77,6 +81,7 @@ Every gate is now preceded by an `audit-agent` pass and facilitated by `approval
 ## Generated Artifacts
 
 `project-context` (updated), `change-request-<n>`, `business-analysis` (conditional), `prd`
-(new version), `ux-decision-record` (new version), `ui-specification` (new version), affected
+(new version), `ux-decision-record` (new version), `ui-specification` (new version),
+`design-generation-prompt` (transformation, not a governed gate), affected
 Figma Hand-Off stages (updated), plus **`audit-report`, `approval-package`, `approval-decision`**
 (produced once per governed gate — new in this revision).

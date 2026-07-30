@@ -3,8 +3,12 @@
   "name": "New Product",
   "purpose": "Carry a raw product idea with no existing PRD, product, or design system through the full team pipeline to an approved, Figma-hand-off-ready UI specification.",
   "when_to_use": "project-context.project_type == 'idea'. No existing product, PRD, or design system supplied.",
-  "trigger_project_types": ["idea"],
-  "required_inputs": ["raw_user_request"],
+  "trigger_project_types": [
+    "idea"
+  ],
+  "required_inputs": [
+    "raw_user_request"
+  ],
   "skills_involved": [
     "orchestrator",
     "project-intake",
@@ -16,6 +20,7 @@
     "ux-researcher",
     "ux-architect",
     "ui-designer",
+    "design-prompt-generator",
     "audit-agent",
     "approval-agent"
   ],
@@ -24,110 +29,489 @@
     {
       "step": 1,
       "skill": "project-intake",
-      "produces": ["project-context"],
+      "produces": [
+        "project-context"
+      ],
       "lifecycle_stages": [
-        { "stage": 1, "name": "Skill Execution", "actor": "project-intake", "produces": "project-context" },
-        { "stage": 2, "name": "Self Review", "actor": "project-intake", "reference": "skills/project-intake/QUALITY_CHECKLIST.md" },
-        { "stage": 7, "name": "Next Skill Handoff", "actor": "orchestrator", "next_step": 2 }
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "project-intake",
+          "produces": "project-context"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "project-intake",
+          "reference": "skills/project-intake/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "next_step": 2
+        }
       ]
     },
     {
       "step": 2,
       "skill": "business-analyst",
-      "produces": ["business-analysis"],
+      "produces": [
+        "business-analysis"
+      ],
       "human_approval_after": true,
       "lifecycle_stages": [
-        { "stage": 1, "name": "Skill Execution", "actor": "business-analyst", "produces": "business-analysis" },
-        { "stage": 2, "name": "Self Review", "actor": "business-analyst", "reference": "skills/business-analyst/QUALITY_CHECKLIST.md" },
-        { "stage": 3, "name": "Audit Agent Review", "actor": "audit-agent", "consumes": ["business-analysis", "skills/business-analyst/REVIEW_CRITERIA.md"], "produces": "audit-report" },
-        { "stage": 4, "name": "Approval Agent Package", "actor": "approval-agent", "consumes": ["business-analysis", "audit-report"], "produces": "approval-package" },
-        { "stage": 5, "name": "Human Approval Gate", "actor": "human", "consumes": "approval-package", "produces": "approval-decision", "outcomes": ["approved", "approved_with_conditions", "rejected", "deferred"] },
-        { "stage": 6, "name": "Project Lifecycle Manager Record", "actor": "project-lifecycle-manager", "consumes": "approval-decision", "produces": "approval-log entry" },
-        { "stage": 7, "name": "Next Skill Handoff", "actor": "orchestrator", "condition": "approval-decision.outcome in [approved, approved_with_conditions]", "next_step": 3 }
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "business-analyst",
+          "produces": "business-analysis"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "business-analyst",
+          "reference": "skills/business-analyst/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 3,
+          "name": "Audit Agent Review",
+          "actor": "audit-agent",
+          "consumes": [
+            "business-analysis",
+            "skills/business-analyst/REVIEW_CRITERIA.md"
+          ],
+          "produces": "audit-report"
+        },
+        {
+          "stage": 4,
+          "name": "Approval Agent Package",
+          "actor": "approval-agent",
+          "consumes": [
+            "business-analysis",
+            "audit-report"
+          ],
+          "produces": "approval-package"
+        },
+        {
+          "stage": 5,
+          "name": "Human Approval Gate",
+          "actor": "human",
+          "consumes": "approval-package",
+          "produces": "approval-decision",
+          "outcomes": [
+            "approved",
+            "approved_with_conditions",
+            "rejected",
+            "deferred"
+          ]
+        },
+        {
+          "stage": 6,
+          "name": "Project Lifecycle Manager Record",
+          "actor": "project-lifecycle-manager",
+          "consumes": "approval-decision",
+          "produces": "approval-log entry"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "condition": "approval-decision.outcome in [approved, approved_with_conditions]",
+          "next_step": 3
+        }
       ]
     },
     {
       "step": 3,
       "skill": "design-intelligence-analyzer",
       "mode": "foundation-creation",
-      "parallel_with": ["technology-advisor"],
-      "produces": ["design-intelligence-report"],
+      "parallel_with": [
+        "technology-advisor"
+      ],
+      "produces": [
+        "design-intelligence-report"
+      ],
       "lifecycle_stages": [
-        { "stage": 1, "name": "Skill Execution", "actor": "design-intelligence-analyzer", "produces": "design-intelligence-report" },
-        { "stage": 2, "name": "Self Review", "actor": "design-intelligence-analyzer", "reference": "skills/design-intelligence-analyzer/QUALITY_CHECKLIST.md" },
-        { "stage": 7, "name": "Next Skill Handoff", "actor": "orchestrator", "next_step": 4 }
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "design-intelligence-analyzer",
+          "produces": "design-intelligence-report"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "design-intelligence-analyzer",
+          "reference": "skills/design-intelligence-analyzer/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "next_step": 4
+        }
       ]
     },
     {
       "step": 3,
       "skill": "technology-advisor",
       "condition": "technology context missing from project-context",
-      "parallel_with": ["design-intelligence-analyzer"],
-      "produces": ["technology-recommendation"],
+      "parallel_with": [
+        "design-intelligence-analyzer"
+      ],
+      "produces": [
+        "technology-recommendation"
+      ],
       "lifecycle_stages": [
-        { "stage": 1, "name": "Skill Execution", "actor": "technology-advisor", "produces": "technology-recommendation" },
-        { "stage": 2, "name": "Self Review", "actor": "technology-advisor", "reference": "skills/technology-advisor/QUALITY_CHECKLIST.md" },
-        { "stage": 7, "name": "Next Skill Handoff", "actor": "orchestrator", "next_step": 4 }
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "technology-advisor",
+          "produces": "technology-recommendation"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "technology-advisor",
+          "reference": "skills/technology-advisor/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "next_step": 4
+        }
       ]
     },
     {
       "step": 4,
       "skill": "product-manager",
-      "produces": ["prd"],
+      "produces": [
+        "prd"
+      ],
       "human_approval_after": true,
       "lifecycle_stages": [
-        { "stage": 1, "name": "Skill Execution", "actor": "product-manager", "produces": "prd" },
-        { "stage": 2, "name": "Self Review", "actor": "product-manager", "reference": "skills/product-manager/QUALITY_CHECKLIST.md" },
-        { "stage": 3, "name": "Audit Agent Review", "actor": "audit-agent", "consumes": ["prd", "skills/product-manager/REVIEW_CRITERIA.md"], "produces": "audit-report" },
-        { "stage": 4, "name": "Approval Agent Package", "actor": "approval-agent", "consumes": ["prd", "audit-report"], "produces": "approval-package" },
-        { "stage": 5, "name": "Human Approval Gate", "actor": "human", "consumes": "approval-package", "produces": "approval-decision", "outcomes": ["approved", "approved_with_conditions", "rejected", "deferred"] },
-        { "stage": 6, "name": "Project Lifecycle Manager Record", "actor": "project-lifecycle-manager", "consumes": "approval-decision", "produces": "approval-log entry" },
-        { "stage": 7, "name": "Next Skill Handoff", "actor": "orchestrator", "condition": "approval-decision.outcome in [approved, approved_with_conditions]", "next_step": 5 }
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "product-manager",
+          "produces": "prd"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "product-manager",
+          "reference": "skills/product-manager/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 3,
+          "name": "Audit Agent Review",
+          "actor": "audit-agent",
+          "consumes": [
+            "prd",
+            "skills/product-manager/REVIEW_CRITERIA.md"
+          ],
+          "produces": "audit-report"
+        },
+        {
+          "stage": 4,
+          "name": "Approval Agent Package",
+          "actor": "approval-agent",
+          "consumes": [
+            "prd",
+            "audit-report"
+          ],
+          "produces": "approval-package"
+        },
+        {
+          "stage": 5,
+          "name": "Human Approval Gate",
+          "actor": "human",
+          "consumes": "approval-package",
+          "produces": "approval-decision",
+          "outcomes": [
+            "approved",
+            "approved_with_conditions",
+            "rejected",
+            "deferred"
+          ]
+        },
+        {
+          "stage": 6,
+          "name": "Project Lifecycle Manager Record",
+          "actor": "project-lifecycle-manager",
+          "consumes": "approval-decision",
+          "produces": "approval-log entry"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "condition": "approval-decision.outcome in [approved, approved_with_conditions]",
+          "next_step": 5
+        }
       ]
     },
     {
       "step": 5,
       "skill": "ux-researcher",
-      "produces": ["ux-research-package"],
+      "produces": [
+        "ux-research-package"
+      ],
       "human_approval_after": true,
       "lifecycle_stages": [
-        { "stage": 1, "name": "Skill Execution", "actor": "ux-researcher", "produces": "ux-research-package" },
-        { "stage": 2, "name": "Self Review", "actor": "ux-researcher", "reference": "skills/ux-researcher/QUALITY_CHECKLIST.md" },
-        { "stage": 3, "name": "Audit Agent Review", "actor": "audit-agent", "consumes": ["ux-research-package", "skills/ux-researcher/REVIEW_CRITERIA.md"], "produces": "audit-report" },
-        { "stage": 4, "name": "Approval Agent Package", "actor": "approval-agent", "consumes": ["ux-research-package", "audit-report"], "produces": "approval-package" },
-        { "stage": 5, "name": "Human Approval Gate", "actor": "human", "consumes": "approval-package", "produces": "approval-decision", "outcomes": ["approved", "approved_with_conditions", "rejected", "deferred"] },
-        { "stage": 6, "name": "Project Lifecycle Manager Record", "actor": "project-lifecycle-manager", "consumes": "approval-decision", "produces": "approval-log entry" },
-        { "stage": 7, "name": "Next Skill Handoff", "actor": "orchestrator", "condition": "approval-decision.outcome in [approved, approved_with_conditions]", "next_step": 6 }
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "ux-researcher",
+          "produces": "ux-research-package"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "ux-researcher",
+          "reference": "skills/ux-researcher/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 3,
+          "name": "Audit Agent Review",
+          "actor": "audit-agent",
+          "consumes": [
+            "ux-research-package",
+            "skills/ux-researcher/REVIEW_CRITERIA.md"
+          ],
+          "produces": "audit-report"
+        },
+        {
+          "stage": 4,
+          "name": "Approval Agent Package",
+          "actor": "approval-agent",
+          "consumes": [
+            "ux-research-package",
+            "audit-report"
+          ],
+          "produces": "approval-package"
+        },
+        {
+          "stage": 5,
+          "name": "Human Approval Gate",
+          "actor": "human",
+          "consumes": "approval-package",
+          "produces": "approval-decision",
+          "outcomes": [
+            "approved",
+            "approved_with_conditions",
+            "rejected",
+            "deferred"
+          ]
+        },
+        {
+          "stage": 6,
+          "name": "Project Lifecycle Manager Record",
+          "actor": "project-lifecycle-manager",
+          "consumes": "approval-decision",
+          "produces": "approval-log entry"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "condition": "approval-decision.outcome in [approved, approved_with_conditions]",
+          "next_step": 6
+        }
       ]
     },
     {
       "step": 6,
       "skill": "ux-architect",
-      "produces": ["ux-decision-record"],
+      "produces": [
+        "ux-decision-record"
+      ],
       "human_approval_after": true,
       "lifecycle_stages": [
-        { "stage": 1, "name": "Skill Execution", "actor": "ux-architect", "produces": "ux-decision-record" },
-        { "stage": 2, "name": "Self Review", "actor": "ux-architect", "reference": "skills/ux-architect/QUALITY_CHECKLIST.md" },
-        { "stage": 3, "name": "Audit Agent Review", "actor": "audit-agent", "consumes": ["ux-decision-record", "skills/ux-architect/REVIEW_CRITERIA.md"], "produces": "audit-report" },
-        { "stage": 4, "name": "Approval Agent Package", "actor": "approval-agent", "consumes": ["ux-decision-record", "audit-report"], "produces": "approval-package" },
-        { "stage": 5, "name": "Human Approval Gate", "actor": "human", "consumes": "approval-package", "produces": "approval-decision", "outcomes": ["approved", "approved_with_conditions", "rejected", "deferred"] },
-        { "stage": 6, "name": "Project Lifecycle Manager Record", "actor": "project-lifecycle-manager", "consumes": "approval-decision", "produces": "approval-log entry" },
-        { "stage": 7, "name": "Next Skill Handoff", "actor": "orchestrator", "condition": "approval-decision.outcome in [approved, approved_with_conditions]", "next_step": 7 }
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "ux-architect",
+          "produces": "ux-decision-record"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "ux-architect",
+          "reference": "skills/ux-architect/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 3,
+          "name": "Audit Agent Review",
+          "actor": "audit-agent",
+          "consumes": [
+            "ux-decision-record",
+            "skills/ux-architect/REVIEW_CRITERIA.md"
+          ],
+          "produces": "audit-report"
+        },
+        {
+          "stage": 4,
+          "name": "Approval Agent Package",
+          "actor": "approval-agent",
+          "consumes": [
+            "ux-decision-record",
+            "audit-report"
+          ],
+          "produces": "approval-package"
+        },
+        {
+          "stage": 5,
+          "name": "Human Approval Gate",
+          "actor": "human",
+          "consumes": "approval-package",
+          "produces": "approval-decision",
+          "outcomes": [
+            "approved",
+            "approved_with_conditions",
+            "rejected",
+            "deferred"
+          ]
+        },
+        {
+          "stage": 6,
+          "name": "Project Lifecycle Manager Record",
+          "actor": "project-lifecycle-manager",
+          "consumes": "approval-decision",
+          "produces": "approval-log entry"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "condition": "approval-decision.outcome in [approved, approved_with_conditions]",
+          "next_step": 7
+        }
       ]
     },
     {
       "step": 7,
       "skill": "ui-designer",
-      "produces": ["ui-specification", "figma-hand-off-package"],
+      "produces": [
+        "ui-specification"
+      ],
       "human_approval_after": true,
       "lifecycle_stages": [
-        { "stage": 1, "name": "Skill Execution", "actor": "ui-designer", "produces": ["ui-specification", "figma-hand-off-package"] },
-        { "stage": 2, "name": "Self Review", "actor": "ui-designer", "reference": "skills/ui-designer/QUALITY_CHECKLIST.md" },
-        { "stage": 3, "name": "Audit Agent Review", "actor": "audit-agent", "consumes": ["ui-specification", "skills/ui-designer/REVIEW_CRITERIA.md"], "produces": "audit-report" },
-        { "stage": 4, "name": "Approval Agent Package", "actor": "approval-agent", "consumes": ["ui-specification", "audit-report"], "produces": "approval-package" },
-        { "stage": 5, "name": "Human Approval Gate", "actor": "human", "consumes": "approval-package", "produces": "approval-decision", "outcomes": ["approved", "approved_with_conditions", "rejected", "deferred"] },
-        { "stage": 6, "name": "Project Lifecycle Manager Record", "actor": "project-lifecycle-manager", "consumes": "approval-decision", "produces": "approval-log entry" },
-        { "stage": 7, "name": "Next Skill Handoff", "actor": "orchestrator", "condition": "approval-decision.outcome in [approved, approved_with_conditions]", "next_step": "complete" }
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "ui-designer",
+          "produces": "ui-specification"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "ui-designer",
+          "reference": "skills/ui-designer/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 3,
+          "name": "Audit Agent Review",
+          "actor": "audit-agent",
+          "consumes": [
+            "ui-specification",
+            "skills/ui-designer/REVIEW_CRITERIA.md"
+          ],
+          "produces": "audit-report"
+        },
+        {
+          "stage": 4,
+          "name": "Approval Agent Package",
+          "actor": "approval-agent",
+          "consumes": [
+            "ui-specification",
+            "audit-report"
+          ],
+          "produces": "approval-package"
+        },
+        {
+          "stage": 5,
+          "name": "Human Approval Gate",
+          "actor": "human",
+          "consumes": "approval-package",
+          "produces": "approval-decision",
+          "outcomes": [
+            "approved",
+            "approved_with_conditions",
+            "rejected",
+            "deferred"
+          ]
+        },
+        {
+          "stage": 6,
+          "name": "Project Lifecycle Manager Record",
+          "actor": "project-lifecycle-manager",
+          "consumes": "approval-decision",
+          "produces": "approval-log entry"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "condition": "approval-decision.outcome in [approved, approved_with_conditions]",
+          "next_step": 8
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "skill": "design-prompt-generator",
+      "produces": [
+        "design-generation-prompt"
+      ],
+      "lifecycle_stages": [
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "design-prompt-generator",
+          "produces": "design-generation-prompt"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "design-prompt-generator",
+          "reference": "skills/design-prompt-generator/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "next_step": 9
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "skill": "ui-designer",
+      "produces": [
+        "figma-hand-off-package"
+      ],
+      "lifecycle_stages": [
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "ui-designer",
+          "produces": "figma-hand-off-package"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "ui-designer",
+          "reference": "skills/ui-designer/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "next_step": "complete"
+        }
       ]
     }
   ],
@@ -147,6 +531,7 @@
     "ux-research-package",
     "ux-decision-record",
     "ui-specification",
+    "design-generation-prompt",
     "figma-hand-off-package",
     "audit-report",
     "approval-package",

@@ -8,11 +8,17 @@ Specialization of the universal Artifact Rule (§5 of the shared spec) to this s
   specification per project at a time; supersession, not numbering, tracks history.
 - **Figma Hand-Off package** — the repo-root shared structure at `templates/figma-hand-off/00-
   ai-design-instructions/` through `08-figma-build-instructions/`. `ui-designer` is the only
-  skill that populates it, as the final step of its workflow, once `ui-specification` reaches
-  `status: approved`. The package is not a `.md`+`.json` pair like other artifacts — it is nine
-  numbered stage folders, each holding the content proper to that stage (see `WORKFLOW.md` and
-  `OUTPUT_CONTRACT.md` for the per-stage content mapping). Populating it is additive: it never
-  deletes or restructures the folder itself.
+  skill that populates it, once `ui-specification` reaches `status: approved` and (for stage `00`
+  — see below) once `design-prompt-generator` has produced `design-generation-prompt` from that
+  approved specification. The package is not a `.md`+`.json` pair like other artifacts — it is
+  nine numbered stage folders, each holding the content proper to that stage (see `WORKFLOW.md`
+  and `OUTPUT_CONTRACT.md` for the per-stage content mapping). Populating it is additive: it never
+  deletes or restructures the folder itself. **Stage `00-ai-design-instructions` is the one
+  exception to "derived from `ui-specification`":** its content is populated from
+  `design-generation-prompt` (owned and produced by `design-prompt-generator`) — `ui-designer`
+  places that artifact's content into the stage, it does not author the mode/reuse-rules content
+  itself. `ui-designer` remains the sole populator of the package as a whole; ownership of
+  `ui-specification` and the package itself does not move.
 
 ## Dual Projection (ui-specification)
 

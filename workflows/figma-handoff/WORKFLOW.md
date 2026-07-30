@@ -31,10 +31,16 @@ workflow's own `conditional_human_gate` mechanic, below, is unchanged by this re
 
 ## Skills Involved (in order)
 
-1. `ui-designer` — re-reads the approved `ui-specification` (no new decisions made) and
-   (re)populates all nine Figma Hand-Off stages (`00-ai-design-instructions` through
-   `08-figma-build-instructions`) per `ARTIFACT_RULES.md`'s stage mapping. *(Stages 1, 2, 7 only
-   — not a governed gate.)*
+1. `design-prompt-generator` — reads the approved `ui-specification` referenced by
+   `approved_ui_specification_ref` (no new design decisions made); produces
+   `design-generation-prompt`, the execution-ready AI design instruction consumed by
+   `ui-designer`'s packaging step below. *(Stages 1, 2, 7 only — not a governed gate.)*
+2. `ui-designer` — re-reads the approved `ui-specification` and the newly-produced
+   `design-generation-prompt` (no new decisions made) and (re)populates all nine Figma Hand-Off
+   stages (`00-ai-design-instructions` through `08-figma-build-instructions`) per
+   `ARTIFACT_RULES.md`'s stage mapping — stage `00-ai-design-instructions` specifically is now
+   populated from `design-generation-prompt`, not authored directly. *(Stages 1, 2, 7 only — not
+   a governed gate.)*
 
 No other skill is invoked. `project-lifecycle-manager` is consulted only to confirm the
 `ui-specification` is the current `approved` version before packaging proceeds. Neither
@@ -42,7 +48,7 @@ No other skill is invoked. `project-lifecycle-manager` is consulted only to conf
 
 ## Execution Order
 
-Single step.
+Two sequential steps: `design-prompt-generator` first, then `ui-designer`'s packaging step.
 
 ## Human Approval Points
 
@@ -53,7 +59,7 @@ stale/superseded spec. This conditional mechanic is unchanged by this revision.
 
 ## Generated Artifacts
 
-Populated Figma Hand-Off package (`templates/figma-hand-off/00`–`08`) only. No new `.md`/`.json`
-artifact family is created; the `ui-specification` itself is read, not rewritten. Unlike the other
-seven workflows, no `audit-report`/`approval-package`/`approval-decision` is produced here, since
-this workflow has no governed gate.
+`design-generation-prompt` (transformation, not a governed gate) and the populated Figma Hand-Off
+package (`templates/figma-hand-off/00`–`08`). The `ui-specification` itself is read, not
+rewritten. Unlike the other seven workflows, no `audit-report`/`approval-package`/
+`approval-decision` is produced here, since this workflow has no governed gate.

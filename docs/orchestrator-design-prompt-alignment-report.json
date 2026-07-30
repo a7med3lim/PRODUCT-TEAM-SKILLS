@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "orchestrator-design-prompt-alignment-report",
+  "phase": "4.1.6",
+  "mode": "implementation_strict_scope_control",
+  "scope": ["skills/orchestrator/WORKFLOW.md"],
+  "objective": "Add the missing documentation describing design-prompt-generator invocation, closing the gap flagged consistently across Phases 4.1.3.2, 4.1.4, and 4.1.5.",
+  "changed_files": [
+    {
+      "file": "skills/orchestrator/WORKFLOW.md",
+      "change": "Inserted new sub-step 6.8 'Design Prompt Generator invocation (UI Specification gate only)' immediately after 6.7's outcome-branch list and before Section 7. Pure additive insertion: 30 lines added, 0 removed, no existing step renumbered or reworded.",
+      "lines_added": 30,
+      "lines_removed": 0
+    }
+  ],
+  "not_touched": [
+    "PROJECT_CONSTITUTION.md",
+    "skills/orchestrator/DECISION_RULES.md",
+    "all workflows/*/workflow.json files",
+    "all architecture/*.md files",
+    "all other skills' contract files"
+  ],
+  "step_6_8_content_coverage": {
+    "invoked_after_ui_specification_produced": true,
+    "transformation_layer_not_design_authority": true,
+    "consumes_approved_ui_specification": true,
+    "produces_design_generation_prompt": true,
+    "prepares_instructions_for_figma_execution_handoff": true,
+    "does_not_replace_ui_designer_responsibilities": true,
+    "does_not_introduce_new_approval_gate": true,
+    "does_not_introduce_new_audit_stage": true,
+    "not_a_human_approval_checkpoint": true,
+    "real_execution_order_documented": "ui-designer -> ui-specification -> design-prompt-generator -> figma-hand-off-package",
+    "scope_limited_to_ui_specification_gate_only": true
+  },
+  "preserved_orchestrator_responsibilities": {
+    "routing": "Step 4 unchanged; new sub-step feeds into it like any other step's artifact.",
+    "sequencing": "Documents an already-implemented fact from Phase 4.1.3.2; introduces no new sequencing rule.",
+    "mediation": "New sub-step follows the same task-assignment-mediated pattern as every other step; no direct skill-to-skill handoff described.",
+    "human_approval_handling": "Steps 6.1-6.7 unchanged, character for character.",
+    "lifecycle_coordination": "Steps 7 (Resolve conflict), 8 (Handle change request), 9 (Complete) unchanged."
+  },
+  "validation_results": [
+    { "check": "no_governance_contradiction", "result": "pass", "detail": "New text states facts already true per the registry and workflow.json; introduces no new rule." },
+    { "check": "no_responsibility_overlap", "result": "pass", "detail": "design-prompt-generator named only in its own and ui-designer's RESPONSIBILITIES.md, unchanged from Phase 4.1.3.2; orchestrator's new mention is invocation-timing, not an ownership claim." },
+    { "check": "no_new_authority_introduced", "result": "pass", "detail": "design-prompt-generator gains no approval/audit/gating authority; orchestrator gains no new decision authority." },
+    { "check": "existing_gate_counts_unchanged", "result": "pass", "detail": "new-product/existing-prd/existing-product/redesign=5, feature-request/ux-only=4, ui-only=1, figma-handoff=0 - identical to prior phases" },
+    { "check": "json_workflow_files_untouched", "result": "pass", "detail": "git diff --stat isolated to skills/orchestrator/WORKFLOW.md for this turn" },
+    { "check": "project_constitution_untouched", "result": "pass" },
+    { "check": "decision_rules_untouched", "result": "pass" },
+    { "check": "architecture_untouched_this_phase", "result": "pass" },
+    { "check": "no_other_skill_modified", "result": "pass" }
+  ],
+  "remaining_limitations": [
+    "skills/index.json's default_team still excludes design-prompt-generator - not in this phase's allowed-changes list",
+    "DECISION_RULES.md has no explicit non-gate acknowledgment of design-prompt-generator - not required since it introduces no gate, but could be added for completeness in a future authorized phase",
+    "Step 9.2's artifact-summary language left unchanged - remains accurate, not in scope for this phase's nine-point requirement"
+  ],
+  "arc_status": "The design-prompt-generator integration arc's last consistently-flagged gap (orchestrator's own process narrative) is closed with this phase. The system is now both functionally wired (since Phase 4.1.3.2) and self-narrating (as of this phase).",
+  "stop_after_this_phase": true
+}

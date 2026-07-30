@@ -40,8 +40,14 @@ around that existing gate are new. `project-intake`, `design-intelligence-analyz
 3. `technology-advisor` (conditional) — produces `technology-recommendation`. *(Stages 1, 2, 7
    only.)*
 4. `ui-designer` — consumes the existing `ux-decision-record`, `design-intelligence-report`,
-   `technology-recommendation`; produces `ui-specification` and populates the Figma Hand-Off
-   package. *(Full 7-stage sequence — this workflow's sole and terminal governed gate.)*
+   `technology-recommendation`; produces `ui-specification`. *(Full 7-stage sequence — this
+   workflow's sole governed gate.)*
+5. `design-prompt-generator` — consumes the now-approved `ui-specification`; produces
+   `design-generation-prompt`. **Not a governed gate** — a transformation of already-approved
+   content, no new human approval. *(Stages 1, 2, 7 only.)*
+6. `ui-designer` — consumes `ui-specification` and `design-generation-prompt`; populates the
+   Figma Hand-Off package. **Not a separately governed gate** — this is now the workflow's
+   terminal step. *(Stages 1, 2, 7 only.)*
 
 `business-analyst`, `product-manager`, `ux-researcher`, `ux-architect` are **not** invoked.
 `audit-agent` and `approval-agent` are invoked by `orchestrator` around step 4's gate.
@@ -58,5 +64,6 @@ Sequential, with steps 2/3 parallel.
 ## Generated Artifacts
 
 `project-context` (confirmed), `design-intelligence-report`, `technology-recommendation`
-(conditional), `ui-specification`, populated Figma Hand-Off package, plus **`audit-report`,
+(conditional), `ui-specification`, `design-generation-prompt` (transformation, not a governed
+gate), populated Figma Hand-Off package, plus **`audit-report`,
 `approval-package`, `approval-decision`** (new in this revision).

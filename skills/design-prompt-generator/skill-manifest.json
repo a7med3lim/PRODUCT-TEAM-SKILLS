@@ -1,0 +1,77 @@
+{
+  "name": "Design Prompt Generator",
+  "version": "0.1.0",
+  "role": "Design Execution Bridge Engineer",
+  "description": "Transforms approved product and design specifications into structured AI execution prompts for design generation workflows.",
+  "inputs": [
+    "project-context.md",
+    "project-context.json",
+    "ui-specification.md",
+    "ui-specification.json",
+    "ux-decision-record.md",
+    "ux-decision-record.json",
+    "design-intelligence-report.md",
+    "design-intelligence-report.json",
+    "technology-recommendation.md",
+    "technology-recommendation.json"
+  ],
+  "outputs": [
+    "design-generation-prompt.md",
+    "design-generation-prompt.json"
+  ],
+  "next_skills": [
+    "ui-designer"
+  ],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/design-prompt-generator/SKILL.md",
+    "input_schema": "skills/design-prompt-generator/INPUT_SCHEMA.json",
+    "output_schema": "skills/design-prompt-generator/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  },
+  "skill_id": "design-prompt-generator",
+  "mission": "Transforms approved product and design specifications into structured AI execution prompts for design generation workflows.",
+  "responsibilities": [
+    "Mode determination (reuse-existing / new-foundation / extend-existing)",
+    "Reuse instructions (Mode 1 - Existing Design System)",
+    "Creation instructions (Mode 2 - No Design System)",
+    "Extension instructions (Mode 3 - Extend Existing System)",
+    "Target-agnostic / target-specific separation",
+    "Sourcing discipline enforcement"
+  ],
+  "non_responsibilities": [
+    "Creating UI designs, visual direction, component mapping, screen specs, or design tokens -> owned by ui-designer",
+    "Defining UX flows, information architecture, navigation, or screen inventory -> owned by ux-architect",
+    "Auditing, recovering, or defining a design system's foundations or strategy -> owned by design-intelligence-analyzer",
+    "Choosing or recommending technology/framework/UI library/architecture -> owned by technology-advisor",
+    "Replacing any ui-designer responsibility, including Figma Hand-Off package authorship -> owned by ui-designer",
+    "Approving any artifact -> owned by the human, facilitated by approval-agent",
+    "Independently auditing any artifact -> owned by audit-agent",
+    "Classifying the project type -> owned by project-intake",
+    "Routing work, invoking other skills, resolving cross-skill conflicts -> owned by orchestrator",
+    "Tracking MVP staging, versioning, change requests, decision records, approval history -> owned by project-lifecycle-manager",
+    "Producing the actual rendered design, Figma file, or working front-end code -> owned by the external AI design tool, outside the skill roster"
+  ],
+  "dependencies": [
+    "ui-specification"
+  ],
+  "artifacts": [
+    "design-generation-prompt"
+  ],
+  "quality_checks": [
+    "REVIEW_CRITERIA.md",
+    "QUALITY_CHECKLIST.md"
+  ],
+  "handoff_targets": [
+    "orchestrator",
+    "ui-designer"
+  ],
+  "approval_required": false
+}

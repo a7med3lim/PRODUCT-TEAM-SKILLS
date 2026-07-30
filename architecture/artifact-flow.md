@@ -1,7 +1,7 @@
 # Artifact Flow
 
 How artifacts move through the system. Full catalog: `artifacts/registry/artifact-registry.md`.
-20 artifact families, each carrying governance metadata (`approval_required`, `audit_required`,
+21 artifact families, each carrying governance metadata (`approval_required`, `audit_required`,
 `blocking`, `review_stage`, `approval_stage`) in the registry.
 
 ## Per-Artifact Lifecycle
@@ -34,8 +34,10 @@ Consumed downstream
   evidence-cited verdict (`pass`/`conditional_pass`/`fail`) against the owner skill's own
   `REVIEW_CRITERIA.md`. Mandatory before any artifact reaches a human approval gate
   (`PROJECT_CONSTITUTION.md` Principle 4) — applies to the five Constitution Section 8 artifacts
-  (and `figma-hand-off-package`, produced in the same gated step as `ui-specification`); does not
-  apply to internal, ungated artifacts.
+  plus `figma-hand-off-package` (which shares `ui-specification`'s gate, per the registry, even
+  though it is now produced in a later, separate, non-gated step by `ui-designer` — see
+  `workflow-map.md`'s "Design Prompt Generator: A Non-Gated Transformation Step"); does not apply
+  to internal, ungated artifacts such as `design-generation-prompt`.
 - **Approval Package** — `approval-agent`, invoked by `orchestrator`, produces `approval-package`:
   a neutral summary of the artifact, what changed, open questions, and the `audit-report`
   findings — for the same set of gated artifacts.
@@ -86,8 +88,12 @@ ux-decision-record ──→ audit-report ──→ approval-package ──→ [
    ↓
 ui-specification ◄── design-intelligence-report + technology-recommendation
    ↓
-ui-specification (+ figma-hand-off-package, same step) ──→ audit-report ──→ approval-package ──→ [Human Approval] ──→ approval-decision ──→ Project Lifecycle Manager (approval-log)
+ui-specification ──→ audit-report ──→ approval-package ──→ [Human Approval] ──→ approval-decision ──→ Project Lifecycle Manager (approval-log)
    ↓
+design-generation-prompt ◄── Design Prompt Generator (non-gated transformation of the now-approved
+   ↓                          ui-specification; no audit, no human approval, no new gate)
+figma-hand-off-package ◄── ui-designer (populates the package from ui-specification +
+   ↓                        design-generation-prompt; not a separate gate)
 Continue (orchestrator resumes, next workflow step or Complete)
 ```
 
@@ -110,8 +116,9 @@ schema-validated pair).
 - Numbered artifacts (`change-request-<n>`, `decision-record-<n>`) are append-only; superseding
   writes a new artifact, it does not edit history in place.
 - Non-numbered artifacts (`project-context`, `prd`, `ux-decision-record`, `ui-specification`,
-  `audit-report`, `approval-package`, `constitution-check`, …) version via `status` (`draft` →
-  `in_review` → `approved` → `superseded`), tracked by `project-lifecycle-manager`.
+  `design-generation-prompt`, `audit-report`, `approval-package`, `constitution-check`, …) version
+  via `status` (`draft` → `in_review` → `approved` → `superseded`), tracked by
+  `project-lifecycle-manager`.
 - `approval-decision` is immutable once finalized (any non-`deferred` outcome) — a re-review
   produces a new `approval-package`/`approval-decision` pair against a new artifact version, it
   does not edit the prior decision in place.
@@ -138,3 +145,8 @@ itself) passes through.
   `decision-record`.
 - `audit-report`'s own `traceability_checks` field is the mechanism that formally verifies the
   grounding chains above, rather than leaving verification implicit in each skill's own diligence.
+- `design-generation-prompt`'s every `prompt_directives` entry carries a non-empty `source` field
+  pointing back into `ui-specification` (or, when supplied, `design-intelligence-report`) — the
+  same sourcing discipline `ui-designer` applies to its own `design_tokens`/`component_mapping`.
+  `design-prompt-generator` never invents an execution instruction; it only restates content
+  already decided in the approved `ui-specification`.

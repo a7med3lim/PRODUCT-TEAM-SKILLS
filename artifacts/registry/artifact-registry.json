@@ -370,6 +370,29 @@
       "blocking": true,
       "review_stage": "none",
       "approval_stage": "none"
+    },
+    {
+      "name": "design-generation-prompt",
+      "owner_skill": "design-prompt-generator",
+      "producer": "design-prompt-generator",
+      "consumers": [
+        "ui-designer",
+        "external-ai-design-tools (via figma-hand-off-package)",
+        "human"
+      ],
+      "version": "1.0",
+      "modes": [
+        "reuse-existing",
+        "new-foundation",
+        "extend-existing"
+      ],
+      "schema_location": "skills/design-prompt-generator/OUTPUT_SCHEMA.json",
+      "description": "Mode-selected, execution-ready AI design instruction transformed from an approved ui-specification (plus optional design-intelligence-report/ux-decision-record/technology-recommendation context), for external AI design-generation tools.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
     }
   ]
 }

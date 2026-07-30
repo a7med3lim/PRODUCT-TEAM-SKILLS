@@ -50,8 +50,13 @@ Specification) carry the full sequence; `project-intake`, `design-intelligence-a
    where `design-intelligence-report.mode == "audit"` confirms it's sound. *(Full 7-stage
    sequence — governed gate.)*
 8. `ui-designer` — produces `ui-specification`, reusing the audited system verbatim in Audit mode,
-   or applying the recovered/normalized system in Recovery mode; populates the Figma Hand-Off
-   package. *(Full 7-stage sequence — governed gate.)*
+   or applying the recovered/normalized system in Recovery mode. *(Full 7-stage sequence —
+   governed gate.)*
+9. `design-prompt-generator` — consumes the now-approved `ui-specification`; produces
+   `design-generation-prompt`. **Not a governed gate** — a transformation of already-approved
+   content, no new human approval. *(Stages 1, 2, 7 only.)*
+10. `ui-designer` — consumes `ui-specification` and `design-generation-prompt`; populates the
+    Figma Hand-Off package. **Not a separately governed gate.** *(Stages 1, 2, 7 only.)*
 
 `audit-agent` and `approval-agent` are invoked by `orchestrator` around each governed gate above
 (steps 2, 5, 6, 7), per the Governed Lifecycle.
@@ -79,6 +84,7 @@ Every gate is now preceded by an `audit-agent` pass and facilitated by `approval
 
 `project-context`, `business-analysis`, `design-intelligence-report` (mode: `audit` or
 `recovery`), `technology-recommendation` (conditional), `prd`, `ux-research-package`,
-`ux-decision-record`, `ui-specification`, populated Figma Hand-Off package, plus
+`ux-decision-record`, `ui-specification`, `design-generation-prompt` (transformation, not a
+governed gate), populated Figma Hand-Off package, plus
 **`audit-report`, `approval-package`, `approval-decision`** (produced once per governed gate —
 new in this revision).

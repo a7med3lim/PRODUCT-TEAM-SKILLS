@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "design-prompt-generator-workflow-impact-analysis",
+  "phase": "4.1.3.1",
+  "mode": "read_only",
+  "context": "Architecture Freeze v1.0 active. Prior approved decisions (Phase 4.1.2.2): design-prompt-generator is a Transformation Layer skill (Model A), not a new human approval gate, does not require audit-agent, only transforms an approved ui-specification into design-generation-prompt. Orchestrator awareness and workflow wiring remain pending.",
+  "workflow_impact_matrix": [
+    {
+      "workflow": "new-product",
+      "current_flow": "ui-designer step 7 produces ui-specification + figma-hand-off-package together, one gate",
+      "required_future_flow": "ui-designer produces ui-specification (gate, unchanged) -> design-prompt-generator produces design-generation-prompt (no gate) -> ui-designer produces figma-hand-off-package",
+      "affected_steps": "step 7 must be split into two sub-steps around a new intermediate step",
+      "removed_responsibility": "ui-designer no longer directly authors stage-00 Mode/reuse-rules content itself",
+      "added_responsibility": "design-prompt-generator owns stage-00 content generation via design-generation-prompt",
+      "artifact_changes": "new artifact design-generation-prompt enters between the two existing artifacts; no existing artifact removed"
+    },
+    { "workflow": "existing-prd", "current_flow": "same as new-product (step 7 combined)", "required_future_flow": "same split", "affected_steps": "same", "removed_responsibility": "same", "added_responsibility": "same", "artifact_changes": "same" },
+    { "workflow": "existing-product", "current_flow": "same as new-product (step 7 combined)", "required_future_flow": "same split", "affected_steps": "same", "removed_responsibility": "same", "added_responsibility": "same", "artifact_changes": "same" },
+    { "workflow": "redesign", "current_flow": "same as new-product (step 7 combined)", "required_future_flow": "same split", "affected_steps": "same", "removed_responsibility": "same", "added_responsibility": "same", "artifact_changes": "same" },
+    {
+      "workflow": "feature-request",
+      "current_flow": "step 6 combined (ui-specification + figma-hand-off-package, one gate)",
+      "required_future_flow": "same split, inserted at step 6",
+      "affected_steps": "step 6 split; step 7 (project-lifecycle-manager, ungated) renumbers after",
+      "removed_responsibility": "same as new-product",
+      "added_responsibility": "same as new-product",
+      "artifact_changes": "same as new-product"
+    },
+    {
+      "workflow": "ui-only",
+      "current_flow": "step 3 combined (its sole gate)",
+      "required_future_flow": "same split, inserted at step 3",
+      "affected_steps": "step 3 split",
+      "removed_responsibility": "same as new-product",
+      "added_responsibility": "same as new-product",
+      "artifact_changes": "same as new-product"
+    },
+    {
+      "workflow": "figma-handoff",
+      "current_flow": "single ungated step, produces figma-hand-off-package only, assumes externally-approved ui-specification",
+      "required_future_flow": "new first step: design-prompt-generator produces design-generation-prompt (no gate) -> existing ui-designer step, now consuming it",
+      "affected_steps": "one new step inserted before the existing single step; no split required",
+      "removed_responsibility": "none",
+      "added_responsibility": "design-prompt-generator adds a new upstream step",
+      "artifact_changes": "design-generation-prompt newly required as an input this workflow didn't previously need"
+    },
+    {
+      "workflow": "ux-only",
+      "current_flow": "terminates at ux-decision-record; never reaches ui-specification",
+      "required_future_flow": "no change",
+      "affected_steps": "none",
+      "removed_responsibility": "none",
+      "added_responsibility": "none",
+      "artifact_changes": "none"
+    }
+  ],
+  "workflow_modification_scope": {
+    "required_changes": [
+      "workflows/new-product/workflow.json - split combined ui-designer step",
+      "workflows/existing-prd/workflow.json - split combined ui-designer step",
+      "workflows/existing-product/workflow.json - split combined ui-designer step",
+      "workflows/redesign/workflow.json - split combined ui-designer step",
+      "workflows/feature-request/workflow.json - split combined ui-designer step",
+      "workflows/ui-only/workflow.json - split combined ui-designer step",
+      "workflows/figma-handoff/workflow.json - insert new step before existing ui-designer step",
+      "Corresponding WORKFLOW.md prose file for each of the 7 workflows above",
+      "skills/orchestrator/skill-manifest.json handoff_targets - append design-prompt-generator",
+      "orchestrator/WORKFLOW.md - one new additive invocation step",
+      "skills/ui-designer/OUTPUT_CONTRACT.md - correct the 00-ai-design-instructions table row to reflect design-generation-prompt as the source, not ui-designer authoring it directly"
+    ],
+    "optional_changes_documentation_only": [
+      "architecture/system-overview.md",
+      "architecture/workflow-map.md",
+      "architecture/artifact-flow.md",
+      "architecture/skill-dependency-map.md",
+      "skills/index.json default_team inclusion",
+      "skills/ui-designer/COLLABORATION_RULES.md explicit upstream-input mention"
+    ]
+  },
+  "constitution_compatibility_check": {
+    "no_section_8_changes_required": true,
+    "no_new_approval_gate": true,
+    "no_new_audit_gate": true,
+    "human_approval_unchanged": true,
+    "ui_specification_remains_approved_artifact": true,
+    "verdict": "fully_compatible"
+  },
+  "orchestrator_awareness_gap": {
+    "skill_registry": "design-prompt-generator present in skills/index.json's skills array, absent from default_team",
+    "handoff_targets": "does not include design-prompt-generator",
+    "handoff_targets_current": ["project-lifecycle-manager", "project-intake", "business-analyst", "design-intelligence-analyzer", "technology-advisor", "product-manager", "ux-researcher", "ux-architect", "ui-designer", "audit-agent", "approval-agent"],
+    "artifact_routing": "zero matches for design-prompt-generator across RESPONSIBILITIES.md, WORKFLOW.md, OUTPUT_CONTRACT.md, DECISION_RULES.md",
+    "workflow_selection": "no workflow.json references design-prompt-generator as a step",
+    "finding": "Orchestrator has zero awareness of design-prompt-generator, unchanged since the Phase 4.1.2 readiness audit. Cannot select, assign, or route to it in current state."
+  },
+  "skill_boundary_analysis": {
+    "ui_designer": {
+      "can": ["produce ui-specification"],
+      "cannot": ["own AI execution prompt generation"],
+      "boundary_fully_reflected_in_contract": false,
+      "finding": "ui-designer/OUTPUT_CONTRACT.md's Figma Hand-Off table currently states stage 00-ai-design-instructions content (Mode, reuse rules, pointer to source of truth) is written by ui-designer itself - the same content design-generation-prompt now exists to produce in richer form. Two documented authors for the same stage until OUTPUT_CONTRACT.md's table is corrected. Documentation inconsistency, not a live conflict - no registry-level or skill-manifest-level conflict exists."
+    },
+    "design_prompt_generator": {
+      "can": ["transform approved specification into execution prompt"],
+      "cannot": ["redesign UI", "change requirements", "approve artifacts"],
+      "boundary_fully_reflected_in_contract": true
+    },
+    "registry_level_ownership_conflicts": "none",
+    "total_artifacts_checked": 21
+  },
+  "artifact_flow_changes": {
+    "before": "ui-designer -> ui-specification -> figma-hand-off-package",
+    "after": "ui-designer -> ui-specification -> design-prompt-generator -> design-generation-prompt -> figma-hand-off-package",
+    "ownership_unchanged_for": ["ui-specification (ui-designer)", "figma-hand-off-package (ui-designer)"],
+    "new_artifact_inserted": "design-generation-prompt (design-prompt-generator)",
+    "governance_of_new_artifact": { "approval_required": false, "audit_required": false, "blocking": false, "review_stage": "self_review", "approval_stage": "none" }
+  },
+  "risk_assessment": [
+    { "risk": "workflow_complexity", "level": "medium", "detail": "Six workflows require a genuine step-split (not a pure append), each requiring a correctly-shaped new lifecycle_stages array. More involved than the 'simple appended step' originally described in Phase 4.1.2's workflow-impact note, a discrepancy already surfaced in Phase 4.1.2.2 and reconfirmed here." },
+    { "risk": "regression_risk", "level": "low", "detail": "Existing UI Specification gate's Audit->Approval->Human->PLM Record sequence preserved verbatim; only the Next Skill Handoff target of that gate's final stage changes." },
+    { "risk": "ownership_conflicts", "level": "low", "detail": "One documentation inconsistency to resolve (ui-designer/OUTPUT_CONTRACT.md stage-00 table row); no registry-level or skill-manifest-level conflict exists today." },
+    { "risk": "governance_violations", "level": "none", "detail": "Constitution compatibility check passes cleanly on all five points." },
+    { "risk": "freeze_violations", "level": "none", "detail": "Provided the workflow splits and the OUTPUT_CONTRACT.md correction are treated as additive extensions and a documentation correction, not a redefinition of any frozen skill's core responsibility." }
+  ],
+  "final_verdict": "READY",
+  "final_verdict_label": "READY FOR IMPLEMENTATION",
+  "final_verdict_rationale": "All dimensions checked (constitutional compatibility, orchestrator awareness confirmed exactly as expected, skill boundaries with one specific correctable documentation inconsistency identified, artifact flow, and risk) point to a well-understood, fully additive integration. The workflow modification scope is now precisely known, resolving the scoping ambiguity flagged as an open risk in the Phase 4.1.2.2 governance decision. No open question remains requiring a further analysis-only phase; Phase 4.1.3 can proceed directly from the Required Changes list as its concrete task list.",
+  "validation": {
+    "read_only_compliance": true,
+    "no_existing_file_modified": true,
+    "reports_synchronized": true,
+    "json_valid": true
+  }
+}

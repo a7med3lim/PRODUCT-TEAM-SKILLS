@@ -67,7 +67,7 @@
   "dependencies": [],
   "artifacts": ["workflow-plan", "task-assignment", "project-status", "constitution-check"],
   "quality_checks": ["REVIEW_CRITERIA.md", "QUALITY_CHECKLIST.md"],
-  "handoff_targets": ["project-lifecycle-manager", "project-intake", "business-analyst", "design-intelligence-analyzer", "technology-advisor", "product-manager", "ux-researcher", "ux-architect", "ui-designer", "audit-agent", "approval-agent"],
+  "handoff_targets": ["project-lifecycle-manager", "project-intake", "business-analyst", "design-intelligence-analyzer", "technology-advisor", "product-manager", "ux-researcher", "ux-architect", "ui-designer", "design-prompt-generator", "audit-agent", "approval-agent"],
   "approval_required": false,
   "artifact_governance": {
     "constitution-check": {

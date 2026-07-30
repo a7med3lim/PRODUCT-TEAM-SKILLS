@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "design-prompt-generator-governance-decision",
+  "phase": "4.1.2.2",
+  "mode": "read_only",
+  "purpose": "Make the architectural decision required before Phase 4.1.3: final pipeline position, final artifact governance values, confirmed skill authority, and exact scope of orchestrator/workflow changes.",
+  "decision_summary": {
+    "pipeline_model_adopted": "A - Transformation Layer",
+    "artifact_governance_confirmed_final": {
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
+    },
+    "skill_authority_confirmed_unchanged": true,
+    "orchestrator_changes_required": ["skill-manifest.json handoff_targets append", "WORKFLOW.md additive invocation step"],
+    "orchestrator_changes_not_required": ["DECISION_RULES.md (not a gate)", "inputs list (orchestrator does not consume artifact content directly)"],
+    "workflows_affected": 6,
+    "workflows_unaffected": 1,
+    "structural_nuance_discovered": true
+  },
+  "pipeline_position_decision": {
+    "model_a": {
+      "diagram": "ui-specification -> design-prompt-generator -> design-generation-prompt -> figma-hand-off-package",
+      "characteristics": ["converts approved specification into execution prompt", "does not create design decisions", "does not require human approval", "does not become a governance gate"]
+    },
+    "model_b": {
+      "diagram": "ui-specification -> design-prompt-generator -> audit -> approval -> figma-hand-off-package",
+      "characteristics": ["creates a decision artifact", "requires governance lifecycle"],
+      "rejected_reasons": [
+        "Contradicts design-prompt-generator's own RESPONSIBILITIES.md/IDENTITY.md, which state it originates no design decision of its own.",
+        "Re-gates content that already passed its human gate as ui-specification, without new judgment for the human to exercise.",
+        "PROJECT_CONSTITUTION.md Section 8 names exactly five gated artifacts; adding a sixth requires a constitutional Section 9 amendment, a materially larger undertaking not authorized in this or prior phases.",
+        "ui-designer's existing single UI Specification gate already covers both ui-specification and figma-hand-off-package under one human decision; Model B would split one coherent decision into two approval events with no added judgment.",
+        "Would create approval-agent fatigue: facilitating a decision with no new substantive content for the human to weigh."
+      ]
+    },
+    "recommendation": "Model A - Transformation Layer",
+    "assessed_against": ["PROJECT_CONSTITUTION.md principles (1,2,3,4,8)", "Artifact Governance model (ARTIFACT_STANDARD.md)", "existing ui-designer responsibility", "Approval model (Section 6)"]
+  },
+  "artifact_governance_decision": {
+    "artifact": "design-generation-prompt",
+    "final_values": {
+      "approval_required": { "value": false, "reasoning": "No new consequential decision made; content already approved as ui-specification. Reviewed by the human as part of the existing UI Specification gate via the hand-off package, not as a second independent approval event." },
+      "audit_required": { "value": false, "reasoning": "Would substantially re-verify sourcing/traceability already covered by this skill's own QUALITY_CHECKLIST.md Sourcing Discipline. Principle 4 gates before approval; this is not an approval gate. orchestrator may still route audit-agent to it ad hoc, as with any artifact." },
+      "blocking": { "value": false, "reasoning": "Unlike constitution-check (a structural pre-flight), a gap here is a downstream content concern recorded in open_questions, not a structural validation failure that should halt the whole workflow." },
+      "review_stage": { "value": "self_review", "reasoning": "Matches every other non-Section-8-gated artifact in the registry; audit_agent_review is reserved for the six artifacts that actually reach a human approval gate." },
+      "approval_stage": { "value": "none", "reasoning": "Direct consequence of approval_required: false." }
+    },
+    "status": "confirmed_final_not_provisional",
+    "note": "This decision record is the re-confirmation step both the Phase 4.1.2 implementation report and readiness audit flagged as outstanding."
+  },
+  "skill_authority_decision": {
+    "skill": "design-prompt-generator",
+    "can": [
+      "transform an approved ui-specification into AI execution instructions",
+      "define prompt structure (design_intent, prompt_directives, constraints)",
+      "define tool-specific prompt formatting (engine_adaptations, phrasing-only)"
+    ],
+    "cannot": [
+      "make UI decisions (owned by ui-designer)",
+      "change UX decisions (owned by ux-architect)",
+      "modify design system rules (owned by design-intelligence-analyzer)",
+      "choose technology (owned by technology-advisor/product-manager/ui-designer)",
+      "approve design output (no artifact has approval_required: true for this skill)"
+    ],
+    "confirmed_without_change": true,
+    "files_requiring_edit_to_confirm_this": []
+  },
+  "orchestrator_integration_requirements": {
+    "orchestrator_files": {
+      "skill-manifest.json": { "change_needed": true, "detail": "Append design-prompt-generator to handoff_targets array (currently absent)." },
+      "artifacts_field": { "change_needed": false, "detail": "Lists only orchestrator's own produced artifacts; design-generation-prompt is not orchestrator's own artifact." },
+      "WORKFLOW.md": { "change_needed": true, "detail": "One new additive invocation step: assign design-prompt-generator after the UI Specification gate's PLM Record sub-step, before hand-off packaging. Not a new gate step." },
+      "DECISION_RULES.md": { "change_needed": false, "detail": "Not a gate; no new mandatory-gate rule required." },
+      "consumed_artifacts_inputs_list": { "change_needed": false, "detail": "orchestrator does not read this artifact's content directly, same pattern as audit-report/approval-package; only needs handoff_targets to know it as a routing target." }
+    },
+    "workflows_affected": [
+      { "workflow": "new-product", "affected": true, "reason": "Full-pipeline; combined ui-designer step must be split (see structural_nuance)." },
+      { "workflow": "existing-prd", "affected": true, "reason": "Full-pipeline; same structural nuance." },
+      { "workflow": "existing-product", "affected": true, "reason": "Full-pipeline; same structural nuance." },
+      { "workflow": "redesign", "affected": true, "reason": "Full-pipeline; same structural nuance." },
+      { "workflow": "feature-request", "affected": true, "reason": "Its ui-designer step also produces ui-specification + figma-hand-off-package together (confirmed by direct inspection); same structural nuance." },
+      { "workflow": "ui-only", "affected": true, "reason": "Its sole gated step also produces ui-specification + figma-hand-off-package together (confirmed by direct inspection); same structural nuance." },
+      { "workflow": "figma-handoff", "affected": true, "reason": "Design-prompt-generator slots in as a new first, non-gated step before the existing ui-designer step; no combined-step gate to split here, since this workflow's single step already assumes an externally-approved ui-specification." },
+      { "workflow": "ux-only", "affected": false, "reason": "Terminates at ux-decision-record; never reaches ui-specification, so design-prompt-generator's required input never exists in this workflow." }
+    ],
+    "structural_nuance": {
+      "discovered": true,
+      "description": "Direct inspection of every full-pipeline workflow.json plus ui-only shows ui-designer's step currently produces ui-specification AND figma-hand-off-package together, under one lifecycle_stages sequence and one human approval gate. Model A's pipeline requires ui-specification to be status:approved before design-prompt-generator runs, and figma-hand-off-package to be produced after it. This means the six affected workflows' combined ui-designer step must be SPLIT into: (a) ui-designer produces ui-specification -> gate (unchanged) -> (b) design-prompt-generator produces design-generation-prompt (non-gated) -> (c) ui-designer produces figma-hand-off-package (unchanged responsibility, now also consuming the new artifact). This was not surfaced in the earlier docs/design-prompt-generator-workflow-impact.md, which described a simple appended step. figma-handoff alone is exempt, since it never combined the two artifacts into one step."
+    }
+  },
+  "ui_designer_boundary_decision": {
+    "decision": "B",
+    "decision_label": "ui-designer should explicitly consume design-generation-prompt",
+    "reasoning": "design-prompt-generator's own COLLABORATION_RULES.md/ARTIFACT_RULES.md already assert (one-directionally) that ui-designer consumes design-generation-prompt to populate the hand-off package's stage 00, but ui-designer's own files make no reciprocal acknowledgment since they were correctly left untouched in Phase 4.1.2. Leaving this asymmetric would make ui-designer's ARTIFACT_RULES.md silently incomplete once the skill is wired in. Option B is the correct target state, to be executed in Phase 4.1.3 as an additive edit, not this phase.",
+    "modified_this_phase": false,
+    "note": "Per this task's explicit restriction, ui-designer was not modified in this phase; this is a recommendation for Phase 4.1.3."
+  },
+  "architecture_documentation_impact": {
+    "changes_made_this_phase": "none",
+    "expected_future_changes": [
+      { "file": "architecture/system-overview.md", "expected_change": "Pipeline Shape gains one step between UI Designer output and Figma Hand-Off packaging; 12-skill roster count becomes 13; artifact-registry count reference updates 20->21." },
+      { "file": "architecture/workflow-map.md", "expected_change": "Full vs. Partial Workflows prose gains a mention of the new non-gated step in the six affected workflows; Five Governed Approval Gates section's gate count is unaffected (still five); Human Approval Points table's gate lists are unaffected." },
+      { "file": "architecture/artifact-flow.md", "expected_change": "Flow Diagram gains a design-prompt-generator/design-generation-prompt node between ui-specification's approval and Figma Hand-Off packaging; registry-count reference updates 20->21." },
+      { "file": "architecture/skill-dependency-map.md", "expected_change": "Core Chain diagram gains a design-prompt-generator node after the ui-designer gate marker and before [orchestrator: Continue/Complete]; Dependency Table gains one row; roster count updates 12->13." }
+    ]
+  },
+  "phase_4_1_3_preparation_checklist": [
+    "Human authorizes this governance decision (Model A; final artifact governance values; Option B for ui-designer boundary) as the scope for Phase 4.1.3.",
+    "Append design-prompt-generator to skills/orchestrator/skill-manifest.json's handoff_targets.",
+    "Add one additive invocation step to orchestrator/WORKFLOW.md (not a gate; no DECISION_RULES.md change needed).",
+    "Restructure the combined ui-designer step in new-product, existing-prd, existing-product, redesign, feature-request, and ui-only workflow.json files into the three-part sequence (gate on ui-specification -> non-gated design-prompt-generator step -> ui-designer produces figma-hand-off-package). Insert a single new non-gated step into figma-handoff's workflow.json ahead of its existing ui-designer step.",
+    "Leave ux-only untouched.",
+    "Append an additive acknowledgment to skills/ui-designer/ARTIFACT_RULES.md (and COLLABORATION_RULES.md if needed) that hand-off stage 00 is populated from design-generation-prompt.",
+    "Add design-prompt-generator to skills/index.json's default_team.",
+    "Make the four additive architecture/*.md updates listed above.",
+    "Re-run the same validation discipline used in Phase 3.6/4.1.2 after Phase 4.1.3's changes land.",
+    "Write the Phase 4.1.3 implementation report following the same format as docs/design-prompt-generator-implementation-report.md."
+  ],
+  "final_verdict": "APPROVED",
+  "final_verdict_label": "APPROVED FOR WORKFLOW INTEGRATION",
+  "final_verdict_rationale": "The governance decision itself (Model A, final artifact-governance values, confirmed skill authority) is sound, internally consistent with PROJECT_CONSTITUTION.md, and requires no design revision. The structural nuance discovered in Section 5/orchestrator_integration_requirements is a Phase 4.1.3 implementation-scoping matter, not a defect in the governance decision, and is recorded here so Phase 4.1.3 is not under-scoped when it proceeds."
+}

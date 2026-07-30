@@ -306,6 +306,35 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
   escalates to the human directly, without going through the Audit/Approval sequence (see
   `architecture/artifact-flow.md`'s note on this artifact as a deliberate lifecycle exception).
 
+## design-prompt-generator artifacts
+
+> Added per `docs/design-prompt-generator-impact-report.md` (Phase 4.1) and
+> `docs/design-prompt-generator-implementation-report.md` (Phase 4.1.2), as an additive extension
+> to the frozen v1.0 skill roster (`docs/architecture-freeze-declaration.md`), per
+> `PROJECT_CONSTITUTION.md` Section 9/Section 10. Not yet wired into any `workflows/*/workflow.json`
+> or `architecture/*.md` — see `docs/design-prompt-generator-workflow-impact.md` for the
+> recommended, not-yet-authorized placement.
+
+### design-generation-prompt
+
+- **Owner skill:** design-prompt-generator
+- **Producer:** design-prompt-generator
+- **Consumers:** ui-designer (populates the Figma Hand-Off package's `00-ai-design-instructions`
+  stage), external AI design tools (via that package), human (review)
+- **Version:** 1.0
+- **Modes:** `reuse-existing`, `new-foundation`, `extend-existing`
+- **Schema location:** `skills/design-prompt-generator/OUTPUT_SCHEMA.json`
+- **Description:** Mode-selected, execution-ready AI design instruction transformed from an
+  approved `ui-specification` (plus optional `design-intelligence-report`/`ux-decision-record`/
+  `technology-recommendation` context), for external AI design-generation tools (Figma AI, Claude,
+  Figma Make, MCP-based workflows, future engines). Every directive traceable to its upstream
+  source field — never invented.
+- **Governance:** approval_required: false · audit_required: false · blocking: false ·
+  review_stage: self_review · approval_stage: none — a mechanical transformation of
+  already-approved `ui-specification` content, not itself a new Constitution Section 8 decision
+  gate; it is reviewed as part of the Figma Hand-Off package's own review once wired into a
+  workflow.
+
 ## Registry Maintenance
 
 Every new artifact family introduced by a skill change or an `extensions/custom-skills/` addition

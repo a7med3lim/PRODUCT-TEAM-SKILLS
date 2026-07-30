@@ -61,8 +61,17 @@ apply to them.
 7. `ux-architect` — consumes `prd`, `ux-research-package`, `design-intelligence-report`; produces
    `ux-decision-record`. *(Full 7-stage sequence — governed gate.)*
 8. `ui-designer` — consumes `ux-decision-record`, `design-intelligence-report`,
-   `technology-recommendation`; produces `ui-specification` and populates the Figma Hand-Off
-   package. *(Full 7-stage sequence — governed gate.)*
+   `technology-recommendation`; produces `ui-specification`. *(Full 7-stage sequence — governed
+   gate. This is the sole governed decision in this step — see step 9/10 below for what now
+   happens after approval.)*
+9. `design-prompt-generator` — consumes the now-approved `ui-specification` (and, optionally,
+   `design-intelligence-report`); produces `design-generation-prompt`, a mode-selected, execution-
+   ready AI design instruction. **Not a governed gate** — it transforms already-approved content,
+   introduces no new design decision, and requires no separate human approval. *(Stages 1, 2, 7
+   only.)*
+10. `ui-designer` — consumes `ui-specification` and `design-generation-prompt`; populates the
+    Figma Hand-Off package. **Not a separately governed gate** — this content was already approved
+    as part of step 8's gate; this step only assembles the package. *(Stages 1, 2, 7 only.)*
 
 `orchestrator` sequences all of the above and invokes `project-lifecycle-manager` on every state
 transition (MVP staging, versioning, approvals). `audit-agent` and `approval-agent` are invoked by
@@ -98,9 +107,9 @@ human directly.
 
 `project-context`, `business-analysis`, `design-intelligence-report`,
 `technology-recommendation` (conditional), `prd`, `ux-research-package`, `ux-decision-record`,
-`ui-specification`, populated Figma Hand-Off package (`templates/figma-hand-off/00`–`08`),
-**`audit-report`, `approval-package`, `approval-decision`** (produced once per governed gate —
-new in this revision).
+`ui-specification`, `design-generation-prompt` (transformation, not a governed gate), populated
+Figma Hand-Off package (`templates/figma-hand-off/00`–`08`), **`audit-report`, `approval-package`,
+`approval-decision`** (produced once per governed gate — new in this revision).
 
 Referred to informally as: Product Package (`business-analysis` + `prd`), UX Package
 (`ux-research-package` + `ux-decision-record`), UI Package (`ui-specification`), Figma Hand-Off.

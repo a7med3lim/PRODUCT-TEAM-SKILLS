@@ -22,7 +22,11 @@ ux-researcher                  → ux-research-package                ── AUD
    ↓
 ux-architect                    → ux-decision-record                 ── AUDIT → APPROVAL → HUMAN APPROVAL → PLM RECORD ──
    ↓
-ui-designer                      → ui-specification + figma-hand-off  ── AUDIT → APPROVAL → HUMAN APPROVAL → PLM RECORD ──
+ui-designer                      → ui-specification                   ── AUDIT → APPROVAL → HUMAN APPROVAL → PLM RECORD ──
+   ↓
+design-prompt-generator          → design-generation-prompt          (non-gated transformation; no audit, no approval)
+   ↓
+ui-designer                      → figma-hand-off-package            (populates hand-off package; not a separate gate)
    ↓
 [orchestrator: Continue / Complete]
 ```
@@ -54,6 +58,21 @@ and validates the *workflow's shape* (does its gate list satisfy Section 8?), no
 *content*. A `pass` result allows Workflow Execution to proceed to the first domain-skill
 assignment; a `fail` result blocks it and escalates to the human — specified in
 `orchestrator/DECISION_RULES.md`'s Constitution Check rule and `orchestrator/WORKFLOW.md`'s Step 0.
+
+## Design Prompt Generator
+
+`design-prompt-generator` sits between `ui-designer`'s two artifacts in the Core Chain above,
+once `ui-specification` reaches `status: approved`: it consumes the approved specification (plus,
+optionally, `design-intelligence-report`/`ux-decision-record`/`technology-recommendation`) and
+produces `design-generation-prompt` — a mode-selected (`reuse-existing`/`new-foundation`/
+`extend-existing`), execution-ready AI design instruction for external design-generation tools
+(Figma AI, Claude, Figma Make, MCP-based workflows). `ui-designer` then consumes that artifact
+when it populates the Figma Hand-Off package's `00-ai-design-instructions` stage. This is a
+**transformation, not a governance gate**: it does not own UI design decisions, does not create
+`ui-specification`, does not require human approval, and introduces no `audit-agent`/
+`approval-agent` invocation of its own — the content it transforms was already audited and
+approved as `ui-specification`. Wired into every workflow that reaches `ui-specification` except
+`ux-only` (which never produces one) — see `workflow-map.md`.
 
 ## The Governance Pair: `audit-agent` and `approval-agent`
 
@@ -94,7 +113,8 @@ whichever artifact currently needs it, per `skills/_foundation/AUDIT_STANDARD.md
 | `product-manager` | `business-analysis`, `project-context`, `design-intelligence-report`?, `technology-recommendation`? | ux-researcher, ux-architect, ui-designer, orchestrator |
 | `ux-researcher` | `prd`, `business-analysis` | ux-architect (+ product-manager feedback loop) |
 | `ux-architect` | `prd`, `ux-research-package`, `design-intelligence-report` | ui-designer |
-| `ui-designer` | `ux-decision-record`, `design-intelligence-report`, `technology-recommendation`? | orchestrator, human, Figma Hand-Off |
+| `ui-designer` | `ux-decision-record`, `design-intelligence-report`, `technology-recommendation`?, `design-generation-prompt` (for hand-off packaging) | orchestrator, human, design-prompt-generator, Figma Hand-Off |
+| `design-prompt-generator` | approved `ui-specification`; `design-intelligence-report`?, `ux-decision-record`?, `technology-recommendation`? | ui-designer (Figma Hand-Off stage 00), orchestrator |
 | `audit-agent` | whichever artifact + producing-skill contract references `orchestrator` assigns (any of the above) | orchestrator, approval-agent |
 | `approval-agent` | whichever artifact + `audit-report` `orchestrator` assigns, plus the human's response | project-lifecycle-manager, orchestrator |
 
@@ -134,3 +154,9 @@ concerns, so no two skills claim the same decision. The clearest boundary cases:
 - `approval-agent` facilitates; the human decides — `approval-agent` never approves anything, and
   `project-lifecycle-manager`, not `approval-agent`, is the permanent system of record for the
   outcome.
+- `design-prompt-generator` transforms; `ui-designer` decides — `design-prompt-generator` never
+  originates a UI design decision, never creates `ui-specification`, and never approves anything;
+  it restates already-approved specification content as an execution instruction. `ui-designer`
+  remains the sole owner of `ui-specification` and `figma-hand-off-package`; it consumes
+  `design-generation-prompt` for the hand-off package's stage `00`, it does not cede authorship of
+  either of its own artifacts.

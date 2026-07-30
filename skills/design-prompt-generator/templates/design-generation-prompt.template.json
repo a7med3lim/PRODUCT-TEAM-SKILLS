@@ -1,0 +1,31 @@
+{
+  "artifact_type": "design-generation-prompt",
+  "skill": "design-prompt-generator",
+  "version": "{{version}}",
+  "project_id": "{{project_id}}",
+  "created_at": "{{created_at}}",
+  "status": "{{status}}",
+  "mode": "{{reuse-existing|new-foundation|extend-existing}}",
+  "mode_rationale": "{{which input drove this mode selection}}",
+  "source_refs": {
+    "ui_specification": { "project_id": "{{project_id}}", "version": "{{ui_specification_version}}" },
+    "design_intelligence_report": null,
+    "ux_decision_record": null,
+    "technology_recommendation": null
+  },
+  "design_intent": {
+    "_comment": "Populate only the fields matching the selected mode: reuse/preserve/avoid (reuse-existing); create/responsive_rules/accessibility_requirements (new-foundation); identified_gaps/extend/maintain_consistency/avoid_duplication (extend-existing)."
+  },
+  "prompt_directives": [
+    {
+      "directive": "{{imperative instruction text}}",
+      "category": "{{tokens|components|layout|accessibility|responsive|patterns}}",
+      "source": "{{exact upstream field this was derived from}}"
+    }
+  ],
+  "constraints": [
+    "{{mode-appropriate avoid instruction}}"
+  ],
+  "engine_adaptations": [],
+  "open_questions": []
+}

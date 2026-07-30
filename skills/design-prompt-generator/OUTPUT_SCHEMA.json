@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/design-prompt-generator/output.schema.json",
+  "title": "design-generation-prompt Output Schema",
+  "description": "JSON projection of the design-generation-prompt artifact produced by design-prompt-generator.",
+  "type": "object",
+  "required": [
+    "artifact_type", "skill", "version", "project_id", "created_at", "status",
+    "mode", "mode_rationale", "source_refs", "design_intent", "prompt_directives",
+    "constraints", "engine_adaptations", "open_questions"
+  ],
+  "properties": {
+    "artifact_type": { "const": "design-generation-prompt" },
+    "skill": { "const": "design-prompt-generator" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+    "mode": { "type": "string", "enum": ["reuse-existing", "new-foundation", "extend-existing"] },
+    "mode_rationale": { "type": "string", "minLength": 1 },
+    "source_refs": {
+      "type": "object",
+      "required": ["ui_specification"],
+      "properties": {
+        "ui_specification": {
+          "type": "object",
+          "required": ["project_id", "version"],
+          "properties": {
+            "project_id": { "type": "string" },
+            "version": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "design_intelligence_report": {
+          "type": ["object", "null"],
+          "properties": {
+            "project_id": { "type": "string" },
+            "version": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "ux_decision_record": {
+          "type": ["object", "null"],
+          "properties": {
+            "project_id": { "type": "string" },
+            "version": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "technology_recommendation": {
+          "type": ["object", "null"],
+          "properties": {
+            "project_id": { "type": "string" },
+            "version": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "design_intent": {
+      "type": "object",
+      "description": "Mode-dependent, target-agnostic summary of what the prompt instructs. Shape must match the sibling 'mode' field exactly.",
+      "properties": {
+        "reuse": { "type": "array", "items": { "type": "string" } },
+        "preserve": { "type": "array", "items": { "type": "string" } },
+        "avoid": { "type": "array", "items": { "type": "string" } },
+        "create": { "type": "array", "items": { "type": "string" } },
+        "responsive_rules": { "type": "array", "items": { "type": "string" } },
+        "accessibility_requirements": { "type": "array", "items": { "type": "string" } },
+        "identified_gaps": { "type": "array", "items": { "type": "string" } },
+        "extend": { "type": "array", "items": { "type": "string" } },
+        "maintain_consistency": { "type": "array", "items": { "type": "string" } },
+        "avoid_duplication": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "prompt_directives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["directive", "category", "source"],
+        "properties": {
+          "directive": { "type": "string", "minLength": 1 },
+          "category": {
+            "type": "string",
+            "enum": ["tokens", "components", "layout", "accessibility", "responsive", "patterns"]
+          },
+          "source": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "engine_adaptations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["engine", "notes"],
+        "properties": {
+          "engine": { "type": "string" },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "mode": { "const": "reuse-existing" } } },
+      "then": {
+        "properties": {
+          "design_intent": {
+            "required": ["reuse", "preserve", "avoid"]
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "mode": { "const": "new-foundation" } } },
+      "then": {
+        "properties": {
+          "design_intent": {
+            "required": ["create", "responsive_rules", "accessibility_requirements"]
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "mode": { "const": "extend-existing" } } },
+      "then": {
+        "properties": {
+          "design_intent": {
+            "required": ["identified_gaps", "extend", "maintain_consistency", "avoid_duplication"]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -18,8 +18,11 @@
   empty), responsive behavior across breakpoints, and application of accessibility requirements at
   the UI layer (contrast, target size, focus order, ARIA-relevant states).
 - **Figma Hand-Off package authorship**: populating stages `00-ai-design-instructions` through
-  `08-figma-build-instructions` of the repo-root `templates/figma-hand-off/` package with the
-  content derived from the above.
+  `08-figma-build-instructions` of the repo-root `templates/figma-hand-off/` package. Stages
+  `01`–`08` are populated with content derived from the above (this skill's own
+  `ui-specification`); stage `00` is populated from `design-generation-prompt` — owned and
+  produced by `design-prompt-generator`, not authored by `ui-designer` — placed into the package
+  the same way stage `03`'s content is placed verbatim from `design-intelligence-report`.
 - Flagging disagreement with an upstream artifact (`ux-decision-record`, `design-intelligence-report`,
   `technology-recommendation`) to `orchestrator` rather than silently deviating from it.
 
@@ -44,4 +47,8 @@
 - Producing the actual Figma file, working front-end code, or performing the Figma build itself →
   owned by the external Figma build step (outside the skill roster); `ui-designer` produces the
   specification and hand-off content that step consumes.
+- Generating the AI execution prompt (mode-selected reuse/creation/extension instructions for
+  external AI design tools) → owned by `design-prompt-generator` (`design-generation-prompt`).
+  `ui-designer` consumes that artifact to populate Figma Hand-Off stage `00`; it does not
+  originate the prompt content itself.
 - Routing work, invoking other skills, or granting final human approval → owned by `orchestrator`.

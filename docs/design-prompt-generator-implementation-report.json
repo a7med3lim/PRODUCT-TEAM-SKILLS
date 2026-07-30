@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "design-prompt-generator-implementation-report",
+  "phase": "4.1.2",
+  "mode": "implementation_additive_extension",
+  "scope": [
+    "skills/design-prompt-generator/ (new)",
+    "artifacts/registry/* (additive entry)",
+    "skills/index.json (additive entry)",
+    "package-manifest.json (skill count only)",
+    "docs/* (new reports)"
+  ],
+  "changed_files": {
+    "new_skill_files": {
+      "directory": "skills/design-prompt-generator/",
+      "core_files_count": 20,
+      "core_files": ["README.md","SKILL.md","IDENTITY.md","MISSION.md","RESPONSIBILITIES.md","CAPABILITIES.md","INPUT_CONTRACT.md","INPUT_SCHEMA.json","OUTPUT_CONTRACT.md","OUTPUT_SCHEMA.json","DECISION_RULES.md","COLLABORATION_RULES.md","MEMORY_RULES.md","ARTIFACT_RULES.md","REVIEW_CRITERIA.md","QUALITY_CHECKLIST.md","THINKING_FRAMEWORK.md","WORKFLOW.md","VERSION.md","skill-manifest.json"],
+      "subdirectories": {
+        "examples": ["example-reuse-existing-prompt.md", "example-reuse-existing-prompt.json"],
+        "references": ["README.md"],
+        "templates": ["design-generation-prompt.template.md", "design-generation-prompt.template.json"]
+      },
+      "note_on_file_count": "Originating task Task 1 named 9 files as required; full 20-file set was built instead per skills/_foundation/SKILL_FILE_STANDARD.md's mandatory file set and to satisfy Task 8's 'Foundation contract compliance' validation. All 9 named files are included among the 20."
+    },
+    "modified_additive_only": [
+      { "file": "artifacts/registry/artifact-registry.json", "change": "Appended one new artifact entry (design-generation-prompt). Zero existing entries altered." },
+      { "file": "artifacts/registry/artifact-registry.md", "change": "Appended one new 'design-prompt-generator artifacts' section. Zero existing sections altered." },
+      { "file": "skills/index.json", "change": "Appended one new entry to the skills array; appended one clause to the end of the pre-existing default_team_note string without deleting the existing sentence. default_team array itself left unchanged." },
+      { "file": "package-manifest.json", "change": "available_skills bumped 12 -> 13. Not explicitly named in the originating task's file list; made to avoid an immediately-stale count, flagged rather than silently bundled." }
+    ],
+    "new_docs": [
+      "docs/design-prompt-generator-workflow-impact.md",
+      "docs/design-prompt-generator-implementation-report.md",
+      "docs/design-prompt-generator-implementation-report.json"
+    ],
+    "explicitly_not_touched": [
+      "PROJECT_CONSTITUTION.md",
+      "workflows/* (all 8 workflow.json and WORKFLOW.md files)",
+      "architecture/* (all 4 files)",
+      "all 12 pre-existing skills' contract files"
+    ]
+  },
+  "new_skill_structure": {
+    "name": "design-prompt-generator",
+    "role": "Design Execution Bridge Engineer",
+    "version": "0.1.0",
+    "mission": "Transforms approved product and design specifications into structured AI execution prompts for design generation workflows.",
+    "modes": [
+      { "id": "reuse-existing", "label": "Mode 1 - Existing Design System", "instructs": ["reuse existing tokens", "reuse existing components", "preserve visual language", "avoid unnecessary invention"] },
+      { "id": "new-foundation", "label": "Mode 2 - No Design System", "instructs": ["create foundations", "create tokens", "create component architecture", "create responsive rules", "create accessibility requirements"] },
+      { "id": "extend-existing", "label": "Mode 3 - Extend Existing System", "instructs": ["identify gaps", "extend existing patterns", "maintain consistency", "avoid duplication"] }
+    ],
+    "mode_determination": "Derived from project-context.design_system_status (documented->Mode1, none->Mode2, informal or gap-reporting design-intelligence-report->Mode3), refined by design-intelligence-report when supplied; escalates to orchestrator rather than guessing when 'unknown' with no report supplied.",
+    "inputs_required": ["project-context", "ui-specification (must be status: approved)"],
+    "inputs_optional": ["ux-decision-record", "design-intelligence-report", "technology-recommendation"],
+    "output": "design-generation-prompt",
+    "explicit_non_responsibilities": [
+      "creating UI designs",
+      "defining UX flows",
+      "modifying design systems",
+      "choosing technology",
+      "replacing ui-designer responsibilities (including Figma Hand-Off package authorship)",
+      "approving artifacts"
+    ]
+  },
+  "new_artifact_definition": {
+    "name": "design-generation-prompt",
+    "owner_skill": "design-prompt-generator",
+    "governance": {
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "reason": "An execution instruction package, not a decision artifact (per originating task specification)."
+    },
+    "required_tracking_fields": ["artifact_type", "skill", "version", "project_id", "created_at", "status"],
+    "content_fields": ["mode", "mode_rationale", "source_refs", "design_intent (mode-conditional)", "prompt_directives", "constraints", "engine_adaptations", "open_questions"],
+    "target_agnostic_separation": "design_intent/prompt_directives carry no engine-specific syntax; engine_adaptations layers optional phrasing-only per-engine notes on top."
+  },
+  "registry_changes": {
+    "artifact_registry_json": "20 -> 21 artifacts, new owner does not collide with any existing owner",
+    "artifact_registry_md": "new design-prompt-generator artifacts section added, matching format of every other section",
+    "skills_index_json": "12 -> 13 skills; default_team left at 12 entries, design-prompt-generator deliberately excluded pending workflow wiring"
+  },
+  "validation_results": [
+    { "check": "1_json_validation", "result": "pass", "detail": "all 8 touched/new JSON files parse cleanly" },
+    { "check": "2_skill_ownership_validation", "result": "pass", "detail": "13 skills total, no duplicate skill_id" },
+    { "check": "3_artifact_ownership_validation", "result": "pass", "detail": "21 artifacts total, no duplicate names, no owner_skill outside the 13-skill roster" },
+    { "check": "4_registry_consistency", "result": "pass", "detail": "skill-manifest.json artifacts field matches registry entries owned by design-prompt-generator" },
+    { "check": "5_foundation_contract_compliance", "result": "pass", "detail": "all 20 required files present; examples/references/templates all present and non-empty" },
+    { "check": "6_no_existing_skill_responsibility_conflicts", "result": "pass", "detail": "cross-checked RESPONSIBILITIES.md out-of-scope pointers against ui-designer, design-intelligence-analyzer, ux-architect, technology-advisor" },
+    { "check": "ui_designer_unchanged", "result": "pass", "detail": "git diff --stat against all 12 pre-existing skills produces zero output" },
+    { "check": "architecture_freeze_principles_preserved", "result": "pass", "detail": "no edit to PROJECT_CONSTITUTION.md, workflows/*, or architecture/*" },
+    { "check": "no_existing_artifact_ownership_conflict", "result": "pass", "detail": "design-generation-prompt is a wholly new name; no existing owner_skill reassigned" }
+  ],
+  "architecture_compatibility": {
+    "frozen_architecture_untouched": true,
+    "ui_designer_figma_handoff_ownership_unchanged": true,
+    "wired_into_execution": false,
+    "wiring_state_note": "Not in skills/index.json's default_team, not referenced by any workflow.json, not invoked by orchestrator's current sequencing logic — same state audit-agent/approval-agent were in immediately after their own Phase 1 introduction, before later Phase 3.4.3 wiring."
+  },
+  "remaining_future_work": [
+    "Workflow wiring (separate, not-yet-authorized phase) per docs/design-prompt-generator-workflow-impact.md",
+    "Add design-prompt-generator to skills/index.json's default_team once wired",
+    "Additive updates to architecture/artifact-flow.md, architecture/skill-dependency-map.md, architecture/workflow-map.md once wiring is authorized",
+    "Re-derive design-generation-prompt's final review_stage/approval_stage once actually wired into a workflow step",
+    "Pre-existing, unrelated staleness not introduced by this phase: architecture/system-overview.md and architecture/artifact-flow.md still state '20 artifact families' (now 21) — out of scope, architecture/* was explicitly restricted this phase"
+  ]
+}
