@@ -3,10 +3,12 @@
 **A model-agnostic AI Skills Framework that turns any capable AI model into a complete product
 team.**
 
-> v1.1.0 — Phase 1 (Foundation), Phase 2 (Skill Intelligence), Phase 2.5 (Architecture
-> Governance), Phase 3 (Documentation & Release), Phase 3.5 (Final Release Audit), and Phase 4
-> (Agent Skills Packaging & Distribution Layer) are complete. See
-> [`RELEASE_NOTES_v1.1.0.md`](RELEASE_NOTES_v1.1.0.md) and
+> v1.2.0 — Phase 1 (Foundation), Phase 2 (Skill Intelligence), Phase 2.5 (Architecture
+> Governance), Phase 3 (Documentation & Release), Phase 3.5 (Final Release Audit), Phase 4 (Agent
+> Skills Packaging & Distribution Layer), and Phase 4.1–4.2 (Governance Hardening, Design Prompt
+> Generator, and Project Delivery Generator) are complete. The skill roster has grown from 10 to
+> 14, and the governance model now runs five audited human-approval gates end to end. See
+> [`RELEASE_NOTES_v1.2.0.md`](RELEASE_NOTES_v1.2.0.md) and
 > [Release History](#release-history) below.
 
 ## Vision
@@ -41,11 +43,15 @@ into a real product workflow: **Product → UX → UI → Handoff**.
 
 ## Key Features
 
-- **10 specialized skills**, each a complete professional role with its own contract — see
+- **14 specialized skills**, each a complete professional role with its own contract — the 10
+  original domain/coordination roles plus `audit-agent`, `approval-agent`,
+  `design-prompt-generator`, and `project-delivery-generator` — see
   [Repository Structure](#repository-structure).
 - **8 named workflows** covering new products, existing PRDs, existing products (with or without
   a design system), redesigns, feature requests, and three partial-scope paths (UX-only,
   UI-only, hand-off-only packaging).
+- **Independent audit before every human approval**: `audit-agent` runs an evidence-cited pass on
+  each of the five gated artifacts before `approval-agent` ever assembles a package for the human.
 - **Every artifact ships as `.md` + `.json`** — human-readable and machine-readable, always in
   sync (principle 3).
 - **Grounded design intelligence**: four analysis modes (audit, recovery, foundation creation,
@@ -97,7 +103,7 @@ PRODUCT-TEAM-SKILLS/
 Full breakdown, including what each folder is for and how they relate:
 [`repository-tree.md`](repository-tree.md).
 
-### The 10 Skills
+### The 14 Skills
 
 | # | Skill | Role |
 |---|---|---|
@@ -111,6 +117,10 @@ Full breakdown, including what each folder is for and how they relate:
 | 8 | [`ux-researcher`](skills/ux-researcher/) | User needs, personas, pain points, research insights |
 | 9 | [`ux-architect`](skills/ux-architect/) | Information architecture, user flows, navigation, screen inventory |
 | 10 | [`ui-designer`](skills/ui-designer/) | Visual direction, component mapping, design tokens, Figma hand-off |
+| 11 | [`audit-agent`](skills/audit-agent/) | Independent, evidence-cited audit of any artifact before it reaches a human approval gate |
+| 12 | [`approval-agent`](skills/approval-agent/) | Assembles the approval package and structures the human's decision — never approves itself |
+| 13 | [`design-prompt-generator`](skills/design-prompt-generator/) | Transforms an approved UI Specification into an execution-ready AI design prompt |
+| 14 | [`project-delivery-generator`](skills/project-delivery-generator/) | Compiles the final, human-facing Project Delivery Package from already-approved artifacts |
 
 Full per-skill documentation (role, mission, inputs, outputs, decision authority, best practices,
 common mistakes): [`docs/skills/`](docs/skills/README.md).
@@ -149,10 +159,11 @@ Beyond the six full-pipeline workflows above, three partial-scope workflows are 
 explicit request: [`ux-only`](workflows/ux-only/) (stop after UX structure, no visual design),
 [`ui-only`](workflows/ui-only/) (start from an already-approved UX structure), and
 [`figma-handoff`](workflows/figma-handoff/) (re-package an already-approved UI specification
-without redoing any design work). Every full-pipeline workflow carries three human approval
-gates — after the PRD, after the UX Decision Record, and after the UI Specification — before the
-next stage proceeds. Full workflow documentation, including execution order and example runs:
-[`docs/workflows/`](docs/workflows/README.md).
+without redoing any design work). Every full-pipeline workflow carries five human approval
+gates — after Business Analysis, after the PRD, after UX Research, after the UX Decision Record,
+and after the UI Specification — each preceded by an independent `audit-agent` pass and
+facilitated by `approval-agent`, before the next stage proceeds. Full workflow documentation,
+including execution order and example runs: [`docs/workflows/`](docs/workflows/README.md).
 
 ## Installation
 
@@ -161,7 +172,7 @@ into the AI tool you're already using.
 
 1. Clone or download this repository.
 2. Choose an installation method: [Full Team](docs/installation/install-full-team.md) (default —
-   all 10 skills) or [Single Skill](docs/installation/install-single-skill.md) (advanced — one
+   all 14 skills) or [Single Skill](docs/installation/install-single-skill.md) (advanced — one
    skill on its own). See [`skills/index.json`](skills/index.json) for the full skill catalog.
 3. Point your AI tool at [`skills/orchestrator/SKILL.md`](skills/orchestrator/SKILL.md) (Full
    Team) or the specific skill's `SKILL.md` (Single Skill) — that's the framework's entry point.
@@ -216,7 +227,8 @@ Complete worked projects, from user input through every artifact to final output
 
 | Version | Phase(s) | Summary |
 |---|---|---|
-| **v1.1.0** (current) | Phase 4 | Agent Skills Packaging & Distribution Layer — per-skill manifests, `skills/index.json`, `package-manifest.json`, hybrid full-team/single-skill install, Cursor guide, `docs/skills-system/`. Purely additive on top of v1.0.0; no architecture change. See [`RELEASE_NOTES_v1.1.0.md`](RELEASE_NOTES_v1.1.0.md). |
+| **v1.2.0** (current) | Phases 4.1–4.2 | Governance Hardening & Delivery Layer — Architecture Freeze v1.0, `audit-agent`/`approval-agent` fully wired into every gate, `design-prompt-generator` (AI design execution prompts), `project-delivery-generator` (final Project Delivery Package), full architecture/registry/orchestrator synchronization. Additive on top of v1.1.0; no existing skill's responsibilities, ownership, or approval gates changed. See [`RELEASE_NOTES_v1.2.0.md`](RELEASE_NOTES_v1.2.0.md). |
+| v1.1.0 | Phase 4 | Agent Skills Packaging & Distribution Layer — per-skill manifests, `skills/index.json`, `package-manifest.json`, hybrid full-team/single-skill install, Cursor guide, `docs/skills-system/`. Purely additive on top of v1.0.0; no architecture change. See [`RELEASE_NOTES_v1.1.0.md`](RELEASE_NOTES_v1.1.0.md). |
 | v1.0.0 | Phases 1–3.5 | First public release — foundation, all 10 skills' intelligence, governance layer, full documentation, and a final release audit. See [`RELEASE_NOTES_v1.0.0.md`](RELEASE_NOTES_v1.0.0.md). |
 
 Full history: [`CHANGELOG.md`](CHANGELOG.md).
@@ -224,8 +236,9 @@ Full history: [`CHANGELOG.md`](CHANGELOG.md).
 ## Roadmap
 
 See [`ROADMAP.md`](ROADMAP.md). Summary: Phases 1–4 (foundation, skill intelligence, governance,
-documentation, final release audit, and the packaging/distribution layer) are complete as of this
-v1.1.0 release. Future phases focus on populating `knowledge/` and `playbooks/` with real content
+documentation, final release audit, and the packaging/distribution layer) plus Phases 4.1–4.2
+(governance hardening and the Delivery Layer) are complete as of this v1.2.0 release. Future
+phases (v1.3) focus on populating `knowledge/` and `playbooks/` with real content
 packs, and validating the framework end to end against each supported model and installation
 path.
 

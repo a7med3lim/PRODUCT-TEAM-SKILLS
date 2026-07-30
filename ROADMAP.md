@@ -65,7 +65,41 @@ All of the above. See [`CHANGELOG.md`](CHANGELOG.md) and
 All of Phase 4, on top of the unchanged v1.0.0 architecture. See [`CHANGELOG.md`](CHANGELOG.md)
 and [`RELEASE_NOTES_v1.1.0.md`](RELEASE_NOTES_v1.1.0.md).
 
-## Future Phases (planned, not yet scoped in detail)
+## Phase 4.1 — Design Prompt Generator & Governance Hardening ✓ Complete
+
+- Declared Architecture Freeze v1.0 over the 12-skill, 20-artifact foundation.
+- Admitted `design-prompt-generator` (skill #13): transforms an approved `ui-specification` into
+  a mode-selected, execution-ready AI design instruction (`design-generation-prompt`), consumed by
+  `ui-designer` to populate the Figma Hand-Off package. Non-gated, no new approval authority.
+- Wired `audit-agent`/`approval-agent` fully into `orchestrator`'s execution logic and every
+  workflow's gate sequence (previously contract-only since their Phase 1 introduction).
+- Normalized governance metadata across the full artifact registry; added Constitution
+  versioning/Change History; archived superseded constitution amendment proposals.
+- No existing skill's responsibilities, ownership, or approval gate count changed at any point —
+  verified by a repository-wide governance audit at the close of this phase.
+
+## Phase 4.2 — Project Delivery Generator & Delivery Layer ✓ Complete
+
+- Admitted `project-delivery-generator` (skill #14): compiles a final, human-facing
+  `project-delivery-package` (Executive Summary, Approved Requirements, UX Documentation, UI
+  Specification, Design Prompt, Figma Handoff, Decisions History, Approval History, Version
+  Manifest) from whichever already-approved source artifacts a project produced.
+- The first artifact in the system combining an independent audit pass with no human-approval
+  gate (`audit_required: true`, `approval_required: false`) — verifies Executive Summary source
+  traceability without re-approving already-approved content.
+- Wired into six of the eight workflows (`new-product`, `existing-product`, `redesign`,
+  `feature-request`, `ui-only`, `figma-handoff`); `existing-prd` and `ux-only` deliberately
+  deferred, disclosed rather than silently assumed.
+- Independently re-audited after implementation — zero Constitution violation, zero ownership
+  conflict, zero gate-count drift.
+
+## v1.2.0 — Governance Hardening & Delivery Layer Release
+
+All of Phases 4.1–4.2, on top of the unchanged v1.1.0 architecture: 14 skills, 22 artifacts, 8
+workflows, 5 audited human-approval gates. See [`CHANGELOG.md`](CHANGELOG.md) and
+[`RELEASE_NOTES_v1.2.0.md`](RELEASE_NOTES_v1.2.0.md).
+
+## Future Phases (v1.3, planned, not yet scoped in detail)
 
 - **Knowledge & Playbook Content** — populate `knowledge/` (design systems, UI libraries, UX
   patterns, accessibility, platforms, technology, industries, product management) and

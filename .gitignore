@@ -1,1 +1,16 @@
 .DS_Store
+
+# OS junk
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+
+# Local environment / secrets
+.env
+.env.local
+
+# Logs
+*.log

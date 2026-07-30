@@ -24,6 +24,12 @@ mature is the overall framework**, not any one skill.
   model, a Cursor installation guide, and `docs/skills-system/`. This is a Minor bump: purely
   additive, no existing skill contract, workflow definition, artifact ownership, or
   `PROJECT_CONSTITUTION.md` principle changed.
+- **`v1.2.0`** adds Governance Hardening and the Delivery Layer (Phases 4.1–4.2) on top of the
+  unchanged v1.1.0 architecture: `audit-agent`/`approval-agent` fully wired into every gate,
+  `design-prompt-generator` (skill #13), `project-delivery-generator` (skill #14), and full
+  registry/architecture/orchestrator synchronization — 14 skills, 22 artifacts, 8 workflows, 5
+  audited human-approval gates. This is a Minor bump: purely additive, no existing skill contract,
+  workflow gate count, artifact ownership, or `PROJECT_CONSTITUTION.md` principle changed.
 - Future repo-level versions follow standard semver against that baseline:
   - **Patch** (`1.0.x`): documentation fixes, broken-link fixes, non-structural clarifications
     across the repo that don't change any contract.

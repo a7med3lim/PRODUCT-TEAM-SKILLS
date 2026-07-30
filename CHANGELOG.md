@@ -5,6 +5,61 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to the versioning strategy described in [`docs/VERSIONING.md`](docs/VERSIONING.md).
 
+## [1.2.0] — Phases 4.1–4.2 complete (Governance Hardening & Delivery Layer)
+
+### Added
+
+- **Phase 4.1 — Design Prompt Generator & Governance Hardening:**
+  - Architecture Freeze v1.0 formally declared, with a supporting freeze declaration record and a
+    handover report describing the full frozen state.
+  - `audit-agent` and `approval-agent` (previously contract-only since their Phase 1 introduction)
+    fully wired into `skills/orchestrator/WORKFLOW.md`'s execution logic and every workflow's
+    `lifecycle_stages`.
+  - `skills/design-prompt-generator/` (skill #13) — full 20-file Foundation Contract. Transforms an
+    approved `ui-specification` into a mode-selected (`reuse-existing`/`new-foundation`/
+    `extend-existing`), execution-ready AI design instruction (`design-generation-prompt`),
+    consumed by `ui-designer` to populate the Figma Hand-Off package's `00-ai-design-instructions`
+    stage.
+  - `design-generation-prompt` registered in `artifacts/registry/`: `approval_required: false`,
+    `audit_required: false`, `blocking: false` — a non-gated transformation.
+  - Wired into 7 of 8 workflows (all but `ux-only`), requiring a step-split of the previously
+    combined `ui-designer` step (`ui-specification` gate → `design-prompt-generator` → `ui-designer`
+    hand-off packaging) in six of those seven.
+  - Constitution governance cleanup: `PROJECT_CONSTITUTION.md` gained Version/Ratified/Effective
+    Date metadata and a Change History section (no principle altered); two superseded amendment
+    proposals (`PROJECT_CONSTITUTION_AMENDMENT_V1.md`, `V1.1.md`) archived to
+    `docs/constitution-archive/` (relocated via git rename, zero content change — not deleted).
+  - Artifact registry governance metadata normalized across all pre-existing artifacts.
+
+- **Phase 4.2 — Project Delivery Generator & Delivery Layer:**
+  - `skills/project-delivery-generator/` (skill #14) — full 20-file Foundation Contract. Compiles a
+    final, human-facing `project-delivery-package` (Executive Summary, Approved Requirements, UX
+    Documentation, UI Specification, Design Prompt, Figma Handoff, Decisions History, Approval
+    History, Version Manifest) from whichever already-approved artifacts a project produced.
+  - `project-delivery-package` registered in `artifacts/registry/`: `owner_skill:
+    project-delivery-generator`, `approval_required: false`, `audit_required: true`,
+    `blocking: false`, `review_stage: audit_agent_review`, `approval_stage: none` — the first
+    artifact in the registry to combine independent audit with no human-approval gate.
+  - Wired into 6 of 8 workflows (`new-product`, `existing-product`, `redesign`, `feature-request`,
+    `ui-only`, `figma-handoff`) as a purely additive terminal step; `existing-prd` and `ux-only`
+    deliberately excluded and disclosed, not silently assumed.
+
+### Notes
+
+- **No gate was added, removed, or split anywhere.** All 8 workflows retain their exact
+  pre-release gate counts: `new-product`/`existing-prd`/`existing-product`/`redesign` = 5,
+  `feature-request`/`ux-only` = 4, `ui-only` = 1, `figma-handoff` = 0.
+- **No existing skill's responsibilities, ownership, or approval authority changed.** Verified by
+  `git diff` against all 10 original skills (zero diff) and an independent post-implementation
+  governance audit for each new skill, re-derived from the repository's actual current state
+  rather than cited from prior reports.
+- **`PROJECT_CONSTITUTION.md` and `skills/orchestrator/DECISION_RULES.md` show zero diff** across
+  the entirety of Phases 4.1–4.2.
+- Every phase of this work (impact analysis, governance decision, implementation, workflow
+  integration, documentation synchronization, and a final independent audit) has its own report
+  pair preserved under `docs/` — see [`RELEASE_NOTES_v1.2.0.md`](RELEASE_NOTES_v1.2.0.md) for the
+  consolidated summary.
+
 ## [1.1.0] — Phase 4 complete (Agent Skills Packaging & Distribution Layer)
 
 ### Added
