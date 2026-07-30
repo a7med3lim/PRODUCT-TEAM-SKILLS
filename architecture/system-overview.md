@@ -5,10 +5,10 @@ model-agnostic — every skill is a Markdown/JSON definition, not a model-specif
 piece of executable code, so any sufficiently capable model (Claude, ChatGPT, Gemini, Qwen, open
 or local models) can host it via its own tool/skill-loading mechanism.
 
-## The 13-Skill Roster
+## The 14-Skill Roster
 
-The system is thirteen independent skill contracts: ten domain/coordination skills, two
-governance skills, and one design-execution-bridge skill.
+The system is fourteen independent skill contracts: ten domain/coordination skills, two
+governance skills, one design-execution-bridge skill, and one delivery-compilation skill.
 
 1. `orchestrator` — AI Product Director; mediates every execution.
 2. `project-intake` — classifies the incoming request.
@@ -31,8 +31,15 @@ governance skills, and one design-execution-bridge skill.
     instruction (`design-generation-prompt`) for external design-generation tools. Does not own
     UI design decisions, does not create `ui-specification`, does not require human approval, and
     introduces no governance gate — it transforms already-approved content.
+14. `project-delivery-generator` — compiles a final, human-facing `project-delivery-package`
+    (Executive Summary, Approved Requirements, UX Documentation, UI Specification, Design Prompt,
+    Figma Handoff, Decisions History, Approval History, Version Manifest) from whichever
+    already-approved source artifacts a project produced. Does not originate a new requirement,
+    product decision, or approval outcome, and does not require human approval — but, unlike
+    `design-prompt-generator`, its output **is** independently audited (`audit_required: true`) to
+    verify the Executive Summary's source traceability.
 
-`skills/_foundation/` documents the shared contract shape every one of these thirteen conforms to
+`skills/_foundation/` documents the shared contract shape every one of these fourteen conforms to
 (`SKILL_STANDARD.md`, `SKILL_FILE_STANDARD.md`, and the rest); this document explains how they
 relate to each other, not what each one's contract looks like internally.
 
@@ -70,16 +77,19 @@ sequences `business-analyst` → `product-manager` (Product), `ux-researcher` �
 (UX), `ui-designer` (UI) — with `design-intelligence-analyzer` and `technology-advisor` feeding in
 as needed. Once `ui-specification` is approved, `design-prompt-generator` transforms it into a
 `design-generation-prompt` (a non-gated transformation step, not a governed decision), which
-`ui-designer` then consumes when populating the Figma Hand-Off package (Handoff). Every one of the
-five governed gates (Business Analysis, Product Management, UX Research, UX Architecture, UI
-Specification) routes through Audit Agent, then Approval Agent, then Human Approval, then
-Project Lifecycle Manager records the outcome, before the workflow continues. See
-`skill-dependency-map.md` for the full graph and `workflow-map.md` for how the six project types
-and partial-scope requests select a specific path through it.
+`ui-designer` then consumes when populating the Figma Hand-Off package (Handoff). Once a
+workflow's terminal artifact is ready, `project-delivery-generator` compiles whichever
+already-approved source artifacts the project produced into one `project-delivery-package` — also
+not a governed decision, but independently audited for source traceability before being presented
+to the human. Every one of the five governed gates (Business Analysis, Product Management, UX
+Research, UX Architecture, UI Specification) routes through Audit Agent, then Approval Agent,
+then Human Approval, then Project Lifecycle Manager records the outcome, before the workflow
+continues. See `skill-dependency-map.md` for the full graph and `workflow-map.md` for how the six
+project types and partial-scope requests select a specific path through it.
 
 ## Six Governing Facts About How This System Behaves
 
-1. **Skills are independent contracts.** Each of the thirteen skills above is a self-contained
+1. **Skills are independent contracts.** Each of the fourteen skills above is a self-contained
    Markdown/JSON definition with its own `RESPONSIBILITIES.md`, `INPUT_CONTRACT.md`,
    `OUTPUT_CONTRACT.md`, and the rest of the file set `skills/_foundation/SKILL_FILE_STANDARD.md`
    requires. No skill's behavior is defined by, or dependent on reading, another skill's internal
@@ -133,12 +143,18 @@ and partial-scope requests select a specific path through it.
    sequence at Step 6. In every workflow that reaches an approved `ui-specification`,
    `design-prompt-generator` now runs as one additional, non-gated step between that gate and the
    Figma Hand-Off packaging step — the gate count itself is unchanged (still five, four, one, or
-   zero per workflow, exactly as before).
+   zero per workflow, exactly as before). In six of the eight workflows (`new-product`,
+   `existing-product`, `redesign`, `feature-request`, `ui-only`, `figma-handoff`),
+   `project-delivery-generator` then runs one further additional step after the workflow's
+   terminal artifact, compiling `project-delivery-package` — also not a gate, but the one step in
+   the system that pairs `audit_required: true` with `approval_required: false`, per its own
+   registry entry. `existing-prd` and `ux-only` were not wired in this phase — see
+   `docs/project-delivery-generator-implementation-report.md` for the disclosed scoping decision.
 2. **`artifacts/registry/`** — the catalog of every artifact family any skill produces, with
    producer/consumer/version/schema pointers and governance metadata
    (`approval_required`/`audit_required`/`blocking`/`review_stage`/`approval_stage`), so a
    contributor or a host model can discover what exists and how it is governed without reading
-   all thirteen skills' `OUTPUT_CONTRACT.md` files individually. 21 artifact families, including
+   all fourteen skills' `OUTPUT_CONTRACT.md` files individually. 22 artifact families, including
    `audit-report`, `approval-package`, `approval-decision`, `constitution-check`, and
    `design-generation-prompt`.
 3. **`architecture/`** (this folder) — human-readable explanation of how the pieces relate:
@@ -152,16 +168,20 @@ and partial-scope requests select a specific path through it.
 
 ## Documentation Currency
 
-This is the fourth revision of this document, synchronized with the current state of `skills/`
-and `workflows/` (Phase 4.1.4 — Repository Synchronization, following the `design-prompt-generator`
-integration completed in Phase 4.1.3.2). It:
+This is the fifth revision of this document, synchronized with the current state of `skills/`
+and `workflows/` (Phase 4.2.4 — Project Delivery Generator Implementation, following the
+`design-prompt-generator` integration completed in Phase 4.1.3.2/4.1.4). It:
 
-- Does **not** change any skill's responsibilities, files, or logic.
-- Does **not** add a new skill, agent, workflow, or artifact — `design-prompt-generator` and
-  `design-generation-prompt` already existed as of Phase 4.1.2/4.1.3.2; this revision only
-  describes them.
-- Does **not** modify `workflows/` — it describes what `workflows/*/workflow.json` already
-  contains.
+- Does **not** change any pre-existing skill's responsibilities, files, or logic (`ui-designer`
+  and `orchestrator` were touched only for the additive, authorized wiring described in
+  `docs/project-delivery-generator-implementation-report.md`).
+- **Does** describe one newly-admitted skill and artifact this revision itself introduces:
+  `project-delivery-generator` and `project-delivery-package`, added in this same phase per
+  `PROJECT_CONSTITUTION.md` Section 9/Section 10, following the impact analysis
+  (Phase 4.2.1), governance decision (Phase 4.2.2), and implementation plan (Phase 4.2.3) that
+  preceded it.
+- Does **not** modify any existing workflow's gate structure — it describes the additive,
+  non-gated step `workflows/*/workflow.json` now carries in six of eight workflows.
 - **Does** state, as current fact rather than as a future target, that `orchestrator`'s own
   execution logic (`WORKFLOW.md`, `DECISION_RULES.md`) implements the Constitution Check and the
   full Audit → Approval → Human Approval → Project Lifecycle Manager sequence — this is the

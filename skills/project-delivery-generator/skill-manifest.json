@@ -1,0 +1,90 @@
+{
+  "name": "Project Delivery Generator",
+  "version": "0.1.0",
+  "role": "Project Delivery Compiler",
+  "description": "Creates a final human-facing Project Delivery Package by synthesizing existing approved artifacts, with full source traceability and a required Version Manifest.",
+  "inputs": [
+    "business-analysis.md",
+    "business-analysis.json",
+    "prd.md",
+    "prd.json",
+    "ux-research-package.md",
+    "ux-research-package.json",
+    "ux-decision-record.md",
+    "ux-decision-record.json",
+    "ui-specification.md",
+    "ui-specification.json",
+    "design-generation-prompt.md",
+    "design-generation-prompt.json",
+    "decision-record-<n>.md",
+    "decision-record-<n>.json",
+    "approval-log.md",
+    "approval-log.json",
+    "mvp-plan.md",
+    "mvp-plan.json"
+  ],
+  "outputs": [
+    "project-delivery-package.md",
+    "project-delivery-package.json"
+  ],
+  "next_skills": [
+    "audit-agent",
+    "project-lifecycle-manager"
+  ],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/project-delivery-generator/SKILL.md",
+    "input_schema": "skills/project-delivery-generator/INPUT_SCHEMA.json",
+    "output_schema": "skills/project-delivery-generator/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  },
+  "skill_id": "project-delivery-generator",
+  "mission": "Create a final human-facing Project Delivery Package by synthesizing existing approved artifacts, with full source traceability.",
+  "responsibilities": [
+    "Aggregating approved artifacts into one package",
+    "Executive Summary synthesis (condensation only, never new content)",
+    "Version manifest construction",
+    "Delivery package documentation (eight sections)",
+    "Source traceability enforcement",
+    "Completeness transparency for partial-scope workflows"
+  ],
+  "non_responsibilities": [
+    "Creating new requirements or product decisions -> owned by business-analyst / product-manager",
+    "Defining UX research, IA, or the UX Decision Record -> owned by ux-researcher / ux-architect",
+    "Creating UI designs or design tokens -> owned by ui-designer",
+    "Generating the AI execution prompt -> owned by design-prompt-generator",
+    "Recommending technology -> owned by technology-advisor",
+    "Auditing or defining a design system -> owned by design-intelligence-analyzer",
+    "Modifying any approved artifact -> strictly read-only toward every source",
+    "Replacing any product/UX/UI skill's authority -> owned by the respective skill",
+    "Approving anything, including its own output -> owned by the human, facilitated by approval-agent",
+    "Independently auditing another skill's artifact -> owned by audit-agent",
+    "Maintaining the permanent decision-record/approval-log ledger -> owned by project-lifecycle-manager",
+    "Classifying the project type -> owned by project-intake",
+    "Routing work, invoking other skills, deciding when it runs -> owned by orchestrator"
+  ],
+  "dependencies": [
+    "ui-specification",
+    "figma-hand-off-package"
+  ],
+  "artifacts": [
+    "project-delivery-package"
+  ],
+  "quality_checks": [
+    "REVIEW_CRITERIA.md",
+    "QUALITY_CHECKLIST.md"
+  ],
+  "handoff_targets": [
+    "orchestrator",
+    "audit-agent",
+    "project-lifecycle-manager"
+  ],
+  "approval_required": false
+}

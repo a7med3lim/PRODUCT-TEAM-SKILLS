@@ -1,0 +1,41 @@
+{
+  "artifact_type": "project-delivery-package",
+  "skill": "project-delivery-generator",
+  "version": "{{version}}",
+  "project_id": "{{project_id}}",
+  "created_at": "{{created_at}}",
+  "status": "{{status}}",
+  "executive_summary": {
+    "statements": [
+      {
+        "text": "{{statement text}}",
+        "source_ref": { "artifact_type": "{{source artifact}}", "version": "{{version}}", "field": "{{field}}" }
+      }
+    ]
+  },
+  "approved_requirements": {},
+  "ux_documentation": {},
+  "ui_specification": {},
+  "design_prompt": {},
+  "figma_handoff": { "location": "{{templates/figma-hand-off path}}" },
+  "decisions_history": [],
+  "approval_history": [],
+  "version_manifest": {
+    "_comment": "one entry per source artifact actually packaged, e.g. \"prd\": {\"version\": \"1.5.0\", \"status\": \"approved\"}"
+  },
+  "completeness": {
+    "executive_summary": { "state": "present" },
+    "approved_requirements": { "state": "present" },
+    "ux_documentation": { "state": "present" },
+    "ui_specification": { "state": "present" },
+    "design_prompt": { "state": "present" },
+    "figma_handoff": { "state": "present" },
+    "decisions_history": { "state": "present" },
+    "approval_history": { "state": "present" }
+  },
+  "delivery_scope": {
+    "mvp_stage_ref": null,
+    "triggering_workflow": "{{workflow_id}}"
+  },
+  "open_questions": []
+}

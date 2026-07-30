@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "project-delivery-layer-governance-decision",
+  "phase": "4.2.2",
+  "mode": "read_only_governance_decision_only",
+  "context": "Phase 4.2.1's Impact Analysis recommended a new capability, Project Delivery Generator, to synthesize existing approved artifacts into a final, human-facing Project Delivery Package. This phase resolves the eight open decision areas that analysis left unresolved.",
+  "executive_summary": "Every open question from Phase 4.2.1 is resolved: Option A (new dedicated skill) confirmed; Executive Summary is a non-gated synthesis section with a targeted audit_required:true safeguard; final registry governance values set; workflow integration triggers after each workflow completion (Option B); no Constitution change required. Final Verdict: APPROVED FOR IMPLEMENTATION.",
+  "recommended_architecture": {
+    "skill_name": "project-delivery-generator",
+    "trigger": "orchestrator, at the end of any workflow run that produces or refreshes a terminal artifact",
+    "inputs_read_only": ["business-analysis", "prd", "ux-research-package", "ux-decision-record", "ui-specification", "design-generation-prompt", "figma-hand-off-package", "decision-record-<n>", "approval-log", "mvp-plan"],
+    "output": "project-delivery-package (one new artifact family, eight sections, each with source_ref traceability)",
+    "originates_no_new_decision_requirement_or_approval": true
+  },
+  "skill_ownership_decision": {
+    "decision": "A",
+    "decision_label": "New dedicated skill: project-delivery-generator",
+    "rejected_option": "B - capability inside orchestrator",
+    "rejected_option_reasoning": "Violates Constitution Section 7 directly ('Orchestrator cannot create business, product, UX, or UI decisions of its own'); would require amending Section 7 or stretching its scope; bundles future delivery-format growth into orchestrator's core contract, the most cautiously-scoped file in the system.",
+    "project_lifecycle_manager_also_rejected": "Explicit Out of scope pointer: 'Aggregate, human-facing project health reporting across all workstreams -> owned by orchestrator' - and orchestrator itself cannot originate the content either.",
+    "comparison_dimensions": ["responsibility_boundaries", "constitution_alignment", "scalability", "future_delivery_models"]
+  },
+  "executive_summary_governance_decision": {
+    "decision": "A",
+    "decision_label": "Non-gated synthesis artifact (section within project-delivery-package, not a separate artifact family)",
+    "rejected_option": "B - human approval required artifact",
+    "rejected_option_reasoning": "Would repeat the redundant double-approval problem already rejected for design-generation-prompt in Phase 4.1.2.2, since the underlying content already passed its own Section 8 gate.",
+    "safeguard_added": "audit_required: true on the whole project-delivery-package artifact, specifically to independently verify the Executive Summary section contains no claim untraceable to a cited source artifact - a structural/traceability audit, not re-evaluation of substantive merit.",
+    "binding_constraints_for_future_implementation": [
+      "Summarizes existing approved information only - no field may assert a fact absent from a cited source artifact",
+      "Never introduces a new decision or requirement",
+      "Every sentence-level claim carries a source_ref (artifact type + version + section)"
+    ]
+  },
+  "artifact_governance_model": {
+    "artifact_name": "project-delivery-package",
+    "owner_skill": "project-delivery-generator",
+    "producer": "project-delivery-generator",
+    "consumers": ["human", "project-lifecycle-manager"],
+    "approval_required": false,
+    "approval_required_reasoning": "Aggregates already-approved content; Section 8's five-gate list is not extended to six; re-gating would be redundant, per the design-generation-prompt precedent.",
+    "audit_required": true,
+    "audit_required_reasoning": "Deliberate departure from the design-generation-prompt precedent - the Executive Summary section carries a distinct, higher-value scope-creep risk that an independent, evidence-cited audit-agent pass is specifically suited to catch, per Constitution Principle 4.",
+    "blocking": false,
+    "blocking_reasoning": "A missing/incomplete source artifact is a content gap for the package, not a structural workflow-validation failure like constitution-check's blocking:true.",
+    "review_stage": "audit_agent_review",
+    "approval_stage": "none",
+    "note_on_novel_combination": "audit_required:true + approval_required:false is a previously-uninstantiated combination in this registry, but legitimate since the five governance fields are independent axes, already established by constitution-check's blocking:true despite both audit_required/approval_required being false.",
+    "executive_summary_is_separate_artifact": false,
+    "executive_summary_note": "A required section within project-delivery-package.json's schema, not a separately registered artifact family."
+  },
+  "versioning_strategy": {
+    "model": "non-numbered, singleton-current artifact per delivery scope (see mvp-plan stage scoping), draft -> in_review -> approved-or-current -> superseded",
+    "version_manifest_required": true,
+    "version_manifest_example": {
+      "project-delivery-package": "v3",
+      "sources": {
+        "prd": "v1.5",
+        "ux-decision-record": "v2.0",
+        "ui-specification": "v3.1",
+        "figma-hand-off-package": "v2.2"
+      }
+    },
+    "change_visibility": "Diffing two delivery-package versions' version manifests always shows exactly which source artifact changed between them.",
+    "historical_preservation": "Every previously-emitted version retained with status: superseded, never deleted or overwritten in place - same non-regression rule as every other artifact.",
+    "rollback_capability": "Rollback means designating a prior version as current again - a project-lifecycle-manager system-of-record action, not a project-delivery-generator action. Source artifacts themselves are never rolled back by this mechanism; the package is a versioned snapshot/pointer, not a second source of truth."
+  },
+  "workflow_integration_strategy": {
+    "decision": "B",
+    "decision_label": "After each workflow completion",
+    "secondary_supported_path": "C - on-demand, always available, not a replacement for B",
+    "rejected_option": "A - after complete project approval",
+    "rejected_option_reasoning": "Would support only one delivery package for the project's entire lifetime, contradicting the task's own multi-version example and Phase 4.2.1's mvp-plan-stage scoping recommendation.",
+    "workflow_impact": [
+      { "workflow": "new-product", "impact": "Additive terminal step after figma-hand-off-package's production. Full package, all eight sections populated." },
+      { "workflow": "existing-product", "impact": "Same additive terminal step. Full package." },
+      { "workflow": "redesign", "impact": "Same additive terminal step. Clearest multi-version case - each run's manifest reflects newly-superseding artifact versions." },
+      { "workflow": "feature-request", "impact": "Additive terminal step; open question (not resolved here) whether each run emits full re-package or incremental delta - recommendation: default to full current-state re-package for implementation." },
+      { "workflow": "ui-only", "impact": "Additive terminal step; resulting package is necessarily partial (no business-analysis/prd/ux-research-package/ux-decision-record exist in scope) - completeness metadata must mark absent sections as absent-by-design." },
+      { "workflow": "figma-handoff", "impact": "Additive terminal step after its single non-gated packaging step; regenerates the delivery package to reflect a refreshed hand-off without re-running upstream design work." }
+    ],
+    "no_existing_gate_or_step_restructuring_required": true
+  },
+  "constitution_impact": {
+    "section_8_change_required": false,
+    "section_9_change_required": false,
+    "section_9_note": "No amendment to Section 9 itself; its existing Change Management process applies to admitting the new skill, and this decision document is part of that process.",
+    "new_approval_gate": false,
+    "new_authority": false,
+    "evidence_contradicting_expected_no": "none found"
+  },
+  "artifact_registry_impact_future_only": {
+    "new_artifact_families": 1,
+    "new_artifact_name": "project-delivery-package",
+    "ownership": "project-delivery-generator",
+    "consumers": ["human", "project-lifecycle-manager"],
+    "governance_fields": {
+      "approval_required": false,
+      "audit_required": true,
+      "blocking": false,
+      "review_stage": "audit_agent_review",
+      "approval_stage": "none"
+    },
+    "existing_artifacts_changed": "none",
+    "implemented_in_this_phase": false
+  },
+  "risks": [
+    { "risk": "scope_creep", "severity": "high", "description": "Executive Summary drifting into new product/business judgment.", "mitigation": "audit_required:true targets this specifically; REVIEW_CRITERIA.md must encode traceability as a checkable criterion." },
+    { "risk": "ownership_conflicts", "severity": "low", "description": "None expected if the skill strictly aggregates/presents.", "mitigation": "Zero write access to any other artifact family; zero approval-adjacent fields in its own skill-manifest.json." },
+    { "risk": "approval_confusion", "severity": "medium", "description": "A stakeholder mistaking the package's presentation for a fresh approval event.", "mitigation": "Every section must display its source artifact's actual approval status/version explicitly." },
+    { "risk": "version_explosion", "severity": "medium", "description": "Frequent feature-request runs generating excessive delivery-package versions.", "mitigation": "mvp-plan-stage-scoping as primary control; batching/debouncing an open implementation-time decision." },
+    { "risk": "delivery_inconsistency", "severity": "medium", "description": "Partial packages from partial-scope workflows (ui-only) reading as incomplete/broken.", "mitigation": "Mandatory completeness metadata as a required field at implementation time." }
+  ],
+  "final_decision": {
+    "skill_decision": "A - new dedicated skill project-delivery-generator",
+    "executive_summary_governance": "A - non-gated synthesis section, with audit_required:true safeguard",
+    "delivery_package_governance": {
+      "owner_skill": "project-delivery-generator",
+      "producer": "project-delivery-generator",
+      "consumers": ["human", "project-lifecycle-manager"],
+      "approval_required": false,
+      "audit_required": true,
+      "blocking": false,
+      "review_stage": "audit_agent_review",
+      "approval_stage": "none"
+    },
+    "versioning_strategy": "version-manifest model, full historical preservation, no in-place rollback",
+    "workflow_integration": "B - after each workflow completion, C supported as secondary on-demand path",
+    "constitution_impact": "none",
+    "artifact_registry_impact": "one new artifact family, zero changes to existing artifacts",
+    "risks_identified": 5
+  },
+  "final_verdict": "APPROVED FOR IMPLEMENTATION",
+  "final_verdict_rationale": "Every open question Phase 4.2.1 flagged as blocking implementation is now resolved with a concrete, reasoned decision. A future, explicitly-scoped implementation phase may proceed to build project-delivery-generator's full Foundation Contract and the additive registry/workflow/orchestrator/architecture changes enumerated in Phase 4.2.1's Required Changes section, using the governance values decided here as final, not provisional."
+}

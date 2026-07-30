@@ -21,13 +21,15 @@ routes to `ui-only` (or a full workflow) instead.
 
 ## Governed Lifecycle (per `docs/governance-wiring-plan.md` Section 2)
 
-**This workflow adds no new gate** — per the wiring plan, "`figma-handoff` needs no change." Its
-single step produces `figma-hand-off-package`, not `ui-specification`, so it does not match the
-Constitution Section 8 gate list at all. Its step still carries a minimal `lifecycle_stages`
-notation (Skill Execution → Self Review → Next Skill Handoff — stages 1, 2, and 7 only) for
-consistency with the other seven workflows' documentation, but neither Audit Agent Review,
-Approval Agent Package, Human Approval Gate, nor Project Lifecycle Manager Record apply here. The
-workflow's own `conditional_human_gate` mechanic, below, is unchanged by this revision.
+**This workflow adds no new human-approval gate** — per the wiring plan, "`figma-handoff` needs no
+change." Its packaging step produces `figma-hand-off-package`, not `ui-specification`, so it does
+not match the Constitution Section 8 gate list at all. That step, and `design-prompt-generator`'s
+step before it, each carry a minimal `lifecycle_stages` notation (Skill Execution → Self Review →
+Next Skill Handoff — stages 1, 2, and 7 only) for consistency with the other seven workflows'
+documentation — neither Approval Agent Package, Human Approval Gate, nor Project Lifecycle
+Manager Record apply to either of them. The workflow's own `conditional_human_gate` mechanic,
+below, is unchanged by this revision. **`project-delivery-generator`'s step (added this phase) is
+the one exception to "no Audit Agent Review in this workflow"** — see below.
 
 ## Skills Involved (in order)
 
@@ -41,14 +43,20 @@ workflow's own `conditional_human_gate` mechanic, below, is unchanged by this re
    `ARTIFACT_RULES.md`'s stage mapping — stage `00-ai-design-instructions` specifically is now
    populated from `design-generation-prompt`, not authored directly. *(Stages 1, 2, 7 only — not
    a governed gate.)*
+3. `project-delivery-generator` — compiles `project-delivery-package` from the approved
+   `ui-specification`, `design-generation-prompt`, and a reference to the freshly-populated Figma
+   Hand-Off package. **Not a human-approval gate** — but **is independently audited** for
+   Executive Summary traceability, per its own `audit_required: true`. *(Stages 1, 2, 3, 7 —
+   audited, not approved — the one step in this workflow that does invoke `audit-agent`.)*
 
-No other skill is invoked. `project-lifecycle-manager` is consulted only to confirm the
-`ui-specification` is the current `approved` version before packaging proceeds. Neither
-`audit-agent` nor `approval-agent` is invoked in this workflow.
+`project-lifecycle-manager` is consulted only to confirm the `ui-specification` is the current
+`approved` version before packaging proceeds, and to record the delivery event after step 3.
+`approval-agent` is not invoked anywhere in this workflow.
 
 ## Execution Order
 
-Two sequential steps: `design-prompt-generator` first, then `ui-designer`'s packaging step.
+Three sequential steps: `design-prompt-generator`, then `ui-designer`'s packaging step, then
+`project-delivery-generator`.
 
 ## Human Approval Points
 
@@ -59,7 +67,9 @@ stale/superseded spec. This conditional mechanic is unchanged by this revision.
 
 ## Generated Artifacts
 
-`design-generation-prompt` (transformation, not a governed gate) and the populated Figma Hand-Off
-package (`templates/figma-hand-off/00`–`08`). The `ui-specification` itself is read, not
-rewritten. Unlike the other seven workflows, no `audit-report`/`approval-package`/
-`approval-decision` is produced here, since this workflow has no governed gate.
+`design-generation-prompt` (transformation, not a governed gate), the populated Figma Hand-Off
+package (`templates/figma-hand-off/00`–`08`), and `project-delivery-package` (compiled, audited
+but not human-approval-gated). The `ui-specification` itself is read, not rewritten. This workflow
+produces one `audit-report` (for `project-delivery-package`'s traceability check) but, unlike the
+other seven workflows, no `approval-package`/`approval-decision`, since it has no human-approval
+gate.

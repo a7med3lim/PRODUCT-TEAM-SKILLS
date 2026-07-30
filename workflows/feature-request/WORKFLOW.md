@@ -54,6 +54,10 @@ invoke `ux-researcher` by default, so it has no UX Research gate (see "Skills In
    the affected Figma Hand-Off stages. **Not a separately governed gate.** *(Stages 1, 2, 7 only.)*
 9. `project-lifecycle-manager` — creates the new version once all approvals land. *(Stages 1, 2,
    7 only.)*
+10. `project-delivery-generator` — runs **after** step 9's version-bump, so the delivery
+    package's Version Manifest reflects the finalized version; compiles `project-delivery-package`
+    reflecting the updated scope. **Not a human-approval gate** — but **is independently audited**
+    for Executive Summary traceability. *(Stages 1, 2, 3, 7 — audited, not approved.)*
 
 `ux-researcher` and `design-intelligence-analyzer` are **not** invoked by default for a feature
 request — orchestrator invokes them only if impact analysis reveals a research or design-system
@@ -83,5 +87,6 @@ Every gate is now preceded by an `audit-agent` pass and facilitated by `approval
 `project-context` (updated), `change-request-<n>`, `business-analysis` (conditional), `prd`
 (new version), `ux-decision-record` (new version), `ui-specification` (new version),
 `design-generation-prompt` (transformation, not a governed gate), affected
-Figma Hand-Off stages (updated), plus **`audit-report`, `approval-package`, `approval-decision`**
+Figma Hand-Off stages (updated), `project-delivery-package` (compiled, audited but not
+human-approval-gated), plus **`audit-report`, `approval-package`, `approval-decision`**
 (produced once per governed gate — new in this revision).

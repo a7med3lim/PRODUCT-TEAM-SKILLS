@@ -335,6 +335,33 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
   gate; it is reviewed as part of the Figma Hand-Off package's own review once wired into a
   workflow.
 
+## project-delivery-generator artifacts
+
+> Added per `docs/project-delivery-layer-impact-analysis.md` (Phase 4.2.1),
+> `docs/project-delivery-layer-governance-decision.md` (Phase 4.2.2),
+> `docs/project-delivery-generator-implementation-plan.md` (Phase 4.2.3), and
+> `docs/project-delivery-generator-implementation-report.md` (Phase 4.2.4), as an additive
+> extension to the frozen v1.0 skill roster, per `PROJECT_CONSTITUTION.md` Section 9/Section 10.
+
+### project-delivery-package
+
+- **Owner skill:** project-delivery-generator
+- **Producer:** project-delivery-generator
+- **Consumers:** human (primary reader), project-lifecycle-manager (records the delivery event)
+- **Version:** 1.0
+- **Schema location:** `skills/project-delivery-generator/OUTPUT_SCHEMA.json`
+- **Description:** A human-facing, version-manifested compilation of already-approved artifacts
+  (Executive Summary, Approved Requirements, UX Documentation, UI Specification, Design Prompt,
+  Figma Handoff, Decisions History, Approval History) for one project or MVP-stage delivery
+  scope. Every claim traceable to a cited source artifact + version — never invented.
+- **Governance:** approval_required: false · audit_required: true · blocking: false ·
+  review_stage: audit_agent_review · approval_stage: none — this artifact is one of the first in
+  the registry to combine `audit_required: true` with `approval_required: false`: the underlying
+  content was already approved at its own source gate (no re-approval needed), but an independent
+  `audit-agent` pass specifically verifies the Executive Summary section's traceability, per the
+  approved governance decision (`docs/project-delivery-layer-governance-decision.md`, Section 4).
+  Not a new Constitution Section 8 gate.
+
 ## Registry Maintenance
 
 Every new artifact family introduced by a skill change or an `extensions/custom-skills/` addition

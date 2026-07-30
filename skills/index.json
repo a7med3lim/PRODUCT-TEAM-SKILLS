@@ -13,9 +13,10 @@
     "ux-architect",
     "ui-designer",
     "audit-agent",
-    "approval-agent"
+    "approval-agent",
+    "project-delivery-generator"
   ],
-  "default_team_note": "audit-agent and approval-agent were added in a Phase 1 skills-foundation evolution (see each skill's VERSION.md changelog). Neither is yet wired into orchestrator's sequencing logic or any workflow.json gate list — that wiring is a separate, not-yet-made change to orchestrator and workflows/. design-prompt-generator was added in Phase 4.1.2 (see its VERSION.md changelog) and is likewise deliberately NOT included in default_team below — it is not yet wired into orchestrator's sequencing logic or any workflow.json step; see docs/design-prompt-generator-workflow-impact.md for the recommended, not-yet-authorized placement.",
+  "default_team_note": "audit-agent and approval-agent were added in a Phase 1 skills-foundation evolution (see each skill's VERSION.md changelog). Neither is yet wired into orchestrator's sequencing logic or any workflow.json gate list — that wiring is a separate, not-yet-made change to orchestrator and workflows/. design-prompt-generator was added in Phase 4.1.2 (see its VERSION.md changelog) and is likewise deliberately NOT included in default_team below — it is not yet wired into orchestrator's sequencing logic or any workflow.json step; see docs/design-prompt-generator-workflow-impact.md for the recommended, not-yet-authorized placement. project-delivery-generator was added in Phase 4.2.4 (see its VERSION.md changelog) and IS included in default_team below — unlike design-prompt-generator at its own admission, it was wired into orchestrator's handoff_targets/WORKFLOW.md and six of eight workflows in the same phase it was created; see docs/project-delivery-generator-implementation-report.md.",
   "skills": [
     {
       "name": "orchestrator",
@@ -186,6 +187,22 @@
       "manifest": "skills/design-prompt-generator/skill-manifest.json",
       "definition": "skills/design-prompt-generator/SKILL.md",
       "doc_page": "skills/design-prompt-generator/README.md"
+    },
+    {
+      "name": "project-delivery-generator",
+      "role": "Project Delivery Compiler",
+      "description": "Creates a final human-facing Project Delivery Package by synthesizing existing approved artifacts (Executive Summary, Approved Requirements, UX Documentation, UI Specification, Design Prompt, Figma Handoff, Decisions History, Approval History, Version Manifest), with full source traceability.",
+      "category": "delivery-compilation",
+      "dependencies": [
+        "ui-specification",
+        "figma-hand-off-package"
+      ],
+      "outputs": [
+        "project-delivery-package"
+      ],
+      "manifest": "skills/project-delivery-generator/skill-manifest.json",
+      "definition": "skills/project-delivery-generator/SKILL.md",
+      "doc_page": "skills/project-delivery-generator/README.md"
     },
     {
       "name": "audit-agent",

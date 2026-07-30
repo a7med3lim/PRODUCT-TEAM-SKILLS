@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/project-delivery-generator/output.schema.json",
+  "title": "project-delivery-package Output Schema",
+  "description": "JSON projection of the project-delivery-package artifact produced by project-delivery-generator.",
+  "type": "object",
+  "required": [
+    "artifact_type", "skill", "version", "project_id", "created_at", "status",
+    "executive_summary", "approved_requirements", "ux_documentation", "ui_specification",
+    "design_prompt", "figma_handoff", "decisions_history", "approval_history",
+    "version_manifest", "completeness", "delivery_scope", "open_questions"
+  ],
+  "properties": {
+    "artifact_type": { "const": "project-delivery-package" },
+    "skill": { "const": "project-delivery-generator" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+    "executive_summary": {
+      "type": "object",
+      "required": ["statements"],
+      "properties": {
+        "statements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text", "source_ref"],
+            "properties": {
+              "text": { "type": "string", "minLength": 1 },
+              "source_ref": {
+                "type": "object",
+                "required": ["artifact_type", "version", "field"],
+                "properties": {
+                  "artifact_type": { "type": "string" },
+                  "version": { "type": "string" },
+                  "field": { "type": "string" }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "approved_requirements": { "type": "object" },
+    "ux_documentation": { "type": "object" },
+    "ui_specification": { "type": "object" },
+    "design_prompt": { "type": "object" },
+    "figma_handoff": {
+      "type": "object",
+      "properties": {
+        "location": { "type": "string" },
+        "absent_by_design": { "type": "boolean" },
+        "reason": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "decisions_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_ref"],
+        "properties": {
+          "source_ref": {
+            "type": "object",
+            "required": ["artifact_type", "version"],
+            "properties": {
+              "artifact_type": { "type": "string" },
+              "version": { "type": "string" }
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "approval_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_ref"],
+        "properties": {
+          "source_ref": {
+            "type": "object",
+            "required": ["artifact_type", "version"],
+            "properties": {
+              "artifact_type": { "type": "string" },
+              "version": { "type": "string" }
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "version_manifest": {
+      "type": "object",
+      "description": "One entry per source artifact actually packaged.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["version", "status"],
+        "properties": {
+          "version": { "type": "string" },
+          "status": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "completeness": {
+      "type": "object",
+      "description": "One entry per content section, stating present or absent_by_design.",
+      "required": ["executive_summary", "approved_requirements", "ux_documentation", "ui_specification", "design_prompt", "figma_handoff", "decisions_history", "approval_history"],
+      "properties": {
+        "executive_summary": { "$ref": "#/$defs/completenessEntry" },
+        "approved_requirements": { "$ref": "#/$defs/completenessEntry" },
+        "ux_documentation": { "$ref": "#/$defs/completenessEntry" },
+        "ui_specification": { "$ref": "#/$defs/completenessEntry" },
+        "design_prompt": { "$ref": "#/$defs/completenessEntry" },
+        "figma_handoff": { "$ref": "#/$defs/completenessEntry" },
+        "decisions_history": { "$ref": "#/$defs/completenessEntry" },
+        "approval_history": { "$ref": "#/$defs/completenessEntry" }
+      },
+      "additionalProperties": false
+    },
+    "delivery_scope": {
+      "type": "object",
+      "required": ["triggering_workflow"],
+      "properties": {
+        "mvp_stage_ref": { "type": ["string", "null"] },
+        "triggering_workflow": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "completenessEntry": {
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "state": { "type": "string", "enum": ["present", "absent_by_design"] },
+        "reason": { "type": "string" }
+      },
+      "if": { "properties": { "state": { "const": "absent_by_design" } } },
+      "then": { "required": ["state", "reason"] },
+      "additionalProperties": false
+    }
+  }
+}

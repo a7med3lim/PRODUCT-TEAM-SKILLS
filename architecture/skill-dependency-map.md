@@ -28,8 +28,15 @@ design-prompt-generator          → design-generation-prompt          (non-gate
    ↓
 ui-designer                      → figma-hand-off-package            (populates hand-off package; not a separate gate)
    ↓
+project-delivery-generator       → project-delivery-package          (non-gated but audited; no human approval)
+   ↓
 [orchestrator: Continue / Complete]
 ```
+
+The `project-delivery-generator` step above is wired into six of the eight workflows
+(`new-product`, `existing-product`, `redesign`, `feature-request`, `ui-only`, `figma-handoff`) —
+`existing-prd` and `ux-only` were not wired in Phase 4.2.4 (see
+`docs/project-delivery-generator-implementation-report.md` for the disclosed scoping decision).
 
 `PLM` = `project-lifecycle-manager`. Every "AUDIT → APPROVAL → HUMAN APPROVAL → PLM RECORD" marker
 above is the same seven-sub-step sequence detailed in `orchestrator/WORKFLOW.md` Step 6 and in
@@ -74,6 +81,24 @@ when it populates the Figma Hand-Off package's `00-ai-design-instructions` stage
 approved as `ui-specification`. Wired into every workflow that reaches `ui-specification` except
 `ux-only` (which never produces one) — see `workflow-map.md`.
 
+## Project Delivery Generator
+
+`project-delivery-generator` runs after a workflow's terminal artifact is ready (after
+`ui-designer`'s `figma-hand-off-package` step, where wired): it consumes whichever of
+`business-analysis`, `prd`, `ux-research-package`, `ux-decision-record`, `ui-specification`,
+`design-generation-prompt`, `figma-hand-off-package` (by reference), `decision-record-<n>`, and
+`approval-log` the project actually produced, plus `mvp-plan` for delivery-scope context, and
+compiles `project-delivery-package` — a human-facing deliverable containing an Executive Summary,
+Approved Requirements, UX Documentation, UI Specification, Design Prompt, Figma Handoff, Decisions
+History, Approval History, and a required Version Manifest. This is a **compilation, not a
+governance authority**: it does not create a new requirement or product decision, does not modify
+any source artifact, does not replace any product/UX/UI skill's responsibility, and does not
+require human approval (`approval_required: false`). **Unlike `design-prompt-generator`, its
+output IS independently audited** (`audit_required: true`) — `audit-agent` checks the Executive
+Summary section's source traceability before the package is considered final, per
+`docs/project-delivery-layer-governance-decision.md`. Wired into six of the eight workflows (all
+but `existing-prd` and `ux-only`) — see `workflow-map.md`.
+
 ## The Governance Pair: `audit-agent` and `approval-agent`
 
 Neither skill is a fixed link in the Core Chain above — each is invoked by `orchestrator` against
@@ -115,6 +140,7 @@ whichever artifact currently needs it, per `skills/_foundation/AUDIT_STANDARD.md
 | `ux-architect` | `prd`, `ux-research-package`, `design-intelligence-report` | ui-designer |
 | `ui-designer` | `ux-decision-record`, `design-intelligence-report`, `technology-recommendation`?, `design-generation-prompt` (for hand-off packaging) | orchestrator, human, design-prompt-generator, Figma Hand-Off |
 | `design-prompt-generator` | approved `ui-specification`; `design-intelligence-report`?, `ux-decision-record`?, `technology-recommendation`? | ui-designer (Figma Hand-Off stage 00), orchestrator |
+| `project-delivery-generator` | whichever of `business-analysis`?, `prd`?, `ux-research-package`?, `ux-decision-record`?, `ui-specification`?, `design-generation-prompt`?, `figma-hand-off-package`?, `decision-record-<n>`?, `approval-log`? the project produced; `mvp-plan`? | orchestrator, audit-agent, project-lifecycle-manager, human |
 | `audit-agent` | whichever artifact + producing-skill contract references `orchestrator` assigns (any of the above) | orchestrator, approval-agent |
 | `approval-agent` | whichever artifact + `audit-report` `orchestrator` assigns, plus the human's response | project-lifecycle-manager, orchestrator |
 
@@ -160,3 +186,9 @@ concerns, so no two skills claim the same decision. The clearest boundary cases:
   remains the sole owner of `ui-specification` and `figma-hand-off-package`; it consumes
   `design-generation-prompt` for the hand-off package's stage `00`, it does not cede authorship of
   either of its own artifacts.
+- `project-delivery-generator` compiles; every source skill decides — `project-delivery-generator`
+  never originates a business, product, UX, UI, or technology decision; it restates only what its
+  nine possible source artifacts already establish, each claim cited with a `source_ref`. It holds
+  no approval authority of its own (`approval_required: false`) and does not replace
+  `project-lifecycle-manager` as the system of record for `decision-record`/`approval-log` — it
+  reads from that ledger, it does not maintain it.

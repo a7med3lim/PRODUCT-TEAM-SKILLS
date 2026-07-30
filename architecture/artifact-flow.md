@@ -1,7 +1,7 @@
 # Artifact Flow
 
 How artifacts move through the system. Full catalog: `artifacts/registry/artifact-registry.md`.
-21 artifact families, each carrying governance metadata (`approval_required`, `audit_required`,
+22 artifact families, each carrying governance metadata (`approval_required`, `audit_required`,
 `blocking`, `review_stage`, `approval_stage`) in the registry.
 
 ## Per-Artifact Lifecycle
@@ -37,7 +37,10 @@ Consumed downstream
   plus `figma-hand-off-package` (which shares `ui-specification`'s gate, per the registry, even
   though it is now produced in a later, separate, non-gated step by `ui-designer` — see
   `workflow-map.md`'s "Design Prompt Generator: A Non-Gated Transformation Step"); does not apply
-  to internal, ungated artifacts such as `design-generation-prompt`.
+  to internal, ungated artifacts such as `design-generation-prompt`. **`project-delivery-package`
+  is the one exception that is audited without being routed to a human approval gate at all** —
+  `audit_required: true` but `approval_required: false` — see "Project Delivery Generator: A
+  Non-Gated, Audited Transformation Step" in `workflow-map.md`.
 - **Approval Package** — `approval-agent`, invoked by `orchestrator`, produces `approval-package`:
   a neutral summary of the artifact, what changed, open questions, and the `audit-report`
   findings — for the same set of gated artifacts.
@@ -94,6 +97,11 @@ design-generation-prompt ◄── Design Prompt Generator (non-gated transforma
    ↓                          ui-specification; no audit, no human approval, no new gate)
 figma-hand-off-package ◄── ui-designer (populates the package from ui-specification +
    ↓                        design-generation-prompt; not a separate gate)
+project-delivery-package ──→ audit-report ──→ Project Lifecycle Manager (delivery event) ──→ [human reads]
+   ↓                        (Project Delivery Generator compiles from whichever source artifacts
+   ↓                         the project produced; audited for traceability, no human approval
+   ↓                         gate — see "Project Delivery Generator: A Non-Gated, Audited
+   ↓                         Transformation Step" in workflow-map.md)
 Continue (orchestrator resumes, next workflow step or Complete)
 ```
 
@@ -116,9 +124,9 @@ schema-validated pair).
 - Numbered artifacts (`change-request-<n>`, `decision-record-<n>`) are append-only; superseding
   writes a new artifact, it does not edit history in place.
 - Non-numbered artifacts (`project-context`, `prd`, `ux-decision-record`, `ui-specification`,
-  `design-generation-prompt`, `audit-report`, `approval-package`, `constitution-check`, …) version
-  via `status` (`draft` → `in_review` → `approved` → `superseded`), tracked by
-  `project-lifecycle-manager`.
+  `design-generation-prompt`, `project-delivery-package`, `audit-report`, `approval-package`,
+  `constitution-check`, …) version via `status` (`draft` → `in_review` → `approved` →
+  `superseded`), tracked by `project-lifecycle-manager`.
 - `approval-decision` is immutable once finalized (any non-`deferred` outcome) — a re-review
   produces a new `approval-package`/`approval-decision` pair against a new artifact version, it
   does not edit the prior decision in place.
@@ -150,3 +158,9 @@ itself) passes through.
   same sourcing discipline `ui-designer` applies to its own `design_tokens`/`component_mapping`.
   `design-prompt-generator` never invents an execution instruction; it only restates content
   already decided in the approved `ui-specification`.
+- `project-delivery-package`'s `executive_summary.statements` (and every other section's content)
+  each carry a `source_ref` (artifact type + version + field) resolving to real content in a
+  supplied source artifact — the same sourcing discipline applied one level higher, over the
+  entire project's approved output rather than one specification. `audit-agent` specifically
+  checks this traceability, per `project-delivery-generator`'s own `REVIEW_CRITERIA.md` and the
+  registry's `audit_required: true` for this artifact.

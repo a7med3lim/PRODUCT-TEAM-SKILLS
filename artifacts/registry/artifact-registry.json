@@ -393,6 +393,23 @@
       "blocking": false,
       "review_stage": "self_review",
       "approval_stage": "none"
+    },
+    {
+      "name": "project-delivery-package",
+      "owner_skill": "project-delivery-generator",
+      "producer": "project-delivery-generator",
+      "consumers": [
+        "human",
+        "project-lifecycle-manager"
+      ],
+      "version": "1.0",
+      "schema_location": "skills/project-delivery-generator/OUTPUT_SCHEMA.json",
+      "description": "A human-facing, version-manifested compilation of already-approved artifacts (Executive Summary, Approved Requirements, UX Documentation, UI Specification, Design Prompt, Figma Handoff, Decisions History, Approval History) for one project or MVP-stage delivery scope.",
+      "approval_required": false,
+      "audit_required": true,
+      "blocking": false,
+      "review_stage": "audit_agent_review",
+      "approval_stage": "none"
     }
   ]
 }

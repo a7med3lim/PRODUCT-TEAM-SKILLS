@@ -5,6 +5,40 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to the versioning strategy described in [`docs/VERSIONING.md`](docs/VERSIONING.md).
 
+## [1.3.0] — Delivery Layer commit completion
+
+### Added
+
+- `skills/project-delivery-generator/` (skill #14) committed to repository history. This skill was
+  designed, reviewed, and reported on during Phase 4.2 (see
+  `docs/project-delivery-layer-impact-analysis.md`, `docs/project-delivery-layer-governance-decision.md`,
+  `docs/project-delivery-generator-implementation-report.md`,
+  `docs/project-delivery-generator-post-implementation-audit.md`), but the implementation itself
+  was left uncommitted when `v1.2.0` was tagged and published.
+- `project-delivery-package` registered in `artifacts/registry/` (json+md): `owner_skill:
+  project-delivery-generator`, `approval_required: false`, `audit_required: true`,
+  `blocking: false`, `review_stage: audit_agent_review`, `approval_stage: none`.
+- `project-delivery-generator` wired into 6 of 8 workflows (`new-product`, `existing-product`,
+  `redesign`, `feature-request`, `ui-only`, `figma-handoff`) as a non-gated, audited terminal step.
+  `existing-prd` and `ux-only` remain deliberately excluded.
+- `skills/orchestrator/skill-manifest.json`'s `handoff_targets` and `WORKFLOW.md`'s Step 9.3
+  invocation note (Audit Agent Review sub-stage) committed.
+- `architecture/system-overview.md`, `skill-dependency-map.md`, `workflow-map.md`,
+  `artifact-flow.md`, and `skills/index.json` synchronized to the 14-skill / 22-artifact state.
+
+### Notes
+
+- **`v1.2.0` was not modified.** Its tag, commit, and published release notes stand exactly as
+  released; this entry documents work that was designed before that tag but committed after it.
+- **No gate was added, removed, or split anywhere.** Gate counts unchanged: `new-product`/
+  `existing-prd`/`existing-product`/`redesign` = 5, `feature-request`/`ux-only` = 4, `ui-only` = 1,
+  `figma-handoff` = 0.
+- **`PROJECT_CONSTITUTION.md` and `skills/orchestrator/DECISION_RULES.md` show zero diff.**
+- Two untracked doc pairs unrelated to this implementation
+  (`docs/constitution-governance-review.*`, `docs/final-repository-health-check.*`) were
+  deliberately excluded from this release's commit scope — see
+  [`docs/release-v1.3.0-report.md`](docs/release-v1.3.0-report.md).
+
 ## [1.2.0] — Phases 4.1–4.2 complete (Governance Hardening & Delivery Layer)
 
 ### Added

@@ -217,3 +217,38 @@ directly, and the human remains the sole authority who can render an approval ou
 
 9.2. Emit final `project-status.md` + `project-status.json` summarizing the full artifact set
      delivered, including the `ui-designer` `figma-hand-off` package.
+
+9.3. **Project Delivery Generator invocation (after workflow completion, where wired).** Once the
+     workflow's own terminal step (the `ui-designer`/`figma-hand-off-package` step, or, in
+     workflows carrying `design-prompt-generator`, the step that follows it) has completed and its
+     artifact(s) are at a valid status, assign `project-delivery-generator` before treating the
+     workflow as fully closed:
+     - Assemble a `task-assignment` for `project-delivery-generator` carrying whichever of the
+       nine source artifacts this project actually produced (`business-analysis`, `prd`,
+       `ux-research-package`, `ux-decision-record`, `ui-specification`, `design-generation-prompt`,
+       a reference to `figma-hand-off-package`, any `decision-record-<n>`, `approval-log`), plus
+       `mvp-plan` for delivery-scope context. Receive `project-delivery-package` back.
+     - **`project-delivery-generator` is a compiler, not a decision authority.** It aggregates and
+       presents only content that already exists and was already approved — it never creates a
+       new requirement, product decision, or approval outcome, and it never modifies a source
+       artifact. It does not replace any product/UX/UI skill's responsibility; it restates what
+       those skills already decided and had approved.
+     - **This step introduces no new human approval gate.** `project-delivery-package` carries
+       `approval_required: false` in `artifacts/registry/artifact-registry.json` — `orchestrator`
+       does not route it to 6.4–6.5 (Human Approval) the way a gated artifact is routed.
+     - **This step DOES require an audit pass — do not conflate "not gated" with "not audited."**
+       `project-delivery-package` carries `audit_required: true`. Assemble a `task-assignment` for
+       `audit-agent` (per the same mechanism as step 6.1, but outside a numbered gate), carrying
+       the artifact and `project-delivery-generator`'s own `REVIEW_CRITERIA.md`/
+       `QUALITY_CHECKLIST.md`/`OUTPUT_SCHEMA.json`/`RESPONSIBILITIES.md`. Receive `audit-report`
+       back. A `fail` verdict routes the artifact back to `project-delivery-generator` for
+       correction (same Audit Escalation pattern as step 6.2), rather than being delivered as-is.
+     - Once `audit-report` is `pass`/`conditional_pass`, trigger `project-lifecycle-manager` to
+       record the delivery event, then present `project-delivery-package` to the human as the
+       finished deliverable — this presentation is not itself an approval gate; the human is
+       reading a compilation of content already approved earlier in the workflow.
+     - This sub-step applies once per workflow completion, for every workflow this capability is
+       wired into (see `architecture/workflow-map.md` for the current list) — it does not apply to
+       `ux-only`, which was not wired in this phase (see
+       `docs/project-delivery-generator-implementation-report.md` for the disclosed scoping
+       decision).

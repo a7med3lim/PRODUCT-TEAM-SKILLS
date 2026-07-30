@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "project-delivery-layer-impact-analysis",
+  "phase": "4.2.1",
+  "mode": "read_only_analysis_only",
+  "objective": "Determine the correct architecture for a Project Delivery Layer that packages already-approved artifacts into a final delivery package - a governance decision, not an implementation.",
+  "target_output": {
+    "package_name": "Project Delivery Package (working concept, not finalized)",
+    "components": ["Executive Summary", "Approved Requirements", "UX Documentation", "UI Specification", "Design Prompt", "Figma Handoff", "Decisions History", "Approval History"]
+  },
+  "current_artifact_flow": {
+    "chain": "business-analysis -> prd -> ux-research-package -> ux-decision-record -> ui-specification -> design-prompt-generator -> design-generation-prompt -> figma-hand-off-package",
+    "parallel_accumulators": ["decision-record-<n> (project-lifecycle-manager)", "approval-log (project-lifecycle-manager)"],
+    "finding": "Nothing in the current system compiles these artifact families into one final packaged deliverable. Pipeline ends at figma-hand-off-package handed to external Figma build tooling; no terminal 'project is delivered' artifact exists."
+  },
+  "existing_artifact_ownership": [
+    { "component": "Executive Summary", "source_artifacts": ["business-analysis", "prd"], "current_owner": "no owner - summary itself does not exist as an artifact" },
+    { "component": "Approved Requirements", "source_artifacts": ["prd"], "current_owner": "product-manager" },
+    { "component": "UX Documentation", "source_artifacts": ["ux-research-package", "ux-decision-record"], "current_owner": "ux-researcher / ux-architect" },
+    { "component": "UI Specification", "source_artifacts": ["ui-specification"], "current_owner": "ui-designer" },
+    { "component": "Design Prompt", "source_artifacts": ["design-generation-prompt"], "current_owner": "design-prompt-generator" },
+    { "component": "Figma Handoff", "source_artifacts": ["figma-hand-off-package"], "current_owner": "ui-designer" },
+    { "component": "Decisions History", "source_artifacts": ["decision-record-<n>"], "current_owner": "project-lifecycle-manager" },
+    { "component": "Approval History", "source_artifacts": ["approval-log"], "current_owner": "project-lifecycle-manager" }
+  ],
+  "orchestrator_responsibility_analysis": {
+    "constitution_section_7_prohibition": "Orchestrator cannot create business, product, UX, or UI decisions of its own - it routes and sequences, it does not originate domain content.",
+    "executive_summary_is_content_origination": true,
+    "conclusion": "Orchestrator is the correct party to trigger delivery-package generation but not the correct party to author it, especially the Executive Summary synthesis."
+  },
+  "new_skill_required_analysis": {
+    "project_lifecycle_manager_explicit_out_of_scope": "Aggregate, human-facing project health reporting across all workstreams -> owned by orchestrator; this skill supplies underlying facts but does not produce the dashboard.",
+    "orchestrator_barred_from_content_origination": true,
+    "no_domain_skill_spans_all_components": true,
+    "precedent": "Architecturally identical to the situation that led to design-prompt-generator's admission in Phase 4.1 - a cross-cutting transformation over already-approved content that no existing skill can absorb without violating Principle 2 (Single Responsibility) or its own stated Out of scope boundary.",
+    "conclusion": "A new, dedicated skill is required."
+  },
+  "packaging_ownership_decision": {
+    "decision": "dedicated_skill",
+    "reasoning": [
+      "Single Responsibility: compiling a multi-source deliverable is a distinct accountable outcome, not a natural extension of orchestrator's or project-lifecycle-manager's existing role.",
+      "Precedent: design-prompt-generator already established the pattern of a transformation-only skill originating no new decision.",
+      "Orchestrator remains the trigger, not the author - same division of labor already established with design-prompt-generator."
+    ]
+  },
+  "artifact_registry_impact": {
+    "new_artifact_families_required": 1,
+    "current_total_artifacts": 21,
+    "projected_total_if_admitted": 22,
+    "existing_artifacts_requiring_changes": "none - new artifact only reads existing artifacts, per universal read-only consumption pattern",
+    "provisional_governance_reasoning_not_final": {
+      "approval_required": "likely false - aggregates already-gated content; re-gating would repeat the redundant double-approval problem already rejected for design-generation-prompt in Phase 4.1.2.2",
+      "approval_required_open_question": "whether the Executive Summary sub-section specifically warrants its own lightweight sign-off if it contains genuinely new synthesis language - unresolved, flagged for next phase",
+      "audit_required": "likely false - underlying content already audited at its own gate",
+      "blocking": "likely false - a missing/incomplete source artifact should escalate via open_questions, not halt the workflow"
+    }
+  },
+  "workflow_impact": {
+    "placement": "after the terminal artifact of whichever workflow produced it (after figma-hand-off-package in full-pipeline/ui-only/feature-request; as figma-handoff's final step)",
+    "affected_workflows_preliminary": ["new-product", "existing-prd", "existing-product", "redesign", "feature-request", "ui-only", "figma-handoff"],
+    "ux_only_note": "terminates before ui-specification/figma-hand-off-package exist; compiling skill must handle partial-package assembly gracefully - open design question",
+    "restructuring_required": false,
+    "note": "Purely additive appended step; no existing step split or restructuring required, unlike the design-prompt-generator integration which required splitting ui-designer's combined step."
+  },
+  "constitution_impact": {
+    "section_8_change_required": false,
+    "section_9_change_management_applies": true,
+    "section_10_extension_rules_elements_needed_at_implementation": ["Mission", "Responsibilities", "Inputs", "Outputs", "Artifact ownership", "Review rules", "Handoff rules", "Approval rules"],
+    "any_principle_violated_by_proposal_as_reasoned": false,
+    "open_question": "whether the Executive Summary sub-section should have its own approval touchpoint - must be explicitly resolved before implementation"
+  },
+  "versioning_strategy": {
+    "artifact_pattern": "non-numbered, singleton-per-project, following ui-specification/design-generation-prompt pattern",
+    "status_lifecycle": "draft -> in_review -> approved -> superseded (or ungated equivalent)",
+    "sourcing_discipline_required": "every packaged section must carry a source_ref (artifact type + version) pointing to its exact source, mirroring design-generation-prompt's source_refs field",
+    "regeneration_trigger_needed": "if any source artifact is revised via change-request, the compiled package should be regenerable against the new version rather than silently going stale"
+  },
+  "multi_version_project_delivery_strategy": {
+    "anchor": "project-lifecycle-manager's existing mvp-plan (staged MVP tracking, MVP 1..N, each with scope and status)",
+    "recommendation": "scope each delivery package to one MVP stage reaching 'shipped' status, not the whole project undifferentiated",
+    "tracking_field_needed": "mvp_stage_ref pointing to the specific mvp-plan stage packaged",
+    "history_scoping_open_question": "whether Decisions/Approval History sections should be scoped to the stage's cutoff or offer a cumulative mode - design detail for implementation phase, not resolved here",
+    "new_constitution_concept_required": false
+  },
+  "final_verdict": {
+    "recommended_architecture": {
+      "summary": "A new, dedicated skill (working name 'project-delivery-compiler', not finalized) triggered by orchestrator after a workflow's terminal artifact or an mvp-plan stage reaching 'shipped', consuming read-only the 7+ existing governed source artifacts plus mvp-plan, producing one new .md+.json artifact family with all 8 requested sections, each citing its exact source artifact + version, originating no new product/UX/UI decision, non-gated by default with one explicit open question about the Executive Summary sub-section.",
+      "admission_path": "Proposal (this analysis) -> governance-decision phase -> implementation phase -> workflow-integration phase -> documentation-synchronization phase -> final audit, mirroring the design-prompt-generator precedent exactly."
+    },
+    "risks": [
+      { "risk": "Executive Summary scope creep", "severity": "high", "detail": "If not tightly bounded to synthesis-of-already-approved-content-only, this section could originate product/business judgment the new skill has no authority to make - the single largest governance risk." },
+      { "risk": "Partial-package assembly for partial-scope workflows", "severity": "medium", "detail": "ux-only never produces ui-specification/design-generation-prompt/figma-hand-off-package; compiler must degrade gracefully rather than fail or fabricate." },
+      { "risk": "Staleness against source-artifact revision", "severity": "medium", "detail": "Without an explicit regeneration trigger tied to change-request processing, a delivery package could silently become inconsistent with a later-revised source artifact." },
+      { "risk": "Multi-version ambiguity", "severity": "medium", "detail": "Without an explicit mvp_stage_ref/cumulative-mode decision, it is ambiguous whether 'the' delivery package means the latest MVP stage only or the whole project." },
+      { "risk": "Constitution Section 10 admission rigor", "severity": "low", "detail": "An incomplete Responsibilities/Input/Output/Ownership/Review/Handoff/Approval specification would repeat documentation-completeness gaps already caught twice in this repository's health checks (constitution-check's and approval-decision's stale added_note fields)." }
+    ],
+    "required_changes_future_phase_only": [
+      "Admit one new skill with a full 20-file Foundation Contract",
+      "Add one new artifact family to artifacts/registry/artifact-registry.json and .md",
+      "Add one new, additive, non-gated step to affected workflows' execution_order",
+      "Add the new skill to skills/orchestrator/skill-manifest.json's handoff_targets and a new invocation-timing sub-step to orchestrator/WORKFLOW.md",
+      "Update skills/index.json and package-manifest.json's skill count",
+      "Update all four architecture/*.md files once implementation lands"
+    ],
+    "not_required_changes": [
+      "No change to PROJECT_CONSTITUTION.md - no principle, Section 8 gate list, or Agent Authority Model entry needs to change",
+      "No change to any existing artifact's owner_skill, governance fields, or approval authority",
+      "No sixth mandatory Section 8 gate proposed by default (contingent on resolving the Executive Summary open question)",
+      "No restructuring of any existing workflow step - pure append after each workflow's current terminal point",
+      "No change to project-lifecycle-manager's or orchestrator's existing responsibilities"
+    ],
+    "ready_for_implementation": "NO",
+    "ready_for_implementation_rationale": "This analysis establishes the recommended architecture and confirms Constitution/Architecture-Freeze compatibility in principle, but implementation should not proceed directly from this analysis. A dedicated governance-decision phase must first resolve: (a) whether the Executive Summary sub-section requires its own approval touchpoint, (b) exact final registry governance values, (c) multi-version/MVP-stage-scoping mechanics, and (d) explicit human Review/Approval of this Proposal per Constitution Section 9 - none of which this read-only analysis is authorized to decide on its own."
+  }
+}

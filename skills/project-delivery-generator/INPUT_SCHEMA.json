@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/project-delivery-generator/input.schema.json",
+  "title": "project-delivery-generator Input Schema",
+  "description": "Input contract for the project-delivery-generator skill: a task-assignment envelope carrying up to nine source artifacts plus mvp-plan context.",
+  "type": "object",
+  "required": ["task_assignment"],
+  "properties": {
+    "task_assignment": {
+      "type": "object",
+      "description": "Invocation envelope from orchestrator.",
+      "required": ["task_id", "project_id", "assigned_skill", "triggering_workflow"],
+      "properties": {
+        "task_id": { "type": "string" },
+        "project_id": { "type": "string" },
+        "assigned_skill": { "const": "project-delivery-generator" },
+        "triggering_workflow": { "type": "string" },
+        "reason": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "business_analysis": { "type": ["object", "null"] },
+    "prd": { "type": ["object", "null"] },
+    "ux_research_package": { "type": ["object", "null"] },
+    "ux_decision_record": { "type": ["object", "null"] },
+    "ui_specification": { "type": ["object", "null"] },
+    "design_generation_prompt": { "type": ["object", "null"] },
+    "figma_hand_off_package_ref": {
+      "type": ["object", "null"],
+      "description": "Pointer/reference to the Figma Hand-Off package (not a .md/.json pair itself).",
+      "properties": {
+        "project_id": { "type": "string" },
+        "location": { "type": "string" }
+      }
+    },
+    "decision_records": {
+      "type": "array",
+      "items": { "type": "object" },
+      "description": "Zero or more decision-record-<n> instances."
+    },
+    "approval_log": { "type": ["object", "null"] },
+    "mvp_plan": { "type": ["object", "null"] },
+    "prior_delivery_package": { "type": ["object", "null"] }
+  },
+  "additionalProperties": false
+}

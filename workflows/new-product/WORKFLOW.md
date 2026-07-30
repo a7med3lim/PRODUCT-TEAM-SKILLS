@@ -72,6 +72,14 @@ apply to them.
 10. `ui-designer` — consumes `ui-specification` and `design-generation-prompt`; populates the
     Figma Hand-Off package. **Not a separately governed gate** — this content was already approved
     as part of step 8's gate; this step only assembles the package. *(Stages 1, 2, 7 only.)*
+11. `project-delivery-generator` — consumes whichever of `business-analysis`, `prd`,
+    `ux-research-package`, `ux-decision-record`, `ui-specification`, `design-generation-prompt`,
+    the `figma-hand-off-package` reference, `decision-record-<n>`, and `approval-log` this project
+    produced; compiles `project-delivery-package` (Executive Summary, Approved Requirements, UX
+    Documentation, UI Specification, Design Prompt, Figma Handoff, Decisions History, Approval
+    History, Version Manifest). **Not a human-approval gate** — `approval_required: false` — but
+    **is independently audited**: `audit-agent` checks Executive Summary traceability before the
+    package is presented to the human. *(Stages 1, 2, 3, 7 — audited, not approved.)*
 
 `orchestrator` sequences all of the above and invokes `project-lifecycle-manager` on every state
 transition (MVP staging, versioning, approvals). `audit-agent` and `approval-agent` are invoked by
@@ -108,7 +116,8 @@ human directly.
 `project-context`, `business-analysis`, `design-intelligence-report`,
 `technology-recommendation` (conditional), `prd`, `ux-research-package`, `ux-decision-record`,
 `ui-specification`, `design-generation-prompt` (transformation, not a governed gate), populated
-Figma Hand-Off package (`templates/figma-hand-off/00`–`08`), **`audit-report`, `approval-package`,
+Figma Hand-Off package (`templates/figma-hand-off/00`–`08`), `project-delivery-package`
+(compiled, audited but not human-approval-gated), **`audit-report`, `approval-package`,
 `approval-decision`** (produced once per governed gate — new in this revision).
 
 Referred to informally as: Product Package (`business-analysis` + `prd`), UX Package

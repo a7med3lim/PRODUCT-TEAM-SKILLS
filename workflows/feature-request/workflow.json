@@ -20,7 +20,8 @@
     "ui-designer",
     "design-prompt-generator",
     "audit-agent",
-    "approval-agent"
+    "approval-agent",
+    "project-delivery-generator"
   ],
   "execution_order": [
     {
@@ -432,6 +433,45 @@
           "stage": 7,
           "name": "Next Skill Handoff",
           "actor": "orchestrator",
+          "next_step": 10
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "skill": "project-delivery-generator",
+      "note": "runs after project-lifecycle-manager's version-bump step so the delivery package's version manifest reflects the finalized version",
+      "produces": [
+        "project-delivery-package"
+      ],
+      "lifecycle_stages": [
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "project-delivery-generator",
+          "produces": "project-delivery-package"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "project-delivery-generator",
+          "reference": "skills/project-delivery-generator/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 3,
+          "name": "Audit Agent Review",
+          "actor": "audit-agent",
+          "consumes": [
+            "project-delivery-package",
+            "skills/project-delivery-generator/REVIEW_CRITERIA.md"
+          ],
+          "produces": "audit-report"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "condition": "audit-report.verdict in [pass, conditional_pass]",
           "next_step": "complete"
         }
       ]
@@ -454,7 +494,8 @@
     "figma-hand-off-package",
     "audit-report",
     "approval-package",
-    "approval-decision"
+    "approval-decision",
+    "project-delivery-package"
   ],
   "skipped_by_default": [
     "ux-researcher",

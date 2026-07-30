@@ -46,8 +46,12 @@ around that existing gate are new. `project-intake`, `design-intelligence-analyz
    `design-generation-prompt`. **Not a governed gate** — a transformation of already-approved
    content, no new human approval. *(Stages 1, 2, 7 only.)*
 6. `ui-designer` — consumes `ui-specification` and `design-generation-prompt`; populates the
-   Figma Hand-Off package. **Not a separately governed gate** — this is now the workflow's
-   terminal step. *(Stages 1, 2, 7 only.)*
+   Figma Hand-Off package. **Not a separately governed gate.** *(Stages 1, 2, 7 only.)*
+7. `project-delivery-generator` — compiles `project-delivery-package`, necessarily partial for
+   this workflow (no `business-analysis`/`prd`/`ux-research-package`/`ux-decision-record` exist in
+   `ui-only`'s scope — marked `absent_by_design` in the package's completeness metadata). **Not a
+   human-approval gate** — but **is independently audited** for Executive Summary traceability;
+   this is now the workflow's terminal step. *(Stages 1, 2, 3, 7 — audited, not approved.)*
 
 `business-analyst`, `product-manager`, `ux-researcher`, `ux-architect` are **not** invoked.
 `audit-agent` and `approval-agent` are invoked by `orchestrator` around step 4's gate.
@@ -65,5 +69,6 @@ Sequential, with steps 2/3 parallel.
 
 `project-context` (confirmed), `design-intelligence-report`, `technology-recommendation`
 (conditional), `ui-specification`, `design-generation-prompt` (transformation, not a governed
-gate), populated Figma Hand-Off package, plus **`audit-report`,
+gate), populated Figma Hand-Off package, `project-delivery-package` (partial — see completeness
+metadata; compiled, audited but not human-approval-gated), plus **`audit-report`,
 `approval-package`, `approval-decision`** (new in this revision).

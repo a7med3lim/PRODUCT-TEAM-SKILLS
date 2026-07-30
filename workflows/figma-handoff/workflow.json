@@ -19,7 +19,9 @@
   ],
   "skills_involved": [
     "ui-designer",
-    "design-prompt-generator"
+    "design-prompt-generator",
+    "project-delivery-generator",
+    "audit-agent"
   ],
   "consulted_only": [
     "project-lifecycle-manager"
@@ -79,6 +81,44 @@
           "stage": 7,
           "name": "Next Skill Handoff",
           "actor": "orchestrator",
+          "next_step": 3
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "skill": "project-delivery-generator",
+      "produces": [
+        "project-delivery-package"
+      ],
+      "lifecycle_stages": [
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "project-delivery-generator",
+          "produces": "project-delivery-package"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "project-delivery-generator",
+          "reference": "skills/project-delivery-generator/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 3,
+          "name": "Audit Agent Review",
+          "actor": "audit-agent",
+          "consumes": [
+            "project-delivery-package",
+            "skills/project-delivery-generator/REVIEW_CRITERIA.md"
+          ],
+          "produces": "audit-report"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "condition": "audit-report.verdict in [pass, conditional_pass]",
           "next_step": "complete"
         }
       ]
@@ -88,6 +128,7 @@
   "conditional_human_gate": "only if the referenced ui-specification is not the current approved version",
   "generated_artifacts": [
     "design-generation-prompt",
-    "figma-hand-off-package"
+    "figma-hand-off-package",
+    "project-delivery-package"
   ]
 }

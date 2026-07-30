@@ -44,18 +44,22 @@ full Audit → Approval → Human Approval → Project Lifecycle Manager Record 
 
 - **Full pipeline** (`new-product`, `existing-prd`, `existing-product`, `redesign`): intake →
   business-analyst → design-intelligence-analyzer/technology-advisor → product-manager →
-  ux-researcher → ux-architect → ui-designer → design-prompt-generator → hand-off. Five human
-  approval gates (see "Per-Gate Governed Flow," below), implemented in each of these four
-  workflows' `workflow.json`; `design-prompt-generator`'s step is non-gated (see "Design Prompt
-  Generator: A Non-Gated Transformation Step," below).
+  ux-researcher → ux-architect → ui-designer → design-prompt-generator → hand-off →
+  project-delivery-generator (in `new-product`/`existing-product`/`redesign`; not yet wired in
+  `existing-prd` — see "Project Delivery Generator," below). Five human approval gates (see
+  "Per-Gate Governed Flow," below), implemented in each of these four workflows' `workflow.json`;
+  `design-prompt-generator`'s and `project-delivery-generator`'s steps are both non-gated (see
+  their respective dedicated sections below).
 - **Change-scoped** (`feature-request`): intake → change-request/impact-analysis → (conditional
   business-analyst) → product-manager → ux-architect → ui-designer → design-prompt-generator →
-  new version. Skips `ux-researcher` and `design-intelligence-analyzer` by default; orchestrator
-  adds them back only if impact analysis surfaces a gap.
+  new version → project-delivery-generator. Skips `ux-researcher` and
+  `design-intelligence-analyzer` by default; orchestrator adds them back only if impact analysis
+  surfaces a gap.
 - **Partial-scope** (`ux-only`, `ui-only`, `figma-handoff`): explicit user-requested subsets of
   the full pipeline, not tied to any single project type. `ux-only` ends at its own terminal
-  approval gate (`ux-decision-record`) without ever reaching `ui-specification`. `ui-only` and
-  `figma-handoff` both continue through `design-prompt-generator` to hand-off, same as the
+  approval gate (`ux-decision-record`) without ever reaching `ui-specification`, and is not wired
+  to `project-delivery-generator`. `ui-only` and `figma-handoff` both continue through
+  `design-prompt-generator` to hand-off and then to `project-delivery-generator`, same as the
   full-pipeline workflows — `ui-only` after its sole gate, `figma-handoff` with no gate at all.
 
 ## Parallel Execution
@@ -125,6 +129,36 @@ before the Figma Hand-Off packaging step: `ui-designer` (produces `ui-specificat
   and "Human Approval Points," below, are unchanged from before this step existed.
 
 See `skill-dependency-map.md`'s "Design Prompt Generator" section for the full dependency detail.
+
+## Project Delivery Generator: A Non-Gated, Audited Transformation Step
+
+After a workflow's terminal artifact (`figma-hand-off-package`, where produced) is ready,
+`project-delivery-generator` runs one further additional step, compiling whichever source
+artifacts the project produced into `project-delivery-package` (Executive Summary, Approved
+Requirements, UX Documentation, UI Specification, Design Prompt, Figma Handoff, Decisions History,
+Approval History, Version Manifest). This step:
+
+- Does **not** create a new requirement or product decision — it restates only what its source
+  artifacts already establish, each claim cited with a `source_ref`.
+- Does **not** modify any approved artifact, and does **not** replace any product/UX/UI skill's
+  responsibility.
+- Does **not** require human approval — `project-delivery-package`'s registry entry carries
+  `approval_required: false`.
+- **Unlike `design-prompt-generator`, this step IS independently audited** —
+  `project-delivery-package` carries `audit_required: true`, so `audit-agent` checks the Executive
+  Summary section's source traceability before the package is considered final. This is the first
+  step in the system's workflows to combine an Audit Agent Review with no Human Approval Gate or
+  Approval Agent Package (stages 1, 2, 3, 7 only — skipping 4–6).
+- Introduces **no** new governance gate — the gate counts in "The Five Governed Approval Gates"
+  and "Human Approval Points," below, are unchanged.
+- **Wired into six of the eight workflows**: `new-product`, `existing-product`, `redesign`,
+  `feature-request`, `ui-only`, `figma-handoff`. **Not wired into `existing-prd` or `ux-only`** in
+  Phase 4.2.4 — `ux-only` never reaches `ui-specification`/`figma-hand-off-package`, and
+  `existing-prd` was not included in the approved governance decision's analyzed workflow set; see
+  `docs/project-delivery-generator-implementation-report.md` for the disclosed scoping decision.
+
+See `skill-dependency-map.md`'s "Project Delivery Generator" section for the full dependency
+detail.
 
 ## The Five Governed Approval Gates
 

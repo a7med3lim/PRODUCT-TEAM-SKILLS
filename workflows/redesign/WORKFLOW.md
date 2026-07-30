@@ -54,6 +54,10 @@ Specification) carry the full sequence; `project-intake`, `design-intelligence-a
    content, no new human approval. *(Stages 1, 2, 7 only.)*
 10. `ui-designer` — consumes `ui-specification` and `design-generation-prompt`; re-populates the
     Figma Hand-Off package. **Not a separately governed gate.** *(Stages 1, 2, 7 only.)*
+11. `project-delivery-generator` — compiles `project-delivery-package` from whichever source
+    artifacts this project produced, reflecting the superseding versions. **Not a human-approval
+    gate** — but **is independently audited** for Executive Summary traceability. *(Stages 1, 2,
+    3, 7 — audited, not approved.)*
 
 `audit-agent` and `approval-agent` are invoked by `orchestrator` around each governed gate above
 (steps 2, 5, 6, 7), per the Governed Lifecycle.
@@ -81,5 +85,6 @@ Every gate is now preceded by an `audit-agent` pass and facilitated by `approval
 `technology-recommendation` (conditional), `prd`, `ux-research-package`, `ux-decision-record`
 (supersedes prior), `ui-specification` (supersedes prior), `design-generation-prompt`
 (transformation, not a governed gate), re-populated Figma Hand-Off package,
+`project-delivery-package` (compiled, audited but not human-approval-gated),
 plus **`audit-report`, `approval-package`, `approval-decision`** (produced once per governed gate
 — new in this revision).
