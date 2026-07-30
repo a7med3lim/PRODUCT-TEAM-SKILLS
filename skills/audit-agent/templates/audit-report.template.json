@@ -1,0 +1,33 @@
+{
+  "artifact_type": "audit-report",
+  "skill": "audit-agent",
+  "version": "{{version}}",
+  "project_id": "{{project_id}}",
+  "created_at": "{{created_at}}",
+  "status": "{{status}}",
+  "target_artifact_ref": {
+    "artifact_type": "{{target_artifact_type}}",
+    "skill": "{{target_skill}}",
+    "project_id": "{{project_id}}",
+    "version": "{{target_version}}"
+  },
+  "verdict": "{{pass|conditional_pass|fail}}",
+  "findings": [
+    {
+      "criterion_source": "{{e.g. business-analyst/REVIEW_CRITERIA.md#6}}",
+      "criterion_text": "{{criterion text}}",
+      "result": "{{met|not_met|partially_met}}",
+      "evidence": "{{specific field/value}}"
+    }
+  ],
+  "structural_checks": {
+    "tracking_fields_ok": true,
+    "md_json_parity_ok": true,
+    "schema_valid": true,
+    "schema_validation_errors": []
+  },
+  "traceability_checks": [],
+  "boundary_flags": [],
+  "scope_note": "{{what this audit did and did not check}}",
+  "open_questions": []
+}

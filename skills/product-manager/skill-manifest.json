@@ -1,5 +1,5 @@
 {
-  "name": "product-manager",
+  "name": "Product Manager",
   "version": "0.1.0",
   "role": "Product Manager",
   "description": "Owns product strategy, MVP 1-4 definition, feature prioritization, user stories, and acceptance criteria. Authors the PRD.",
@@ -37,5 +37,44 @@
     "input_schema": "skills/product-manager/INPUT_SCHEMA.json",
     "output_schema": "skills/product-manager/OUTPUT_SCHEMA.json",
     "artifact_registry": "artifacts/registry/artifact-registry.json"
-  }
+  },
+  "skill_id": "product-manager",
+  "mission": "Owns product strategy, MVP 1-4 definition, feature prioritization, user stories, and acceptance criteria. Authors the PRD.",
+  "responsibilities": [
+    "Product strategy",
+    "MVP definition",
+    "Feature prioritization",
+    "User stories",
+    "Acceptance criteria",
+    "Reconciling advisory input (technology-recommendation accept/reject)",
+    "Incorporating design context",
+    "Re-staging a supplied PRD"
+  ],
+  "non_responsibilities": [
+    "Deriving business goals, stakeholder mapping, or risk analysis -> owned by business-analyst",
+    "Classifying the incoming request into a project type -> owned by project-intake",
+    "User research, interviews, usability findings, personas -> owned by ux-researcher",
+    "Information architecture, navigation, user flows, screen inventory -> owned by ux-architect",
+    "Visual direction, component mapping, design tokens, screen specs -> owned by ui-designer",
+    "Technology/framework/architecture recommendations (origination) -> owned by technology-advisor",
+    "Design system audit, recovery, or foundation strategy -> owned by design-intelligence-analyzer",
+    "Versioning, change-request tracking, decision-record storage, approval history -> owned by project-lifecycle-manager",
+    "Routing work between skills, tracking overall project state, human approval gate management -> owned by orchestrator"
+  ],
+  "dependencies": [
+    "business-analyst"
+  ],
+  "artifacts": [
+    "prd"
+  ],
+  "quality_checks": [
+    "REVIEW_CRITERIA.md",
+    "QUALITY_CHECKLIST.md"
+  ],
+  "handoff_targets": [
+    "ux-researcher",
+    "ux-architect",
+    "orchestrator"
+  ],
+  "approval_required": true
 }

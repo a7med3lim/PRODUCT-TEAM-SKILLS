@@ -1,0 +1,13 @@
+{
+  "artifact_type": "constitution-check",
+  "skill": "orchestrator",
+  "version": "{{version}}",
+  "project_id": "{{project_id}}",
+  "created_at": "{{created_at}}",
+  "status": "{{status}}",
+  "workflow_id_checked": "{{workflow_id, e.g. new-product}}",
+  "gate_list_checked": [],
+  "constitution_version_checked_against": "unversioned",
+  "result": "{{pass|fail}}",
+  "failure_reason": null
+}

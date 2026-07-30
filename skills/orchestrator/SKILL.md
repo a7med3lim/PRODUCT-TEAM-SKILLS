@@ -64,3 +64,105 @@ Each ships as `<name>.md` + `<name>.json` per `ARTIFACT_RULES.md`.
 | `VERSION.md` | Version and changelog |
 | `templates/` | Ready-to-fill templates for `workflow-plan`, `task-assignment`, `project-status` |
 | `examples/` | Worked example of orchestrator output |
+
+---
+
+## Foundation Contract Summary (Skill Contract Migration v1.0)
+
+The sections below compile this skill's existing contract (already defined in the files listed in
+"Reference index" above) into the fixed section shape required by
+`skills/_foundation/SKILL_FILE_STANDARD.md`. Nothing here is a new decision — every statement
+below already exists in this skill's own `RESPONSIBILITIES.md`, `DECISION_RULES.md`,
+`INPUT_CONTRACT.md`, `OUTPUT_CONTRACT.md`, `ARTIFACT_RULES.md`, `COLLABORATION_RULES.md`, or
+`REVIEW_CRITERIA.md`/`QUALITY_CHECKLIST.md`; this section only re-indexes it for a reader (human
+or future `orchestrator`-invoking logic) who wants the full picture in one place. Per
+`docs/governance-wiring-plan.md` Phase 2.3, this summary covers this skill's *contract* only —
+its execution logic (`WORKFLOW.md`, `DECISION_RULES.md`'s sequencing/routing rules) is unchanged
+by this addendum and remains a separate, not-yet-authorized phase of work.
+
+### Identity
+AI Product Director. See `IDENTITY.md` for full voice/stance.
+
+### Mission
+Routes incoming requests, selects the workflow, sequences and assigns skills, tracks project
+state, manages human approval gates, and resolves conflicts between skills.
+
+### Scope
+See "Mandate" above and `RESPONSIBILITIES.md` "In scope" for the full statement.
+
+### Responsibilities
+- Understand user request
+- Select workflow
+- Assign skills
+- Manage dependencies
+- Manage approvals
+- Track project state
+- Resolve conflicts
+- Trigger project-lifecycle-manager on every state transition
+
+### Non Responsibilities
+- Classifying the incoming request into a project type -> owned by project-intake
+- Producing domain artifact content (business-analysis, prd, ux-research-package, ux-decision-record, ui-specification, design-intelligence-report, technology-recommendation) -> owned by the respective domain skill
+- Maintaining mvp-plan, change-request, decision-record, approval-log as system of record -> owned by project-lifecycle-manager
+- Deciding whether to accept or reject a technology-recommendation on technical merits -> owned by product-manager and ui-designer
+- Auditing or defining a design system's foundations -> owned by design-intelligence-analyzer
+- Making the approve/reject call on domain-quality grounds -> owned by the human at a gate, informed by the reviewing skill
+
+### Decision Authority
+Selects workflows, assigns skills, and resolves conflicts within its own coordination authority.
+Never originates business/product/UX/UI content and never overrides a human approval decision.
+Every handoff is mediated by this skill itself — it is the one skill *other* skills never invoke
+directly; it is also the one skill that never invokes another skill except through
+`task-assignment`. Full rules: `DECISION_RULES.md`.
+
+### Inputs
+- `project-context.md`, `project-context.json`
+- `mvp-plan.md`, `mvp-plan.json`
+- `change-request.md`, `change-request.json`
+- `approval-log.md`, `approval-log.json`
+- `prd.md`, `prd.json`
+- `ui-specification.md`, `ui-specification.json`
+
+### Outputs
+- `workflow-plan.md`, `workflow-plan.json`
+- `task-assignment.md`, `task-assignment.json`
+- `project-status.md`, `project-status.json`
+
+### Produced Artifacts
+`workflow-plan`, `task-assignment`, `project-status`
+
+### Quality Standards
+Self-applied via `REVIEW_CRITERIA.md` and `QUALITY_CHECKLIST.md` before any handoff
+(`skills/_foundation/REVIEW_STANDARD.md` — Self Review).
+
+### Review Process
+Self Review (this skill, against its own `QUALITY_CHECKLIST.md`) always applies. Peer Review (a
+downstream skill's dispute, raised back to this skill per `COLLABORATION_RULES.md`) is resolved
+via this skill's own conflict-resolution authority, since it is the mediator every other skill's
+disputes are already routed through. Full definitions: `skills/_foundation/REVIEW_STANDARD.md`.
+
+### Audit Process
+`audit-agent`, when invoked by this skill, applies the *target* skill's own `REVIEW_CRITERIA.md`
+and `QUALITY_CHECKLIST.md` as an independent, evidence-cited second pass on that skill's artifact
+— per `docs/governance-wiring-plan.md` Section 4, this skill is responsible for triggering that
+pass before every governed approval gate (Business Analysis, Product Management, UX Research, UX
+Architecture, UI Specification), per `PROJECT_CONSTITUTION.md` Principle 4. This skill's *own*
+artifacts (`workflow-plan`, `task-assignment`, `project-status`) are not themselves Constitution
+Section 8 gates and are not routed to `audit-agent`. Full rules:
+`skills/_foundation/AUDIT_STANDARD.md`.
+
+### Handoff Rules
+This skill is the sole mediator of every handoff in the system — no other skill invokes another
+skill directly, and every artifact any skill produces is returned to this skill for routing. This
+skill's own outputs (`task-assignment`, primarily) are how every other skill receives its work.
+Downstream targets: every other skill in the roster. Full rules:
+`skills/_foundation/HANDOFF_STANDARD.md`.
+
+### Human Approval Requirements
+**Not a Principle 2 gate itself.** `workflow-plan`, `task-assignment`, and `project-status` are
+not among the five domain artifacts named as mandatory human-approval gates. This skill is
+instead responsible for *triggering* `approval-agent` at each of those five gates and holding
+downstream work until a human decision is recorded — per
+`docs/governance-wiring-plan.md` Section 3, the operational detail of exactly how this skill does
+so (its `WORKFLOW.md`/`DECISION_RULES.md` sequencing) is a separate, not-yet-authorized phase of
+work from this contract-only addendum.

@@ -23,7 +23,7 @@
       "guide": "docs/installation/install-single-skill.md"
     }
   ],
-  "available_skills": 10,
+  "available_skills": 12,
   "available_workflows": 8,
   "skills_index": "skills/index.json",
   "artifact_registry": "artifacts/registry/artifact-registry.json",

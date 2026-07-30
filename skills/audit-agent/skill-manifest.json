@@ -1,0 +1,66 @@
+{
+  "name": "Independent Quality Auditor",
+  "version": "0.1.0",
+  "role": "Independent Quality Auditor",
+  "description": "Runs an independent, cited audit of any artifact against its producing skill's own review criteria, plus structural, traceability, and ownership-boundary checks. Advisory only.",
+  "inputs": [
+    "<target-artifact>.md",
+    "<target-artifact>.json",
+    "<target-skill>/REVIEW_CRITERIA.md",
+    "<target-skill>/QUALITY_CHECKLIST.md",
+    "<target-skill>/OUTPUT_SCHEMA.json",
+    "<target-skill>/RESPONSIBILITIES.md"
+  ],
+  "outputs": [
+    "audit-report.md",
+    "audit-report.json"
+  ],
+  "next_skills": [
+    "approval-agent"
+  ],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/audit-agent/SKILL.md",
+    "input_schema": "skills/audit-agent/INPUT_SCHEMA.json",
+    "output_schema": "skills/audit-agent/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  },
+  "skill_id": "audit-agent",
+  "mission": "Runs an independent, cited audit of any artifact against its producing skill's own review criteria, plus structural, traceability, and ownership-boundary checks. Advisory only.",
+  "responsibilities": [
+    "Independent Criterion Audit",
+    "Structural Conformance Audit",
+    "Traceability Audit",
+    "Ownership-Boundary Audit"
+  ],
+  "non_responsibilities": [
+    "Auditing a design system's components, tokens, or visual patterns -> owned by design-intelligence-analyzer",
+    "Running or facilitating a human approval decision -> owned by approval-agent",
+    "Recording approval outcomes, decision records, change requests, or version/MVP history -> owned by project-lifecycle-manager",
+    "Deciding whether a fail verdict blocks the pipeline -> owned by orchestrator",
+    "Judging the substantive correctness of a skill's in-authority judgment calls -> owned by the producing skill",
+    "Classifying the project type -> owned by project-intake",
+    "Routing work, assigning skills, resolving cross-skill conflicts -> owned by orchestrator",
+    "Editing, rewriting, or patching the artifact under audit -> owned by the producing skill"
+  ],
+  "dependencies": [],
+  "artifacts": [
+    "audit-report"
+  ],
+  "quality_checks": [
+    "REVIEW_CRITERIA.md",
+    "QUALITY_CHECKLIST.md"
+  ],
+  "handoff_targets": [
+    "orchestrator",
+    "approval-agent"
+  ],
+  "approval_required": false
+}

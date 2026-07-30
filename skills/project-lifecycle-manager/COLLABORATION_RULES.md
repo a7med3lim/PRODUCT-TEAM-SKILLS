@@ -50,8 +50,15 @@ its own long-term log of past decisions or approvals across a project's lifecycl
 
 ## Human-in-the-loop touchpoints
 
-- Logs (does not itself gate) the human approval checkpoints `orchestrator` manages after `prd`,
-  after `ux-decision-record`, and after `ui-specification` at minimum, plus any additional gate
+- Logs (does not itself gate) the human approval checkpoints `orchestrator` manages after each of
+  the five `PROJECT_CONSTITUTION.md` Section 8 gates — `business-analysis`, `prd`,
+  `ux-research-package`, `ux-decision-record`, and `ui-specification` — plus any additional gate
   triggered by a `change-request-<n>` that touches a `shipped` MVP stage.
+- Each of those five gates reaches this skill only after `orchestrator` has already sequenced
+  Audit Agent Review and Approval Agent Package ahead of the human decision (`audit-report` →
+  `approval-package` → `approval-decision`, per `architecture/workflow-map.md`'s Per-Gate Governed
+  Flow); this skill's role remains unchanged by that sequencing — it records the resulting
+  `approval-decision` as an `approval-log` entry, it does not perform or gate the audit/approval
+  steps themselves.
 - Every `approval-log` entry names the human approver (or states "orchestrator-mediated" if no
   named human approver was supplied) — never left blank.

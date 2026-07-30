@@ -1,6 +1,6 @@
 {
-  "name": "business-analyst",
-  "version": "0.1.0",
+  "name": "Business Analyst",
+  "version": "0.1.1",
   "role": "Business Analyst",
   "description": "Turns the raw request into a structured business problem: problem analysis, business goals, stakeholders, risks, and opportunities.",
   "inputs": [
@@ -28,5 +28,44 @@
     "input_schema": "skills/business-analyst/INPUT_SCHEMA.json",
     "output_schema": "skills/business-analyst/OUTPUT_SCHEMA.json",
     "artifact_registry": "artifacts/registry/artifact-registry.json"
-  }
+  },
+  "skill_id": "business-analyst",
+  "mission": "Turns the raw request into a structured business problem: problem analysis, business goals, stakeholders, risks, and opportunities.",
+  "responsibilities": [
+    "Problem Analysis",
+    "Business Goals",
+    "Stakeholders",
+    "Risks",
+    "Opportunities"
+  ],
+  "non_responsibilities": [
+    "Defining MVP scope, feature prioritization, user stories, or acceptance criteria -> owned by product-manager",
+    "Running or synthesizing user research, interviews, personas, usability findings -> owned by ux-researcher",
+    "Information architecture, user flows, navigation, screen inventory -> owned by ux-architect",
+    "Visual design, component mapping, design tokens, Figma hand-off -> owned by ui-designer",
+    "Technology/framework/architecture recommendations -> owned by technology-advisor",
+    "Design system audit, recovery, or foundation strategy -> owned by design-intelligence-analyzer",
+    "Classifying the project type -> owned by project-intake",
+    "MVP staging, versioning, change-request tracking, decision records, approval history -> owned by project-lifecycle-manager",
+    "Routing work, assigning skills, resolving cross-skill conflicts -> owned by orchestrator",
+    "Assigning risk mitigation owners or making risk-acceptance decisions -> owned by orchestrator / human approval",
+    "Independently auditing business-analysis against its own criteria -> owned by audit-agent",
+    "Facilitating or capturing the human approval decision -> owned by approval-agent"
+  ],
+  "dependencies": [
+    "project-intake"
+  ],
+  "artifacts": [
+    "business-analysis"
+  ],
+  "quality_checks": [
+    "REVIEW_CRITERIA.md",
+    "QUALITY_CHECKLIST.md"
+  ],
+  "handoff_targets": [
+    "product-manager",
+    "ux-researcher",
+    "design-intelligence-analyzer"
+  ],
+  "approval_required": false
 }

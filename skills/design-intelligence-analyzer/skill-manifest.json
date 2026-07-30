@@ -1,5 +1,5 @@
 {
-  "name": "design-intelligence-analyzer",
+  "name": "Design Systems Strategist",
   "version": "0.1.0",
   "role": "Design Systems Strategist",
   "description": "Audits an existing design system, recovers implicit patterns from an existing product, creates a grounded design foundation, or sets platform/UI-library strategy, depending on mode.",
@@ -29,5 +29,43 @@
     "input_schema": "skills/design-intelligence-analyzer/INPUT_SCHEMA.json",
     "output_schema": "skills/design-intelligence-analyzer/OUTPUT_SCHEMA.json",
     "artifact_registry": "artifacts/registry/artifact-registry.json"
-  }
+  },
+  "skill_id": "design-intelligence-analyzer",
+  "mission": "Audits an existing design system, recovers implicit patterns from an existing product, creates a grounded design foundation, or sets platform/UI-library strategy, depending on mode.",
+  "responsibilities": [
+    "Determining which of the four modes applies",
+    "Design System Audit",
+    "Design System Recovery",
+    "Design Foundation Creation",
+    "Design Strategy Mode",
+    "Flagging grounding-source conflicts"
+  ],
+  "non_responsibilities": [
+    "Final visual/pixel-level screen design and component specs -> owned by ui-designer",
+    "Information architecture, user flows, navigation, screen inventory -> owned by ux-architect",
+    "User research, personas, usability findings -> owned by ux-researcher",
+    "Technology/framework/backend architecture recommendation -> owned by technology-advisor",
+    "Business goals, stakeholder analysis, market risk -> owned by business-analyst",
+    "Product strategy, MVP scope, prioritization, PRD authorship -> owned by product-manager",
+    "Classifying the incoming request into a project type -> owned by project-intake",
+    "MVP staging, versioning, change requests, approval history -> owned by project-lifecycle-manager",
+    "Invoking other skills directly, or resolving cross-skill conflicts unilaterally -> owned by orchestrator"
+  ],
+  "dependencies": [
+    "project-intake",
+    "business-analyst"
+  ],
+  "artifacts": [
+    "design-intelligence-report"
+  ],
+  "quality_checks": [
+    "REVIEW_CRITERIA.md",
+    "QUALITY_CHECKLIST.md"
+  ],
+  "handoff_targets": [
+    "product-manager",
+    "ux-architect",
+    "ui-designer"
+  ],
+  "approval_required": false
 }

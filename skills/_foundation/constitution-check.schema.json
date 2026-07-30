@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/_foundation/constitution-check.schema.json",
+  "title": "constitution-check Output Schema",
+  "description": "JSON projection of the constitution-check artifact, per skills/_foundation/CONSTITUTION_CHECK_STANDARD.md. Provisional: not yet referenced by skills/orchestrator/OUTPUT_SCHEMA.json (see 'Remaining Gaps' in the standard doc).",
+  "type": "object",
+  "required": [
+    "artifact_type", "skill", "version", "project_id", "created_at", "status",
+    "workflow_id_checked", "gate_list_checked", "constitution_version_checked_against",
+    "result", "failure_reason"
+  ],
+  "properties": {
+    "artifact_type": { "const": "constitution-check" },
+    "skill": { "const": "orchestrator" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+    "workflow_id_checked": {
+      "type": "string",
+      "description": "The workflows/<id>/workflow.json validated, e.g. 'new-product'."
+    },
+    "gate_list_checked": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "The workflow's actual human_approval_points at check time."
+    },
+    "constitution_version_checked_against": {
+      "type": "string",
+      "description": "Which version of PROJECT_CONSTITUTION.md this check ran against; 'unversioned' until the Constitution has its own version field."
+    },
+    "result": {
+      "type": "string",
+      "enum": ["pass", "fail"]
+    },
+    "failure_reason": {
+      "type": ["string", "null"],
+      "description": "Populated only when result is 'fail'; states which required Section 8 gate is missing from gate_list_checked."
+    }
+  },
+  "additionalProperties": false
+}

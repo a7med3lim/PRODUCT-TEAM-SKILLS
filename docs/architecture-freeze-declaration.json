@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "document": "architecture-freeze-declaration",
+  "freeze_identity": {
+    "project": "AI Product Team Skills Framework",
+    "version": "1.0.0",
+    "status": "Architecture Frozen",
+    "freeze_date": "2026-07-29"
+  },
+  "freeze_scope": {
+    "governance_foundation": [
+      "PROJECT_CONSTITUTION.md",
+      "Change Management Process (Section 9)",
+      "Human Approval Model (Section 6 / Principle 3)",
+      "Audit Before Approval Principle (Principle 4)"
+    ],
+    "agent_foundation": {
+      "total_skills": 12,
+      "including": [
+        "Orchestrator",
+        "Audit Agent",
+        "Approval Agent",
+        "Project Lifecycle Manager",
+        "Product (Product Manager)",
+        "UX (UX Researcher, UX Architect)",
+        "UI (UI Designer)",
+        "Technology (Technology Advisor)",
+        "Supporting foundation skills (Project Intake, Business Analyst, Design Intelligence Analyzer)"
+      ]
+    },
+    "workflow_foundation": [
+      "new-product",
+      "existing-prd",
+      "existing-product",
+      "redesign",
+      "feature-request",
+      "ux-only",
+      "ui-only",
+      "figma-handoff"
+    ],
+    "artifact_governance": {
+      "registered_artifacts": 20,
+      "governed_by": [
+        "ownership",
+        "lifecycle",
+        "audit requirements",
+        "approval requirements"
+      ]
+    }
+  },
+  "completed_phases": [
+    { "phase": "Phase 1", "name": "Architecture Governance Update" },
+    { "phase": "Phase 2", "name": "Workflow Governance Wiring" },
+    { "phase": "Phase 3.1", "name": "Constitution Check Artifact" },
+    { "phase": "Phase 3.2", "name": "Architecture Synchronization" },
+    { "phase": "Phase 3.3", "name": "Orchestrator Migration Audit" },
+    { "phase": "Phase 3.4", "name": "Orchestrator Governance Implementation" },
+    { "phase": "Phase 3.5", "name": "Governance Final Readiness Audit" },
+    { "phase": "Phase 3.6", "name": "Repository Synchronization" },
+    { "phase": "Phase 3.6.1", "name": "Repository Cleanup" }
+  ],
+  "frozen_principles": {
+    "after_freeze": [
+      "Existing responsibilities remain stable",
+      "Agent ownership boundaries remain stable",
+      "Artifact ownership remains stable",
+      "Workflow governance remains stable"
+    ],
+    "future_changes_require": "PROJECT_CONSTITUTION.md Change Management Process (Section 9): Proposal -> Review -> Approval -> Implementation"
+  },
+  "known_limitations": [
+    "Future execution agents are not included",
+    "Coding/runtime execution layer is not included",
+    "MCP/runtime integrations are not included",
+    "Product Execution Layer is intentionally deferred"
+  ],
+  "next_development_phase": {
+    "phase": "Phase 4",
+    "name": "Product Execution Layer",
+    "expected_future_areas": [
+      "Project Context",
+      "Specification Layer",
+      "Planning Layer",
+      "Implementation Preparation"
+    ]
+  }
+}

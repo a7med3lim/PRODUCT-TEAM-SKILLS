@@ -1,6 +1,6 @@
 {
   "name": "orchestrator",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "role": "AI Product Director",
   "description": "Routes incoming requests, selects the workflow, sequences and assigns skills, tracks project state, manages human approval gates, and resolves conflicts between skills.",
   "inputs": [
@@ -23,7 +23,9 @@
     "task-assignment.md",
     "task-assignment.json",
     "project-status.md",
-    "project-status.json"
+    "project-status.json",
+    "constitution-check.md",
+    "constitution-check.json"
   ],
   "next_skills": [
     "project-intake"
@@ -41,5 +43,39 @@
     "input_schema": "skills/orchestrator/INPUT_SCHEMA.json",
     "output_schema": "skills/orchestrator/OUTPUT_SCHEMA.json",
     "artifact_registry": "artifacts/registry/artifact-registry.json"
+  },
+  "skill_id": "orchestrator",
+  "mission": "Routes incoming requests, selects the workflow, sequences and assigns skills, tracks project state, manages human approval gates, and resolves conflicts between skills.",
+  "responsibilities": [
+    "Understand user request",
+    "Select workflow",
+    "Assign skills",
+    "Manage dependencies",
+    "Manage approvals",
+    "Track project state",
+    "Resolve conflicts",
+    "Trigger project-lifecycle-manager on every state transition"
+  ],
+  "non_responsibilities": [
+    "Classifying the incoming request into a project type -> owned by project-intake",
+    "Producing domain artifact content (business-analysis, prd, ux-research-package, ux-decision-record, ui-specification, design-intelligence-report, technology-recommendation) -> owned by the respective domain skill",
+    "Maintaining mvp-plan, change-request, decision-record, approval-log as system of record -> owned by project-lifecycle-manager",
+    "Deciding whether to accept or reject a technology-recommendation on technical merits -> owned by product-manager and ui-designer",
+    "Auditing or defining a design system's foundations -> owned by design-intelligence-analyzer",
+    "Making the approve/reject call on domain-quality grounds -> owned by the human at a gate, informed by the reviewing skill"
+  ],
+  "dependencies": [],
+  "artifacts": ["workflow-plan", "task-assignment", "project-status", "constitution-check"],
+  "quality_checks": ["REVIEW_CRITERIA.md", "QUALITY_CHECKLIST.md"],
+  "handoff_targets": ["project-lifecycle-manager", "project-intake", "business-analyst", "design-intelligence-analyzer", "technology-advisor", "product-manager", "ux-researcher", "ux-architect", "ui-designer", "audit-agent", "approval-agent"],
+  "approval_required": false,
+  "artifact_governance": {
+    "constitution-check": {
+      "owner": "orchestrator",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": true,
+      "note": "blocking: true means a 'fail' result halts workflow progression (a 'blocked' outcome per PROJECT_CONSTITUTION.md Section 5) pending human resolution; it is a distinct axis from approval_required (this artifact is not itself a Constitution Section 8 content-approval gate) and audit_required (routing a check to audit-agent would be circular). orchestrator/WORKFLOW.md (Step 0) and DECISION_RULES.md (the Constitution Check rule) perform this check as specified; see artifacts/registry/artifact-registry.json for the mirrored registry entry."
+    }
   }
 }

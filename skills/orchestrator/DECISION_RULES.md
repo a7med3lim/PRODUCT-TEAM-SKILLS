@@ -1,5 +1,35 @@
 # Decision Rules — orchestrator
 
+**Scope note (Phase 3.4.2 — Orchestrator Decision Rules Alignment):** this revision expands the
+mandatory-gate list from three to five, adds the Constitution Check pre-flight rule, and adds the
+Audit Escalation rule — decision rules only. `WORKFLOW.md`'s numbered process steps are unchanged
+by this revision; the rules below are not yet reflected in `WORKFLOW.md`'s step-by-step sequence
+(e.g. there is no "Step 0" there yet, and Step 6 still describes presenting artifacts directly to
+the human). That is deliberate and tracked separately — see
+`docs/orchestrator-migration-impact-report.md` Section 2 (items 4 and 5) and Section 6 (Migration
+Order, step 5).
+
+## Constitution Check (pre-flight, before workflow execution begins)
+
+- **IF** `orchestrator` has selected a workflow for the project (per `Workflow selection`, below)
+  **THEN**, before assigning `project-intake` or any other skill, it validates the selected
+  workflow's gate list against `PROJECT_CONSTITUTION.md` Section 8's five named gates (Business
+  Analysis, Product Management, UX Research, UX Architecture, UI Specification) and records the
+  result as a `constitution-check` artifact, per `skill-manifest.json`'s
+  `artifact_governance.constitution-check` (owner: `orchestrator`; `approval_required: false`;
+  `audit_required: false`; `blocking: true`).
+- **IF** the check result is `pass` **THEN** `orchestrator` proceeds to assign the first skill in
+  the workflow.
+- **IF** the check result is `fail` **THEN** `orchestrator` halts — a `blocked` outcome per
+  `PROJECT_CONSTITUTION.md` Section 5 — and escalates to the human before any skill is assigned.
+  It does not silently proceed with an incomplete gate list, and it does not attempt to
+  auto-correct the workflow definition itself.
+- This check is `orchestrator`'s own action, not a skill invocation — it never routes this check to
+  `audit-agent` or any other skill. Checking a workflow's *gate-list shape* is a different concern
+  from `audit-agent`'s job of checking one artifact's *content* against its producing skill's
+  criteria; routing the former to `audit-agent` would be a scope mismatch, not merely redundant
+  (see `skills/_foundation/CONSTITUTION_CHECK_STANDARD.md`).
+
 ## Workflow selection (by `project-context.project_type`)
 
 Sequencing is always a subset/superset of the canonical pipeline:
@@ -49,9 +79,12 @@ triggered on every state transition throughout.
 
 ## Human-in-the-loop gates
 
-- **Mandatory gates** (never skip, regardless of project type or perceived urgency): after `prd`
-  is `in_review`, after `ux-decision-record` is `in_review`, after `ui-specification` is
-  `in_review`.
+- **Mandatory gates** (never skip, regardless of project type or perceived urgency): after
+  `business-analysis` is `in_review`, after `prd` is `in_review`, after `ux-research-package` is
+  `in_review`, after `ux-decision-record` is `in_review`, after `ui-specification` is `in_review`.
+  (Expanded from three gates to five in Phase 3.4.2 — `business-analysis` and
+  `ux-research-package` are newly mandatory; every full-pipeline `workflow.json` has already
+  implemented all five since Phase 2.1.)
 - **IF** a skill raises a conflict that changes project scope, cost, or risk **THEN** add a gate
   before proceeding, even if not at a normal phase boundary.
 - **IF** a change request arrives **THEN** gate the resulting updated `workflow-plan` before
@@ -60,6 +93,23 @@ triggered on every state transition throughout.
   the consuming skill **THEN** no additional gate is required beyond the `decision-record-<n>`
   triggered in `project-lifecycle-manager` — this is a recorded decision, not necessarily a human
   gate, unless the rejection itself changes scope/cost/risk per the rule above.
+
+## Audit Escalation
+
+- **IF** `audit-agent` returns `verdict: fail` for an artifact awaiting one of the five mandatory
+  gates above **THEN** `orchestrator` does not proceed to `approval-agent`'s package-assembly
+  stage — it stops the approval flow for that artifact and returns the artifact, together with
+  `audit-agent`'s findings, to the producing skill for revision.
+- **IF** `audit-agent` returns `verdict: conditional_pass` **THEN** `orchestrator` proceeds to
+  `approval-agent`, carrying the conditional findings into the approval package as context — a
+  `conditional_pass` is not treated the same as a `fail`.
+- The producing skill re-enters its own `WORKFLOW.md` at the relevant step, revises, and the
+  revised artifact is re-submitted for another `audit-agent` pass before approval is attempted
+  again — `orchestrator` does not skip re-auditing a revised artifact, and does not route a
+  revised artifact directly to `approval-agent` on the assumption that the revision fixed the
+  finding.
+- This rule operationalizes `PROJECT_CONSTITUTION.md` Principle 4 (Audit Before Approval) as an
+  explicit decision `orchestrator` makes, not merely an implied ordering.
 
 ## Conflict resolution authority
 

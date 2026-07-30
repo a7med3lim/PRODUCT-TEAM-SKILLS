@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/_foundation/skill-contract.schema.json",
+  "title": "Skill Contract Standard v1.0",
+  "description": "Canonical schema for a skill's skill-manifest.json, per SKILL_CONTRACT_STANDARD.md. Existing skills (built before this Foundation) validate against this schema only after their manifests are upgraded per the compatibility mapping documented in SKILL_CONTRACT_STANDARD.md; new skills should populate this shape directly.",
+  "type": "object",
+  "required": [
+    "skill_id",
+    "name",
+    "version",
+    "mission",
+    "responsibilities",
+    "non_responsibilities",
+    "inputs",
+    "outputs",
+    "artifacts",
+    "dependencies",
+    "quality_checks",
+    "handoff_targets",
+    "approval_required"
+  ],
+  "properties": {
+    "skill_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "description": "Canonical lowercase-hyphenated identifier, matching the skill's directory name under skills/."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable role title."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semver string for this skill's own contract, per VERSIONING_STANDARD.md."
+    },
+    "mission": {
+      "type": "string",
+      "minLength": 1,
+      "description": "One-sentence statement of why this role exists and what it's accountable for."
+    },
+    "responsibilities": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "The skill's owned dimensions, matching RESPONSIBILITIES.md 'In scope'."
+    },
+    "non_responsibilities": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Explicit ownership pointers to adjacent skills, matching RESPONSIBILITIES.md 'Out of scope'. Each entry should read as '<concern> -> owned by <skill-id>' so the boundary is checkable, not just asserted."
+    },
+    "inputs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Artifact file names this skill consumes."
+    },
+    "outputs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Artifact file names this skill produces."
+    },
+    "artifacts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Artifact family name(s) this skill owns; must match artifacts/registry/artifact-registry.json."
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Upstream skill name(s) whose output this skill's task_assignment requires."
+    },
+    "quality_checks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Filenames of this skill's own review documents (e.g. ['REVIEW_CRITERIA.md', 'QUALITY_CHECKLIST.md']), resolved relative to skills/<skill_id>/. Array form adopted in the v1.0 migration pass (see docs/SKILL-CONTRACT-MIGRATION-REPORT.md) in place of the object form originally drafted here."
+    },
+    "handoff_targets": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Downstream skill name(s) this skill's output is routed to."
+    },
+    "approval_required": {
+      "type": "boolean",
+      "description": "True if this skill's primary artifact is a Constitution Principle 2 human-approval gate."
+    },
+    "compatible_agents": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Optional extension field: host AI tools this skill has been validated against."
+    },
+    "references": {
+      "type": "object",
+      "description": "Optional extension field: pointers to full_definition/input_schema/output_schema/artifact_registry paths, as used by existing pre-v1.0 manifests."
+    }
+  },
+  "additionalProperties": false
+}

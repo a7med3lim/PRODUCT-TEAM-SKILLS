@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/audit-agent/output.schema.json",
+  "title": "audit-report Output Schema",
+  "description": "JSON projection of the audit-report artifact produced by audit-agent.",
+  "type": "object",
+  "required": [
+    "artifact_type", "skill", "version", "project_id", "created_at", "status",
+    "target_artifact_ref", "verdict", "findings", "structural_checks",
+    "traceability_checks", "boundary_flags", "scope_note", "open_questions"
+  ],
+  "properties": {
+    "artifact_type": { "const": "audit-report" },
+    "skill": { "const": "audit-agent" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+    "target_artifact_ref": {
+      "type": "object",
+      "required": ["artifact_type", "skill", "project_id", "version"],
+      "properties": {
+        "artifact_type": { "type": "string" },
+        "skill": { "type": "string" },
+        "project_id": { "type": "string" },
+        "version": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "verdict": { "type": "string", "enum": ["pass", "conditional_pass", "fail"] },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["criterion_source", "criterion_text", "result", "evidence"],
+        "properties": {
+          "criterion_source": { "type": "string" },
+          "criterion_text": { "type": "string" },
+          "result": { "type": "string", "enum": ["met", "not_met", "partially_met"] },
+          "evidence": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "structural_checks": {
+      "type": "object",
+      "required": ["tracking_fields_ok", "md_json_parity_ok", "schema_valid", "schema_validation_errors"],
+      "properties": {
+        "tracking_fields_ok": { "type": "boolean" },
+        "md_json_parity_ok": { "type": "boolean" },
+        "schema_valid": { "type": "boolean" },
+        "schema_validation_errors": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "traceability_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "cited_source", "resolved"],
+        "properties": {
+          "claim": { "type": "string" },
+          "cited_source": { "type": "string" },
+          "resolved": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "boundary_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["content_excerpt", "conflicting_skill", "responsibilities_pointer"],
+        "properties": {
+          "content_excerpt": { "type": "string" },
+          "conflicting_skill": { "type": "string" },
+          "responsibilities_pointer": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "scope_note": { "type": "string", "minLength": 1 },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

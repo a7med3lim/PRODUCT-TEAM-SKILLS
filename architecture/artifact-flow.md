@@ -1,44 +1,120 @@
 # Artifact Flow
 
 How artifacts move through the system. Full catalog: `artifacts/registry/artifact-registry.md`.
+20 artifact families, each carrying governance metadata (`approval_required`, `audit_required`,
+`blocking`, `review_stage`, `approval_stage`) in the registry.
+
+## Per-Artifact Lifecycle
+
+Every artifact in the system moves through this sequence, per
+`skills/_foundation/ARTIFACT_STANDARD.md`; which stages actually apply to a given artifact is
+stated by its registry entry's `review_stage`/`approval_stage` fields:
+
+```
+Created by owner skill
+   ↓
+Self Reviewed
+   ↓
+Audited                    (only artifacts with review_stage: audit_agent_review)
+   ↓
+Approval Package           (only artifacts with approval_stage: human_approval)
+   ↓
+Human Decision
+   ↓
+Recorded by Lifecycle Manager
+   ↓
+Consumed downstream
+```
+
+- **Created by owner skill** — the artifact's sole owning skill (per
+  `artifacts/registry/artifact-registry.json`) emits it as a `.md`+`.json` pair.
+- **Self Reviewed** — the owner skill checks its own artifact against its own
+  `QUALITY_CHECKLIST.md`. Every artifact in the registry passes through this stage.
+- **Audited** — `audit-agent`, invoked by `orchestrator`, produces `audit-report`: an independent,
+  evidence-cited verdict (`pass`/`conditional_pass`/`fail`) against the owner skill's own
+  `REVIEW_CRITERIA.md`. Mandatory before any artifact reaches a human approval gate
+  (`PROJECT_CONSTITUTION.md` Principle 4) — applies to the five Constitution Section 8 artifacts
+  (and `figma-hand-off-package`, produced in the same gated step as `ui-specification`); does not
+  apply to internal, ungated artifacts.
+- **Approval Package** — `approval-agent`, invoked by `orchestrator`, produces `approval-package`:
+  a neutral summary of the artifact, what changed, open questions, and the `audit-report`
+  findings — for the same set of gated artifacts.
+- **Human Decision** — the human renders one of four outcomes (Approved, Needs Revision, Rejected,
+  Blocked); `approval-agent` structures this into `approval-decision`.
+- **Recorded by Lifecycle Manager** — `project-lifecycle-manager` logs `approval-decision` into
+  `approval-log`, the permanent, append-only system of record.
+- **Consumed downstream** — only once recorded as `approved` may the next skill in the chain treat
+  the artifact as ready input, per `orchestrator`'s `task-assignment`.
+
+**`constitution-check` is a deliberate, registry-documented exception to this lifecycle.** It is
+not audited (routing a check to another check would be circular) and not routed through a human
+approval gate (it is a structural, automated validation of the workflow's shape, not artifact
+content) — its registry entry states `audit_required: false`, `approval_required: false`, and
+`blocking: true` (a `fail` result halts Workflow Execution and escalates to the human directly,
+without going through the Audit/Approval sequence). See
+`skills/_foundation/CONSTITUTION_CHECK_STANDARD.md`. It still ships as a `.md`+`.json` pair with
+the same six tracking fields every artifact carries.
 
 ## Flow Diagram (full pipeline)
 
 ```
-raw request
+User
    ↓
-project-context ─────────────────────────────────────────────┐
-   ↓                                                          │
-business-analysis                                             │
+Orchestrator
+   ↓
+project-context ◄── Project Intake
+   ↓
+Workflow Selection (orchestrator selects workflow template from project_type)
+   ↓
+constitution-check ◄── Constitution Check (self-performed by orchestrator, pre-flight;
+   ↓                    PASS continues, FAIL blocks and escalates to human)
+Workflow Execution begins:
+   ↓
+business-analysis ──→ audit-report ──→ approval-package ──→ [Human Approval] ──→ approval-decision ──→ Project Lifecycle Manager (approval-log)
    ↓                          ↘                                │
-design-intelligence-report   technology-recommendation          │ (all three feed product-manager)
+design-intelligence-report   technology-recommendation          │ (both feed product-manager)
    ↓                          ↙                                │
-prd  ◄─────────────────────────────────────────────────────────┘
+prd ◄────────────────────────────────────────────────────────────┘
    ↓
-ux-research-package
+prd ──→ audit-report ──→ approval-package ──→ [Human Approval] ──→ approval-decision ──→ Project Lifecycle Manager (approval-log)
+   ↓
+ux-research-package ──→ audit-report ──→ approval-package ──→ [Human Approval] ──→ approval-decision ──→ Project Lifecycle Manager (approval-log)
    ↓
 ux-decision-record ◄── design-intelligence-report (constraints)
    ↓
+ux-decision-record ──→ audit-report ──→ approval-package ──→ [Human Approval] ──→ approval-decision ──→ Project Lifecycle Manager (approval-log)
+   ↓
 ui-specification ◄── design-intelligence-report + technology-recommendation
    ↓
-figma-hand-off-package
+ui-specification (+ figma-hand-off-package, same step) ──→ audit-report ──→ approval-package ──→ [Human Approval] ──→ approval-decision ──→ Project Lifecycle Manager (approval-log)
+   ↓
+Continue (orchestrator resumes, next workflow step or Complete)
 ```
 
-Every downward arrow is mediated by `orchestrator` (`task-assignment`); every artifact is a
-`.md`+`.json` pair per `PROJECT_CONSTITUTION.md` principle 3.
+Every downward arrow is mediated by `orchestrator` (`task-assignment`); every artifact — including
+`constitution-check`, `audit-report`, `approval-package`, and `approval-decision` themselves — is
+a `.md`+`.json` pair per `PROJECT_CONSTITUTION.md` Principle 1, with the sole registry-documented
+exception of `figma-hand-off-package` (a populated template-folder deliverable, not a
+schema-validated pair).
 
 ## Handoff Discipline
 
 - A skill only reads an artifact once it has been assigned via `task-assignment` — it does not
-  reach into another skill's folder or infer an artifact exists.
+  reach into another skill's folder or infer an artifact exists. This applies identically to
+  `audit-agent` and `approval-agent`: neither is handed an artifact except via `orchestrator`.
 - A skill that finds an upstream artifact insufficient (missing field, contradictory content)
   raises a conflict to `orchestrator` rather than filling the gap itself. `orchestrator` either
-  loops back to the producing skill or escalates to human.
+  loops back to the producing skill or escalates to human. `audit-agent`'s `fail`/
+  `conditional_pass` findings are the formalized version of this same mechanism, applied
+  independently rather than by a downstream skill's own dispute.
 - Numbered artifacts (`change-request-<n>`, `decision-record-<n>`) are append-only; superseding
   writes a new artifact, it does not edit history in place.
-- Non-numbered artifacts (`project-context`, `prd`, `ux-decision-record`, `ui-specification`, …)
-  version via `status` (`draft` → `in_review` → `approved` → `superseded`), tracked by
-  `project-lifecycle-manager`.
+- Non-numbered artifacts (`project-context`, `prd`, `ux-decision-record`, `ui-specification`,
+  `audit-report`, `approval-package`, `constitution-check`, …) version via `status` (`draft` →
+  `in_review` → `approved` → `superseded`), tracked by `project-lifecycle-manager`.
+- `approval-decision` is immutable once finalized (any non-`deferred` outcome) — a re-review
+  produces a new `approval-package`/`approval-decision` pair against a new artifact version, it
+  does not edit the prior decision in place.
 
 ## Feedback Loops
 
@@ -46,15 +122,19 @@ The one designed feedback loop in the system: `ux-researcher` may surface a find
 change `prd` scope. It does not edit `prd` — it records the finding in
 `ux-research-package.prd_feedback` and routes it through `orchestrator`, which decides whether to
 loop back to `product-manager` for a revision or defer it to a later MVP stage via
-`project-lifecycle-manager`.
+`project-lifecycle-manager`. This loop is independent of, and unaffected by, the Audited →
+Approval Package → Human Decision stages every gated artifact (including `ux-research-package`
+itself) passes through.
 
 ## Grounding Chains (no artifact is invented from nothing)
 
 - `design-intelligence-report` (foundation-creation mode) is grounded in `business-analysis`,
   UX context, platform, `knowledge/industries`, and `knowledge/accessibility` — never invented
-  ad hoc (`PROJECT_CONSTITUTION.md` principle 7).
+  ad hoc (`PROJECT_CONSTITUTION.md` Principle 7).
 - `ui-specification` design tokens and component mappings are always traceable to
   `design-intelligence-report` via a `source` field — never invented by `ui-designer` directly.
 - `technology-recommendation` always carries Reason/Alternative/Trade-offs, so its acceptance or
   rejection by `product-manager`/`ui-designer` is itself a traceable decision, recorded as a
   `decision-record`.
+- `audit-report`'s own `traceability_checks` field is the mechanism that formally verifies the
+  grounding chains above, rather than leaving verification implicit in each skill's own diligence.

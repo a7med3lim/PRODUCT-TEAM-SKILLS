@@ -4,35 +4,90 @@
 
 ```
 orchestrator
-   ↓ (invokes)
-project-intake            → project-context
+   ↓ (assigns)
+project-intake              → project-context
    ↓
-business-analyst          → business-analysis
+[orchestrator: Workflow Selection — select workflow template from project_type]
+   ↓
+[orchestrator: Constitution Check — self-performed, not a skill invocation]  → constitution-check
+   ↓  (PASS continues; FAIL blocks and escalates to human)
+business-analyst             → business-analysis                    ── AUDIT → APPROVAL → HUMAN APPROVAL → PLM RECORD ──
    ↓
 [design-intelligence-analyzer]  → design-intelligence-report      (parallel with technology-advisor)
 [technology-advisor]            → technology-recommendation        (conditional; advisory only)
    ↓
-product-manager            → prd                                  ── HUMAN APPROVAL ──
+product-manager               → prd                                 ── AUDIT → APPROVAL → HUMAN APPROVAL → PLM RECORD ──
    ↓
-ux-researcher               → ux-research-package
+ux-researcher                  → ux-research-package                ── AUDIT → APPROVAL → HUMAN APPROVAL → PLM RECORD ──
    ↓
-ux-architect                 → ux-decision-record                  ── HUMAN APPROVAL ──
+ux-architect                    → ux-decision-record                 ── AUDIT → APPROVAL → HUMAN APPROVAL → PLM RECORD ──
    ↓
-ui-designer                   → ui-specification + figma-hand-off  ── HUMAN APPROVAL ──
+ui-designer                      → ui-specification + figma-hand-off  ── AUDIT → APPROVAL → HUMAN APPROVAL → PLM RECORD ──
+   ↓
+[orchestrator: Continue / Complete]
 ```
 
-`project-lifecycle-manager` sits outside this linear chain: `orchestrator` invokes it on every
-state transition (MVP staging, versioning, change requests, decision records, approvals), and
-every other skill reads from it as the system's persistent memory rather than keeping private
-history (see each skill's `MEMORY_RULES.md`).
+`PLM` = `project-lifecycle-manager`. Every "AUDIT → APPROVAL → HUMAN APPROVAL → PLM RECORD" marker
+above is the same seven-sub-step sequence detailed in `orchestrator/WORKFLOW.md` Step 6 and in
+"The Governance Pair," below — shown compressed here for diagram readability. This is the
+system's specified behavior, not a target state: `orchestrator/DECISION_RULES.md` states the
+Constitution Check rule and the five mandatory gates; `orchestrator/WORKFLOW.md` Step 0 and Step 6
+specify the execution sequence for both.
+
+`project-lifecycle-manager` also sits outside this linear chain in one further respect:
+`orchestrator` invokes it on every state transition (MVP staging, versioning, change requests,
+decision records, approvals) beyond the per-gate recording shown above, and every other skill
+reads from it as the system's persistent memory rather than keeping private history (see each
+skill's `MEMORY_RULES.md`).
+
+## Constitution Check
+
+`orchestrator` performs this check itself — it is not a skill invocation. Once a workflow has been
+selected (Workflow Selection, from `project-context.project_type`) and before the first domain
+skill is assigned, `orchestrator` validates the selected workflow's gate list against
+`PROJECT_CONSTITUTION.md` Section 8 and records the result as a `constitution-check` artifact —
+per `skills/_foundation/CONSTITUTION_CHECK_STANDARD.md`,
+`artifacts/registry/artifact-registry.json`, and `skill-manifest.json`'s
+`artifact_governance.constitution-check`. Unlike `audit-agent`/`approval-agent`, this is not a
+per-artifact check repeated at every gate — it runs once per project, at workflow-selection time,
+and validates the *workflow's shape* (does its gate list satisfy Section 8?), not any artifact's
+*content*. A `pass` result allows Workflow Execution to proceed to the first domain-skill
+assignment; a `fail` result blocks it and escalates to the human — specified in
+`orchestrator/DECISION_RULES.md`'s Constitution Check rule and `orchestrator/WORKFLOW.md`'s Step 0.
+
+## The Governance Pair: `audit-agent` and `approval-agent`
+
+Neither skill is a fixed link in the Core Chain above — each is invoked by `orchestrator` against
+whichever artifact currently needs it, per `skills/_foundation/AUDIT_STANDARD.md` and
+`APPROVAL_STANDARD.md`, and per `orchestrator/WORKFLOW.md` Step 6.
+
+**`audit-agent`:**
+- **Consumes:** a target artifact's `.md`+`.json` content (any artifact family, any producing
+  skill), plus that producing skill's own `REVIEW_CRITERIA.md`, `QUALITY_CHECKLIST.md`,
+  `OUTPUT_SCHEMA.json`, and `RESPONSIBILITIES.md`.
+- **Provides:** `audit-report` — a verdict (`pass` / `conditional_pass` / `fail`) with cited
+  findings, structural checks, traceability checks, and ownership-boundary flags.
+- **Does not modify artifacts.** It never edits, rewrites, or patches the artifact it audits,
+  even when the fix looks obvious — a finding is reported, never applied by `audit-agent` itself;
+  on `fail`, `orchestrator` routes the artifact back to its *producing* skill instead of
+  proceeding to `approval-agent` (`orchestrator/DECISION_RULES.md`'s Audit Escalation rule).
+
+**`approval-agent`:**
+- **Consumes:** the target artifact plus its `audit-report`, and — on its second invocation for
+  the same gate — the human's raw response.
+- **Provides:** `approval-package` (a neutral summary for the human) and, once a human has
+  actually responded, `approval-decision` (the structured outcome:
+  `approved`/`approved_with_conditions`/`rejected`/`deferred`).
+- **Does not approve.** It never infers, defaults, or times out to an outcome — only a human's
+  actual response produces `approval-decision.outcome`.
 
 ## Dependency Table
 
 | Skill | Depends on (reads) | Feeds (writes for) |
 |---|---|---|
-| `orchestrator` | raw user request; `project-context`; `project-status` | all skills (via `task-assignment`) |
+| `orchestrator` | raw user request; `project-context`; `project-status` | all skills (via `task-assignment`); also produces `constitution-check` as a self-performed pre-flight (not a skill invocation) |
 | `project-intake` | raw user request | orchestrator + all downstream skills |
-| `project-lifecycle-manager` | requests from orchestrator; prior artifacts | orchestrator, product-manager, ux-architect, ui-designer |
+| `project-lifecycle-manager` | requests from orchestrator; prior artifacts; `approval-decision` (from `approval-agent`) | orchestrator, product-manager, ux-architect, ui-designer |
 | `business-analyst` | `project-context` | product-manager, ux-researcher, design-intelligence-analyzer |
 | `design-intelligence-analyzer` | `project-context`, `business-analysis` (foundation-creation mode) | product-manager, ux-architect, ui-designer |
 | `technology-advisor` | `project-context` | product-manager, ui-designer |
@@ -40,23 +95,42 @@ history (see each skill's `MEMORY_RULES.md`).
 | `ux-researcher` | `prd`, `business-analysis` | ux-architect (+ product-manager feedback loop) |
 | `ux-architect` | `prd`, `ux-research-package`, `design-intelligence-report` | ui-designer |
 | `ui-designer` | `ux-decision-record`, `design-intelligence-report`, `technology-recommendation`? | orchestrator, human, Figma Hand-Off |
+| `audit-agent` | whichever artifact + producing-skill contract references `orchestrator` assigns (any of the above) | orchestrator, approval-agent |
+| `approval-agent` | whichever artifact + `audit-report` `orchestrator` assigns, plus the human's response | project-lifecycle-manager, orchestrator |
 
 `?` marks a conditional/optional dependency.
 
 ## Invocation Rule
 
-No skill invokes another skill directly. Every arrow above is mediated by `orchestrator`'s
-`task-assignment` artifact. A skill that disagrees with an upstream artifact raises the conflict
-to `orchestrator` — it never silently overrides or re-derives another skill's output.
+**No skill invokes another skill directly.** The correct relationship, for every skill without
+exception — including `audit-agent` and `approval-agent` — is:
+
+```
+Skill
+  ↓
+Orchestrator
+  ↓
+Next Skill
+```
+
+Every arrow in the Core Chain and every consumes/provides relationship in "The Governance Pair,"
+above, is mediated by `orchestrator`'s `task-assignment` artifact. A skill that disagrees with an
+upstream artifact raises the conflict to `orchestrator` — it never silently overrides or
+re-derives another skill's output, and it never hands its own output to the next skill directly.
 
 ## Ownership Non-Overlap
 
 Each skill's `RESPONSIBILITIES.md` lists explicit "→ owned by \<skill\>" pointers for adjacent
 concerns, so no two skills claim the same decision. The clearest boundary cases:
 
-- `technology-advisor` recommends; `product-manager`/`ui-designer` decide (principle 5 of
+- `technology-advisor` recommends; `product-manager`/`ui-designer` decide (Principle 8 of
   `PROJECT_CONSTITUTION.md`).
 - `design-intelligence-analyzer` analyzes/grounds; `ui-designer` applies — it never re-derives
   tokens/components on its own.
 - `ux-researcher` synthesizes insight; `ux-architect` turns it into structure — research does not
   dictate IA/flows unilaterally, it informs `ux-architect`'s decisions.
+- `audit-agent` finds; the producing skill fixes — `audit-agent` never edits an artifact under
+  audit, and never decides the consequence of its own finding (that is `orchestrator`'s call).
+- `approval-agent` facilitates; the human decides — `approval-agent` never approves anything, and
+  `project-lifecycle-manager`, not `approval-agent`, is the permanent system of record for the
+  outcome.

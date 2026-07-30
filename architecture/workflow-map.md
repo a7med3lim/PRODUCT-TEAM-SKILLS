@@ -1,13 +1,22 @@
 # Workflow Map
 
-How `orchestrator` selects a path through the skill roster. Full definitions live in
-`workflows/<workflow-id>/WORKFLOW.md` + `workflow.json`.
+How `orchestrator` selects a path through the skill roster and executes it. Full definitions live
+in `workflows/<workflow-id>/WORKFLOW.md` + `workflow.json`; `orchestrator`'s own execution
+sequence lives in `skills/orchestrator/WORKFLOW.md` and `DECISION_RULES.md`.
+
+Every `workflows/*/workflow.json` file implements the governed flow specified by
+`PROJECT_CONSTITUTION.md` Section 8 — five gates where applicable (four for `feature-request`,
+one for `ui-only`, none for `figma-handoff`), each preceded by an Audit Agent pass and facilitated
+by `approval-agent`. `orchestrator`'s own execution logic implements the matching sequence: a
+Constitution Check before Workflow Execution begins (`orchestrator/WORKFLOW.md` Step 0), and the
+full Audit → Approval → Human Approval → Project Lifecycle Manager Record flow at every gate
+(`orchestrator/WORKFLOW.md` Step 6).
 
 ## Selection Logic
 
 1. `project-intake` classifies the request into one of six canonical project types (`idea`,
    `prd`, `existing_product`, `existing_design_system`, `feature_request`, `redesign`).
-2. `orchestrator` maps that type to a default workflow:
+2. `orchestrator` maps that type to a default workflow (Workflow Selection):
 
    | project_type | default workflow |
    |---|---|
@@ -25,13 +34,18 @@ How `orchestrator` selects a path through the skill roster. Full definitions liv
    `figma-handoff` both require an existing approved upstream artifact; if the precondition
    fails, `orchestrator` falls back to the type-appropriate default workflow and tells the human
    why).
+4. **Constitution Check.** Once a workflow is selected and `workflow-plan` is instantiated,
+   `orchestrator` validates its gate list against `PROJECT_CONSTITUTION.md` Section 8 and records
+   a `constitution-check` artifact (see `skill-dependency-map.md`'s "Constitution Check" section;
+   `orchestrator/WORKFLOW.md` Step 0). A `pass` result allows the first domain-skill assignment
+   to proceed; a `fail` result blocks execution and escalates to the human.
 
 ## Full vs. Partial Workflows
 
 - **Full pipeline** (`new-product`, `existing-prd`, `existing-product`, `redesign`): intake →
   business-analyst → design-intelligence-analyzer/technology-advisor → product-manager →
-  ux-researcher → ux-architect → ui-designer → hand-off. Three human approval gates (after `prd`,
-  `ux-decision-record`, `ui-specification`).
+  ux-researcher → ux-architect → ui-designer → hand-off. Five human approval gates (see
+  "Per-Gate Governed Flow," below), implemented in each of these four workflows' `workflow.json`.
 - **Change-scoped** (`feature-request`): intake → change-request/impact-analysis → (conditional
   business-analyst) → product-manager → ux-architect → ui-designer → new version. Skips
   `ux-researcher` and `design-intelligence-analyzer` by default; orchestrator adds them back only
@@ -48,12 +62,77 @@ both are invoked — neither depends on the other's output, and both feed `produ
 parallel; every other step in the Product → UX → UI → Handoff chain depends on the immediately
 preceding artifact.
 
+## Per-Gate Governed Flow
+
+Per `PROJECT_CONSTITUTION.md` Section 8, every gate runs the following seven-stage flow:
+
+```
+Artifact Creation
+  ↓
+Self Review
+  ↓
+Audit Agent Review
+  ↓
+Approval Agent Package
+  ↓
+Human Approval
+  ↓
+Project Lifecycle Manager Record
+  ↓
+Next Stage
+```
+
+- **Artifact Creation** — the producing skill emits its owned artifact (`.md`+`.json`), per
+  `skills/_foundation/ARTIFACT_STANDARD.md`.
+- **Self Review** — the producing skill checks its own artifact against its own
+  `QUALITY_CHECKLIST.md` before reporting completion.
+- **Audit Agent Review** — `orchestrator` routes the artifact to `audit-agent`, which applies the
+  producing skill's own `REVIEW_CRITERIA.md` independently and returns `audit-report`. A `fail`
+  verdict routes the artifact back to the producing skill instead of continuing (`orchestrator`
+  `DECISION_RULES.md`'s Audit Escalation rule).
+- **Approval Agent Package** — `orchestrator` routes the artifact plus `audit-report` to
+  `approval-agent`, which assembles `approval-package` — a neutral summary, never a recommendation.
+- **Human Approval** — the human renders one of four outcomes (Approved, Needs Revision, Rejected,
+  Blocked); `approval-agent` structures this into `approval-decision`.
+- **Project Lifecycle Manager Record** — `project-lifecycle-manager` logs `approval-decision` into
+  `approval-log`, the permanent system of record.
+- **Next Stage** — `orchestrator` resumes the workflow: proceeds to the next skill (Approved),
+  loops back to the producing skill (Needs Revision/Rejected), or holds (Blocked/Deferred).
+
+Every `workflows/*/workflow.json` file's `execution_order` carries this exact 7-stage sequence in
+a `lifecycle_stages` array per step (the full sequence for gated steps; stages 1, 2, and 7 only
+for non-gated steps). `orchestrator/WORKFLOW.md` Step 6 specifies the same sequence as its own
+execution steps 6.1–6.7.
+
+## The Five Governed Approval Gates
+
+The full-pipeline flow places this seven-stage flow after each of the following five domain
+artifacts, in order:
+
+1. **Business Analysis** — `business-analyst`'s `business-analysis`.
+2. **Product Management** — `product-manager`'s `prd`.
+3. **UX Research** — `ux-researcher`'s `ux-research-package`.
+4. **UX Architecture** — `ux-architect`'s `ux-decision-record`.
+5. **UI Specification** — `ui-designer`'s `ui-specification`.
+
+All five gates are implemented in every full-pipeline `workflow.json` (`new-product`,
+`existing-prd`, `existing-product`, `redesign`), each with the full `lifecycle_stages` sequence —
+Audit Agent Review and Approval Agent Package included. `feature-request` implements four (no UX
+Research gate, since `ux-researcher` isn't invoked by that workflow by default); `ux-only`
+implements four (no UI Specification gate, by design — it's a partial-scope workflow); `ui-only`
+implements its original single gate, with the same Audit/Approval mechanics; `figma-handoff`
+implements none, by design (see `workflow-inventory.md` for the per-workflow rationale).
+`orchestrator`'s own `DECISION_RULES.md` states this same five-gate list as its "Mandatory gates,"
+and `WORKFLOW.md` Step 6 executes the Audit/Approval sequence for each.
+
 ## Human Approval Points (by workflow)
 
 | Workflow | Gates |
 |---|---|
-| `new-product`, `existing-prd`, `existing-product`, `redesign` | after `prd`, after `ux-decision-record`, after `ui-specification` |
-| `feature-request` | after updated `prd`, after updated `ux-decision-record`, after updated `ui-specification` |
-| `ux-only` | after `prd`, after `ux-decision-record` (final) |
-| `ui-only` | after `ui-specification` (sole) |
-| `figma-handoff` | none by default; conditional gate only if the referenced `ui-specification` is not the current approved version |
+| `new-product`, `existing-prd`, `existing-product`, `redesign` | after `business-analysis`, `prd`, `ux-research-package`, `ux-decision-record`, `ui-specification` (5) |
+| `feature-request` | after `business-analysis` (when `business-analyst` runs), `prd`, `ux-decision-record`, `ui-specification` (4) |
+| `ux-only` | after `business-analysis`, `prd`, `ux-research-package`, `ux-decision-record` (final) (4) |
+| `ui-only` | after `ui-specification` (sole) (1) |
+| `figma-handoff` | none by default; conditional gate only if the referenced `ui-specification` is not the current approved version (0) |
+
+This table matches `orchestrator/DECISION_RULES.md`'s "Mandatory gates" list exactly.

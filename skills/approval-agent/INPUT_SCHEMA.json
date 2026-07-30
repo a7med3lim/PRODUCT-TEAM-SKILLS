@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/approval-agent/input.schema.json",
+  "title": "approval-agent Input Schema",
+  "description": "Input contract for the approval-agent skill: a gate-assignment envelope carrying the target artifact, and (on the second call for the same gate) the human's raw response.",
+  "type": "object",
+  "required": ["task_assignment", "gate_assignment", "target_artifact"],
+  "properties": {
+    "task_assignment": {
+      "type": "object",
+      "required": ["task_id", "project_id", "assigned_skill"],
+      "properties": {
+        "task_id": { "type": "string" },
+        "project_id": { "type": "string" },
+        "assigned_skill": { "const": "approval-agent" },
+        "reason": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "gate_assignment": {
+      "type": "object",
+      "required": ["gate_name", "project_id"],
+      "properties": {
+        "gate_name": { "type": "string" },
+        "project_id": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "target_artifact": {
+      "type": "object",
+      "required": ["artifact_type", "skill", "project_id", "version", "md_content", "json_content"],
+      "properties": {
+        "artifact_type": { "type": "string" },
+        "skill": { "type": "string" },
+        "project_id": { "type": "string" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "md_content": { "type": "string" },
+        "json_content": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "prior_artifact_version": {
+      "type": ["object", "null"]
+    },
+    "audit_report": {
+      "type": ["object", "null"]
+    },
+    "related_decision_records": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "human_response": {
+      "type": ["string", "null"],
+      "description": "The human's raw reply, present only on the second call for a given gate."
+    }
+  },
+  "additionalProperties": false
+}

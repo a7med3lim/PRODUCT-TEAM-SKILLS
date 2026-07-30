@@ -4,6 +4,46 @@ Numbered process the orchestrator runs, from receiving a request to maintaining 
 through completion. This is the loop the orchestrator re-enters on every turn of an in-flight
 project, not a single linear pass.
 
+**Scope note (Phase 3.4.3 — Orchestrator Workflow Execution Alignment):** this revision adds Step
+0 (Constitution Check) and restructures Step 6 (Gate) to invoke `audit-agent` and `approval-agent`
+per `DECISION_RULES.md`'s Constitution Check and Audit Escalation rules (added in Phase 3.4.2).
+Steps 1–5 and 7–9 are unchanged. `DECISION_RULES.md`, every contract file, and every
+`workflows/*/workflow.json` are unchanged by this revision.
+
+## 0. Constitution Check
+
+**Placement note:** Step 0 is numbered and listed first to signal it is a precedence gate ahead
+of ordinary domain-skill assignment — but it cannot literally execute before Step 2 (Classify),
+because "the selected workflow" it validates does not exist until Step 3 (Plan) selects a
+template from `project-context.project_type`, which Step 2 supplies. Step 0 therefore actually
+fires once, immediately after Step 3.2 instantiates `workflow-plan`, and before Step 4 makes its
+first assignment to any domain skill. This placement is the most literal reading of
+`DECISION_RULES.md`'s Constitution Check rule ("before assigning project-intake or any other
+skill") that is actually consistent with Steps 1–3's existing, unchanged dependency order — that
+rule's own wording pre-dates this step's insertion and is not amended here (`DECISION_RULES.md`
+is out of scope for this task).
+
+0.1. Once `workflow-plan` exists (immediately after Step 3.2, before Step 4.1's first assignment),
+     compare `workflow-plan`'s gate list against `PROJECT_CONSTITUTION.md` Section 8's five named
+     gates (Business Analysis, Product Management, UX Research, UX Architecture, UI
+     Specification).
+
+0.2. This is the orchestrator's own action — it is never routed to `audit-agent` or any other
+     skill (see `DECISION_RULES.md`'s Constitution Check rule: a workflow-shape check is a
+     different concern from an artifact-content check).
+
+0.3. Record the result as a `constitution-check` artifact
+     (`constitution-check.md` + `constitution-check.json`), per `OUTPUT_CONTRACT.md` and
+     `skill-manifest.json`'s `artifact_governance.constitution-check`.
+
+0.4. **PASS** — the gate list satisfies Section 8 in full. Continue to Step 4.
+
+0.5. **FAIL** — the gate list is missing a required gate. Do not proceed to Step 4 under any
+     circumstance. Set `project-status.phase` to reflect a blocked state and escalate to the
+     human (a `blocked` outcome per `PROJECT_CONSTITUTION.md` Section 5) before any domain skill
+     is assigned. Do not attempt to auto-correct `workflow-plan` unilaterally — a corrected plan
+     requires the human's input or a new `workflow-plan` emission via Step 3, not a silent patch.
+
 ## 1. Receive
 
 1.1. Receive the raw user request (text/attachments) or a resume signal for an existing
@@ -31,9 +71,10 @@ project, not a single linear pass.
      whether it is required or conditional for this project type, and whether it can run in
      parallel with another named step.
 
-3.3. Place human approval gates at the required phase boundaries (minimum: after `prd`, after
-     `ux-decision-record`, after `ui-specification`) plus any conditional gates triggered by risk
-     or scope signals (see `DECISION_RULES.md`).
+3.3. Place human approval gates at the required phase boundaries (minimum: after
+     `business-analysis`, after `prd`, after `ux-research-package`, after `ux-decision-record`,
+     after `ui-specification` — see `DECISION_RULES.md`'s "Mandatory gates") plus any conditional
+     gates triggered by risk or scope signals (see `DECISION_RULES.md`).
 
 3.4. Emit `workflow-plan.md` + `workflow-plan.json`. Update `project-status` to reflect the new
      plan.
@@ -63,17 +104,57 @@ project, not a single linear pass.
 
 ## 6. Gate (when the completed step is a gated phase boundary)
 
-6.1. Present the artifact and a structural summary to the human, referencing the producing
-     skill's `REVIEW_CRITERIA.md`.
+Every one of the five mandatory gates (`DECISION_RULES.md` "Human-in-the-loop gates") now runs
+this full sub-sequence. As with every other assignment in this workflow, `orchestrator` mediates
+each hand-off below via `task-assignment` — `audit-agent` and `approval-agent` never receive the
+artifact except through `orchestrator`, never talk to each other or to the producing skill
+directly, and the human remains the sole authority who can render an approval outcome.
 
-6.2. Hold all downstream assignment for steps depending on this artifact until the human responds.
+6.1. **Audit Agent Review.** Assemble a `task-assignment` for `audit-agent`, carrying the
+     completed artifact and the producing skill's `REVIEW_CRITERIA.md`, `QUALITY_CHECKLIST.md`,
+     `OUTPUT_SCHEMA.json`, and `RESPONSIBILITIES.md` as `target_skill_contract_refs`. Receive
+     `audit-report` back.
 
-6.3. On approval: trigger `project-lifecycle-manager` to record the `approval-log` entry; set
-     artifact `status` to `approved`; proceed to step 4 for newly-unblocked steps.
+6.2. **Audit verdict branch**, per `DECISION_RULES.md`'s Audit Escalation rule:
+     - **FAIL** — do not proceed to 6.3. Re-assign the producing skill with the artifact and
+       `audit-report`'s findings appended to a new `task-assignment`; return to step 5. The
+       revised artifact must pass another Audit Agent Review (6.1) before this gate is attempted
+       again — never route a revision straight to 6.3 on the assumption the revision fixed the
+       finding.
+     - **PASS / CONDITIONAL_PASS** — continue to 6.3, carrying `audit-report` forward as context
+       for the approval package.
 
-6.4. On rejection or requested changes: trigger `project-lifecycle-manager` to record the
-     decision; re-assign the producing skill with the human's feedback appended to a new
-     `task-assignment`; return to step 5.
+6.3. **Approval Agent Package.** Assemble a `task-assignment` for `approval-agent` (its first
+     invocation for this gate), carrying the artifact and `audit-report`. Receive
+     `approval-package` back.
+
+6.4. **Human Approval.** Present `approval-package` to the human — this is the artifact and
+     structural summary the human reviews, now assembled by `approval-agent` rather than authored
+     by `orchestrator` directly. Hold all downstream assignment for steps depending on this
+     artifact until the human responds.
+
+6.5. Once the human responds, assemble a second `task-assignment` for `approval-agent` (its
+     second invocation for this gate), carrying the human's raw response. Receive
+     `approval-decision` back — `orchestrator` does not itself interpret the human's reply into an
+     outcome; `approval-agent` structures it, per `skills/_foundation/APPROVAL_STANDARD.md`.
+
+6.6. **Project Lifecycle Manager Record.** Trigger `project-lifecycle-manager` to record
+     `approval-decision` as an `approval-log` entry — this is the same trigger mechanism already
+     used for every other lifecycle event in this workflow (Steps 2.3, 7.3, 8.2), now supplied
+     with `approval-decision`'s fields rather than a directly-assembled `approval` event payload.
+
+6.7. **Continue workflow**, branching on `approval-decision.outcome`:
+     - **`approved` / `approved_with_conditions`** — set artifact `status` to `approved`; proceed
+       to step 4 for newly-unblocked steps.
+     - **`rejected`** — re-assign the producing skill with the human's stated reason (from
+       `approval-decision.reason`) appended to a new `task-assignment`; return to step 5. The
+       revised artifact re-enters this gate at 6.1, not partway through.
+     - **`approved_with_conditions`'s conditions** are carried into the next skill's
+       `task-assignment` as a `constraints` entry (per `OUTPUT_CONTRACT.md`'s `task-assignment`
+       shape) rather than silently dropped.
+     - **`deferred`** — hold. The gate remains open; `orchestrator` does not re-assign the
+       producing skill and does not treat this as approved or rejected. A future turn re-enters at
+       6.5 once the human actually responds.
 
 ## 7. Resolve conflict
 

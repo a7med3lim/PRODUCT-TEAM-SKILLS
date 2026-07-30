@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/{{skill-name}}/input.schema.json",
+  "title": "{{skill-name}} Input Schema",
+  "description": "Input contract for the {{skill-name}} skill: a task-assignment envelope carrying {{upstream-artifact-name}} from {{producing-skill}}, plus optional continuation artifacts.",
+  "type": "object",
+  "required": ["task_assignment", "{{required_field_1}}"],
+  "properties": {
+    "task_assignment": {
+      "type": "object",
+      "description": "Invocation envelope from orchestrator.",
+      "required": ["task_id", "project_id", "assigned_skill"],
+      "properties": {
+        "task_id": { "type": "string" },
+        "project_id": { "type": "string" },
+        "assigned_skill": { "const": "{{skill-name}}" },
+        "reason": { "type": "string", "description": "Why this skill was invoked now, e.g. 'initial-run' or 'change-request-3'." }
+      },
+      "additionalProperties": true
+    },
+    "{{required_field_1}}": {
+      "type": "object",
+      "description": "{{Describe the upstream artifact this schema validates.}}",
+      "additionalProperties": true
+    },
+    "{{optional_field_1}}": {
+      "type": ["object", "string", "null"],
+      "description": "{{Optional input description.}}"
+    },
+    "change_request": {
+      "type": ["object", "null"],
+      "description": "A change-request-<n> artifact from project-lifecycle-manager, when this run is change-driven."
+    }
+  },
+  "additionalProperties": false
+}

@@ -32,8 +32,13 @@
 - No skill, including the Business Analyst, silently overrides another skill's output.
 
 ## Human-in-the-loop touchpoints
-- The Business Analyst does not itself gate on human approval — `orchestrator` manages the human
-  approval gates (after `prd`, after `ux-decision-record`, after `ui-specification` at minimum).
-- However, if the Business Analyst flags a `blocking: true` risk, that risk should surface at the
-  next human approval gate `orchestrator` manages, and any decision to accept/waive it must be
+- The Business Analyst does not itself gate on human approval — `orchestrator` sequences the human
+  approval gates (after `prd`, after `ux-decision-record`, after `ui-specification` at minimum),
+  and `approval-agent` (where installed) facilitates the actual interaction: assembling the
+  approval package and capturing the human's decision.
+- However, if the Business Analyst flags a `blocking: true` risk, that risk should surface in the
+  approval package for the next relevant gate, and any decision to accept/waive it must be
   recorded by `project-lifecycle-manager` as a `decision-record`.
+- `audit-agent` (where installed) may run an independent quality pass on `business-analysis`
+  before it reaches a gate; its `audit-report` is advisory context for `approval-agent`'s package,
+  never a binding verdict the Business Analyst must act on unprompted.

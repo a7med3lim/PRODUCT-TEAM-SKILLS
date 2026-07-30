@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/audit-agent/input.schema.json",
+  "title": "audit-agent Input Schema",
+  "description": "Input contract for the audit-agent skill: a task-assignment envelope carrying the target artifact and the producing skill's own contract references to audit against.",
+  "type": "object",
+  "required": ["task_assignment", "target_artifact", "target_skill_contract_refs"],
+  "properties": {
+    "task_assignment": {
+      "type": "object",
+      "description": "Invocation envelope from orchestrator.",
+      "required": ["task_id", "project_id", "assigned_skill"],
+      "properties": {
+        "task_id": { "type": "string" },
+        "project_id": { "type": "string" },
+        "assigned_skill": { "const": "audit-agent" },
+        "reason": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "target_artifact": {
+      "type": "object",
+      "description": "The artifact + version being audited, both projections.",
+      "required": ["artifact_type", "skill", "project_id", "version", "status", "md_content", "json_content"],
+      "properties": {
+        "artifact_type": { "type": "string" },
+        "skill": { "type": "string" },
+        "project_id": { "type": "string" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+        "md_content": { "type": "string" },
+        "json_content": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "target_skill_contract_refs": {
+      "type": "object",
+      "description": "The producing skill's own review/quality/schema/responsibility files.",
+      "required": ["review_criteria", "quality_checklist", "output_schema", "responsibilities"],
+      "properties": {
+        "review_criteria": { "type": "string" },
+        "quality_checklist": { "type": "string" },
+        "output_schema": { "type": "object" },
+        "responsibilities": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "related_artifacts": {
+      "type": "array",
+      "items": { "type": "object" },
+      "description": "Upstream artifacts cited by the target artifact as grounding, for traceability checks."
+    },
+    "prior_audit_report": {
+      "type": ["object", "null"]
+    },
+    "audit_scope": {
+      "type": "string",
+      "enum": ["full", "structural_only", "traceability_only", "boundary_only"]
+    }
+  },
+  "additionalProperties": false
+}

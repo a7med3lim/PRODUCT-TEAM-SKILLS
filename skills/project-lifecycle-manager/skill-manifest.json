@@ -1,5 +1,5 @@
 {
-  "name": "project-lifecycle-manager",
+  "name": "Program/Release Manager",
   "version": "0.1.0",
   "role": "Program/Release Manager",
   "description": "Owns MVP staging, versioning, change requests, decision records, and approval history across a project's lifecycle. The system's persistent decision/approval ledger.",
@@ -33,5 +33,45 @@
     "input_schema": "skills/project-lifecycle-manager/INPUT_SCHEMA.json",
     "output_schema": "skills/project-lifecycle-manager/OUTPUT_SCHEMA.json",
     "artifact_registry": "artifacts/registry/artifact-registry.json"
-  }
+  },
+  "skill_id": "project-lifecycle-manager",
+  "mission": "Owns MVP staging, versioning, change requests, decision records, and approval history across a project's lifecycle. The system's persistent decision/approval ledger.",
+  "responsibilities": [
+    "MVP staging",
+    "Version management",
+    "Change request intake and lifecycle",
+    "Decision records",
+    "Approval history",
+    "Cross-project ledger role"
+  ],
+  "non_responsibilities": [
+    "Defining what goes into an MVP (feature selection, prioritization, user stories) -> owned by product-manager",
+    "Judging the technical merit of a technology-recommendation -> owned by technology-advisor (advisory) and accepted/rejected by product-manager/ui-designer",
+    "Evaluating UX or UI quality of rework -> owned by ux-architect and ui-designer",
+    "Classifying the incoming request or project type -> owned by project-intake",
+    "Routing work between skills or invoking skills directly -> owned by orchestrator",
+    "Aggregate, human-facing project health reporting -> owned by orchestrator",
+    "Granting approval authority -> owned by humans and orchestrator; this skill only logs the outcome"
+  ],
+  "dependencies": [
+    "orchestrator"
+  ],
+  "artifacts": [
+    "mvp-plan",
+    "change-request",
+    "decision-record",
+    "approval-log"
+  ],
+  "quality_checks": [
+    "REVIEW_CRITERIA.md",
+    "QUALITY_CHECKLIST.md"
+  ],
+  "handoff_targets": [
+    "orchestrator",
+    "product-manager",
+    "ux-architect",
+    "ui-designer",
+    "all-skills"
+  ],
+  "approval_required": false
 }

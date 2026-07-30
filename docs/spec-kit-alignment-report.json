@@ -1,0 +1,224 @@
+{
+  "artifact_type": "spec-kit-alignment-report",
+  "title": "Spec Kit Alignment Report",
+  "scope": "read-only audit; no existing file modified; no implementation file created",
+  "grounding_note": "Spec Kit structure fetched directly from github/spec-kit (templates/commands/constitution.md, templates/spec-template.md, templates/plan-template.md, repo root) rather than assumed from general familiarity.",
+  "sections": {
+    "1_specification_first_architecture": {
+      "concept_map": [
+        {
+          "spec_kit_concept": "Constitution",
+          "existing_equivalent": "PROJECT_CONSTITUTION.md (8 Core Principles, Section 9 Change Management, 2 pending amendments)",
+          "missing_capability": "No self-version, ratification date, or last-amended date on the document itself",
+          "recommended_artifact": null,
+          "recommendation": "Field addition to PROJECT_CONSTITUTION.md, not a new artifact"
+        },
+        {
+          "spec_kit_concept": "Specify",
+          "existing_equivalent": "business-analysis (why) + prd (user stories, Given/When/Then acceptance criteria, MVP staging)",
+          "missing_capability": "None in substance; prd blends what/why with how-much/when where Spec Kit separates them",
+          "recommended_artifact": null,
+          "recommendation": "No new artifact; see product-spec evaluation in section 3"
+        },
+        {
+          "spec_kit_concept": "Plan",
+          "existing_equivalent": "technology-recommendation (advisory) + design-intelligence-report (grounding) + ui-specification (final spec)",
+          "missing_capability": "Named, repeatable Constitution Check gate at plan time",
+          "recommended_artifact": "constitution-check",
+          "recommendation": "One new, narrow, non-decision-owning artifact for the check itself only; no consolidated plan artifact"
+        },
+        {
+          "spec_kit_concept": "Tasks",
+          "existing_equivalent": null,
+          "missing_capability": "N/A - out of scope by design",
+          "recommended_artifact": null,
+          "recommendation": "Do not adopt"
+        },
+        {
+          "spec_kit_concept": "Implement",
+          "existing_equivalent": null,
+          "missing_capability": "N/A - explicitly excluded from every domain skill's RESPONSIBILITIES.md",
+          "recommended_artifact": null,
+          "recommendation": "Do not adopt"
+        }
+      ],
+      "what_not_to_adopt": [
+        "tasks phase (code-execution checklist)",
+        "implement phase (executes tasks into working code)"
+      ],
+      "what_not_to_adopt_reason": "Adopting either requires inventing a new engineering skill (scope expansion the Constitution's Mission never contemplated) or an existing skill overreaching its documented boundary (Constitution Principle 2 violation)."
+    },
+    "2_project_context_layer": {
+      "already_exists": true,
+      "current_state": {
+        "owner_skill": "project-intake",
+        "creation_point": "First step of every one of the 8 workflows, before any domain analysis begins",
+        "required_inputs": ["raw user request (text/attachments)"],
+        "consuming_skills": [
+          "orchestrator",
+          "business-analyst",
+          "design-intelligence-analyzer",
+          "technology-advisor",
+          "product-manager",
+          "ux-researcher",
+          "ux-architect",
+          "ui-designer"
+        ],
+        "approval_required": false
+      },
+      "recommendation": "No action. The only difference from the task's framing is the name of the first step (project-intake vs. Discovery) - cosmetic, not a capability gap."
+    },
+    "3_product_specification_layer": {
+      "evaluated_artifact": "product-spec",
+      "difference_from_existing": {
+        "vs_brd_equivalent": "business-analysis already covers problem framing, business goals, stakeholders, risks, opportunities, owned by business-analyst",
+        "vs_prd": "prd already covers user stories, acceptance criteria, and MVP-staged scope, owned by product-manager",
+        "vs_hypothetical_product_spec": "Would duplicate one or both of the above nearly field-for-field"
+      },
+      "hypothetical_design_if_adopted": {
+        "ownership": "product-manager (its content is product-manager's existing owned dimensions)",
+        "lifecycle": "draft -> in_review -> approved -> superseded, per ARTIFACT_STANDARD.md",
+        "review_process": "Self Review against a new QUALITY_CHECKLIST.md section; Peer Review from ux-researcher/ux-architect, same as prd receives today",
+        "audit_process": "audit-agent would need a REVIEW_CRITERIA.md that restates criteria product-manager/REVIEW_CRITERIA.md already states for prd",
+        "approval_gate": "Would require a 6th Constitution Section 8 gate, gating the same underlying content twice"
+      },
+      "verdict": "do_not_add",
+      "verdict_reason": "Two artifacts, one owner, near-identical content, immediate authority ambiguity - conflicts with ARTIFACT_STANDARD.md and Constitution Principle 4. Correct move if the stricter what/why framing is valued: tighten prd's own documented content boundary, not a second artifact."
+    },
+    "4_implementation_planning_layer": {
+      "evaluated_artifact": "implementation-plan",
+      "who_would_create_it": "No single existing skill can, without violating Constitution Principle 2 - content is split across technology-advisor, design-intelligence-analyzer, and ui-designer by explicit design",
+      "who_would_consume_it": "Would-be consumers (ui-designer, any future engineering hand-off) already consume the three source artifacts directly today",
+      "relation_to_technology_advisor": "Direct conflict risk - technology-recommendation is explicitly advisory-only (Constitution Principle 8); a consolidated implementation-plan asserting a decided stack would blur this line unless framed purely as a rollup of an already-decided decision-record",
+      "relation_to_future_coding_agents": "None exist in this roster today; section 1 already recommends against building toward that",
+      "verdict": "do_not_add_as_decision_owning_artifact",
+      "alternative": "A non-owning, read-only rollup ('implementation-view') is the one legitimate integration point, and only if a concrete reader need is demonstrated - not created speculatively in this report"
+    },
+    "5_constitution_alignment": {
+      "comparison": [
+        {
+          "spec_kit_feature": "Declarative MUST/SHOULD principles with rationale",
+          "status": "already_covered",
+          "note": "8 numbered Core Principles, each with rationale in-line"
+        },
+        {
+          "spec_kit_feature": "Governance section: amendment procedure, versioning policy, compliance review",
+          "status": "already_covered",
+          "note": "Section 9 Change Management (Proposal -> Review -> Approval -> Implementation), arguably more concrete than Spec Kit's own"
+        },
+        {
+          "spec_kit_feature": "Extension hooks (pre/post update validation)",
+          "status": "already_covered",
+          "note": "Section 10 Extension Rules (8-element admission bar), more specific than Spec Kit's generic hook"
+        },
+        {
+          "spec_kit_feature": "Document's own semantic version, ratification/amendment dates",
+          "status": "missing_governance",
+          "note": "Field addition to PROJECT_CONSTITUTION.md, not a new artifact"
+        },
+        {
+          "spec_kit_feature": "Constitution Check gate embedded at plan time, re-validated after design",
+          "status": "missing_governance_narrower_than_it_appears",
+          "note": "audit-agent's existing boundary_flags field already performs the substance of this check at each of the 5 existing gates; missing piece is a named, pre-flight instance"
+        },
+        {
+          "spec_kit_feature": "Complexity Tracking table (justify deviations from constitution)",
+          "status": "already_covered",
+          "note": "decision-record's existing required rationale field already captures this"
+        }
+      ],
+      "improvements_needed": [
+        "Add self-versioning fields to PROJECT_CONSTITUTION.md",
+        "Add one named, pre-flight Constitution Check instance, reusing audit-agent's existing mechanism earlier in the pipeline"
+      ]
+    },
+    "6_orchestrator_impact": {
+      "instruction": "recommendation only; nothing in this section is implemented",
+      "current_actual_state": [
+        "User", "Orchestrator", "project-intake (= Discovery)", "business-analyst -> ... -> ui-designer"
+      ],
+      "evaluated_future_state": [
+        "User",
+        "Orchestrator",
+        "Constitution Check (NEW - narrow)",
+        "Project Context (ALREADY EXISTS)",
+        "Specification (ALREADY EXISTS - split across 4 artifacts)",
+        "Workflow Execution (ALREADY EXISTS)",
+        "Audit (ALREADY WIRED into all 8 workflow.json files; orchestrator's own execution logic not yet updated)",
+        "Approval (SAME STATUS AS ABOVE)"
+      ],
+      "required_changes": [
+        "One additive rule in orchestrator/DECISION_RULES.md: verify the selected workflow's gate list satisfies Constitution Section 8 before assigning project-intake",
+        "Audit/Approval wiring into orchestrator's own execution logic - already planned separately in docs/governance-wiring-plan.md, not new to this report"
+      ],
+      "risk_level": "Low for the Constitution Check rule in isolation; Medium in combination with the already-planned execution-logic wiring, since both touch orchestrator/DECISION_RULES.md",
+      "mitigation": "Sequence both changes together in one reviewed pass, not as two separate touches of the same execution logic",
+      "implementation_status": "not implemented; evaluation only, per this task's instruction"
+    },
+    "7_artifact_registry_impact": {
+      "current_registry_count": 19,
+      "new_artifact_families_recommended": [
+        {
+          "artifact_id": "constitution-check",
+          "owner_skill": "orchestrator",
+          "producer": "orchestrator",
+          "consumers": ["project-lifecycle-manager", "human (only on a failed check)"],
+          "approval_required": false,
+          "audit_required": false,
+          "approval_required_reason": "Structural/automated gate-list validation, not a Constitution Section 8 content-approval gate; a failed check escalates to a 'blocked' outcome per Constitution Section 5, not to a standalone approval gate",
+          "audit_required_reason": "This artifact is itself a check; routing it to audit-agent would be circular"
+        }
+      ],
+      "new_artifact_families_rejected": [
+        {
+          "artifact_id": "product-spec",
+          "reason": "Duplicates business-analysis + prd content; same owner as prd; no distinct authority"
+        },
+        {
+          "artifact_id": "implementation-plan",
+          "reason": "Duplicates technology-recommendation + design-intelligence-report + ui-specification; no single skill can own it without a Principle 2/8 violation"
+        },
+        {
+          "artifact_id": "implementation-view",
+          "reason": "Possible future non-owning rollup; not created speculatively, only worth adding if a concrete reader need is demonstrated later"
+        }
+      ]
+    },
+    "8_migration_plan": {
+      "phase_1_documentation_and_contracts": [
+        "Add CONSTITUTION_VERSION / RATIFICATION_DATE / LAST_AMENDED_DATE fields to PROJECT_CONSTITUTION.md",
+        "Tighten product-manager/OUTPUT_CONTRACT.md's documented boundary between spec-like and plan-like content within the existing prd artifact",
+        "No new skill, no new mandatory gate"
+      ],
+      "phase_2_artifact_registry": [
+        "Register constitution-check (.md + .json) owned and produced by orchestrator",
+        "Add its schema fields (workflow_id_checked, gate_list, constitution_version_checked_against, result, checked_at) to artifacts/registry/",
+        "Do not register product-spec or implementation-plan"
+      ],
+      "phase_3_workflow_integration": [
+        "Reference constitution-check in each workflows/*/workflow.json's governed_lifecycle_note as the pre-flight step before execution_order step 1",
+        "No change to any workflow's existing Constitution Section 8 gates"
+      ],
+      "phase_4_orchestrator_integration": [
+        "Add the Constitution Check pre-flight rule to orchestrator/DECISION_RULES.md, sequenced together with the already-planned Audit/Approval execution-logic wiring",
+        "Requires explicit, separate human authorization before any file is touched"
+      ],
+      "constraint": "No phase requires YAML, TOML, XML, database storage, or runtime configuration files - every new concept is Markdown + JSON only, per the Global Repository Rule."
+    }
+  },
+  "overall_recommendation": {
+    "adopt": [
+      "Constitution self-versioning fields",
+      "Narrow, pre-flight Constitution Check (reusing audit-agent's existing boundary-check mechanism)",
+      "constitution-check artifact family (.md + .json)"
+    ],
+    "do_not_adopt": [
+      "tasks phase",
+      "implement phase",
+      "product-spec artifact",
+      "implementation-plan artifact (as a decision-owning artifact)",
+      "single-owner consolidation of technology-advisor/design-intelligence-analyzer/ui-designer authority"
+    ],
+    "framework_identity_statement": "This framework is not becoming Spec Kit. Spec Kit's constitution/specify/plan governance mechanics are already substantially present here under different names and a more specialized ownership model; its tasks/implement phases are out of scope by explicit design."
+  }
+}

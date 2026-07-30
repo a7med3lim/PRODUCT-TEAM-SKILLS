@@ -1,0 +1,31 @@
+{
+  "name": "{{skill-name}}",
+  "version": "0.1.0",
+  "role": "{{Role Title}}",
+  "description": "{{One-sentence description matching SKILL.md's mandate.}}",
+  "inputs": [
+    "{{upstream-artifact}}.md",
+    "{{upstream-artifact}}.json"
+  ],
+  "outputs": [
+    "{{primary-artifact-name}}.md",
+    "{{primary-artifact-name}}.json"
+  ],
+  "next_skills": [
+    "{{downstream-skill}}"
+  ],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/{{skill-name}}/SKILL.md",
+    "input_schema": "skills/{{skill-name}}/INPUT_SCHEMA.json",
+    "output_schema": "skills/{{skill-name}}/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  }
+}

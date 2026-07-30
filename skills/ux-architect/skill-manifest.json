@@ -1,5 +1,5 @@
 {
-  "name": "ux-architect",
+  "name": "UX Architect",
   "version": "0.1.0",
   "role": "UX Architect",
   "description": "Owns information architecture, user flows, navigation, screen inventory, and UX rules. Authors the UX Decision Record.",
@@ -35,5 +35,43 @@
     "input_schema": "skills/ux-architect/INPUT_SCHEMA.json",
     "output_schema": "skills/ux-architect/OUTPUT_SCHEMA.json",
     "artifact_registry": "artifacts/registry/artifact-registry.json"
-  }
+  },
+  "skill_id": "ux-architect",
+  "mission": "Owns information architecture, user flows, navigation, screen inventory, and UX rules. Authors the UX Decision Record.",
+  "responsibilities": [
+    "Information Architecture",
+    "User Flows",
+    "Navigation",
+    "Screen Inventory",
+    "UX Rules",
+    "UX Decision Records",
+    "Flagging structural gaps/contradictions"
+  ],
+  "non_responsibilities": [
+    "Visual design, layout, color, typography, spacing, component styling -> owned by ui-designer",
+    "Component-to-code mapping, design tokens, Figma hand-off package -> owned by ui-designer",
+    "Auditing or defining a design system / foundation strategy -> owned by design-intelligence-analyzer",
+    "User research: interviews, surveys, persona synthesis, usability testing -> owned by ux-researcher",
+    "Product scope, prioritization, MVP definition, acceptance criteria, the prd itself -> owned by product-manager",
+    "Business goals, stakeholder mapping, risk/opportunity framing -> owned by business-analyst",
+    "Technology/framework choice -> owned by technology-advisor (advisory) and product-manager/ui-designer (decision)",
+    "Versioning, change-request tracking, formal decision records across the project lifecycle -> owned by project-lifecycle-manager",
+    "Human approval gating and cross-skill conflict resolution -> owned by orchestrator"
+  ],
+  "dependencies": [
+    "ux-researcher",
+    "product-manager"
+  ],
+  "artifacts": [
+    "ux-decision-record"
+  ],
+  "quality_checks": [
+    "REVIEW_CRITERIA.md",
+    "QUALITY_CHECKLIST.md"
+  ],
+  "handoff_targets": [
+    "ui-designer",
+    "orchestrator"
+  ],
+  "approval_required": true
 }

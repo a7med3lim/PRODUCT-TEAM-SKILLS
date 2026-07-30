@@ -5,40 +5,150 @@ model-agnostic — every skill is a Markdown/JSON definition, not a model-specif
 piece of executable code, so any sufficiently capable model (Claude, ChatGPT, Gemini, Qwen, open
 or local models) can host it via its own tool/skill-loading mechanism.
 
+## The 12-Skill Roster
+
+The system is twelve independent skill contracts: ten domain/coordination skills plus two
+governance skills.
+
+1. `orchestrator` — AI Product Director; mediates every execution.
+2. `project-intake` — classifies the incoming request.
+3. `project-lifecycle-manager` — MVP staging, versioning, change requests, decision records,
+   approval history.
+4. `business-analyst` — problem analysis, business goals, stakeholders, risks, opportunities.
+5. `product-manager` — product strategy, MVP definition, prioritization, the PRD.
+6. `technology-advisor` — advisory-only framework/UI-library/architecture recommendations.
+7. `design-intelligence-analyzer` — design system audit, recovery, foundation creation, strategy.
+8. `ux-researcher` — user needs, personas, pain points, research insights.
+9. `ux-architect` — information architecture, user flows, navigation, the UX Decision Record.
+10. `ui-designer` — visual direction, component mapping, design tokens, the Figma Hand-Off
+    package.
+11. `audit-agent` — independent, evidence-cited audit of any artifact against its producing
+    skill's own review criteria. Advisory only.
+12. `approval-agent` — assembles the approval package and structures the human's decision at
+    every approval gate. Never approves anything itself.
+
+`skills/_foundation/` documents the shared contract shape every one of these twelve conforms to
+(`SKILL_STANDARD.md`, `SKILL_FILE_STANDARD.md`, and the rest); this document explains how they
+relate to each other, not what each one's contract looks like internally.
+
 ## Pipeline Shape
 
 ```
-Product → UX → UI → Handoff
+User
+  ↓
+Orchestrator
+  ↓
+Project Intake
+  ↓
+Workflow Selection
+  ↓
+Constitution Check
+  ↓
+Workflow Execution
+  ↓
+Audit Agent
+  ↓
+Approval Agent
+  ↓
+Human Approval
+  ↓
+Project Lifecycle Manager
+  ↓
+Continue
 ```
 
-Concretely: `orchestrator` receives a raw request, classifies it via `project-intake`, sequences
-`business-analyst` → `product-manager` (Product), `ux-researcher` → `ux-architect` (UX),
-`ui-designer` (UI), then the Figma Hand-Off packaging step (Handoff) — with
-`design-intelligence-analyzer` and `technology-advisor` feeding in as needed, and
-`project-lifecycle-manager` tracking state throughout. See `skill-dependency-map.md` for the full
-graph and `workflow-map.md` for how the six project types and two partial-scope requests select a
-specific path through it.
+Concretely: `orchestrator` receives the raw request and assigns `project-intake`, which classifies
+it into one of six canonical project types. `orchestrator` selects the matching workflow
+(Workflow Selection) and validates that workflow's gate list against `PROJECT_CONSTITUTION.md`
+Section 8 (Constitution Check, recording a `constitution-check` artifact). Workflow Execution then
+sequences `business-analyst` → `product-manager` (Product), `ux-researcher` → `ux-architect`
+(UX), `ui-designer` (UI), then the Figma Hand-Off packaging step (Handoff) — with
+`design-intelligence-analyzer` and `technology-advisor` feeding in as needed. Every one of the
+five governed gates (Business Analysis, Product Management, UX Research, UX Architecture, UI
+Specification) routes through Audit Agent, then Approval Agent, then Human Approval, then
+Project Lifecycle Manager records the outcome, before the workflow continues. See
+`skill-dependency-map.md` for the full graph and `workflow-map.md` for how the six project types
+and partial-scope requests select a specific path through it.
 
-## Four Governance Layers (this phase)
+## Six Governing Facts About How This System Behaves
+
+1. **Skills are independent contracts.** Each of the twelve skills above is a self-contained
+   Markdown/JSON definition with its own `RESPONSIBILITIES.md`, `INPUT_CONTRACT.md`,
+   `OUTPUT_CONTRACT.md`, and the rest of the file set `skills/_foundation/SKILL_FILE_STANDARD.md`
+   requires. No skill's behavior is defined by, or dependent on reading, another skill's internal
+   files — only the artifacts routed to it.
+2. **Orchestrator mediates execution.** No skill invokes another skill directly, under any
+   circumstance. Every handoff — including into and out of `audit-agent` and `approval-agent` — is
+   mediated by `orchestrator`'s `task-assignment` artifact. See `skill-dependency-map.md`'s
+   Invocation Rule.
+3. **A Constitution Check precedes workflow execution.** Once `orchestrator` selects a workflow
+   (Workflow Selection), and before it assigns the first domain skill, it validates that
+   workflow's gate list against `PROJECT_CONSTITUTION.md` Section 8 and records the result as a
+   `constitution-check` artifact (`skill-manifest.json`'s `artifact_governance.constitution-check`;
+   `skills/_foundation/CONSTITUTION_CHECK_STANDARD.md`; registered in
+   `artifacts/registry/artifact-registry.json`). A `pass` result allows Workflow Execution to
+   begin; a `fail` result blocks it and escalates to the human. This is a structural check of the
+   *workflow shape*, not the artifact content `audit-agent` checks at each gate — the two are
+   complementary, not redundant. Specified in `orchestrator/DECISION_RULES.md` (the rule) and
+   `orchestrator/WORKFLOW.md` (Step 0, the execution sequence).
+4. **Audit happens before approval.** Per `PROJECT_CONSTITUTION.md` Principle 4, no artifact
+   reaches a human approval gate before `audit-agent` has run an independent, evidence-cited pass
+   against the producing skill's own `REVIEW_CRITERIA.md`/`QUALITY_CHECKLIST.md`. `audit-agent`
+   never fixes what it finds — it reports; a `fail` verdict routes the artifact back to the
+   producing skill rather than proceeding to Approval Agent (`orchestrator/DECISION_RULES.md`'s
+   Audit Escalation rule; `orchestrator/WORKFLOW.md` Steps 6.1–6.2). Every
+   `workflows/*/workflow.json` file encodes this ordering via its `lifecycle_stages` field (stage
+   3, before stage 4's Approval Agent Package) — see `workflow-map.md`.
+5. **Human owns final approval.** Per Principle 3 and Principle 5, no skill — including
+   `approval-agent` — may approve an artifact on a human's behalf, infer an outcome from silence,
+   or round a conditional response up to an unconditional one. `approval-agent` assembles the
+   package and structures the decision (`orchestrator/WORKFLOW.md` Steps 6.3–6.5); only the human
+   renders it.
+6. **Lifecycle Manager records decisions.** `project-lifecycle-manager` is the system's persistent
+   ledger: every approval outcome (`approval-decision`, from `approval-agent`) is logged into
+   `approval-log` (`orchestrator/WORKFLOW.md` Step 6.6); every accepted/rejected
+   `technology-recommendation` and every resolved conflict becomes a `decision-record-<n>`. No
+   other skill keeps its own independent long-term copy of this history (see each skill's
+   `MEMORY_RULES.md`).
+
+## Four Governance Layers
 
 1. **`workflows/`** — named, reusable execution paths through the skill roster. A workflow is not
    a new skill; it is a documented sequencing of existing skills for a recognizable situation
    (new product, existing PRD, existing product, redesign, feature request, UX-only, UI-only,
-   Figma-hand-off-only).
+   Figma-hand-off-only). Every `workflows/*/workflow.json` file implements the governed lifecycle
+   (`lifecycle_stages` on every step; `audit-agent`/`approval-agent` invocation at every gate; the
+   five gates — Business Analysis, Product Management, UX Research, UX Architecture, UI
+   Specification — for full-pipeline workflows, correctly reduced for partial-scope ones) — see
+   `workflow-map.md`. `orchestrator`'s own execution logic (`WORKFLOW.md`/`DECISION_RULES.md`)
+   implements the same lifecycle end to end: Constitution Check (Step 0), the five mandatory
+   gates, and the Audit Agent → Approval Agent → Human Approval → Project Lifecycle Manager
+   sequence at Step 6.
 2. **`artifacts/registry/`** — the catalog of every artifact family any skill produces, with
-   producer/consumer/version/schema pointers, so a contributor or a host model can discover what
-   exists without reading all ten skills' `OUTPUT_CONTRACT.md` files individually.
+   producer/consumer/version/schema pointers and governance metadata
+   (`approval_required`/`audit_required`/`blocking`/`review_stage`/`approval_stage`), so a
+   contributor or a host model can discover what exists and how it is governed without reading
+   all twelve skills' `OUTPUT_CONTRACT.md` files individually. 20 artifact families, including
+   `audit-report`, `approval-package`, `approval-decision`, and `constitution-check`.
 3. **`architecture/`** (this folder) — human-readable explanation of how the pieces relate:
-   skill dependencies, workflow selection, artifact flow.
+   skill dependencies, workflow selection, artifact flow. Synchronized to match the current
+   `skills/` and `workflows/` implementation as of this revision.
 4. **`extensions/`** — the sanctioned surface for adding custom skills, workflows, playbooks, or
    knowledge packs without modifying the core system.
 
-`PROJECT_CONSTITUTION.md` states the immutable principles all of the above — and all future
-phases — must respect. `repository-tree.md` is the map of the whole repository.
+`PROJECT_CONSTITUTION.md` states the immutable principles all of the above must respect.
+`repository-tree.md` is the map of the whole repository.
 
-## What This Phase Deliberately Does Not Do
+## Documentation Currency
 
-- No skill's responsibilities, files, or logic were changed.
-- No new skill was added to `skills/`.
-- No architecture was redesigned — `workflows/`, `artifacts/registry/`, `architecture/`, and
-  `extensions/` are additive governance layers over the existing Phase 1/2 structure.
+This is the third revision of this document, synchronized with the current state of `skills/`
+and `workflows/` (Phase 3.6 — Repository Synchronization). It:
+
+- Does **not** change any skill's responsibilities, files, or logic.
+- Does **not** add a new skill, agent, workflow, or artifact.
+- Does **not** modify `workflows/` — it describes what `workflows/*/workflow.json` already
+  contains.
+- **Does** state, as current fact rather than as a future target, that `orchestrator`'s own
+  execution logic (`WORKFLOW.md`, `DECISION_RULES.md`) implements the Constitution Check and the
+  full Audit → Approval → Human Approval → Project Lifecycle Manager sequence — this is the
+  system's actual, current behavior as specified in those files, not a plan.

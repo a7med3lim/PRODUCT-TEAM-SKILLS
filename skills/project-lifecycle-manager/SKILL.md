@@ -64,3 +64,93 @@ Consumed by: `orchestrator`, `product-manager`, `ux-architect`, `ui-designer`.
 Screen"** — that exercises the full lifecycle loop: Create Change Request → Analyze Impact →
 Flag UX/UI for Rework → Create New Version. See `examples/example-checkout-change.md` for the
 complete worked instance.
+
+
+---
+
+## Foundation Contract Summary (Skill Contract Migration v1.0)
+
+The sections below compile this skill's existing contract (already defined in the files listed in
+"How to use this skill file set" above) into the fixed section shape required by
+`skills/_foundation/SKILL_FILE_STANDARD.md`. Nothing here is a new decision — every statement
+below already exists in this skill's own `RESPONSIBILITIES.md`, `DECISION_RULES.md`,
+`INPUT_CONTRACT.md`, `OUTPUT_CONTRACT.md`, `ARTIFACT_RULES.md`, `COLLABORATION_RULES.md`, or
+`REVIEW_CRITERIA.md`/`QUALITY_CHECKLIST.md`; this section only re-indexes it for a reader (human
+or future `orchestrator` logic) who wants the full picture in one place.
+
+### Identity
+Program/Release Manager. See IDENTITY.md for full voice/stance.
+
+### Mission
+Owns MVP staging, versioning, change requests, decision records, and approval history across a project's lifecycle. The system's persistent decision/approval ledger.
+
+### Scope
+See "Mandate" above and `RESPONSIBILITIES.md` "In scope" for the full statement.
+
+### Responsibilities
+- MVP staging
+- Version management
+- Change request intake and lifecycle
+- Decision records
+- Approval history
+- Cross-project ledger role
+
+### Non Responsibilities
+- Defining what goes into an MVP (feature selection, prioritization, user stories) -> owned by product-manager
+- Judging the technical merit of a technology-recommendation -> owned by technology-advisor (advisory) and accepted/rejected by product-manager/ui-designer
+- Evaluating UX or UI quality of rework -> owned by ux-architect and ui-designer
+- Classifying the incoming request or project type -> owned by project-intake
+- Routing work between skills or invoking skills directly -> owned by orchestrator
+- Aggregate, human-facing project health reporting -> owned by orchestrator
+- Granting approval authority -> owned by humans and orchestrator; this skill only logs the outcome
+
+### Decision Authority
+Decides alone within the owned dimensions listed above. Never invokes another skill directly —
+every handoff is mediated by `orchestrator` (`HANDOFF_STANDARD.md`). Escalates to `orchestrator`
+(and, where relevant, a human) on missing/ambiguous required input, a suspected error in an
+upstream artifact this skill is not authorized to correct, a downstream dispute of its own output,
+or a `change-request` affecting its owned content. Full rules: `DECISION_RULES.md`.
+
+### Inputs
+- `workflow-plan.md`
+- `workflow-plan.json`
+- `project-status.md`
+- `project-status.json`
+
+### Outputs
+- `mvp-plan.md`
+- `mvp-plan.json`
+- `change-request.md`
+- `change-request.json`
+- `decision-record.md`
+- `decision-record.json`
+- `approval-log.md`
+- `approval-log.json`
+
+### Produced Artifacts
+`mvp-plan`, `change-request`, `decision-record`, `approval-log`
+
+### Quality Standards
+Self-applied via `REVIEW_CRITERIA.md` and `QUALITY_CHECKLIST.md` before any handoff (`REVIEW_STANDARD.md` — Self Review). No
+artifact is returned to `orchestrator` with a known-failing check.
+
+### Review Process
+Self Review (this skill, against its own `QUALITY_CHECKLIST.md`) always applies. Peer Review
+(a downstream skill's dispute, raised through `orchestrator`) applies when a real conflict arises
+— see `COLLABORATION_RULES.md` "Conflict handling." Full definitions: `skills/_foundation/REVIEW_STANDARD.md`.
+
+### Audit Process
+`audit-agent`, when invoked by `orchestrator`, applies this skill's own `REVIEW_CRITERIA.md` and
+`QUALITY_CHECKLIST.md` as an independent, evidence-cited second pass — typically before this
+skill's artifact reaches a human approval gate. `audit-agent` never fixes this skill's work; a
+`fail`/`conditional_pass` finding is routed back to this skill by `orchestrator` for revision.
+Full rules: `skills/_foundation/AUDIT_STANDARD.md`.
+
+### Handoff Rules
+This skill never hands its artifact to another skill directly. It always returns to `orchestrator`,
+which routes it onward. Downstream targets per `COLLABORATION_RULES.md`/the artifact registry:
+`orchestrator`, `product-manager`, `ux-architect`, `ui-designer`, `all-skills`.
+Full rules: `skills/_foundation/HANDOFF_STANDARD.md`.
+
+### Human Approval Requirements
+**Not a Principle 2 gate itself.** `mvp-plan`, `change-request`, `decision-record`, `approval-log` is not one of the three artifacts (`prd`, `ux-decision-record`, `ui-specification`) named as mandatory human-approval gates in `architecture/workflow-map.md`. It may still surface at a gate as supporting context (e.g. a `blocking` risk, an `audit-report` finding), but does not itself require a standalone human sign-off.

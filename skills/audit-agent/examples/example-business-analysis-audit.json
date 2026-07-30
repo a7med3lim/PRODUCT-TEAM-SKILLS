@@ -1,0 +1,45 @@
+{
+  "artifact_type": "audit-report",
+  "skill": "audit-agent",
+  "version": "1.0.0",
+  "project_id": "proj-042",
+  "created_at": "2026-03-01T10:00:00Z",
+  "status": "draft",
+  "target_artifact_ref": {
+    "artifact_type": "business-analysis",
+    "skill": "business-analyst",
+    "project_id": "proj-042",
+    "version": "1.0.0"
+  },
+  "verdict": "fail",
+  "findings": [
+    {
+      "criterion_source": "business-analyst/REVIEW_CRITERIA.md#6",
+      "criterion_text": "Risk rigor: every risk has both likelihood and impact populated with a real assessment.",
+      "result": "not_met",
+      "evidence": "risks[1] has likelihood: \"medium\" but no impact key present."
+    },
+    {
+      "criterion_source": "business-analyst/REVIEW_CRITERIA.md#3",
+      "criterion_text": "Measurable goals: every entry in business_goals has a metric_type.",
+      "result": "not_met",
+      "evidence": "business_goals[2] (\"improve platform reliability\") has no metric_type field."
+    },
+    {
+      "criterion_source": "business-analyst/REVIEW_CRITERIA.md#5",
+      "criterion_text": "Conflicts surfaced, not smoothed over.",
+      "result": "partially_met",
+      "evidence": "stakeholder_conflicts is empty despite problem_analysis.problem_statement describing a cost-owner-vs-end-user tension."
+    }
+  ],
+  "structural_checks": {
+    "tracking_fields_ok": true,
+    "md_json_parity_ok": true,
+    "schema_valid": false,
+    "schema_validation_errors": ["risks[1] missing required property 'impact'"]
+  },
+  "traceability_checks": [],
+  "boundary_flags": [],
+  "scope_note": "Full audit run: structural, criterion-by-criterion content, traceability, and ownership-boundary checks were all performed against business-analyst's own REVIEW_CRITERIA.md and OUTPUT_SCHEMA.json.",
+  "open_questions": []
+}

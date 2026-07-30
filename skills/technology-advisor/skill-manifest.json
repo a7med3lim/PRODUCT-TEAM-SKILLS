@@ -1,5 +1,5 @@
 {
-  "name": "technology-advisor",
+  "name": "Principal Technical Advisor",
   "version": "0.1.0",
   "role": "Principal Technical Advisor",
   "description": "Recommends framework, UI library, and architecture choices, always paired with Reason/Alternative/Trade-offs. Advisory only -- never holds decision authority.",
@@ -27,5 +27,40 @@
     "input_schema": "skills/technology-advisor/INPUT_SCHEMA.json",
     "output_schema": "skills/technology-advisor/OUTPUT_SCHEMA.json",
     "artifact_registry": "artifacts/registry/artifact-registry.json"
-  }
+  },
+  "skill_id": "technology-advisor",
+  "mission": "Recommends framework, UI library, and architecture choices, always paired with Reason/Alternative/Trade-offs. Advisory only -- never holds decision authority.",
+  "responsibilities": [
+    "Analyzing project-context along Platform/Product Type/Scale/Team Needs",
+    "Recommending a Framework",
+    "Recommending a UI Library",
+    "Recommending an Architecture style",
+    "Stating Recommendation/Reason/Alternative/Trade-offs",
+    "Flagging insufficient signal"
+  ],
+  "non_responsibilities": [
+    "Final stack selection / decision authority -> owned by product-manager and ui-designer",
+    "Recording whether the recommendation was accepted or rejected -> owned by project-lifecycle-manager",
+    "Detailed system/API design, data modeling, infrastructure sizing -> owned by external engineering function, outside this system's pipeline",
+    "Design tokens, component visual specs, screen layouts -> owned by ui-designer",
+    "Classifying the project type -> owned by project-intake",
+    "Business goals, stakeholder mapping, ROI framing -> owned by business-analyst",
+    "Deciding whether this skill runs at all -> owned by orchestrator",
+    "Sequencing or timeline estimation -> owned by product-manager / project-lifecycle-manager"
+  ],
+  "dependencies": [
+    "project-intake"
+  ],
+  "artifacts": [
+    "technology-recommendation"
+  ],
+  "quality_checks": [
+    "REVIEW_CRITERIA.md",
+    "QUALITY_CHECKLIST.md"
+  ],
+  "handoff_targets": [
+    "product-manager",
+    "ui-designer"
+  ],
+  "approval_required": false
 }

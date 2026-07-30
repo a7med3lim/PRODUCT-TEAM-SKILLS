@@ -3,31 +3,211 @@
   "name": "UI Only",
   "purpose": "Produce a ui-specification (and Figma Hand-Off package) directly from an already-approved ux-decision-record, without re-running product/UX definition.",
   "when_to_use": "Any project_type, selected when the user request explicitly scopes the deliverable to UI only AND an approved ux-decision-record already exists for this project_id. orchestrator rejects this selection if no approved ux-decision-record exists.",
-  "trigger_project_types": ["idea", "prd", "existing_product", "existing_design_system", "feature_request", "redesign"],
+  "trigger_project_types": [
+    "idea",
+    "prd",
+    "existing_product",
+    "existing_design_system",
+    "feature_request",
+    "redesign"
+  ],
   "requires_explicit_scope_override": true,
   "precondition": "approved ux-decision-record must already exist for project_id",
-  "required_inputs": ["raw_user_request", "explicit_ui_only_scope_statement", "approved_ux_decision_record_ref"],
+  "required_inputs": [
+    "raw_user_request",
+    "explicit_ui_only_scope_statement",
+    "approved_ux_decision_record_ref"
+  ],
   "skills_involved": [
     "orchestrator",
     "project-intake",
     "project-lifecycle-manager",
     "design-intelligence-analyzer",
     "technology-advisor",
-    "ui-designer"
+    "ui-designer",
+    "audit-agent",
+    "approval-agent"
   ],
   "execution_order": [
-    { "step": 1, "skill": "project-intake", "produces": ["project-context"] },
-    { "step": 2, "skill": "design-intelligence-analyzer", "mode": "per project-context.design_system_status, optionally strategy", "parallel_with": ["technology-advisor"], "produces": ["design-intelligence-report"] },
-    { "step": 2, "skill": "technology-advisor", "condition": "technology context missing", "parallel_with": ["design-intelligence-analyzer"], "produces": ["technology-recommendation"] },
-    { "step": 3, "skill": "ui-designer", "produces": ["ui-specification", "figma-hand-off-package"], "human_approval_after": true, "terminal": true }
+    {
+      "step": 1,
+      "skill": "project-intake",
+      "produces": [
+        "project-context"
+      ],
+      "lifecycle_stages": [
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "project-intake",
+          "produces": "project-context"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "project-intake",
+          "reference": "skills/project-intake/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "next_step": 2
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "skill": "design-intelligence-analyzer",
+      "mode": "per project-context.design_system_status, optionally strategy",
+      "parallel_with": [
+        "technology-advisor"
+      ],
+      "produces": [
+        "design-intelligence-report"
+      ],
+      "lifecycle_stages": [
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "design-intelligence-analyzer",
+          "produces": "design-intelligence-report"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "design-intelligence-analyzer",
+          "reference": "skills/design-intelligence-analyzer/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "next_step": 3
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "skill": "technology-advisor",
+      "condition": "technology context missing",
+      "parallel_with": [
+        "design-intelligence-analyzer"
+      ],
+      "produces": [
+        "technology-recommendation"
+      ],
+      "lifecycle_stages": [
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "technology-advisor",
+          "produces": "technology-recommendation"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "technology-advisor",
+          "reference": "skills/technology-advisor/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "next_step": 3
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "skill": "ui-designer",
+      "produces": [
+        "ui-specification",
+        "figma-hand-off-package"
+      ],
+      "human_approval_after": true,
+      "terminal": true,
+      "lifecycle_stages": [
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "ui-designer",
+          "produces": "ui-specification"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "ui-designer",
+          "reference": "skills/ui-designer/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 3,
+          "name": "Audit Agent Review",
+          "actor": "audit-agent",
+          "consumes": [
+            "ui-specification",
+            "skills/ui-designer/REVIEW_CRITERIA.md"
+          ],
+          "produces": "audit-report"
+        },
+        {
+          "stage": 4,
+          "name": "Approval Agent Package",
+          "actor": "approval-agent",
+          "consumes": [
+            "ui-specification",
+            "audit-report"
+          ],
+          "produces": "approval-package"
+        },
+        {
+          "stage": 5,
+          "name": "Human Approval Gate",
+          "actor": "human",
+          "consumes": "approval-package",
+          "produces": "approval-decision",
+          "outcomes": [
+            "approved",
+            "approved_with_conditions",
+            "rejected",
+            "deferred"
+          ]
+        },
+        {
+          "stage": 6,
+          "name": "Project Lifecycle Manager Record",
+          "actor": "project-lifecycle-manager",
+          "consumes": "approval-decision",
+          "produces": "approval-log entry"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "condition": "approval-decision.outcome in [approved, approved_with_conditions]",
+          "next_step": "complete"
+        }
+      ]
+    }
   ],
-  "human_approval_points": ["after ui-specification (sole gate)"],
+  "human_approval_points": [
+    "after ui-specification (sole gate)"
+  ],
   "generated_artifacts": [
     "project-context",
     "design-intelligence-report",
     "technology-recommendation",
     "ui-specification",
-    "figma-hand-off-package"
+    "figma-hand-off-package",
+    "audit-report",
+    "approval-package",
+    "approval-decision"
   ],
-  "explicitly_excluded_skills": ["business-analyst", "product-manager", "ux-researcher", "ux-architect"]
+  "explicitly_excluded_skills": [
+    "business-analyst",
+    "product-manager",
+    "ux-researcher",
+    "ux-architect"
+  ],
+  "governed_lifecycle_note": "Every execution_order step below carries a lifecycle_stages array per docs/governance-wiring-plan.md Section 2. Gated steps (business-analyst, product-manager, ux-researcher, ux-architect, ui-designer, where present in this workflow) carry the full 7-stage sequence; non-gated steps carry only stages 1, 2, and 7, since their output is not a Constitution Section 8 approval gate."
 }

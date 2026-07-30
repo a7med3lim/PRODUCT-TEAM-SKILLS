@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "repository-cleanup-phase3.6.1-report",
+  "phase": "3.6.1",
+  "mode": "implementation",
+  "scope": [
+    "skills/project-lifecycle-manager/COLLABORATION_RULES.md",
+    "skills/orchestrator/skill-manifest.json"
+  ],
+  "objective": "Close the remaining low-severity synchronization gaps identified in docs/repository-synchronization-report.md before Architecture Freeze v1.0.",
+  "files_changed": [
+    {
+      "file": "skills/project-lifecycle-manager/COLLABORATION_RULES.md",
+      "task": 1,
+      "change": "Replaced the stale three-gate description ('after prd, after ux-decision-record, and after ui-specification at minimum') in the Human-in-the-loop touchpoints section with the current five-gate description (business-analysis, prd, ux-research-package, ux-decision-record, ui-specification), and added a clarifying bullet stating each gate reaches this skill only after Audit Agent Review and Approval Agent Package have already run.",
+      "not_changed": ["lifecycle manager responsibility", "event ownership", "approval authority"]
+    },
+    {
+      "file": "skills/orchestrator/skill-manifest.json",
+      "task": 2,
+      "change": "Replaced the stale artifact_governance.constitution-check.note sentence ('This field is contract-only ... orchestrator/WORKFLOW.md and DECISION_RULES.md do not yet perform this check') with an accurate statement that WORKFLOW.md Step 0 and DECISION_RULES.md's Constitution Check rule perform this check as specified.",
+      "not_changed": ["skill identity", "responsibilities", "artifact ownership model", "contract structure", "artifact_governance approval_required/audit_required/blocking values"]
+    }
+  ],
+  "forbidden_paths_touched": [],
+  "validation_results": [
+    { "check": "no_three_gates_references_remain", "result": "pass", "detail": "grep -in 'three gate|3 gate' on both touched files returns no matches" },
+    { "check": "no_ownership_conflicts_introduced", "result": "pass", "detail": "orchestrator skill-manifest.json artifacts field still matches exactly the registry's owner_skill=orchestrator artifact set (workflow-plan, task-assignment, project-status, constitution-check)" },
+    { "check": "no_governance_contradiction", "result": "pass", "detail": "constitution-check approval_required/audit_required/blocking values in skill-manifest.json still match artifacts/registry/artifact-registry.json; COLLABORATION_RULES.md's five-gate list matches architecture/workflow-map.md and orchestrator/DECISION_RULES.md" },
+    { "check": "json_syntax_validity", "result": "pass", "detail": "skill-manifest.json parses cleanly" },
+    { "check": "only_two_allowed_files_changed", "result": "pass", "detail": "this task's edits touched exactly the two authorized files" }
+  ],
+  "remaining_gaps": [],
+  "freeze_readiness": "READY",
+  "freeze_readiness_rationale": "Both low-severity gaps carried over from Phase 3.6 are closed with no contradiction against PROJECT_CONSTITUTION.md, architecture/workflow-map.md, or artifacts/registry/artifact-registry.json, and no change to skill identity, responsibilities, artifact ownership, or contract structure. No file outside the two authorized paths was modified."
+}

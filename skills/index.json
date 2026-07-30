@@ -11,8 +11,11 @@
     "product-manager",
     "ux-researcher",
     "ux-architect",
-    "ui-designer"
+    "ui-designer",
+    "audit-agent",
+    "approval-agent"
   ],
+  "default_team_note": "audit-agent and approval-agent were added in a Phase 1 skills-foundation evolution (see each skill's VERSION.md changelog). Neither is yet wired into orchestrator's sequencing logic or any workflow.json gate list — that wiring is a separate, not-yet-made change to orchestrator and workflows/.",
   "skills": [
     {
       "name": "orchestrator",
@@ -168,6 +171,37 @@
       "manifest": "skills/ui-designer/skill-manifest.json",
       "definition": "skills/ui-designer/SKILL.md",
       "doc_page": "docs/skills/ui-designer.md"
+    },
+    {
+      "name": "audit-agent",
+      "role": "Independent Quality Auditor",
+      "description": "Runs an independent, cited audit of any artifact against its producing skill's own review criteria, plus structural, traceability, and ownership-boundary checks. Advisory only.",
+      "category": "quality",
+      "dependencies": [
+        "target-artifact (any skill)"
+      ],
+      "outputs": [
+        "audit-report"
+      ],
+      "manifest": "skills/audit-agent/skill-manifest.json",
+      "definition": "skills/audit-agent/SKILL.md",
+      "doc_page": "skills/audit-agent/README.md"
+    },
+    {
+      "name": "approval-agent",
+      "role": "Governance & Human Approval Facilitator",
+      "description": "Assembles neutral approval packages and structures a human's approve/condition/reject/defer decision at every documented approval gate. Never approves on the human's behalf.",
+      "category": "governance",
+      "dependencies": [
+        "target-artifact (any skill, at a documented gate)"
+      ],
+      "outputs": [
+        "approval-package",
+        "approval-decision"
+      ],
+      "manifest": "skills/approval-agent/skill-manifest.json",
+      "definition": "skills/approval-agent/SKILL.md",
+      "doc_page": "skills/approval-agent/README.md"
     }
   ]
 }

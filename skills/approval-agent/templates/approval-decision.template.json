@@ -1,0 +1,21 @@
+{
+  "artifact_type": "approval-decision",
+  "skill": "approval-agent",
+  "version": "{{version}}",
+  "project_id": "{{project_id}}",
+  "created_at": "{{created_at}}",
+  "status": "{{status}}",
+  "gate_name": "{{gate_name}}",
+  "target_artifact_ref": {
+    "artifact_type": "{{target_artifact_type}}",
+    "skill": "{{target_skill}}",
+    "project_id": "{{project_id}}",
+    "version": "{{target_version}}"
+  },
+  "outcome": "{{approved|approved_with_conditions|rejected|deferred}}",
+  "approver": "{{approver}}",
+  "decided_at": "{{decided_at}}",
+  "conditions": [],
+  "reason": null,
+  "raw_human_response": "{{verbatim human reply}}"
+}

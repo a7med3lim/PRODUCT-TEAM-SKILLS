@@ -41,3 +41,10 @@
 - Assigning risk mitigation owners or making risk-acceptance decisions → the Business Analyst
   surfaces and scores risks; accepting, mitigating, or escalating them is a decision for
   `orchestrator` / human approval, recorded via `project-lifecycle-manager`.
+- Independently auditing `business-analysis` against this file's own criteria → owned by
+  `audit-agent`, where `orchestrator` invokes it; the Business Analyst's own
+  `QUALITY_CHECKLIST.md` self-check is not a substitute for that independent pass, and does not
+  replace it.
+- Facilitating or capturing the human approval decision on any artifact this analysis feeds into
+  → owned by `approval-agent`; the Business Analyst's role ends at emitting `business-analysis`
+  to `orchestrator`.

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/{{skill-name}}/output.schema.json",
+  "title": "{{primary-artifact-name}} Output Schema",
+  "description": "JSON projection of the {{primary-artifact-name}} artifact produced by {{skill-name}}.",
+  "type": "object",
+  "required": [
+    "artifact_type", "skill", "version", "project_id", "created_at", "status",
+    "{{content_field_1}}", "{{content_field_2}}", "open_questions"
+  ],
+  "properties": {
+    "artifact_type": { "const": "{{primary-artifact-name}}" },
+    "skill": { "const": "{{skill-name}}" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+    "{{content_field_1}}": {
+      "description": "{{Fill in shape: object/array/string with constraints.}}"
+    },
+    "{{content_field_2}}": {
+      "description": "{{Fill in shape: object/array/string with constraints.}}"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

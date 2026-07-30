@@ -19,27 +19,43 @@ against a product that already has (or is building toward) an approved `prd` /
   `ux-decision-record`, and `ui-specification` for this `project_id`, retrieved via
   `project-lifecycle-manager`.
 
+## Governed Lifecycle (per `docs/governance-wiring-plan.md` Section 2)
+
+Every step below now carries the same seven-stage lifecycle defined in
+`workflows/new-product/WORKFLOW.md` and `architecture/workflow-map.md`'s "Per-Gate Governed
+Flow": Skill Execution → Self Review → Audit Agent Review → Approval Agent Package → Human
+Approval Gate → Project Lifecycle Manager Record → Next Skill Handoff. Only the governed domain
+artifacts this workflow actually produces (Business Analysis when it runs, Product Management, UX
+Architecture, UI Specification) carry the full sequence; `project-intake` and
+`project-lifecycle-manager`'s own steps carry only stages 1, 2, and 7. This workflow does not
+invoke `ux-researcher` by default, so it has no UX Research gate (see "Skills Involved," below).
+
 ## Skills Involved (in order)
 
 1. `project-intake` — classifies as `feature_request`; if this `project_id` already has a
-   `project-context`, this step updates it rather than starting fresh.
+   `project-context`, this step updates it rather than starting fresh. *(Stages 1, 2, 7 only.)*
 2. `project-lifecycle-manager` — creates a `change-request` and performs impact analysis (which
    existing artifacts/screens/flows are affected), per its worked "Checkout Screen" example.
+   *(Stages 1, 2, 7 only — not a Constitution Section 8 gate.)*
 3. `business-analyst` (conditional — only if the feature has non-trivial business/risk
-   implications) — produces or updates `business-analysis`.
+   implications) — produces or updates `business-analysis`. *(Full 7-stage sequence — governed
+   gate, when this step runs.)*
 4. `product-manager` — updates `prd` with the new feature, prioritized against existing MVP
-   stages. **Human approval gate.**
+   stages. *(Full 7-stage sequence — governed gate.)*
 5. `ux-architect` — updates only the affected portions of `ux-decision-record` (new/changed
-   flows, screens, nav entries), per the change-request's impact analysis. **Human approval
-   gate.**
+   flows, screens, nav entries), per the change-request's impact analysis. *(Full 7-stage
+   sequence — governed gate.)*
 6. `ui-designer` — updates only the affected portions of `ui-specification`, reusing existing
    components/tokens per the existing system, and re-populates only the affected Figma Hand-Off
-   stages. **Human approval gate.**
-7. `project-lifecycle-manager` — creates the new version once all approvals land.
+   stages. *(Full 7-stage sequence — governed gate.)*
+7. `project-lifecycle-manager` — creates the new version once all approvals land. *(Stages 1, 2,
+   7 only.)*
 
 `ux-researcher` and `design-intelligence-analyzer` are **not** invoked by default for a feature
 request — orchestrator invokes them only if impact analysis reveals a research or design-system
-gap.
+gap; because `ux-researcher` isn't invoked by default, this workflow has no UX Research gate,
+unlike the four full-pipeline workflows. `audit-agent` and `approval-agent` are invoked by
+`orchestrator` around each governed gate above (steps 3 when it runs, 4, 5, 6).
 
 ## Execution Order
 
@@ -48,12 +64,19 @@ product-manager → ux-architect → ui-designer → new version.
 
 ## Human Approval Points
 
+Four gates (expanded from three, per `docs/governance-wiring-plan.md` Section 2 — one fewer than
+the full-pipeline workflows since `ux-researcher` doesn't run here by default):
+
+- After `business-analysis`, when `business-analyst` runs. **New in this revision.**
 - After updated `prd`.
 - After updated `ux-decision-record`.
 - After updated `ui-specification`.
+
+Every gate is now preceded by an `audit-agent` pass and facilitated by `approval-agent`.
 
 ## Generated Artifacts
 
 `project-context` (updated), `change-request-<n>`, `business-analysis` (conditional), `prd`
 (new version), `ux-decision-record` (new version), `ui-specification` (new version), affected
-Figma Hand-Off stages (updated).
+Figma Hand-Off stages (updated), plus **`audit-report`, `approval-package`, `approval-decision`**
+(produced once per governed gate — new in this revision).

@@ -1,159 +1,375 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "registry_version": "1.0",
+  "constitution_version": "1.0.0",
+  "governance_version": "1.0.0",
   "description": "Authoritative machine-readable catalog of every artifact family in the AI Product Team Skills System. Every artifact ships as <name>.md + <name>.json (see PROJECT_CONSTITUTION.md principle 3).",
   "artifacts": [
     {
       "name": "workflow-plan",
       "owner_skill": "orchestrator",
       "producer": "orchestrator",
-      "consumers": ["project-lifecycle-manager", "human"],
+      "consumers": [
+        "project-lifecycle-manager",
+        "human"
+      ],
       "version": "1.0",
       "schema_location": "skills/orchestrator/OUTPUT_SCHEMA.json",
-      "description": "Selected workflow, execution order, and skill assignments for the current project."
+      "description": "Selected workflow, execution order, and skill assignments for the current project.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
     },
     {
       "name": "task-assignment",
       "owner_skill": "orchestrator",
       "producer": "orchestrator",
-      "consumers": ["invoked-skill (per assignment)"],
+      "consumers": [
+        "invoked-skill (per assignment)"
+      ],
       "version": "1.0",
       "schema_location": "skills/orchestrator/OUTPUT_SCHEMA.json",
-      "description": "Single instruction to one skill: task, upstream artifacts, project/version context."
+      "description": "Single instruction to one skill: task, upstream artifacts, project/version context.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
     },
     {
       "name": "project-status",
       "owner_skill": "orchestrator",
       "producer": "orchestrator",
-      "consumers": ["human", "project-lifecycle-manager"],
+      "consumers": [
+        "human",
+        "project-lifecycle-manager"
+      ],
       "version": "1.0",
       "schema_location": "skills/orchestrator/OUTPUT_SCHEMA.json",
-      "description": "Current project state: active workflow, completed/pending steps, pending approvals, open conflicts."
+      "description": "Current project state: active workflow, completed/pending steps, pending approvals, open conflicts.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
     },
     {
       "name": "project-context",
       "owner_skill": "project-intake",
       "producer": "project-intake",
-      "consumers": ["orchestrator", "business-analyst", "design-intelligence-analyzer", "technology-advisor", "product-manager", "ux-researcher", "ux-architect", "ui-designer"],
+      "consumers": [
+        "orchestrator",
+        "business-analyst",
+        "design-intelligence-analyzer",
+        "technology-advisor",
+        "product-manager",
+        "ux-researcher",
+        "ux-architect",
+        "ui-designer"
+      ],
       "version": "1.0",
       "schema_location": "skills/project-intake/OUTPUT_SCHEMA.json",
-      "description": "Classified project type, product goal, target users, platforms, existing assets, MVP scope notes, design system status."
+      "description": "Classified project type, product goal, target users, platforms, existing assets, MVP scope notes, design system status.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
     },
     {
       "name": "mvp-plan",
       "owner_skill": "project-lifecycle-manager",
       "producer": "project-lifecycle-manager",
-      "consumers": ["orchestrator", "product-manager"],
+      "consumers": [
+        "orchestrator",
+        "product-manager"
+      ],
       "version": "1.0",
       "schema_location": "skills/project-lifecycle-manager/OUTPUT_SCHEMA.json",
-      "description": "Staged MVP tracking (MVP 1..N), each with scope and status."
+      "description": "Staged MVP tracking (MVP 1..N), each with scope and status.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
     },
     {
       "name": "change-request",
       "owner_skill": "project-lifecycle-manager",
       "producer": "project-lifecycle-manager",
-      "consumers": ["orchestrator", "product-manager", "ux-architect", "ui-designer"],
+      "consumers": [
+        "orchestrator",
+        "product-manager",
+        "ux-architect",
+        "ui-designer"
+      ],
       "version": "1.0",
       "numbered": true,
       "numbering_pattern": "change-request-<n>",
       "schema_location": "skills/project-lifecycle-manager/OUTPUT_SCHEMA.json",
-      "description": "A single requested change and its impact analysis against existing artifacts."
+      "description": "A single requested change and its impact analysis against existing artifacts.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
     },
     {
       "name": "decision-record",
       "owner_skill": "project-lifecycle-manager",
       "producer": "project-lifecycle-manager",
-      "consumers": ["all-skills"],
+      "consumers": [
+        "all-skills"
+      ],
       "version": "1.0",
       "numbered": true,
       "numbering_pattern": "decision-record-<n>",
       "schema_location": "skills/project-lifecycle-manager/OUTPUT_SCHEMA.json",
-      "description": "A recorded decision, including accept/reject outcomes for technology-recommendation."
+      "description": "A recorded decision, including accept/reject outcomes for technology-recommendation.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
     },
     {
       "name": "approval-log",
       "owner_skill": "project-lifecycle-manager",
       "producer": "project-lifecycle-manager",
-      "consumers": ["orchestrator", "human"],
+      "consumers": [
+        "orchestrator",
+        "human"
+      ],
       "version": "1.0",
       "schema_location": "skills/project-lifecycle-manager/OUTPUT_SCHEMA.json",
-      "description": "History of human approval events across all approval gates."
+      "description": "History of human approval events across all approval gates.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
     },
     {
       "name": "design-intelligence-report",
       "owner_skill": "design-intelligence-analyzer",
       "producer": "design-intelligence-analyzer",
-      "consumers": ["product-manager", "ux-architect", "ui-designer"],
+      "consumers": [
+        "product-manager",
+        "ux-architect",
+        "ui-designer"
+      ],
       "version": "1.0",
-      "modes": ["audit", "recovery", "foundation-creation", "strategy"],
+      "modes": [
+        "audit",
+        "recovery",
+        "foundation-creation",
+        "strategy"
+      ],
       "schema_location": "skills/design-intelligence-analyzer/OUTPUT_SCHEMA.json",
-      "description": "Mode-selected design intelligence: system audit, system recovery, grounded foundation creation, or platform/library strategy."
+      "description": "Mode-selected design intelligence: system audit, system recovery, grounded foundation creation, or platform/library strategy.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
     },
     {
       "name": "technology-recommendation",
       "owner_skill": "technology-advisor",
       "producer": "technology-advisor",
-      "consumers": ["product-manager", "ui-designer"],
+      "consumers": [
+        "product-manager",
+        "ui-designer"
+      ],
       "version": "1.0",
       "advisory_only": true,
       "schema_location": "skills/technology-advisor/OUTPUT_SCHEMA.json",
-      "description": "Advisory-only recommendation (framework, UI library, architecture) with Recommendation/Reason/Alternative/Trade-offs; acceptance recorded as a decision-record."
+      "description": "Advisory-only recommendation (framework, UI library, architecture) with Recommendation/Reason/Alternative/Trade-offs; acceptance recorded as a decision-record.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
     },
     {
       "name": "business-analysis",
       "owner_skill": "business-analyst",
       "producer": "business-analyst",
-      "consumers": ["product-manager", "ux-researcher", "design-intelligence-analyzer"],
+      "consumers": [
+        "product-manager",
+        "ux-researcher",
+        "design-intelligence-analyzer"
+      ],
       "version": "1.0",
       "schema_location": "skills/business-analyst/OUTPUT_SCHEMA.json",
-      "description": "Problem analysis, business goals, stakeholders, risks, opportunities."
+      "description": "Problem analysis, business goals, stakeholders, risks, opportunities.",
+      "approval_required": true,
+      "audit_required": true,
+      "blocking": true,
+      "review_stage": "audit_agent_review",
+      "approval_stage": "human_approval"
     },
     {
       "name": "prd",
       "owner_skill": "product-manager",
       "producer": "product-manager",
-      "consumers": ["ux-researcher", "ux-architect", "ui-designer", "orchestrator"],
+      "consumers": [
+        "ux-researcher",
+        "ux-architect",
+        "ui-designer",
+        "orchestrator"
+      ],
       "version": "1.0",
       "file_naming_override": "PRD.md / PRD.json",
       "schema_location": "skills/product-manager/OUTPUT_SCHEMA.json",
-      "description": "Product strategy, MVP 1-4 staged scope, prioritized features, user stories, acceptance criteria."
+      "description": "Product strategy, MVP 1-4 staged scope, prioritized features, user stories, acceptance criteria.",
+      "approval_required": true,
+      "audit_required": true,
+      "blocking": true,
+      "review_stage": "audit_agent_review",
+      "approval_stage": "human_approval"
     },
     {
       "name": "ux-research-package",
       "owner_skill": "ux-researcher",
       "producer": "ux-researcher",
-      "consumers": ["ux-architect", "product-manager (feedback loop via orchestrator)"],
+      "consumers": [
+        "ux-architect",
+        "product-manager (feedback loop via orchestrator)"
+      ],
       "version": "1.0",
       "schema_location": "skills/ux-researcher/OUTPUT_SCHEMA.json",
-      "description": "User needs, personas, pain points, confidence-tagged research insights."
+      "description": "User needs, personas, pain points, confidence-tagged research insights.",
+      "approval_required": true,
+      "audit_required": true,
+      "blocking": true,
+      "review_stage": "audit_agent_review",
+      "approval_stage": "human_approval"
     },
     {
       "name": "ux-decision-record",
       "owner_skill": "ux-architect",
       "producer": "ux-architect",
-      "consumers": ["ui-designer"],
+      "consumers": [
+        "ui-designer"
+      ],
       "version": "1.0",
       "schema_location": "skills/ux-architect/OUTPUT_SCHEMA.json",
-      "description": "Information architecture, user flows, navigation, screen inventory, UX rules."
+      "description": "Information architecture, user flows, navigation, screen inventory, UX rules.",
+      "approval_required": true,
+      "audit_required": true,
+      "blocking": true,
+      "review_stage": "audit_agent_review",
+      "approval_stage": "human_approval"
     },
     {
       "name": "ui-specification",
       "owner_skill": "ui-designer",
       "producer": "ui-designer",
-      "consumers": ["orchestrator", "human", "figma-hand-off-package (packaging step)"],
+      "consumers": [
+        "orchestrator",
+        "human",
+        "figma-hand-off-package (packaging step)"
+      ],
       "version": "1.0",
       "schema_location": "skills/ui-designer/OUTPUT_SCHEMA.json",
-      "description": "Visual direction, component mapping, screen specs, design tokens, UI rules; always traceable to design-intelligence-report."
+      "description": "Visual direction, component mapping, screen specs, design tokens, UI rules; always traceable to design-intelligence-report.",
+      "approval_required": true,
+      "audit_required": true,
+      "blocking": true,
+      "review_stage": "audit_agent_review",
+      "approval_stage": "human_approval"
     },
     {
       "name": "figma-hand-off-package",
       "owner_skill": "ui-designer",
       "producer": "ui-designer",
-      "consumers": ["external-figma-build-tooling", "human"],
+      "consumers": [
+        "external-figma-build-tooling",
+        "human"
+      ],
       "version": "1.0",
       "schema_location": null,
       "location": "templates/figma-hand-off/00-ai-design-instructions .. 08-figma-build-instructions",
-      "description": "Populated, build-ready hand-off package derived from an approved ui-specification. Not a .md/.json pair."
+      "description": "Populated, build-ready hand-off package derived from an approved ui-specification. Not a .md/.json pair.",
+      "approval_required": true,
+      "audit_required": false,
+      "blocking": true,
+      "review_stage": "audit_agent_review",
+      "approval_stage": "human_approval"
+    },
+    {
+      "name": "audit-report",
+      "owner_skill": "audit-agent",
+      "producer": "audit-agent",
+      "consumers": [
+        "orchestrator",
+        "approval-agent"
+      ],
+      "version": "1.0",
+      "schema_location": "skills/audit-agent/OUTPUT_SCHEMA.json",
+      "description": "Independent, evidence-cited audit of one artifact + version against its producing skill's own review criteria, plus structural, traceability, and ownership-boundary checks. Advisory only.",
+      "added_note": "Added in a Phase 1 skills-foundation evolution alongside audit-agent (see skills/audit-agent/VERSION.md). Not yet wired into architecture/artifact-flow.md or any workflow.json.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
+    },
+    {
+      "name": "approval-package",
+      "owner_skill": "approval-agent",
+      "producer": "approval-agent",
+      "consumers": [
+        "human"
+      ],
+      "version": "1.0",
+      "schema_location": "skills/approval-agent/OUTPUT_SCHEMA.json",
+      "description": "Neutral, complete package assembled for a human reviewer at one documented approval gate: artifact summary, delta, open questions, and any audit-report findings.",
+      "added_note": "Added in a Phase 1 skills-foundation evolution alongside approval-agent (see skills/approval-agent/VERSION.md). Not yet wired into architecture/artifact-flow.md or any workflow.json.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
+    },
+    {
+      "name": "approval-decision",
+      "owner_skill": "approval-agent",
+      "producer": "approval-agent",
+      "consumers": [
+        "project-lifecycle-manager",
+        "orchestrator"
+      ],
+      "version": "1.0",
+      "schema_location": "skills/approval-agent/OUTPUT_SCHEMA.json",
+      "description": "Structured human outcome (approved / approved_with_conditions / rejected / deferred) for one artifact + version at one gate, handed to project-lifecycle-manager for logging into approval-log.",
+      "added_note": "Added in a Phase 1 skills-foundation evolution alongside approval-agent (see skills/approval-agent/VERSION.md). Not yet wired into architecture/artifact-flow.md or any workflow.json.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
+    },
+    {
+      "name": "constitution-check",
+      "owner_skill": "orchestrator",
+      "producer": "orchestrator",
+      "consumers": [
+        "project-lifecycle-manager",
+        "human (on failed check only)"
+      ],
+      "version": "1.0",
+      "schema_location": "skills/_foundation/constitution-check.schema.json",
+      "approval_required": false,
+      "audit_required": false,
+      "description": "Structural, pre-flight record that a project's selected workflow places a human approval gate at every artifact PROJECT_CONSTITUTION.md Section 8 requires one for. Does not evaluate artifact content (that remains audit-agent's job per gate).",
+      "added_note": "Added in a Phase 3.1 governance-layer addition per docs/spec-kit-alignment-report.md. Provisional: schema_location points to skills/_foundation/ rather than a skill-owned OUTPUT_SCHEMA.json because skills/orchestrator/OUTPUT_CONTRACT.md, ARTIFACT_RULES.md, and skill-manifest.json do not yet formally declare this artifact (Phase 3.2 gap). Not yet wired into orchestrator/WORKFLOW.md, orchestrator/DECISION_RULES.md, architecture/*.md, or any workflow.json.",
+      "blocking": true,
+      "review_stage": "none",
+      "approval_stage": "none"
     }
   ]
 }

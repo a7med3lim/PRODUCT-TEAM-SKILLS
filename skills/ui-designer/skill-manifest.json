@@ -1,5 +1,5 @@
 {
-  "name": "ui-designer",
+  "name": "UI Designer",
   "version": "0.1.0",
   "role": "UI Designer",
   "description": "Owns visual direction, component mapping, screen specifications, design tokens, and UI rules. Produces the Figma Hand-Off package.",
@@ -36,5 +36,44 @@
     "input_schema": "skills/ui-designer/INPUT_SCHEMA.json",
     "output_schema": "skills/ui-designer/OUTPUT_SCHEMA.json",
     "artifact_registry": "artifacts/registry/artifact-registry.json"
-  }
+  },
+  "skill_id": "ui-designer",
+  "mission": "Owns visual direction, component mapping, screen specifications, design tokens, and UI rules. Produces the Figma Hand-Off package.",
+  "responsibilities": [
+    "Visual direction",
+    "Component mapping",
+    "Screen specifications",
+    "Design tokens",
+    "UI rules",
+    "Figma Hand-Off package authorship",
+    "Flagging disagreement with upstream artifacts"
+  ],
+  "non_responsibilities": [
+    "Classifying the project type -> owned by project-intake",
+    "Defining information architecture, user flows, navigation, and the screen inventory itself -> owned by ux-architect",
+    "Auditing or recovering an existing design system, or defining a new design Foundation Strategy -> owned by design-intelligence-analyzer",
+    "Recommending or selecting the frontend framework/UI library/architecture -> owned by technology-advisor",
+    "Conducting user research, persona validation, usability findings -> owned by ux-researcher",
+    "Defining product strategy, MVP scope, prioritization, user stories, acceptance criteria -> owned by product-manager",
+    "Tracking MVP staging, versioning, change requests, decision records, approval history -> owned by project-lifecycle-manager",
+    "Producing the actual Figma file, working front-end code, or performing the Figma build itself -> owned by the external Figma build step, outside the skill roster",
+    "Routing work, invoking other skills, or granting final human approval -> owned by orchestrator"
+  ],
+  "dependencies": [
+    "ux-architect",
+    "design-intelligence-analyzer",
+    "technology-advisor"
+  ],
+  "artifacts": [
+    "ui-specification",
+    "figma-hand-off-package"
+  ],
+  "quality_checks": [
+    "REVIEW_CRITERIA.md",
+    "QUALITY_CHECKLIST.md"
+  ],
+  "handoff_targets": [
+    "orchestrator"
+  ],
+  "approval_required": true
 }

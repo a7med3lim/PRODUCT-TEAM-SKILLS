@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/approval-agent/output.schema.json",
+  "title": "approval-agent Output Schema",
+  "description": "JSON projection of the two artifacts approval-agent produces: approval-package and approval-decision.",
+  "oneOf": [
+    { "$ref": "#/$defs/approval_package" },
+    { "$ref": "#/$defs/approval_decision" }
+  ],
+  "$defs": {
+    "target_artifact_ref": {
+      "type": "object",
+      "required": ["artifact_type", "skill", "project_id", "version"],
+      "properties": {
+        "artifact_type": { "type": "string" },
+        "skill": { "type": "string" },
+        "project_id": { "type": "string" },
+        "version": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "approval_package": {
+      "type": "object",
+      "required": [
+        "artifact_type", "skill", "version", "project_id", "created_at", "status",
+        "gate_name", "target_artifact_ref", "summary", "delta_from_prior",
+        "open_questions", "audit_report_ref", "decision_options"
+      ],
+      "properties": {
+        "artifact_type": { "const": "approval-package" },
+        "skill": { "const": "approval-agent" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "project_id": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+        "gate_name": { "type": "string" },
+        "target_artifact_ref": { "$ref": "#/$defs/target_artifact_ref" },
+        "summary": { "type": "string", "minLength": 1 },
+        "delta_from_prior": { "type": ["string", "null"] },
+        "open_questions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "audit_report_ref": {
+          "type": ["object", "null"],
+          "properties": {
+            "version": { "type": "string" },
+            "verdict": { "type": "string", "enum": ["pass", "conditional_pass", "fail"] }
+          }
+        },
+        "decision_options": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["approved", "approved_with_conditions", "rejected", "deferred"]
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "additionalProperties": false
+    },
+    "approval_decision": {
+      "type": "object",
+      "required": [
+        "artifact_type", "skill", "version", "project_id", "created_at", "status",
+        "gate_name", "target_artifact_ref", "outcome", "approver", "decided_at",
+        "conditions", "reason", "raw_human_response"
+      ],
+      "properties": {
+        "artifact_type": { "const": "approval-decision" },
+        "skill": { "const": "approval-agent" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "project_id": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+        "gate_name": { "type": "string" },
+        "target_artifact_ref": { "$ref": "#/$defs/target_artifact_ref" },
+        "outcome": {
+          "type": "string",
+          "enum": ["approved", "approved_with_conditions", "rejected", "deferred"]
+        },
+        "approver": { "type": "string", "minLength": 1 },
+        "decided_at": { "type": "string", "format": "date-time" },
+        "conditions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "reason": { "type": ["string", "null"] },
+        "raw_human_response": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

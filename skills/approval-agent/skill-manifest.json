@@ -1,0 +1,67 @@
+{
+  "name": "Governance & Human Approval Facilitator",
+  "version": "0.1.0",
+  "role": "Governance & Human Approval Facilitator",
+  "description": "Assembles neutral approval packages and structures a human's approve/condition/reject/defer decision at every documented approval gate. Never approves on the human's behalf.",
+  "inputs": [
+    "<target-artifact>.md",
+    "<target-artifact>.json",
+    "audit-report.md (optional)",
+    "audit-report.json (optional)"
+  ],
+  "outputs": [
+    "approval-package.md",
+    "approval-package.json",
+    "approval-decision.md",
+    "approval-decision.json"
+  ],
+  "next_skills": [
+    "project-lifecycle-manager"
+  ],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/approval-agent/SKILL.md",
+    "input_schema": "skills/approval-agent/INPUT_SCHEMA.json",
+    "output_schema": "skills/approval-agent/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  },
+  "skill_id": "approval-agent",
+  "mission": "Assembles neutral approval packages and structures a human's approve/condition/reject/defer decision at every documented approval gate. Never approves on the human's behalf.",
+  "responsibilities": [
+    "Approval Package Assembly",
+    "Human Decision Capture",
+    "Decision Structuring",
+    "Gate Bookkeeping (in-flight only)"
+  ],
+  "non_responsibilities": [
+    "Maintaining the long-term, append-only approval history (approval-log) -> owned by project-lifecycle-manager",
+    "Deciding when in a workflow a gate occurs, or which artifact triggers one -> owned by orchestrator",
+    "Independently auditing an artifact's quality against its producing skill's criteria -> owned by audit-agent",
+    "Judging the substantive merit of the artifact -> owned by the human",
+    "MVP staging, versioning, change-request tracking, decision records unrelated to an approval gate -> owned by project-lifecycle-manager",
+    "Routing work, assigning skills, resolving cross-skill conflicts, tracking overall project state -> owned by orchestrator",
+    "Classifying the project type -> owned by project-intake",
+    "Inferring, defaulting, or timing-out to an approval outcome -> explicitly prohibited"
+  ],
+  "dependencies": [],
+  "artifacts": [
+    "approval-package",
+    "approval-decision"
+  ],
+  "quality_checks": [
+    "REVIEW_CRITERIA.md",
+    "QUALITY_CHECKLIST.md"
+  ],
+  "handoff_targets": [
+    "project-lifecycle-manager",
+    "orchestrator"
+  ],
+  "approval_required": false
+}

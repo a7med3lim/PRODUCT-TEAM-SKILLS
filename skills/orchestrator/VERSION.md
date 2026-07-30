@@ -1,9 +1,18 @@
 # Version — orchestrator
 
-**Version:** 0.1.0
+**Version:** 0.2.0
 
 ## Changelog
 
+- **0.2.0** (Phase 3.4.1 — Orchestrator Contract Alignment): Added `constitution-check` as a
+  fourth owned artifact family in `OUTPUT_CONTRACT.md`, `OUTPUT_SCHEMA.json`, `ARTIFACT_RULES.md`,
+  and `skill-manifest.json` (`artifacts`, `outputs`, and new `artifact_governance` fields).
+  Contract-only: no existing field was removed or renamed, and `WORKFLOW.md`/`DECISION_RULES.md`
+  (execution logic) are unchanged — this skill does not yet actually perform the Constitution
+  Check or emit this artifact in practice. Minor per the semver policy below (additive,
+  backward-compatible). See `docs/orchestrator-migration-impact-report.md` for the deferred
+  execution-logic work this sets up, and `docs/orchestrator-contract-phase3.4.1-report.md` for
+  this change's own record.
 - **0.1.0** (Phase 2 — Core Skills Intelligence): Initial full authoring of all 18 skill files,
   `templates/`, and `examples/`. Establishes the workflow-selection logic for all six canonical
   project types, the task-assignment/dependency-management model, human-in-the-loop approval

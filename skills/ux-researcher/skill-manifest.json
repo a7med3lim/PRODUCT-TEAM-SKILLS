@@ -1,5 +1,5 @@
 {
-  "name": "ux-researcher",
+  "name": "UX Researcher",
   "version": "0.1.0",
   "role": "UX Researcher",
   "description": "Surfaces user needs, personas, pain points, and confidence-tagged research insights synthesized from upstream artifacts.",
@@ -31,5 +31,43 @@
     "input_schema": "skills/ux-researcher/INPUT_SCHEMA.json",
     "output_schema": "skills/ux-researcher/OUTPUT_SCHEMA.json",
     "artifact_registry": "artifacts/registry/artifact-registry.json"
-  }
+  },
+  "skill_id": "ux-researcher",
+  "mission": "Surfaces user needs, personas, pain points, and confidence-tagged research insights synthesized from upstream artifacts.",
+  "responsibilities": [
+    "User needs",
+    "Personas",
+    "Pain points",
+    "Research insights (confidence-tagged)",
+    "Flagging assumptions needing primary research",
+    "Raising prd-scope feedback via orchestrator",
+    "Self-review"
+  ],
+  "non_responsibilities": [
+    "Setting product scope, MVP boundaries, prioritization, or writing user stories/acceptance criteria -> owned by product-manager",
+    "Defining business goals, stakeholder maps, organizational risks, or market opportunity -> owned by business-analyst",
+    "Defining information architecture, user flows, navigation structure, or screen inventory -> owned by ux-architect",
+    "Defining visual direction, component mapping, screen specs, or design tokens -> owned by ui-designer",
+    "Editing the prd directly -> owned by product-manager (via orchestrator-routed feedback)",
+    "Auditing or defining a design system -> owned by design-intelligence-analyzer",
+    "Recommending frameworks, UI libraries, or technical architecture -> owned by technology-advisor",
+    "Tracking MVP staging, versioning, change requests, or approval history -> owned by project-lifecycle-manager",
+    "Conducting or claiming to conduct live user research -> explicitly out of scope, synthesizes from supplied context only"
+  ],
+  "dependencies": [
+    "product-manager",
+    "business-analyst"
+  ],
+  "artifacts": [
+    "ux-research-package"
+  ],
+  "quality_checks": [
+    "REVIEW_CRITERIA.md",
+    "QUALITY_CHECKLIST.md"
+  ],
+  "handoff_targets": [
+    "ux-architect",
+    "product-manager"
+  ],
+  "approval_required": false
 }

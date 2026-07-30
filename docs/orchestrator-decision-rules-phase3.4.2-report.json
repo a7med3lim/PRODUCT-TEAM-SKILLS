@@ -1,0 +1,73 @@
+{
+  "artifact_type": "orchestrator-decision-rules-phase3.4.2-report",
+  "title": "Orchestrator Decision Rules Alignment - Phase 3.4.2",
+  "scope": "Decision-rules-only update to skills/orchestrator/DECISION_RULES.md. No other file modified.",
+  "changed_files": [
+    {
+      "file": "skills/orchestrator/DECISION_RULES.md",
+      "changes": [
+        "Added Phase 3.4.2 scope note",
+        "Expanded Mandatory gates from 3 to 5",
+        "Added new 'Constitution Check (pre-flight, before workflow execution begins)' section",
+        "Added new 'Audit Escalation' section"
+      ]
+    }
+  ],
+  "requirements_coverage": {
+    "1_mandatory_gates_updated": {
+      "before": ["prd", "ux-decision-record", "ui-specification"],
+      "after": ["business-analysis", "prd", "ux-research-package", "ux-decision-record", "ui-specification"],
+      "matches_constitution_section_8": true,
+      "matches_workflow_json_reality": true
+    },
+    "2_constitution_check_rule_added": {
+      "validates_against": "PROJECT_CONSTITUTION.md Section 8 five named gates",
+      "creates_artifact": "constitution-check",
+      "governance_metadata_referenced": {
+        "owner": "orchestrator",
+        "approval_required": false,
+        "audit_required": false,
+        "blocking": true
+      },
+      "pass_behavior": "orchestrator proceeds to assign the first skill",
+      "fail_behavior": "orchestrator halts (blocked outcome per Constitution Section 5), escalates to human before any skill assignment",
+      "routed_to_audit_agent": false,
+      "routing_rationale": "workflow-shape check is a different concern from audit-agent's artifact-content check"
+    },
+    "3_audit_escalation_rule_added": {
+      "on_fail": "stop approval flow, return artifact and findings to producing skill",
+      "on_conditional_pass": "proceed to approval-agent, carrying findings as context (added for completeness, not left ambiguous)",
+      "re_audit_required_after_revision": true,
+      "ties_to_constitution_principle": 4
+    }
+  },
+  "what_this_phase_does_not_do": [
+    "WORKFLOW.md is unchanged - no Step 0, Step 6 still describes direct human presentation",
+    "No contract file touched (OUTPUT_CONTRACT.md, OUTPUT_SCHEMA.json, ARTIFACT_RULES.md, skill-manifest.json unchanged from Phase 3.4.1 state)",
+    "No workflow.json touched - none needed, gate lists already matched the five-gate target"
+  ],
+  "validation_results": {
+    "only_decision_rules_changed": true,
+    "other_orchestrator_files_new_diff": "none - the five files showing M status (ARTIFACT_RULES.md, OUTPUT_CONTRACT.md, OUTPUT_SCHEMA.json, skill-manifest.json, SKILL.md) are all pre-existing from Phase 3.4.1, byte-for-byte unchanged by this task",
+    "workflows_directory_new_diff": "none",
+    "project_constitution_new_diff": "none",
+    "consistency_with_workflow_json": {
+      "checked_against": "workflows/new-product/workflow.json human_approval_points",
+      "result": "exact match, same order"
+    },
+    "consistency_with_architecture": {
+      "checked_against": "architecture/workflow-map.md Human Approval Points table",
+      "result": "exact match"
+    },
+    "consistency_with_constitution_check_contract": {
+      "checked_against": "skill-manifest.json artifact_governance.constitution-check (Phase 3.4.1)",
+      "result": "no new or conflicting values introduced"
+    },
+    "format_compliance": "Markdown only for this task's single file change; no YAML; no runtime files"
+  },
+  "remaining_gaps": [
+    "WORKFLOW.md still does not execute any of these three rules - next, higher-risk phase (migration-impact-report Section 2 items 4-5, Section 6 step 5)",
+    "workflow-plan per-step schema still has no field indicating whether Audit/Approval sub-stages apply to a given step",
+    "project-lifecycle-manager's own prose still names three gates - unaffected by this task's single-file scope"
+  ]
+}

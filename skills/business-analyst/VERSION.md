@@ -1,8 +1,14 @@
 # Version — business-analyst
 
-Version: 0.1.0
+Version: 0.1.1
 
 ## Changelog
+- **0.1.1** — Wording clarification only, no contract change: added explicit "Out of scope"
+  pointers to the newly added `audit-agent` (independent artifact-quality audit) and
+  `approval-agent` (human approval gate facilitation) in `RESPONSIBILITIES.md`, and updated
+  `COLLABORATION_RULES.md`'s human-in-the-loop section to name `approval-agent` as the gate
+  facilitator and `audit-agent` as an optional pre-gate advisory check. No field in
+  `INPUT_SCHEMA.json`/`OUTPUT_SCHEMA.json` changed; no owned dimension changed.
 - **0.1.0** (Phase 2 initial release) — Full authoring of all 18 skill-intelligence files and the
   `templates/` and `examples/` directories for `business-analyst`. Defines the Business Analysis
   Artifact (`business-analysis`) covering Problem Analysis, Business Goals, Stakeholders, Risks,

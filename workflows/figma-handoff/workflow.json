@@ -9,8 +9,20 @@
   "required_inputs": ["raw_user_request", "approved_ui_specification_ref"],
   "skills_involved": ["ui-designer"],
   "consulted_only": ["project-lifecycle-manager"],
+  "governed_lifecycle_note": "This workflow adds no new approval gate (per docs/governance-wiring-plan.md Section 2: 'figma-handoff needs no change'). Its single step produces figma-hand-off-package, not ui-specification, so it does not match the Constitution Section 8 gate list; the lifecycle_stages array below carries only stages 1, 2, and 7 for consistency with other workflows' notation. The workflow's own conditional_human_gate mechanic, below, is unchanged.",
   "execution_order": [
-    { "step": 1, "skill": "ui-designer", "note": "no new design decisions; re-reads approved ui-specification and (re)populates all 9 hand-off stages", "produces": ["figma-hand-off-package"], "terminal": true }
+    {
+      "step": 1,
+      "skill": "ui-designer",
+      "note": "no new design decisions; re-reads approved ui-specification and (re)populates all 9 hand-off stages",
+      "produces": ["figma-hand-off-package"],
+      "terminal": true,
+      "lifecycle_stages": [
+        { "stage": 1, "name": "Skill Execution", "actor": "ui-designer", "produces": "figma-hand-off-package" },
+        { "stage": 2, "name": "Self Review", "actor": "ui-designer", "reference": "skills/ui-designer/QUALITY_CHECKLIST.md" },
+        { "stage": 7, "name": "Next Skill Handoff", "actor": "orchestrator", "next_step": "complete" }
+      ]
+    }
   ],
   "human_approval_points": [],
   "conditional_human_gate": "only if the referenced ui-specification is not the current approved version",

@@ -1,0 +1,128 @@
+{
+  "artifact_type": "orchestrator-migration-impact-report",
+  "title": "Orchestrator Migration Impact Report - Phase 3.3",
+  "scope": "read-only audit of skills/orchestrator/* and skills/project-lifecycle-manager/*; no file modified",
+  "sections": {
+    "1_current_execution_model": {
+      "gate_count": 3,
+      "gates": ["after prd", "after ux-decision-record", "after ui-specification"],
+      "gate_mechanics": "orchestrator/WORKFLOW.md Step 6 has orchestrator itself present the artifact and a structural summary directly to the human; no intermediate audit-agent or approval-agent step",
+      "audit_agent_referenced": false,
+      "approval_agent_referenced": false,
+      "constitution_check_referenced": false,
+      "pre_flight_step_exists": false,
+      "project_lifecycle_manager_triggering": "already generic and event-typed (init/change_request/decision/approval/version_cut), not hard-coded to the three named gates",
+      "stale_findings": [
+        "orchestrator/VERSION.md still reads 0.1.0 with no changelog entry for the Phase 2.3 contract-field addition (skill_id, mission, responsibilities, etc.)"
+      ]
+    },
+    "2_required_orchestrator_changes": [
+      {
+        "id": 1,
+        "file": "orchestrator/DECISION_RULES.md",
+        "change": "Expand 'Mandatory gates' from 3 to 5: add after business-analysis and after ux-research-package",
+        "type": "execution_logic"
+      },
+      {
+        "id": 2,
+        "file": "orchestrator/DECISION_RULES.md",
+        "change": "Add a Constitution Check rule: validate selected workflow's gate list against PROJECT_CONSTITUTION.md Section 8 before invoking project-intake",
+        "type": "execution_logic"
+      },
+      {
+        "id": 3,
+        "file": "orchestrator/DECISION_RULES.md",
+        "change": "Add an Audit Agent escalation rule: on audit-agent verdict fail, route back to producing skill instead of proceeding to approval-agent",
+        "type": "execution_logic"
+      },
+      {
+        "id": 4,
+        "file": "orchestrator/WORKFLOW.md",
+        "change": "Insert Audit Agent Review and Approval Agent Package sub-steps into Step 6 (Gate), replacing direct orchestrator-to-human presentation",
+        "type": "execution_logic"
+      },
+      {
+        "id": 5,
+        "file": "orchestrator/WORKFLOW.md",
+        "change": "Add a new Step 0 (Constitution Check) ahead of the current Step 1 (Receive)",
+        "type": "execution_logic"
+      },
+      {
+        "id": 6,
+        "file": "orchestrator/OUTPUT_CONTRACT.md / OUTPUT_SCHEMA.json",
+        "change": "workflow-plan.steps[] likely needs a new per-step field (e.g. audit_required: boolean), mirroring the existing gate_after field",
+        "type": "contract_change",
+        "in_scope_for_this_report": false,
+        "note": "Explicitly out of scope per this report's 'no contract changes' rule; flagged as a consequence of items 1-5"
+      },
+      {
+        "id": 7,
+        "file": "orchestrator/VERSION.md",
+        "change": "Bump to 0.2.0 (Minor) with a changelog entry once items 1-5 are carried out",
+        "type": "documentation"
+      }
+    ],
+    "3_target_execution_flow": {
+      "steps": [
+        { "step": "0", "name": "Constitution Check", "status": "NEW", "actor": "orchestrator", "detail": "Validates selected workflow's gate list against Constitution Section 8; records constitution-check. FAIL escalates to human (blocked); PASS proceeds." },
+        { "step": "1", "name": "Receive", "status": "unchanged" },
+        { "step": "2", "name": "Classify", "status": "unchanged", "detail": "invoke project-intake" },
+        { "step": "3", "name": "Plan", "status": "changed", "detail": "instantiate workflow-plan with 5 gates instead of 3" },
+        { "step": "4", "name": "Assign", "status": "unchanged" },
+        { "step": "5", "name": "Receive artifact / monitor", "status": "unchanged" },
+        {
+          "step": "6",
+          "name": "Gate",
+          "status": "changed",
+          "sub_steps": [
+            { "id": "6.0", "name": "Audit Agent Review", "status": "NEW", "detail": "Route to audit-agent, receive audit-report. FAIL routes back to producing skill; PASS/CONDITIONAL_PASS continues." },
+            { "id": "6.1", "name": "Approval Agent Package (pass 1)", "status": "changed", "detail": "approval-agent assembles the package instead of orchestrator presenting directly" },
+            { "id": "6.2", "name": "Human responds", "status": "unchanged" },
+            { "id": "6.3", "name": "Approval Agent Package (pass 2)", "status": "NEW", "detail": "approval-agent structures human response into approval-decision" },
+            { "id": "6.4", "name": "Project Lifecycle Manager Record", "status": "unchanged_mechanism", "detail": "orchestrator triggers project-lifecycle-manager to log approval-decision" },
+            { "id": "6.5", "name": "Resume", "status": "unchanged_in_kind", "detail": "proceed / loop back / hold per approval-decision.outcome" }
+          ]
+        },
+        { "step": "7", "name": "Resolve conflict", "status": "unchanged" },
+        { "step": "8", "name": "Handle change request", "status": "unchanged" },
+        { "step": "9", "name": "Complete", "status": "unchanged" }
+      ]
+    },
+    "4_lifecycle_manager_impact": {
+      "approval_event_shape_compatible": true,
+      "compatibility_note": "INPUT_CONTRACT.md's approval event payload (artifact_ref, approver, gate_name, outcome, conditions) maps directly onto approval-agent's approval-decision fields (target_artifact_ref, approver, outcome, conditions) - no field missing or incompatible",
+      "stale_gate_name_examples": {
+        "file": "project-lifecycle-manager/COLLABORATION_RULES.md",
+        "current_text": "after prd, after ux-decision-record, and after ui-specification at minimum",
+        "needs_update_to": "five gates, matching orchestrator's equivalent update",
+        "change_type": "documentation_only"
+      },
+      "constitution_check_event_type_needed": false,
+      "constitution_check_design_question": {
+        "option_a": "project-lifecycle-manager reads constitution-check directly from the registry when reconstructing project history - no new event_type",
+        "option_b": "add a lightweight new event_type (e.g. constitution_check) so it joins the same ledger as mvp-plan/change-request/decision-record/approval-log",
+        "recommendation": "option_a - avoid a schema change for an artifact explicitly designed as a structural pre-flight, not a lifecycle event, unless a concrete query need is demonstrated"
+      },
+      "schema_changes_required": false,
+      "version_status": "project-lifecycle-manager/VERSION.md is also at 0.1.0 with no changelog entry; a gate-name prose update would be a Patch per its own semver policy, no Minor/Major bump required"
+    },
+    "5_risk_assessment": [
+      { "item": "DECISION_RULES.md gate-count expansion (3->5)", "risk": "Low", "rationale": "Purely additive; every workflow already implements five gates" },
+      { "item": "Constitution Check pre-flight rule + Step 0", "risk": "Low-Medium", "rationale": "New logic but narrow scope, already fully specified in skills/_foundation/CONSTITUTION_CHECK_STANDARD.md" },
+      { "item": "Audit/Approval sub-steps in WORKFLOW.md Step 6", "risk": "Medium-High", "rationale": "Alters orchestrator's actual gate-presentation behavior; the single most change-sensitive file set in the system per this repository's prior phases" },
+      { "item": "OUTPUT_CONTRACT.md/workflow-plan schema field addition", "risk": "Medium (deferred)", "rationale": "Genuine contract change, explicitly out of scope for this report and likely the next phase" },
+      { "item": "project-lifecycle-manager prose/gate-name updates", "risk": "Low", "rationale": "Documentation-only; schema already accommodates five gates" },
+      { "item": "constitution-check event-type design question", "risk": "Low", "rationale": "A decision, not an implementation risk; no wrong answer blocks anything else" },
+      { "item": "Doing all Section 2 items in one pass", "risk": "Higher than sequencing them", "rationale": "Bundling Constitution Check with Audit/Approval restructuring increases review surface on the most caution-warranted file" }
+    ],
+    "6_migration_order": [
+      { "order": 1, "action": "orchestrator/VERSION.md bump + changelog entry for the Phase 2.3 contract addition", "risk": "zero", "depends_on": [] },
+      { "order": 2, "action": "DECISION_RULES.md gate-count expansion (3->5)", "risk": "low", "depends_on": [] },
+      { "order": 3, "action": "project-lifecycle-manager prose/gate-name updates", "risk": "low", "depends_on": [], "note": "can run in parallel with 1 and 2" },
+      { "order": 4, "action": "Constitution Check: DECISION_RULES.md rule + WORKFLOW.md Step 0", "risk": "low-medium", "depends_on": [2] },
+      { "order": 5, "action": "Audit/Approval sub-steps in WORKFLOW.md Step 6", "risk": "medium-high", "depends_on": [2] },
+      { "order": 6, "action": "workflow-plan schema field addition (OUTPUT_CONTRACT.md/OUTPUT_SCHEMA.json)", "risk": "medium", "depends_on": [], "note": "distinct, separately-authorized contract-change phase" }
+    ]
+  },
+  "overall_finding": "The gap is entirely in orchestrator's own execution-logic files (WORKFLOW.md, DECISION_RULES.md), which have not been touched by any governance-wiring phase to date. project-lifecycle-manager's schema already accommodates the five-gate model without modification; only its prose examples need updating. No contract change is strictly required to close most of the gap - only the workflow-plan per-step audit_required field is a genuine, separately-scoped contract change."
+}

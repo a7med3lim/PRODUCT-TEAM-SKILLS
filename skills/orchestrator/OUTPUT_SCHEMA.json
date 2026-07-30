@@ -2,11 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ai-product-team-skills/schemas/orchestrator/output.schema.json",
   "title": "orchestrator Output Schema",
-  "description": "Union schema for the orchestrator's three artifacts: workflow-plan, task-assignment, project-status. Each instance is exactly one of these, selected by artifact_type.",
+  "description": "Union schema for the orchestrator's four artifacts: workflow-plan, task-assignment, project-status, constitution-check. Each instance is exactly one of these, selected by artifact_type. constitution-check formalizes the shape already provisionally defined in skills/_foundation/constitution-check.schema.json (see docs/orchestrator-contract-phase3.4.1-report.md); this file is now the authoritative schema for it.",
   "oneOf": [
     { "$ref": "#/$defs/workflowPlan" },
     { "$ref": "#/$defs/taskAssignment" },
-    { "$ref": "#/$defs/projectStatus" }
+    { "$ref": "#/$defs/projectStatus" },
+    { "$ref": "#/$defs/constitutionCheck" }
   ],
   "$defs": {
     "envelope": {
@@ -177,6 +178,29 @@
             "pending_approvals",
             "blockers",
             "open_conflicts"
+          ]
+        }
+      ]
+    },
+    "constitutionCheck": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "properties": {
+            "artifact_type": { "const": "constitution-check" },
+            "workflow_id_checked": { "type": "string" },
+            "gate_list_checked": { "type": "array", "items": { "type": "string" } },
+            "constitution_version_checked_against": { "type": "string" },
+            "result": { "type": "string", "enum": ["pass", "fail"] },
+            "failure_reason": { "type": ["string", "null"] }
+          },
+          "required": [
+            "workflow_id_checked",
+            "gate_list_checked",
+            "constitution_version_checked_against",
+            "result",
+            "failure_reason"
           ]
         }
       ]

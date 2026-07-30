@@ -21,18 +21,30 @@ full or `ux-only` workflow instead — `ui-designer` never fabricates UX structu
 - An approved `ux-decision-record` for this `project_id`.
 - `project-context` (for platform/design-system-status context).
 
+## Governed Lifecycle (per `docs/governance-wiring-plan.md` Section 2)
+
+The sole gate below now carries the same seven-stage lifecycle defined in
+`workflows/new-product/WORKFLOW.md` and `architecture/workflow-map.md`'s "Per-Gate Governed
+Flow": Skill Execution → Self Review → Audit Agent Review → Approval Agent Package → Human
+Approval Gate → Project Lifecycle Manager Record → Next Skill Handoff. This workflow adds no new
+gate (it already had exactly one, on `ui-specification`) — only the audit/approval mechanics
+around that existing gate are new. `project-intake`, `design-intelligence-analyzer`, and
+`technology-advisor` carry only stages 1, 2, and 7.
+
 ## Skills Involved (in order)
 
-1. `project-intake` — produces or confirms `project-context`.
+1. `project-intake` — produces or confirms `project-context`. *(Stages 1, 2, 7 only.)*
 2. `design-intelligence-analyzer` (mode per `design_system_status`; may run in **Design Strategy
    Mode** if the UI-only request includes a platform or UI-library change) — produces
-   `design-intelligence-report`.
-3. `technology-advisor` (conditional) — produces `technology-recommendation`.
+   `design-intelligence-report`. *(Stages 1, 2, 7 only.)*
+3. `technology-advisor` (conditional) — produces `technology-recommendation`. *(Stages 1, 2, 7
+   only.)*
 4. `ui-designer` — consumes the existing `ux-decision-record`, `design-intelligence-report`,
    `technology-recommendation`; produces `ui-specification` and populates the Figma Hand-Off
-   package. **Human approval gate.**
+   package. *(Full 7-stage sequence — this workflow's sole and terminal governed gate.)*
 
 `business-analyst`, `product-manager`, `ux-researcher`, `ux-architect` are **not** invoked.
+`audit-agent` and `approval-agent` are invoked by `orchestrator` around step 4's gate.
 
 ## Execution Order
 
@@ -40,9 +52,11 @@ Sequential, with steps 2/3 parallel.
 
 ## Human Approval Points
 
-- After `ui-specification` (this workflow's sole and terminal approval gate).
+- After `ui-specification` (this workflow's sole and terminal approval gate — unchanged count,
+  now preceded by an `audit-agent` pass and facilitated by `approval-agent`).
 
 ## Generated Artifacts
 
 `project-context` (confirmed), `design-intelligence-report`, `technology-recommendation`
-(conditional), `ui-specification`, populated Figma Hand-Off package.
+(conditional), `ui-specification`, populated Figma Hand-Off package, plus **`audit-report`,
+`approval-package`, `approval-decision`** (new in this revision).

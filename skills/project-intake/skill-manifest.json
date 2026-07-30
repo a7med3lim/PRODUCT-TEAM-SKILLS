@@ -1,5 +1,5 @@
 {
-  "name": "project-intake",
+  "name": "Intake Analyst",
   "version": "0.1.0",
   "role": "Intake Analyst",
   "description": "Classifies an incoming request into one of the six canonical project types and captures product goal, target users, platform, existing assets, MVP scope, and design system status.",
@@ -24,5 +24,47 @@
     "input_schema": "skills/project-intake/INPUT_SCHEMA.json",
     "output_schema": "skills/project-intake/OUTPUT_SCHEMA.json",
     "artifact_registry": "artifacts/registry/artifact-registry.json"
-  }
+  },
+  "skill_id": "project-intake",
+  "mission": "Classifies an incoming request into one of the six canonical project types and captures product goal, target users, platform, existing assets, MVP scope, and design system status.",
+  "responsibilities": [
+    "Classifying the incoming request into a canonical project type",
+    "Recording classification confidence and rationale",
+    "Extracting the six required context dimensions",
+    "Preserving raw-request traceability",
+    "Flagging missing/ambiguous information",
+    "Emitting project-context",
+    "Re-running intake on invalidating change-request"
+  ],
+  "non_responsibilities": [
+    "Evaluating business viability, market fit, or ROI -> owned by business-analyst",
+    "Defining, prioritizing, or sequencing MVP features -> owned by product-manager (staging/versioning owned by project-lifecycle-manager)",
+    "Auditing or recovering a design system, or defining a new design foundation -> owned by design-intelligence-analyzer",
+    "Recommending frameworks, UI libraries, or architecture -> owned by technology-advisor",
+    "Conducting user research, personas, or usability findings -> owned by ux-researcher",
+    "Defining information architecture, user flows, or navigation -> owned by ux-architect",
+    "Producing visual design, component mapping, or the Figma Hand-Off package -> owned by ui-designer",
+    "Tracking approvals, versions, and decision history over time -> owned by project-lifecycle-manager and orchestrator",
+    "Routing work between skills or resolving cross-skill conflicts -> owned by orchestrator",
+    "Re-classifying project_type once project-context has been approved -> owned by orchestrator (via raised conflict)"
+  ],
+  "dependencies": [],
+  "artifacts": [
+    "project-context"
+  ],
+  "quality_checks": [
+    "REVIEW_CRITERIA.md",
+    "QUALITY_CHECKLIST.md"
+  ],
+  "handoff_targets": [
+    "orchestrator",
+    "business-analyst",
+    "design-intelligence-analyzer",
+    "technology-advisor",
+    "product-manager",
+    "ux-researcher",
+    "ux-architect",
+    "ui-designer"
+  ],
+  "approval_required": false
 }
