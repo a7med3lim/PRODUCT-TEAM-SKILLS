@@ -1,0 +1,28 @@
+{
+  "identity": {
+    "user_request_id": "f7d5a6e4-5e6f-4071-d28d-9e0f10213243",
+    "created_at": "2026-08-01T09:48:00Z"
+  },
+  "intent": {
+    "raw_request": "Audit my current design system for consistency issues.",
+    "detected_intent": "design_audit",
+    "confidence": 0.82
+  },
+  "project": {
+    "project_name": "Acme Design System Audit",
+    "project_type": "existing_design_system",
+    "requested_scope": "product_audit",
+    "domain": "internal platform",
+    "platform": "web"
+  },
+  "preferences": {
+    "language": "en",
+    "brand": "Acme",
+    "technology_preferences": []
+  },
+  "references": {
+    "existing_repository": null,
+    "existing_design_files": ["https://figma.com/file/acme-ds"],
+    "documentation": null
+  }
+}

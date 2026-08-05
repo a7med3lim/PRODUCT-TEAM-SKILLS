@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/runtime/engine/retry-record.schema.json",
+  "title": "Retry and Recovery Record Schema",
+  "description": "Schema for one Retry Record (reports/archive/runtime-persistence-model.md Model 6), owned by the Recovery Manager module. A retry counter always belongs to exactly one artifact-instance/gate pair, never a project-wide count.",
+  "type": "object",
+  "required": ["retry_count", "related_artifact_record_id", "related_gate_id", "escalation_threshold", "recovery_state"],
+  "properties": {
+    "retry_count": { "type": "integer", "minimum": 0, "description": "How many times this specific artifact version has been returned to its producer for revision at this specific gate, for the same underlying reason." },
+    "failed_operation_reference": { "type": ["string", "null"], "description": "Pointer to the Event Store entry that recorded the audit fail or human rejected outcome." },
+    "related_artifact_record_id": { "type": "string" },
+    "related_gate_id": { "type": "string" },
+    "escalation_threshold": { "type": "integer", "const": 2, "description": "Per DECISION_RULES.md's existing wording ('more than once' for the same reason) -- a second rejection crosses the threshold." },
+    "recovery_state": {
+      "type": "string",
+      "enum": ["retrying", "escalated", "abandoned"],
+      "description": "retrying: below threshold, producer re-assigned. escalated: threshold crossed, routed to a broader human conversation. abandoned: explicitly ended, e.g. via a superseding change_request."
+    }
+  },
+  "additionalProperties": false
+}

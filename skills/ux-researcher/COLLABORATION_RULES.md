@@ -12,12 +12,16 @@
 only accepts input assembled and routed by `orchestrator`.
 
 ## Downstream consumers
-- `ux-architect` — primary consumer of `ux-research-package`; uses it as the grounding input for
-  information architecture, flows, navigation, and the `ux-decision-record`.
+- `ux-architect` — primary consumer of `ux-research-package` and (optionally, as supporting
+  context, never a dictated decision) `user-psychology-profile`; uses them as the grounding input
+  for information architecture, flows, navigation, and the `ux-decision-record`.
 - `product-manager` — secondary consumer, only via the feedback loop: when `ux-researcher`
   identifies a finding that should change `prd` scope, it packages that as a feedback item and
   hands it to `orchestrator`, which routes it to `product-manager`. `ux-researcher` never contacts
   `product-manager` directly and never edits the `prd`.
+- `design-prompt-generator` — consumes `user-psychology-profile`, when available, automatically
+  (per its own `INPUT_CONTRACT.md`) for `figma-design-prompt`'s `experience_context.user_journey`
+  field; never contacted directly — routed by `orchestrator` like every other handoff.
 
 ## Conflict handling
 - If `ux-researcher` finds the `prd` or `business-analysis` internally inconsistent, or finds

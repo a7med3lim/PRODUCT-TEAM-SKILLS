@@ -37,7 +37,7 @@ Cursor's chat directly:
 
 Cursor will read those files from the workspace (and, as the orchestrator's own workflow calls
 for, read other skill files under `skills/` as needed) and begin operating under that role. Every
-skill folder follows the same file layout — see `repository-tree.md` — so you can ask it to pull
+skill folder follows the same file layout — see `reports/archive/repository-tree.md` — so you can ask it to pull
 in any additional file at any point.
 
 **`.cursor/rules` pointer approach (for repeated use in this project):** To have every Cursor

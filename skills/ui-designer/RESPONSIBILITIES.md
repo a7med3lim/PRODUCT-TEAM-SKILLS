@@ -51,4 +51,9 @@
   external AI design tools) → owned by `design-prompt-generator` (`design-generation-prompt`).
   `ui-designer` consumes that artifact to populate Figma Hand-Off stage `00`; it does not
   originate the prompt content itself.
+- **Engineering the underlying token/component/variable architecture — tiering, naming
+  convention, versioning policy, multi-brand/theme/platform structuring** (Phase 0.4) → owned by
+  `design-system-engineer` (`design-system-specification`). `ui-designer` decides which
+  already-engineered token/component a given screen uses; it never architects the system those
+  choices draw from.
 - Routing work, invoking other skills, or granting final human approval → owned by `orchestrator`.

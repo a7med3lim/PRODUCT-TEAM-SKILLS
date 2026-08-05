@@ -29,8 +29,8 @@ duplicating it.
 field (from a `workflows/<id>/workflow.json` `execution_order` entry, or from
 `skills/index.json`'s `default_team` list) against the set of skill folders actually present and
 loadable in the installed package. A skill is "missing" when its name appears in the workflow or
-index but no corresponding `skills/<name>/SKILL.md` (and the other 17 canonical contract files
-per `PROJECT_CONSTITUTION.md` Principle 3's infrastructure) can be loaded — for example, a
+index but no corresponding `skills/<name>/SKILL.md` (and the other 19 canonical contract files
+per `PROJECT_CONSTITUTION.md` Principle 1's infrastructure) can be loaded — for example, a
 single-skill installation (`docs/installation/install-single-skill.md`) that omitted a skill the
 selected workflow requires.
 
@@ -38,7 +38,7 @@ selected workflow requires.
 handing anything to the Orchestrator (per the pipeline in `runtime/architecture.md`, Skill
 Discovery precedes Workflow Selection and Orchestrator sequencing, so a missing skill should be
 caught before a `task-assignment` referencing it is ever issued). It should not silently skip the
-step or substitute another skill — per `PROJECT_CONSTITUTION.md` Principle 4, every responsibility
+step or substitute another skill — per `PROJECT_CONSTITUTION.md` Principle 2, every responsibility
 belongs to exactly one skill, so there is no safe fallback owner. No automatic recovery is
 specified; this condition always surfaces to the installer/operator.
 
@@ -114,7 +114,7 @@ fields before allowing the assigned skill to proceed — this is the runtime-sid
 [`docs/troubleshooting/README.md`](../docs/troubleshooting/README.md)'s "Broken Artifact Chain"
 entry, which this document defers to rather than duplicating: the consuming skill must not
 silently patch or work around the missing/invalid artifact (this would violate
-`PROJECT_CONSTITUTION.md` Principles 4 and 7); it raises the conflict to the Orchestrator, which
+`PROJECT_CONSTITUTION.md` Principles 1 and 6); it raises the conflict to the Orchestrator, which
 follows `WORKFLOW.md` step 7 (accept / reject / escalate to human), with `project-lifecycle-manager`
 always recording a `decision-record-<n>` regardless of outcome. The runtime-specific addition
 here is only that the **Artifact Manager** is the component specified to perform the initial
@@ -131,7 +131,7 @@ to the human per `DECISION_RULES.md`.
 
 **Detection:** The Approval Manager, at a human approval gate (per `WORKFLOW.md` step 6, gating
 at minimum after `prd`, after `ux-decision-record`, and after `ui-specification` —
-`PROJECT_CONSTITUTION.md` Principle 2), does not receive a resolvable response from the human:
+`PROJECT_CONSTITUTION.md` Principle 3), does not receive a resolvable response from the human:
 no response at all within whatever session/timeout window the host application defines, an
 ambiguous response the Approval Manager cannot map to approve/reject/request-changes, or a
 detected inconsistency where an artifact's `status` field claims `approved` but no matching entry
@@ -146,7 +146,7 @@ must treat the artifact as **not actually approved** regardless of its `status` 
 `docs/troubleshooting/README.md`) and route it back through step 6 for a real approval. There is
 no automatic-approval fallback under any condition — this is the one failure mode in this
 document where "proceed anyway" is never a permitted recovery, per `PROJECT_CONSTITUTION.md`
-Principle 2's non-negotiable framing ("it may not commit a project to a direction without a
+Principle 3's non-negotiable framing ("it may not commit a project to a direction without a
 human confirming it").
 
 **User Message:** Plain-language statement of which artifact is awaiting approval, how long it
@@ -165,7 +165,7 @@ broader conversation rather than a third automated re-assignment loop) applies h
 layout), checks that the target folder structure matches what it expects to have created —
 detecting corruption when an expected folder (e.g. `product/`, `reviews/`) is missing, contains a
 file where a folder should be, an artifact pair is only half-present (`.md` without matching
-`.json` or vice versa, violating `PROJECT_CONSTITUTION.md` Principle 3), or a folder was
+`.json` or vice versa, violating `PROJECT_CONSTITUTION.md` Principle 1), or a folder was
 externally modified in a way that breaks the numbering/pairing rules a producing skill's
 `ARTIFACT_RULES.md` specifies (for example `decisions/` containing a `decision-record-2` with no
 `decision-record-1`, breaking `project-lifecycle-manager`'s sequential-numbering rule).
@@ -191,13 +191,14 @@ human intervention, following the same conflict/decision-record path as Missing 
 ### 7. Unknown Project Type
 
 **Detection:** `project-intake`'s `OUTPUT_SCHEMA.json` (`skills/project-intake/OUTPUT_SCHEMA.json`)
-defines `project_type` as an enum of seven values: the six canonical types (`idea`, `prd`,
-`existing_product`, `existing_design_system`, `feature_request`, `redesign`) plus a seventh,
-`unknown` — confirmed directly in that schema file. The Workflow Loader detects this condition
-when it receives a `project-context` artifact whose `project_type` is `unknown`, since no
-`workflows/<id>/workflow.json` declares `"unknown"` in its `trigger_project_types` (each of the
-eight workflows maps to one or more of the six canonical types only) — there is structurally no
-workflow to select.
+defines `project_type` as an enum of nine values: the eight canonical types (`idea`, `prd`,
+`existing_product`, `existing_design_system`, `feature_request`, `redesign`,
+`design_system_only`, `prompt_engineering_request`) plus a ninth, `unknown` — confirmed directly
+in that schema file. The Workflow Loader detects this condition when it receives a
+`project-context` artifact whose `project_type` is `unknown`, since no `workflows/<id>/
+workflow.json` declares `"unknown"` in its `trigger_project_types` (each of the eleven workflows
+maps to one or more of the eight canonical types only) — there is structurally no workflow to
+select.
 
 **Recovery:** The Workflow Loader must not guess a workflow or default to the most common one —
 doing so would mean the Orchestrator sequencing skills against a classification `project-intake`
@@ -209,7 +210,7 @@ re-running classification once they answer, rather than the runtime inventing a 
 `project-intake` did not reach.
 
 **User Message:** Plain-language statement that the project could not be classified into one of
-the six supported project types, together with whatever `open_questions` `project-intake`
+the eight supported project types, together with whatever `open_questions` `project-intake`
 recorded, so the human can supply the missing information needed to classify it.
 
 **Escalation:** Always requires human intervention. `unknown` exists in the schema precisely to
@@ -249,7 +250,7 @@ case; several (Missing Artifact, Workspace Corruption when content is affected) 
 Orchestrator's existing conflict-resolution machinery (`WORKFLOW.md` step 7,
 `DECISION_RULES.md`) rather than defining a parallel escalation path, so that every conflict —
 whether detected by a runtime component or by a skill during normal operation — is recorded the
-same way, as a `decision-record-<n>`, per `PROJECT_CONSTITUTION.md` Principle 7 ("No AI-Generated
+same way, as a `decision-record-<n>`, per `PROJECT_CONSTITUTION.md` Principle 6 ("No AI-Generated
 Decisions Without Context"). None of the eight conditions is specified to have a "proceed
 silently and hope it resolves itself" path; every recovery strategy above either halts, asks, or
 performs a narrowly-scoped structural repair that does not touch governed artifact content.

@@ -17,8 +17,15 @@ Numbered process from receiving `task-assignment` to emitting `project-context`.
 
 4. **Classify the Project Type.** Apply the ordered decision rules in `DECISION_RULES.md` against
    the extracted signals (presence of a PRD, presence of a shipped product, presence of a
-   documented design system, scope of the ask) to select exactly one of the six canonical Project
-   Types. Record a confidence level and one-paragraph rationale.
+   documented design system, scope of the ask, a design-system-only or prompt-engineering-only
+   ask) to select exactly one of the eight canonical Project Types. Record a confidence level and
+   one-paragraph rationale.
+
+4a. **Derive `requested_scope`** (only if step 4 resolved `existing_product` or
+    `existing_design_system`). Apply `DECISION_RULES.md`'s `requested_scope` Derivation rules
+    against the same extracted signals. Record it with its own confidence/rationale; if no
+    narrower-scope signal is present, record `"full_evolution"` explicitly — never omit the field
+    once `project_type` is one of the two existing-system types.
 
 5. **Internal consistency check.** Verify the chosen `project_type` does not contradict the
    extracted dimensions (e.g., "Existing Design System" requires Design System Status =

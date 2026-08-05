@@ -1,0 +1,27 @@
+{
+  "doc_type": "cli-config-session-spec",
+  "title": "Configuration & Session Management",
+  "md_source": "runtime/cli/CONFIG.md",
+  "executable": false,
+  "tiers": [
+    { "tier": "global", "location": "~/.ai-team/config/global.yaml", "scope": "every invocation on this machine" },
+    { "tier": "user", "location": "$XDG_CONFIG_HOME/ai-team/config/user.yaml", "scope": "this human, across all repo clones" },
+    { "tier": "workspace", "location": "<repo-clone>/.ai-team/config/workspace.yaml", "scope": "this clone" },
+    { "tier": "project", "location": "projects/<name>/.ai-team/config/project.yaml", "scope": "one project workspace" },
+    { "tier": "session", "location": "projects/<name>/.ai-team/sessions/current.json", "scope": "one open CLI session" }
+  ],
+  "phase_0_5_5_path_restructure_note": "config.yaml/session.json (flat, Phase 0.5) moved into config/ and sessions/ directories -- additive, same content/schema, path only",
+  "precedence_order_low_to_high": ["global", "user", "workspace", "project", "session"],
+  "key_namespaces": ["output.*", "tool.*", "project.*", "session.*"],
+  "no_other_namespace_exists": true,
+  "governance_boundary": {
+    "config_set_fails_for": [
+      "changing which artifacts require a human approval gate",
+      "changing which skill owns which responsibility",
+      "changing orchestrator's workflow-selection logic",
+      "auto-approving/auto-rejecting a pending gate"
+    ]
+  },
+  "session_json_schema": "runtime/cli/schemas/session.schema.json",
+  "config_yaml_schema": "runtime/cli/schemas/config.schema.json"
+}

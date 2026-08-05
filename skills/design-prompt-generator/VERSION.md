@@ -1,8 +1,21 @@
 # Version — design-prompt-generator
 
-Version: 0.1.0
+Version: 0.2.0
 
 ## Changelog
+- **0.2.0** — Additive expansion: this skill's output grows from one artifact
+  (`design-generation-prompt`, unchanged in shape) to four. Three new conditional derivative
+  artifacts are added — `figma-design-prompt`, `implementation-context`,
+  `component-generation-guide` — each produced only when explicitly requested per invocation
+  (`target_engines`/`component_generation_requested`) and each strictly a rendering of
+  `design-generation-prompt`, never an independent source of design intent. New optional inputs
+  added: `business_analysis`/`prd`, `ux_research_package`, and three not-yet-universally-produced
+  artifacts (`user_psychology_profile`, `brand_guidelines`, `localization_rules`), each consumed
+  only when supplied and gracefully degrading (`absent_by_design`/`null` with a reason) otherwise.
+  No existing required field, mode, or artifact name changed; `design-generation-prompt` consumers
+  are unaffected. Driven by the "Design Prompt Generator as a First-Class Framework Capability"
+  architecture task — this remains an expansion of the existing skill, not a new skill, per
+  Constitution Principle 2 (Single Responsibility).
 - **0.1.0** (initial release) — Full authoring of all 20 Foundation Contract files and the
   `templates/`, `examples/`, and `references/` directories for `design-prompt-generator`. Defines
   the Design Generation Prompt Artifact (`design-generation-prompt`) covering the three generation

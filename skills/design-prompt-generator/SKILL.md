@@ -13,7 +13,12 @@ findings — never blending modes, never inventing a directive not already groun
 artifact. Design Prompt Generator never creates UI designs, defines UX flows, modifies design
 systems, chooses technology, replaces `ui-designer`'s responsibilities, or approves anything — it
 transforms an already-approved specification into an instruction a downstream AI design tool
-(Figma AI, Claude, Figma Make, an MCP-based workflow, or a future engine) can act on directly.
+(Figma AI, Claude, GPT, Gemini, Lovable, v0, Bolt, Cursor, Figma Make, an MCP-based workflow, or a
+future engine) can act on directly. Beyond the vendor-agnostic `design-generation-prompt`, it may
+additionally produce, only when explicitly requested per invocation, up to three conditional
+derivative artifacts — `figma-design-prompt`, `implementation-context`, and
+`component-generation-guide` — never as independent sources of design intent, and never by
+default, so the capability stays vendor-neutral unless a specific target is named.
 
 ## When this skill is invoked
 `orchestrator` invokes `design-prompt-generator` after `ui-specification` reaches
@@ -22,9 +27,15 @@ workflow placement (this phase does not modify any `workflow.json`; wiring is a 
 not-yet-authorized change).
 
 ## What it produces
-One artifact pair: `design-generation-prompt.md` + `design-generation-prompt.json`. Consumed by
-`ui-designer` (to populate the Figma Hand-Off package's `00-ai-design-instructions` stage),
-external AI design tools (via that package), and the human (as part of that package's review).
+Always: one artifact pair, `design-generation-prompt.md` + `.json`. Consumed by `ui-designer` (to
+populate the Figma Hand-Off package's `00-ai-design-instructions` stage), external AI design tools
+(via that package), and the human (as part of that package's review).
+
+Conditionally (see `INPUT_CONTRACT.md` Preconditions and `OUTPUT_CONTRACT.md`), each as its own
+`.md`+`.json` pair, always derived from `design-generation-prompt` and never an independent source
+of design intent: `figma-design-prompt` (when `target_engines` requests Figma), `implementation-
+context` (when `target_engines` names a code-generation-capable target), and
+`component-generation-guide` (when `component_generation_requested` is `true`).
 
 ## How to use this skill file set
 Read in this order for full context:
@@ -102,13 +113,26 @@ artifact. Full rules: `DECISION_RULES.md`.
 - `ux-decision-record.md` / `.json` (optional)
 - `design-intelligence-report.md` / `.json` (optional)
 - `technology-recommendation.md` / `.json` (optional)
+- `business-analysis.md` / `.json`, `prd.md` / `.json` (optional — `figma-design-prompt` only)
+- `ux-research-package.md` / `.json` (optional — `figma-design-prompt` only)
+- `user-psychology-profile.md` / `.json` (optional, produced by `ux-researcher` whenever it runs —
+  `figma-design-prompt` only; `null` with reason if absent)
+- `brand-guidelines.md` / `.json` (optional, produced by `product-manager` alongside `prd` —
+  `figma-design-prompt` only; `null` with reason if absent)
+- `localization-rules.md` / `.json` (optional, produced by `product-manager` alongside `prd` —
+  `figma-design-prompt` only; `absent_by_design` if absent)
+- `target_engines`, `component_generation_requested` (optional invocation flags controlling which
+  conditional artifacts are produced)
 
 ### Outputs
-- `design-generation-prompt.md`
-- `design-generation-prompt.json`
+- `design-generation-prompt.md` / `.json` (always)
+- `figma-design-prompt.md` / `.json` (conditional)
+- `implementation-context.md` / `.json` (conditional)
+- `component-generation-guide.md` / `.json` (conditional)
 
 ### Produced Artifacts
-`design-generation-prompt`
+`design-generation-prompt` (always), `figma-design-prompt`, `implementation-context`,
+`component-generation-guide` (conditional — see `OUTPUT_CONTRACT.md`)
 
 ### Quality Standards
 Self-applied via `REVIEW_CRITERIA.md` and `QUALITY_CHECKLIST.md` before any handoff (Self Review,

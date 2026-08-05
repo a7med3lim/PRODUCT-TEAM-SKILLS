@@ -72,7 +72,7 @@ what Step 2 already introduces.
   steps above touches any of these, and none is required to close the gaps this audit found.
 - Wiring `audit-agent`/`approval-agent` into `orchestrator`'s actual sequencing logic
   (`WORKFLOW.md`, `DECISION_RULES.md`'s gate list) or into any `workflows/*/workflow.json` — this
-  is a distinct, larger, previously-identified gap (see `AUDIT_REPORT.md`) that is functional
+  is a distinct, larger, previously-identified gap (see `reports/archive/AUDIT_REPORT.md`) that is functional
   integration, not documentation compliance, and is not part of "audit and upgrade... to comply
   with the Skill Foundation Standard."
 - Any renumbering, renaming, or removal of any existing file, field, or skill.

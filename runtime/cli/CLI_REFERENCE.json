@@ -1,0 +1,53 @@
+{
+  "doc_type": "cli-command-reference",
+  "title": "CLI Reference — ai-team",
+  "md_source": "runtime/cli/CLI_REFERENCE.md",
+  "executable": false,
+  "commands": [
+    { "name": "start", "category": "Entry", "purpose": "Convert a raw, unstructured request into entry_request, then hand off to init", "phase_added": "0.6" },
+    { "name": "intake", "category": "Entry", "purpose": "Review/edit entry_request before execution continues", "phase_added": "0.6" },
+    { "name": "init", "category": "Bootstrap", "purpose": "Run the Initialization Wizard; bootstrap a new project" },
+    { "name": "create", "category": "Bootstrap", "purpose": "Non-interactive workspace scaffold" },
+    { "name": "install", "category": "Bootstrap", "purpose": "Load skill files into a target AI tool's context" },
+    { "name": "open", "category": "Session", "purpose": "Attach the current CLI session to an existing project" },
+    { "name": "continue", "category": "Session", "purpose": "Resume/advance workflow execution for the open project" },
+    { "name": "status", "category": "Session", "purpose": "Report the open project's current state" },
+    { "name": "validate", "category": "Inspection", "purpose": "Check repository/project schema-and-manifest consistency" },
+    { "name": "doctor", "category": "Inspection", "purpose": "Diagnose an installation/workspace without changing it" },
+    { "name": "workflows", "category": "Inspection", "purpose": "List available workflows and their trigger conditions" },
+    { "name": "artifacts", "category": "Inspection", "purpose": "List a project's produced/expected artifacts and their status" },
+    { "name": "skills", "category": "Inspection", "purpose": "List the 17-skill roster" },
+    { "name": "config", "category": "Management", "purpose": "View/set configuration at any tier" },
+    { "name": "extensions", "category": "Management", "purpose": "List/scaffold entries under extensions/" },
+    { "name": "version", "category": "Management", "purpose": "Print CLI and package versions" },
+    { "name": "help", "category": "Management", "purpose": "Print command help" },
+    { "name": "run", "category": "renamed-unchanged", "purpose": "First, non-resuming workflow execution (runtime/future-cli.md apt run)" },
+    { "name": "update", "category": "renamed-unchanged", "purpose": "runtime/future-cli.md apt update" },
+    { "name": "export", "category": "renamed-unchanged", "purpose": "runtime/future-cli.md apt export" },
+    { "name": "clean", "category": "renamed-unchanged", "purpose": "runtime/future-cli.md apt clean" }
+  ],
+  "global_conventions": [
+    "Every mutating command reports what it did before exiting",
+    "No command outside Session invokes a domain skill or mutates a governed artifact",
+    "No command bypasses a human approval gate, ever",
+    "--json produces the same data as text mode, never a different result set"
+  ],
+  "phase_0_5_5_manifest_integration": {
+    "init": "writes .ai-team/project.manifest.json (Identity/Repository Information at Bootstrap step 1a, Classification at 4a, Architecture References/Capability Configuration at 8a)",
+    "create": "writes project.manifest.json Identity + Repository Information sections only",
+    "open": "reads project.manifest.json FIRST, before the other 3 generated files, using its architecture_references to locate them",
+    "status": "reads project.manifest.json references only (architecture_references, lifecycle_summary) -- never a separate execution decision"
+  },
+  "phase_0_6_entry_integration": {
+    "start": "persists .ai-team/entry-request.json from entry-layer/ recommendation, then hands off to init; never writes project.manifest.json itself",
+    "intake": "review/edit entry-request.json before execution continues; never re-runs classification, never invokes project-intake or orchestrator",
+    "init": "if entry-request.json exists, pre-fills Project Classification phase answers; human still confirms/corrects at Review step",
+    "flow": "User Request -> Entry Layer -> .ai-team/entry-request.json -> ai-team init -> project.manifest.json creation -> project-context.json creation -> Orchestrator routing"
+  },
+  "phase_1_runtime_engine_integration": {
+    "status": "runtime-state.json is the concrete instance of runtime/engine/RUNTIME_STATE.md's Project Execution Context model",
+    "status_command": "would serve its summary via Runtime API's query_state/query_gate_status in a real implementation",
+    "continue_command": "the never-bypasses-a-gate guarantee is what runtime/engine/modules/03-gate-engine.md exists to enforce mechanically; would route through Validator -> Policy -> Gate -> Execution",
+    "note": "specification alignment only, no behavior change to these commands"
+  }
+}

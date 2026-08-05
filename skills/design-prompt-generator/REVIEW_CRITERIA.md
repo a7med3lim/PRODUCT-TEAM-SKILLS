@@ -35,7 +35,19 @@ accepting a `design-generation-prompt`.
 12. On regeneration, `version` is incremented per `ARTIFACT_RULES.md`'s semver policy, and the
     artifact notes what changed relative to the prior version.
 
+## Conditional artifact criteria (only when produced)
+13. **Correctly triggered.** `figma-design-prompt`/`implementation-context`/
+    `component-generation-guide` was produced only because its stated precondition in
+    `INPUT_CONTRACT.md` was actually met for this invocation.
+14. **Strict derivative.** The artifact's `source_ref` resolves to a real
+    `design-generation-prompt` instance, and no field states design intent that instance doesn't
+    already establish.
+15. **Honest degradation.** Any field whose upstream artifact wasn't supplied is
+    `absent_by_design`/`null` with a stated reason, never a fabricated value.
+16. Same structural criteria as 9–11 above, applied to the conditional artifact's own tracking
+    fields and `OUTPUT_SCHEMA.json` `$defs` entry.
+
 ## Rejection handling
-If a `design-generation-prompt` fails any criterion above, `orchestrator` returns it to
-design-prompt-generator with the specific criterion cited; design-prompt-generator re-runs
-`WORKFLOW.md` from the relevant step rather than patching only the cited issue in isolation.
+If any artifact fails a criterion above, `orchestrator` returns it to design-prompt-generator with
+the specific criterion cited; design-prompt-generator re-runs `WORKFLOW.md` from the relevant step
+rather than patching only the cited issue in isolation.

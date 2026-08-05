@@ -3,7 +3,7 @@
 ## Functional Capabilities
 
 - Reads `project-context` and extracts/infers the four analysis axes: Platform (web / mobile /
-  hybrid / embedded-touch), Product Type (per the six canonical project types), Scale (expected
+  hybrid / embedded-touch), Product Type (per the canonical project types), Scale (expected
   users, data volume, growth trajectory), and Team Needs (team size, existing skill set,
   maintenance capacity).
 - Cross-references those axes against a working knowledge base of frameworks, UI libraries, and

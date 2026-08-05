@@ -1,0 +1,61 @@
+{
+  "artifact_type": "existing-project-analysis",
+  "skill": "existing-project-analyzer",
+  "version": "1.0.0",
+  "project_id": "proj-example-legacy-dashboard",
+  "created_at": "2026-01-15T00:00:00Z",
+  "status": "draft",
+  "system_category": "saas",
+  "evidence_disclosure": "Analysis performed against a supplied component inventory export and a one-paragraph stack description. No live system access, no code execution.",
+  "gap_analysis": [],
+  "technical_analysis": [
+    {
+      "component_or_system": "frontend framework",
+      "finding": "React 16, several major versions behind current",
+      "risk_level": "medium",
+      "source": "existing_system_material.stack_note"
+    }
+  ],
+  "ux_audit": [],
+  "ui_audit": [
+    {
+      "area": "buttons",
+      "finding": "40 ad hoc button style variants observed with no shared component",
+      "severity": "high",
+      "source": "existing_system_material.component_inventory"
+    }
+  ],
+  "architecture_report": {
+    "summary": "Single-tenant internal admin dashboard, monolithic frontend, no shared component library.",
+    "components": ["frontend app", "internal API"],
+    "integration_points": ["internal API"],
+    "design_system_observation": "No shared component library; high style inconsistency observed at the button level.",
+    "source": "existing_system_material.component_inventory"
+  },
+  "dependency_map": [
+    {
+      "dependency_name": "React 16",
+      "type": "framework",
+      "notes": "Several major versions behind current",
+      "risk_level": "medium",
+      "source": "existing_system_material.stack_note"
+    }
+  ],
+  "improvement_roadmap": [
+    {
+      "recommendation": "Consolidate button styles into a shared component",
+      "priority": "high",
+      "rationale": "40 variants of one component is a strong inconsistency signal affecting maintainability",
+      "depends_on": []
+    }
+  ],
+  "migration_report": {
+    "migration_needed": false,
+    "migration_scope": "Not yet assessed — no business goal supplied to compare against.",
+    "risks": [],
+    "source": "existing_system_material"
+  },
+  "open_questions": [
+    "No business-analysis supplied yet — gap_analysis will populate once available."
+  ]
+}

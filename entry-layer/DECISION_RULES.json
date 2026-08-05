@@ -1,0 +1,65 @@
+{
+  "doc_type": "entry-layer-decision-rules",
+  "md_source": "entry-layer/DECISION_RULES.md",
+  "field_mapping_correction": {
+    "scenario": 6,
+    "original_spec_value": "requested_scope: prompt_engineering",
+    "problem": "requested_scope enum (finalized Phase 0.4) has no prompt_engineering value: product_audit, product_enhancement, migration, design_system_extraction, documentation_recovery, full_evolution, ai_workflow_improvement",
+    "corrected_value": "project_type: prompt_engineering_request, requested_scope: null",
+    "established_in": "Phase 0.4 / Phase 0.5, wired through workflows/prompt-engineering-only/",
+    "other_scenarios_affected": []
+  },
+  "decision_boundary": {
+    "may": "recommend classification",
+    "must_not": "make workflow decisions",
+    "allowed_example": "Detected existing_product + migration.",
+    "not_allowed_example": "Run migration workflow.",
+    "authority": "orchestrator"
+  },
+  "signal_reuse": "reuses project-intake/DECISION_RULES.md's existing signals (has_prd, has_shipped_product, has_documented_design_system, is_discrete_addition, is_intentional_overhaul, is_design_system_only_request, is_prompt_engineering_only_request) plus Phase 0.4's requested_scope-narrowing signals; no new signal invented",
+  "scenarios": [
+    {
+      "id": 1, "name": "New Product", "example": "I want to build a SaaS product.",
+      "signal": "no existing product, no repository/design-system reference",
+      "detected_intent": "new_product", "project_type": "idea", "requested_scope": null
+    },
+    {
+      "id": 2, "name": "Existing Product", "example": "I have an existing app and want improvements.",
+      "signal": "has_shipped_product=true, no migration/audit/design-system-only language",
+      "detected_intent": "existing_product_improvement", "project_type": "existing_product", "requested_scope": null
+    },
+    {
+      "id": 3, "name": "Product Migration", "example": "I need to migrate my product from Angular to React.",
+      "signal": "has_shipped_product=true, explicit migration/technology-change language",
+      "detected_intent": "product_migration", "project_type": "existing_product", "requested_scope": "migration"
+    },
+    {
+      "id": 4, "name": "Design System Only", "example": "I need to build a design system.",
+      "signal": "is_design_system_only_request=true, no underlying product build reference",
+      "detected_intent": "design_system_only", "project_type": "design_system_only", "requested_scope": null
+    },
+    {
+      "id": 5, "name": "Design Audit", "example": "Audit my current design.",
+      "signal": "has_documented_design_system=true or has_shipped_product=true with design focus, explicit audit/review language",
+      "detected_intent": "design_audit", "project_type": "existing_design_system", "project_type_alt": "existing_product (if audit target is product design; project-intake disambiguates)", "requested_scope": "product_audit"
+    },
+    {
+      "id": 6, "name": "Prompt Engineering", "example": "I need better prompts for my AI agent.",
+      "signal": "is_prompt_engineering_only_request=true, no product/design-system build request",
+      "detected_intent": "prompt_engineering", "project_type": "prompt_engineering_request", "requested_scope": null,
+      "note": "corrected mapping, see field_mapping_correction"
+    },
+    {
+      "id": 7, "name": "AI Workflow Improvement", "example": "I want to improve my AI automation workflow.",
+      "signal": "has_shipped_product=true (existing AI workflow/system), explicit workflow-improvement language, system_category: ai-workflow",
+      "detected_intent": "ai_workflow_improvement", "project_type": "existing_product", "requested_scope": "ai_workflow_improvement"
+    }
+  ],
+  "confidence": {
+    "type": "float 0.0-1.0",
+    "meaning": "how cleanly raw request matched exactly one scenario's signal set",
+    "multiple_signal_matches": "lower confidence, triggers follow-up question (WORKFLOW.md Step 3) rather than forced pick",
+    "used_as_gate_condition": false,
+    "purpose": "informational only, for human review via ai-team intake"
+  }
+}

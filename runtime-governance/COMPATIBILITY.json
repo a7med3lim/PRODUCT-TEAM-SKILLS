@@ -1,0 +1,26 @@
+{
+  "doc_type": "runtime-compatibility-rules",
+  "md_source": "runtime-governance/COMPATIBILITY.md",
+  "single_source_of_truth_principle": "traces to PERSISTENCE.md Section 8: state rebuildable from history, nothing untraceable to a prior accepted event -- applied across time, not just modules",
+  "runtime_backward_compatibility_rules": [
+    "Patch/Minor changes never invalidate a prior-version-valid record",
+    "Major changes may invalidate prior records only with an accompanying Migration plan, never silently",
+    "no compatibility rule may weaken a Runtime boundary to preserve compatibility -- use Migration instead of inferring/defaulting",
+    "a boundary_never list may only grow under Minor; shrinking is always Major"
+  ],
+  "schema_migration_rules": [
+    "additive-only for Minor: optional fields, widened enums, relaxed constraints",
+    "breaking changes require version bump + explicit migration mapping",
+    "the 4 canonical enums (lifecycle states, gates, approvals, events) are frozen except at Major, with a Constitution Section 7 amendment check first"
+  ],
+  "state_migration_rules": [
+    "runtime-state.json instances versioned by the schema they validated against, never rewritten in place",
+    "in-flight executions must never be migrated live -- only projects at rest",
+    "state migration is always forward-only, no downgrade path"
+  ],
+  "artifact_migration_rules": [
+    "already fully specified by ARTIFACT_STANDARD.md's new-version-not-in-place-edit rule, unchanged by this document",
+    "a Runtime schema change never retroactively invalidates an already-approved artifact absent a documented Migration"
+  ],
+  "patch_changes_never_require_migration": true
+}

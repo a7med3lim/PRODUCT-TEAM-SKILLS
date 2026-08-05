@@ -55,7 +55,7 @@
       "docs/project-delivery-generator-post-implementation-audit.json"
     ],
     "included_produced_by_this_task": [
-      "RELEASE_NOTES_v1.3.0.md",
+      "reports/archive/RELEASE_NOTES_v1.3.0.md",
       "docs/release-v1.3.0-report.md",
       "docs/release-v1.3.0-report.json",
       "CHANGELOG.md"
@@ -72,9 +72,9 @@
       "README.md",
       "docs/VERSIONING.md",
       ".gitignore",
-      "RELEASE_NOTES_v1.0.0.md",
-      "RELEASE_NOTES_v1.1.0.md",
-      "RELEASE_NOTES_v1.2.0.md"
+      "reports/archive/RELEASE_NOTES_v1.0.0.md",
+      "reports/archive/RELEASE_NOTES_v1.1.0.md",
+      "reports/archive/RELEASE_NOTES_v1.2.0.md"
     ],
     "package_manifest_version_note": "Still reads 1.2.0. A version bump was not in this task's stated deliverable list, so none was made; flagged rather than silently applied."
   },

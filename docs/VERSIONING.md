@@ -30,6 +30,25 @@ mature is the overall framework**, not any one skill.
   registry/architecture/orchestrator synchronization — 14 skills, 22 artifacts, 8 workflows, 5
   audited human-approval gates. This is a Minor bump: purely additive, no existing skill contract,
   workflow gate count, artifact ownership, or `PROJECT_CONSTITUTION.md` principle changed.
+- **`v1.3.0`** commits the `project-delivery-generator` implementation that had been designed in
+  Phase 4.2 but was left uncommitted when `v1.2.0` was tagged — no change to anything already
+  published in `v1.2.0`. This is a Minor bump for the same reason `v1.2.0` was: it completes an
+  already-designed additive capability rather than introducing a new one.
+- **`v1.3.1`** (Phase 5.2) is a public documentation hardening pass: populates the previously
+  empty `docs/getting-started/`, `docs/concepts/`, `docs/development/`, `docs/reference/`, and
+  `docs/contributing/` sections, documents all 14 skills, corrects the five-gate governance model
+  everywhere it was stated as three, and closes repository-wide navigation and version-consistency
+  gaps. This is a Patch bump: documentation and metadata only, no `PROJECT_CONSTITUTION.md`,
+  `architecture/`, skill contract, `workflow.json`, or artifact registry change.
+- **`v1.4.0`** adds the Existing-Project/Design-System/Prompt-Engineering flows, the AI Team CLI,
+  Entry Layer, Project Manifest, UX Unification, full documentation completion, the Runtime Engine
+  specification, Runtime Governance, and pre-release hardening (Phases 0.4–1.4.3: audit,
+  remediation, final verification, and release polish) on top of the unchanged v1.3.1 architecture:
+  17 skills, 11 workflows, 31 artifacts, 8 canonical project types, 20 canonical contract files
+  per skill. This is a Minor bump: purely additive, plus a set of documentation/schema corrections
+  (stale counts, two stale approval-vocabulary enums) — no `PROJECT_CONSTITUTION.md` principle,
+  skill responsibility, or workflow execution logic changed. See [`CHANGELOG.md`](../CHANGELOG.md)
+  and `RELEASE_NOTES_v1.4.0.md`.
 - Future repo-level versions follow standard semver against that baseline:
   - **Patch** (`1.0.x`): documentation fixes, broken-link fixes, non-structural clarifications
     across the repo that don't change any contract.

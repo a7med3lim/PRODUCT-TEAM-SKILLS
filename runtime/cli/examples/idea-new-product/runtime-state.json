@@ -1,0 +1,16 @@
+{
+  "artifact_type": "runtime-state",
+  "schema": "runtime/cli/schemas/runtime-state.schema.json",
+  "project_id": "proj-example-inbox-triage",
+  "workflow_id": "new-product",
+  "workflow_plan_version": "1.0",
+  "execution_state": "running",
+  "active_steps": [],
+  "history_ref": null,
+  "recovery_info": {
+    "in_flight_operation": null,
+    "last_confirmed_event": null
+  },
+  "created_at": "2026-07-31T09:00:10Z",
+  "updated_at": "2026-07-31T09:00:10Z"
+}

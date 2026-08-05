@@ -9,7 +9,7 @@ purposes of the conversation.
 
 Every skill under `skills/<name>/` carries two layers of files, unchanged since Phase 2:
 
-**The 18 canonical contract files** — the actual skill intelligence:
+**The 20 canonical contract files** — the actual skill intelligence:
 `SKILL.md`, `IDENTITY.md`, `MISSION.md`, `RESPONSIBILITIES.md`, `CAPABILITIES.md`,
 `WORKFLOW.md`, `THINKING_FRAMEWORK.md`, `DECISION_RULES.md`, `COLLABORATION_RULES.md`,
 `INPUT_CONTRACT.md`, `INPUT_SCHEMA.json`, `OUTPUT_CONTRACT.md`, `OUTPUT_SCHEMA.json`,
@@ -19,7 +19,7 @@ Every skill under `skills/<name>/` carries two layers of files, unchanged since 
 **The Phase 4 packaging layer** — added on top, without touching any of the above:
 `skill-manifest.json` (machine-readable summary: inputs, outputs, pipeline position,
 compatible agents), `README.md` (human-readable package overview), and `references/` (a pointer
-folder into the 18 canonical files, not a duplicate of them).
+folder into the 20 canonical files, not a duplicate of them).
 
 `SKILL.md` is always the entry point — it defines role identity, purpose, responsibilities,
 inputs, outputs, rules, constraints, and handoff information, and links out to the other 17 files

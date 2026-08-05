@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/cli/runtime-state.schema.json",
+  "title": "runtime-state.json Schema (Phase 0.5 CLI generated file)",
+  "description": "Schema for the CLI-generated runtime-state.json, the first concrete instantiation of reports/archive/runtime-persistence-model.md Section 1's Project Execution Context Model. Field names and enum values are copied verbatim from that model; this schema adds nothing that model doesn't already define.",
+  "type": "object",
+  "required": [
+    "artifact_type", "schema", "project_id", "workflow_id", "workflow_plan_version",
+    "execution_state", "active_steps", "history_ref", "recovery_info", "created_at", "updated_at"
+  ],
+  "properties": {
+    "artifact_type": { "const": "runtime-state" },
+    "schema": { "const": "runtime/cli/schemas/runtime-state.schema.json" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "workflow_id": { "type": "string", "minLength": 1, "description": "Phase 1.2: authoritative for active execution over project.manifest.json's active_workflow_reference, which mirrors this field and is reconciled to match on disagreement (see runtime/engine/RUNTIME_STATE.md's Cross-File Authority Rule)." },
+    "workflow_plan_version": { "type": "string", "minLength": 1, "description": "Phase 1.2: authoritative for active execution over project.manifest.json's workflow_plan_reference, same rule as workflow_id above." },
+    "execution_state": {
+      "type": "string",
+      "enum": ["running", "blocked_on_gate", "blocked_on_conflict", "blocked_on_missing_input", "complete"]
+    },
+    "active_steps": { "type": "array", "items": { "type": "string" } },
+    "history_ref": { "type": ["string", "null"] },
+    "recovery_info": {
+      "type": "object",
+      "required": ["in_flight_operation", "last_confirmed_event"],
+      "properties": {
+        "in_flight_operation": { "type": ["string", "null"] },
+        "last_confirmed_event": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

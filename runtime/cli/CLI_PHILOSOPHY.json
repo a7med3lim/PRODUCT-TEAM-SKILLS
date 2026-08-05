@@ -1,0 +1,40 @@
+{
+  "doc_type": "cli-philosophy-architecture",
+  "title": "CLI Philosophy, Folder Structure, Command Architecture & Lifecycle",
+  "md_source": "runtime/cli/CLI_PHILOSOPHY.md",
+  "executable": false,
+  "philosophy_principles": [
+    "The CLI never decides anything a skill or the Constitution already decides.",
+    "Every generated file is a mirror, not a second source of truth.",
+    "Nothing here is executable.",
+    "Configuration never outranks governance."
+  ],
+  "folder_structure": {
+    "global": "~/.ai-team/config/global.yaml",
+    "workspace_config": "<repo-clone>/.ai-team/config/workspace.yaml",
+    "project_root": "projects/<project-name>/",
+    "project_dot_ai_team": "projects/<project-name>/.ai-team/{entry-request.json, project.manifest.json, project-context.json, config/project.yaml, sessions/current.json, workspace/}",
+    "phase_0_6_addition": "entry-request.json (entry-layer/ recommendation, written by ai-team start)",
+    "generated_files_root": [
+      "project-context.yaml",
+      "workflow-plan.yaml",
+      "runtime-state.json"
+    ],
+    "phase_0_5_5_addition": "project.manifest.json (canonical identity record) + restructured config/sessions dirs",
+    "unchanged_governed_folders": "per runtime/workspace-generator.md, unchanged"
+  },
+  "command_categories": [
+    { "category": "Entry", "commands": ["start", "intake"], "mutates_workspace": "entry-request.json only", "invokes_skill": false, "phase_added": "0.6" },
+    { "category": "Bootstrap", "commands": ["init", "create"], "mutates_workspace": true, "invokes_skill": false },
+    { "category": "Session", "commands": ["open", "continue", "status"], "mutates_workspace": false, "invokes_skill": "continue only" },
+    { "category": "Inspection", "commands": ["validate", "doctor", "workflows", "artifacts", "skills"], "mutates_workspace": false, "invokes_skill": false },
+    { "category": "Management", "commands": ["config", "extensions", "version", "help"], "mutates_workspace": "config/extensions only", "invokes_skill": false }
+  ],
+  "command_lifecycle_stages": [
+    "1. Resolve configuration",
+    "2. Resolve target",
+    "3. Validate preconditions",
+    "4. Execute",
+    "5. Report"
+  ]
+}

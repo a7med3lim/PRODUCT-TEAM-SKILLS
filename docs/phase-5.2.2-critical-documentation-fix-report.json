@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "phase-5.2.2-critical-documentation-fix-report",
+  "mode": "implementation_documentation_only",
+  "governance_files_modified": false,
+  "architecture_files_modified": false,
+  "skill_contracts_modified": false,
+  "workflow_json_modified": false,
+  "artifact_registry_modified": false,
+  "new_skills_created": false,
+  "new_artifacts_created": false,
+  "files_changed": [
+    {
+      "file": "docs/user-guides/using-human-approval.md",
+      "action": "UPDATE",
+      "change": "Corrected 3-gate references to the accurate 5-gate model (business-analysis, prd, ux-research-package, ux-decision-record, ui-specification); replaced restated auto-approval explanation with a link to docs/concepts/governance-and-approval.md"
+    },
+    {
+      "file": "docs/workflows/README.md",
+      "action": "UPDATE",
+      "change": "Corrected gate table from 3-gate to accurate per-workflow counts (5/5/5/5/4/4/1/0), matching architecture/workflow-map.md's Human Approval Points table; added pointer to canonical governance page"
+    },
+    {
+      "file": "docs/concepts/governance-and-approval.md",
+      "action": "CREATE",
+      "change": "New canonical five-gate governance explanation, sourced from architecture/workflow-map.md and PROJECT_CONSTITUTION.md; linked from both files above instead of duplicating content"
+    },
+    {
+      "file": "docs/getting-started/README.md",
+      "action": "UPDATE",
+      "change": "Replaced placeholder with real onboarding navigation (What is this / Installation / First workflow / Understanding outputs), linking only to existing pages"
+    },
+    {
+      "file": "docs/concepts/README.md",
+      "action": "UPDATE",
+      "change": "Replaced placeholder with navigation for Skills and Orchestration, Artifacts and Traceability, Governance and Approval, Workflows and Gates"
+    },
+    {
+      "file": "docs/advanced/README.md",
+      "action": "UPDATE",
+      "change": "Converted to pure navigation redirect toward docs/user-guides/, CONTRIBUTING.md/templates/skill-contract/, and architecture/artifacts-registry/PROJECT_CONSTITUTION.md/runtime/; no new advanced content authored"
+    },
+    {
+      "file": "examples/README.md",
+      "action": "UPDATE",
+      "change": "Replaced 'populated in a later phase' placeholder with a real index of all 7 example directories and an output-shape summary"
+    }
+  ],
+  "not_touched": [
+    "PROJECT_CONSTITUTION.md",
+    "architecture/*",
+    "skills/*",
+    "workflows/*/workflow.json",
+    "artifacts/registry/*"
+  ],
+  "validation_results": [
+    { "check": "no_3_gates_references", "method": "grep -rniE 'three (mandatory )?gates|3 gates' across all touched/created files", "result": "pass" },
+    { "check": "no_10_skills_references", "method": "grep -rniE 'ten skills|10 skills' across all touched/created files", "result": "pass" },
+    { "check": "no_placeholder_text", "method": "grep -rniE 'placeholder|no content beyond structural intent|populated in a later phase' across docs/getting-started, docs/concepts, docs/advanced, examples/README.md", "result": "pass" },
+    {
+      "check": "markdown_link_validation",
+      "method": "custom relative-link resolver across all 7 touched/created files, excluding http(s) and same-file anchors",
+      "result": "pass_after_fix",
+      "detail": "Initial run found 2 broken links in docs/advanced/README.md pointing to not-yet-created docs/development/README.md and docs/reference/README.md (scoped for future Phases 5.2.4/5.2.5). Fixed by pointing those bullets at currently-existing files instead, with a plain-text note (not a link) that dedicated guides are planned. Re-run: 0 broken links."
+    },
+    { "check": "constitution_diff", "method": "git diff --stat PROJECT_CONSTITUTION.md", "result": "pass", "detail": "empty diff" },
+    { "check": "architecture_diff", "method": "git diff --stat architecture/", "result": "pass", "detail": "empty diff" },
+    { "check": "skills_diff", "method": "git diff --stat skills/", "result": "pass", "detail": "empty diff" },
+    { "check": "workflow_json_diff", "method": "git diff --stat -- 'workflows/*/workflow.json'", "result": "pass", "detail": "empty diff" },
+    { "check": "artifact_registry_diff", "method": "git diff --stat artifacts/registry/", "result": "pass", "detail": "empty diff" }
+  ],
+  "issues_found": [
+    {
+      "issue": "docs/advanced/README.md initial draft linked to two not-yet-existing future-phase directories (docs/development/, docs/reference/)",
+      "severity": "low",
+      "resolution": "fixed within this task's own scope by pointing to currently-existing files instead, with a plain-text (non-link) note that dedicated guides are planned for later phases"
+    }
+  ],
+  "scope_notes": [
+    "docs/concepts/governance-and-approval.md was the only net-new content file created, required because Task 1 explicitly named it as a link target; creating the reference without the target would have produced a broken link.",
+    "No other new content pages (e.g. docs/concepts/skills-and-orchestration.md, docs/getting-started/01-what-is-this.md) were created; navigation items without a dedicated existing page link directly to the best current source of truth instead, consistent with Phase 5.2.1's roadmap sequencing which scopes new content pages to Phases 5.2.3-5.2.4.",
+    "Two pre-existing untracked files unrelated to this task (docs/constitution-governance-review.*, docs/final-repository-health-check.*) remain in the working tree, unaffected."
+  ],
+  "final_status": "All Critical documentation issues from the Phase 5.1 audit are resolved. Gate documentation is accurate and consistent across all touched files, all three placeholder sections now provide real working navigation, and the examples/README.md contradiction is corrected. No governed file was touched. Ready for Phase 5.2.3."
+}

@@ -2,7 +2,7 @@
 
 `artifacts/registry/artifact-registry.md` is the catalog of every artifact family any skill in the
 system produces — owner skill, producer, consumers, schema location, and a description — so a
-contributor or a host model can discover what exists without reading all ten skills'
+contributor or a host model can discover what exists without reading all seventeen skills'
 `OUTPUT_CONTRACT.md` files individually. This page explains the concept behind that catalog rather
 than repeating its entries verbatim; see the registry itself for the authoritative, per-artifact
 list.

@@ -1,0 +1,16 @@
+{
+  "artifact_type": "runtime-state",
+  "schema": "runtime/cli/schemas/runtime-state.schema.json",
+  "project_id": "proj-example-brandkit-tokens",
+  "workflow_id": "design-system-only",
+  "workflow_plan_version": "1.0",
+  "execution_state": "complete",
+  "active_steps": [],
+  "history_ref": "projects/proj-example-brandkit-tokens/history/2026-07-31T11-05-00Z.json",
+  "recovery_info": {
+    "in_flight_operation": null,
+    "last_confirmed_event": "design-system-specification completed"
+  },
+  "created_at": "2026-07-31T11:00:20Z",
+  "updated_at": "2026-07-31T11:05:00Z"
+}

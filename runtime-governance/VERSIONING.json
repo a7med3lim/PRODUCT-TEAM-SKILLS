@@ -1,0 +1,26 @@
+{
+  "doc_type": "runtime-versioning",
+  "md_source": "runtime-governance/VERSIONING.md",
+  "extends": "skills/_foundation/VERSIONING_STANDARD.md (semver MAJOR.MINOR.PATCH)",
+  "version_types": [
+    { "type": "Runtime version", "tracks": "runtime/engine/ as a whole", "recorded_at": "runtime/engine/VERSION.md (not yet created, no governed change since Phase 1)" },
+    { "type": "Contract version", "tracks": "each of the 6 contracts independently", "recorded_at": "reports/archive/runtime-contract-design.md section headers, once changed" },
+    { "type": "Schema version", "tracks": "each JSON Schema in runtime/engine/schemas/ + reused runtime-state.schema.json", "recorded_at": "explicit version sibling key, added at first Release" },
+    { "type": "Workflow version", "tracks": "a workflow.json's own shape", "recorded_at": "currently absent -- disclosed pre-existing gap, not fixed this phase" },
+    { "type": "Artifact version", "tracks": "a specific artifact instance's version", "recorded_at": "ARTIFACT_STANDARD.md's version field, already fully specified, independent of the other 4" }
+  ],
+  "modules_not_independently_versioned": {
+    "reason": "a module page is a presentation of a contract or persistence model, not an independently-changeable unit; separate versioning would duplicate state"
+  },
+  "relationships": {
+    "runtime_version": "composed of 6 contract versions + 5(+1) schema versions",
+    "workflow_version": "orthogonal, not composed into Runtime version",
+    "artifact_version": "orthogonal, tracked per project run, never composed into Runtime version"
+  },
+  "increment_rules": [
+    { "level": "Runtime version", "patch": "Patch-classified change anywhere", "minor": "Minor-classified change anywhere", "major": "Major-classified change anywhere" },
+    { "level": "Contract version", "patch": "wording/citation fix", "minor": "new invariant added, non-breaking", "major": "state/gate/event/outcome count or boundary changes" },
+    { "level": "Schema version", "patch": "description-only edit", "minor": "new optional field added", "major": "required field added/removed/renamed, or const/enum value changes" }
+  ],
+  "runtime_version_bump_rule": "increments to the highest classification of any change since last Release, matching skill contract versioning precedent"
+}

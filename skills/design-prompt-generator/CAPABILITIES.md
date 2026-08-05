@@ -21,6 +21,16 @@
   routed there) can verify no instruction was invented outside the approved upstream artifacts.
 - Emit `design-generation-prompt.md` (human-readable) and `.json` (schema-validated) as a
   content-identical pair, per the universal Artifact Rule.
+- When requested per invocation (`target_engines`/`component_generation_requested`), derive up to
+  three additional artifacts strictly from `design-generation-prompt` — `figma-design-prompt`
+  (Figma-specific rendering using variables/auto-layout/component-property vocabulary),
+  `implementation-context` (technology/component/state-management notes for code-generation
+  tools), and `component-generation-guide` (per-component variant/state/prop breakdown) — never
+  introducing design intent absent from the core artifact.
+- Consume broader optional context (`business_analysis`/`prd`, `ux_research_package`,
+  `user_psychology_profile`, `brand_guidelines`, `localization_rules`) when supplied, to populate
+  the conditional artifacts' fields, and gracefully record a field `absent_by_design`/`null` with
+  a reason when the corresponding upstream artifact doesn't exist for a project.
 
 ## Known limitations
 - Cannot determine a mode when `project-context.design_system_status` is `"unknown"` and no
@@ -36,3 +46,9 @@
   in-review or draft specification is not a valid input (see `INPUT_CONTRACT.md` preconditions).
 - Does not resolve a genuine conflict between `design_system_status` and
   `design-intelligence-report` findings on its own — it escalates rather than picking a side.
+- Does not originate user-psychology, brand, or localization content when the corresponding
+  upstream artifact doesn't exist for a project — it records the affected field
+  `absent_by_design`/`null` with a reason rather than guessing or fabricating a plausible default.
+- Does not produce `figma-design-prompt`, `implementation-context`, or `component-generation-guide`
+  unless explicitly requested via `target_engines`/`component_generation_requested` — there is no
+  default or implicit trigger for any of the three conditional artifacts.

@@ -36,7 +36,10 @@ the one exception to "no Audit Agent Review in this workflow"** — see below.
 1. `design-prompt-generator` — reads the approved `ui-specification` referenced by
    `approved_ui_specification_ref` (no new design decisions made); produces
    `design-generation-prompt`, the execution-ready AI design instruction consumed by
-   `ui-designer`'s packaging step below. *(Stages 1, 2, 7 only — not a governed gate.)*
+   `ui-designer`'s packaging step below, plus, only if requested via `target_engines`/
+   `component_generation_requested`, any of `figma-design-prompt`, `implementation-context`,
+   `component-generation-guide` (each a strict derivative, never independent design intent).
+   *(Stages 1, 2, 7 only — not a governed gate.)*
 2. `ui-designer` — re-reads the approved `ui-specification` and the newly-produced
    `design-generation-prompt` (no new decisions made) and (re)populates all nine Figma Hand-Off
    stages (`00-ai-design-instructions` through `08-figma-build-instructions`) per

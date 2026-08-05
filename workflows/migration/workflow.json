@@ -1,0 +1,52 @@
+{
+  "workflow_id": "migration",
+  "name": "Migration",
+  "purpose": "Produce a migration plan (target technology recommendation, and, where the design system is in scope, a design-system migration guide) for an existing product/design system — no redesign, no new product scope.",
+  "when_to_use": "Entered only via orchestrator's Existing Project Decision Point (skills/orchestrator/DECISION_RULES.md) when project-context.requested_scope == \"migration\". Never selected directly from project-intake — migration presumes an existing product/design system, which is existing_product/existing_design_system's classification, not a separate project_type (see reports/phase-0/phase-0.4-gap-closure-audit.md for this design decision).",
+  "trigger_project_types": [
+    "existing_product",
+    "existing_design_system"
+  ],
+  "entry_precondition": "existing-project-analysis already produced (by workflows/existing-product's step 2, existing-project-analyzer, which always runs before the Existing Project Decision Point routes here) — this workflow never re-runs existing-project-analyzer.",
+  "required_inputs": [
+    "existing-project-analysis"
+  ],
+  "governed_lifecycle_note": "No step in this workflow is a PROJECT_CONSTITUTION.md Section 8 gate — technology-recommendation is advisory-only (never gated, existing precedent) and design-system-specification is self_review only (existing precedent, see workflows/design-system-only). No new gate is introduced.",
+  "skills_involved": [
+    "orchestrator",
+    "project-lifecycle-manager",
+    "technology-advisor",
+    "design-system-engineer"
+  ],
+  "execution_order": [
+    {
+      "step": 1,
+      "skill": "technology-advisor",
+      "produces": ["technology-recommendation"],
+      "note": "Required, not conditional, in this workflow — a migration cannot be planned without a target stack recommendation. Consumes existing-project-analysis.technical_analysis/dependency_map as grounding.",
+      "lifecycle_stages": [
+        { "stage": 1, "name": "Skill Execution", "actor": "technology-advisor", "produces": "technology-recommendation" },
+        { "stage": 2, "name": "Self Review", "actor": "technology-advisor", "reference": "skills/technology-advisor/QUALITY_CHECKLIST.md" },
+        { "stage": 7, "name": "Next Skill Handoff", "actor": "orchestrator", "next_step": 2 }
+      ]
+    },
+    {
+      "step": 2,
+      "skill": "design-system-engineer",
+      "condition": "existing-project-analysis.architecture_report.design_system_observation is non-null AND indicates the design system is in migration scope",
+      "produces": ["design-system-specification"],
+      "note": "Conditional — only when the migration actually touches the design system. mandate_source is existing-project-analysis (an explicit request per skills/design-system-engineer/INPUT_CONTRACT.md's 'explicit request' precondition), consuming technology-recommendation (step 1) for implementation_mapping.technology_context. migration_guide is the primary field populated in this invocation.",
+      "lifecycle_stages": [
+        { "stage": 1, "name": "Skill Execution", "actor": "design-system-engineer", "produces": "design-system-specification" },
+        { "stage": 2, "name": "Self Review", "actor": "design-system-engineer", "reference": "skills/design-system-engineer/QUALITY_CHECKLIST.md" },
+        { "stage": 7, "name": "Next Skill Handoff", "actor": "orchestrator", "next_step": "complete" }
+      ]
+    }
+  ],
+  "human_approval_points": [],
+  "human_approval_points_note": "None — technology-recommendation is advisory-only by existing system-wide precedent (see skills/technology-advisor/ARTIFACT_RULES.md); design-system-specification is self_review only. A human reviews the migration plan as informational output, not at a blocking gate.",
+  "generated_artifacts": [
+    "technology-recommendation",
+    "design-system-specification"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "Product Manager",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "role": "Product Manager",
   "description": "Owns product strategy, MVP 1-4 definition, feature prioritization, user stories, and acceptance criteria. Authors the PRD.",
   "inputs": [
@@ -19,7 +19,11 @@
   ],
   "outputs": [
     "prd.md",
-    "prd.json"
+    "prd.json",
+    "brand-guidelines.md",
+    "brand-guidelines.json",
+    "localization-rules.md",
+    "localization-rules.json"
   ],
   "next_skills": [
     "ux-researcher"
@@ -65,7 +69,9 @@
     "business-analyst"
   ],
   "artifacts": [
-    "prd"
+    "prd",
+    "brand-guidelines",
+    "localization-rules"
   ],
   "quality_checks": [
     "REVIEW_CRITERIA.md",
@@ -74,6 +80,7 @@
   "handoff_targets": [
     "ux-researcher",
     "ux-architect",
+    "design-prompt-generator",
     "orchestrator"
   ],
   "approval_required": true

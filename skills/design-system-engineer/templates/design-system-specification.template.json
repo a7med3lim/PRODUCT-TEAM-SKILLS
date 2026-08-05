@@ -1,0 +1,51 @@
+{
+  "artifact_type": "design-system-specification",
+  "skill": "design-system-engineer",
+  "version": "1.0.0",
+  "project_id": "{{project_id}}",
+  "created_at": "{{created_at}}",
+  "status": "draft",
+  "mandate_source": "",
+  "token_architecture": {
+    "tiers": ["primitive", "semantic", "component"],
+    "naming_convention": "",
+    "multi_brand": null,
+    "multi_theme": null,
+    "multi_platform": [],
+    "source": ""
+  },
+  "component_architecture": {
+    "composition_patterns": [],
+    "variant_state_model": "",
+    "naming_convention": "",
+    "versioning_policy": "",
+    "source": ""
+  },
+  "variable_architecture": {
+    "platforms": [],
+    "variable_exposure_model": "",
+    "source": ""
+  },
+  "implementation_mapping": {
+    "style_dictionary_mapping": "",
+    "storybook_mapping": "",
+    "figma_variables_mapping": "",
+    "technology_context": null,
+    "source": ""
+  },
+  "engineering_guide": [],
+  "migration_guide": {
+    "migration_needed": false,
+    "from_state": "",
+    "to_state": "",
+    "steps": [],
+    "risks": [],
+    "source": ""
+  },
+  "governance_policy": {
+    "contribution_policy": "",
+    "versioning_policy": "",
+    "deprecation_policy": ""
+  },
+  "open_questions": []
+}

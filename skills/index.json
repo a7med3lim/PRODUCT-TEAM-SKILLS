@@ -12,11 +12,15 @@
     "ux-researcher",
     "ux-architect",
     "ui-designer",
+    "design-prompt-generator",
     "audit-agent",
     "approval-agent",
-    "project-delivery-generator"
+    "project-delivery-generator",
+    "existing-project-analyzer",
+    "design-system-engineer",
+    "prompt-engineer"
   ],
-  "default_team_note": "audit-agent and approval-agent were added in a Phase 1 skills-foundation evolution (see each skill's VERSION.md changelog). Neither is yet wired into orchestrator's sequencing logic or any workflow.json gate list — that wiring is a separate, not-yet-made change to orchestrator and workflows/. design-prompt-generator was added in Phase 4.1.2 (see its VERSION.md changelog) and is likewise deliberately NOT included in default_team below — it is not yet wired into orchestrator's sequencing logic or any workflow.json step; see docs/design-prompt-generator-workflow-impact.md for the recommended, not-yet-authorized placement. project-delivery-generator was added in Phase 4.2.4 (see its VERSION.md changelog) and IS included in default_team below — unlike design-prompt-generator at its own admission, it was wired into orchestrator's handoff_targets/WORKFLOW.md and six of eight workflows in the same phase it was created; see docs/project-delivery-generator-implementation-report.md.",
+  "default_team_note": "Corrected in Phase 5.2.7: design-prompt-generator was omitted from default_team at its Phase 4.1.2 admission because it was not yet wired into orchestrator's sequencing logic or any workflow.json step at that time (see docs/design-prompt-generator-workflow-impact.md for the original, not-yet-authorized placement note). That wiring was completed in Phase 4.1.3.2 \u2014 design-prompt-generator is now wired into orchestrator's handoff_targets/WORKFLOW.md and 7 of 11 workflows (all but ux-only) \u2014 so its exclusion here was stale and has been corrected. audit-agent and approval-agent were added in a Phase 1 skills-foundation evolution and are wired into every gated workflow step via orchestrator/WORKFLOW.md. project-delivery-generator was added in Phase 4.2.4 and wired into orchestrator's handoff_targets/WORKFLOW.md and 6 of 11 workflows in the same phase it was created; see docs/project-delivery-generator-implementation-report.md. existing-project-analyzer, design-system-engineer, and prompt-engineer were added by the 'Complete the Missing Architecture' task (Phases D/E/F): existing-project-analyzer is invoked only for Existing Product/Existing Design System project types (not wired into new-product/feature-request/redesign/ui-only/ux-only/figma-handoff workflow.json files); design-system-engineer is invoked only when a design-system mandate exists (not wired into any workflow.json by default \u2014 orchestrator invokes it conditionally per DECISION_RULES.md); prompt-engineer is invoked only when an approved prd names an LLM/AI feature (not wired into any workflow.json by default, same conditional-invocation pattern). All 17 skills appear in default_team because each is part of the standard roster even though three are conditionally invoked, the same precedent already set for design-prompt-generator/project-delivery-generator.",
   "skills": [
     {
       "name": "orchestrator",
@@ -38,7 +42,7 @@
     {
       "name": "project-intake",
       "role": "Intake Analyst",
-      "description": "Classifies incoming requests into the six canonical project types and produces the Project Context Artifact.",
+      "description": "Classifies incoming requests into the eight canonical project types and produces the Project Context Artifact.",
       "category": "coordination",
       "dependencies": [],
       "outputs": [
@@ -121,7 +125,9 @@
         "business-analysis"
       ],
       "outputs": [
-        "prd"
+        "prd",
+        "brand-guidelines",
+        "localization-rules"
       ],
       "manifest": "skills/product-manager/skill-manifest.json",
       "definition": "skills/product-manager/SKILL.md",
@@ -136,7 +142,8 @@
         "prd"
       ],
       "outputs": [
-        "ux-research-package"
+        "ux-research-package",
+        "user-psychology-profile"
       ],
       "manifest": "skills/ux-researcher/skill-manifest.json",
       "definition": "skills/ux-researcher/SKILL.md",
@@ -176,17 +183,20 @@
     {
       "name": "design-prompt-generator",
       "role": "Design Execution Bridge Engineer",
-      "description": "Transforms an approved ui-specification (plus optional design-intelligence-report/ux-decision-record/technology-recommendation context) into a mode-selected, execution-ready AI design instruction for external design-generation tools.",
+      "description": "Transforms an approved ui-specification (plus optional design-intelligence-report/ux-decision-record/technology-recommendation/business-analysis/prd/ux-research-package context) into a mode-selected, execution-ready, vendor-agnostic AI design instruction, plus, only when requested, conditional derivative artifacts for Figma AI/MCP workflows, external AI coding tools, and external AI UI generators.",
       "category": "design-execution-bridge",
       "dependencies": [
         "ui-specification"
       ],
       "outputs": [
-        "design-generation-prompt"
+        "design-generation-prompt",
+        "figma-design-prompt",
+        "implementation-context",
+        "component-generation-guide"
       ],
       "manifest": "skills/design-prompt-generator/skill-manifest.json",
       "definition": "skills/design-prompt-generator/SKILL.md",
-      "doc_page": "skills/design-prompt-generator/README.md"
+      "doc_page": "docs/skills/design-prompt-generator.md"
     },
     {
       "name": "project-delivery-generator",
@@ -202,7 +212,52 @@
       ],
       "manifest": "skills/project-delivery-generator/skill-manifest.json",
       "definition": "skills/project-delivery-generator/SKILL.md",
-      "doc_page": "skills/project-delivery-generator/README.md"
+      "doc_page": "docs/skills/project-delivery-generator.md"
+    },
+    {
+      "name": "existing-project-analyzer",
+      "role": "Existing System Analyst",
+      "description": "Analyzes an existing SaaS product, website, mobile app, design system, or codebase into a single evidence-traceable analysis before any new-project skill reasons about it.",
+      "category": "existing-system-analysis",
+      "dependencies": [
+        "project-intake"
+      ],
+      "outputs": [
+        "existing-project-analysis"
+      ],
+      "manifest": "skills/existing-project-analyzer/skill-manifest.json",
+      "definition": "skills/existing-project-analyzer/SKILL.md",
+      "doc_page": "docs/skills/existing-project-analyzer.md"
+    },
+    {
+      "name": "design-system-engineer",
+      "role": "Design Systems Engineering Lead",
+      "description": "Engineers the token architecture, component architecture, variable architecture, and implementation mapping (Style Dictionary, Storybook, Figma Variables) a design-system mandate calls for.",
+      "category": "design-system-engineering",
+      "dependencies": [
+        "design-intelligence-analyzer"
+      ],
+      "outputs": [
+        "design-system-specification"
+      ],
+      "manifest": "skills/design-system-engineer/skill-manifest.json",
+      "definition": "skills/design-system-engineer/SKILL.md",
+      "doc_page": "docs/skills/design-system-engineer.md"
+    },
+    {
+      "name": "prompt-engineer",
+      "role": "AI/LLM Prompt Engineer",
+      "description": "Engineers and tests the prompt layer for an approved product feature that itself requires an LLM/AI capability. Never overlaps design-prompt-generator's mandate.",
+      "category": "ai-prompt-engineering",
+      "dependencies": [
+        "product-manager"
+      ],
+      "outputs": [
+        "ai-prompt-engineering-package"
+      ],
+      "manifest": "skills/prompt-engineer/skill-manifest.json",
+      "definition": "skills/prompt-engineer/SKILL.md",
+      "doc_page": "docs/skills/prompt-engineer.md"
     },
     {
       "name": "audit-agent",
@@ -217,7 +272,7 @@
       ],
       "manifest": "skills/audit-agent/skill-manifest.json",
       "definition": "skills/audit-agent/SKILL.md",
-      "doc_page": "skills/audit-agent/README.md"
+      "doc_page": "docs/skills/audit-agent.md"
     },
     {
       "name": "approval-agent",
@@ -233,7 +288,7 @@
       ],
       "manifest": "skills/approval-agent/skill-manifest.json",
       "definition": "skills/approval-agent/SKILL.md",
-      "doc_page": "skills/approval-agent/README.md"
+      "doc_page": "docs/skills/approval-agent.md"
     }
   ]
 }

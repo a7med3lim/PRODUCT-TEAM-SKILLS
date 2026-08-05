@@ -9,7 +9,7 @@ system but conforms to the `ux-decision-record` schema.
 
 ## When to Use
 
-Not tied to a single `project_type` — triggers on any of the six canonical project types
+Not tied to a single `project_type` — triggers on any of the eight canonical project types
 (`idea`, `prd`, `existing_product`, `existing_design_system`, `feature_request`, `redesign`).
 Selected when the raw user request explicitly scopes the deliverable to UI only **and** an
 approved `ux-decision-record` already exists for this `project_id` (supplied directly, or
@@ -58,3 +58,21 @@ Rough sequence of outputs:
 3. `ui-designer` consumes the existing onboarding `ux-decision-record` plus the new
    `design-intelligence-report`, produces `ui-specification` for the iOS onboarding screens, and
    populates the Figma Hand-Off package. Human approves, completing the workflow.
+
+## Runtime Contract (Phase 1.2)
+
+Machine-checkable entry/exit metadata for this workflow, per `runtime/engine/GATE_MODEL.md`'s
+per-workflow gate table and the audit's Findings F5/F6. This section documents expectations —
+it does not change `workflow.json`'s own logic; `skills/orchestrator/DECISION_RULES.md` remains
+the sole authority for actual routing.
+
+| Field | Value |
+|---|---|
+| **Supported `project_type`** | `any project type + explicit UI-only scope override` |
+| **Supported `requested_scope`** | not applicable -- selected via orchestrator's workflow_override mechanism |
+| **Routing source** | orchestrator's explicit scope-override detection; precondition-checked against an existing approved ux-decision-record before switching |
+| **Required upstream artifacts** | explicit_ui_only_scope_statement; approved_ux_decision_record_ref (precondition) |
+| **`execution_scope`** | narrow -- UI work only, no business/UX steps |
+| **`exit_condition`** | figma-hand-off-package populated (sole gate: ui-specification) -- project-status.phase set to complete |
+| **`generated_artifacts`** | `project-context`, `design-intelligence-report`, `technology-recommendation`, `ui-specification`, `design-generation-prompt`, `figma-design-prompt`, `implementation-context`, `component-generation-guide`, `figma-hand-off-package`, `audit-report`, `approval-package`, `approval-decision`, `project-delivery-package` |
+| **`approval_points`** | after ui-specification (sole gate) |

@@ -1,0 +1,30 @@
+{
+  "artifact_type": "existing-project-analysis",
+  "skill": "existing-project-analyzer",
+  "version": "1.0.0",
+  "project_id": "{{project_id}}",
+  "created_at": "{{created_at}}",
+  "status": "draft",
+  "system_category": "saas",
+  "evidence_disclosure": "",
+  "gap_analysis": [],
+  "technical_analysis": [],
+  "ux_audit": [],
+  "ui_audit": [],
+  "architecture_report": {
+    "summary": "",
+    "components": [],
+    "integration_points": [],
+    "design_system_observation": null,
+    "source": ""
+  },
+  "dependency_map": [],
+  "improvement_roadmap": [],
+  "migration_report": {
+    "migration_needed": false,
+    "migration_scope": "",
+    "risks": [],
+    "source": ""
+  },
+  "open_questions": []
+}

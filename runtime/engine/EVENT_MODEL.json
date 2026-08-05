@@ -1,0 +1,19 @@
+{
+  "doc_type": "runtime-engine-event-model",
+  "md_source": "runtime/engine/EVENT_MODEL.md",
+  "canonical_source": "skills/orchestrator/INPUT_CONTRACT.md (resume_signal enum)",
+  "events": [
+    { "type": "artifact_completed", "fires_when": "a skill returns a completed artifact pair", "payload": ["artifact_type", "skill", "version", "project_id", "status"] },
+    { "type": "human_gate_response", "fires_when": "a human has responded to a pending gate", "payload": "complete approval-decision object (outcome, approver, decided_at, conditions/reason)" },
+    { "type": "change_request", "fires_when": "human or skill raises a scope-changing request", "payload": ["description", "affected prior artifacts"] },
+    { "type": "conflict_raised", "fires_when": "a skill disputes an upstream artifact", "payload": ["objecting skill", "disputed artifact reference", "objection"] }
+  ],
+  "closed_set": true,
+  "additional_events_permitted": false,
+  "invariants": [
+    "an event not matching one of the four types is invalid and never routed",
+    "human_gate_response payload must already be a structured approval-decision, never a raw reply"
+  ],
+  "owning_module": "Event Router (modules/04-event-router.md)",
+  "also_recorded_by": "Execution Logger (modules/08-execution-logger.md)"
+}

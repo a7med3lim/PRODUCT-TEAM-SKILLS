@@ -2,8 +2,10 @@
 
 This page is the expanded, human-readable companion to
 [`../../architecture/skill-dependency-map.md`](../../architecture/skill-dependency-map.md), which
-remains the authoritative reference. All ten skills and their artifact-mediated dependencies are
-laid out here as a graph plus the boundary rules that keep their responsibilities from overlapping.
+remains the authoritative reference. The system has seventeen skills in total; the graph below
+walks the original ten-skill core chain in expanded form. For the four skills added since
+(`audit-agent`, `approval-agent`, `design-prompt-generator`, `project-delivery-generator`) and
+their dependencies, see `architecture/skill-dependency-map.md` directly, which is fully current.
 
 ## The core chain
 

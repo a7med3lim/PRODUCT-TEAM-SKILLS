@@ -1,0 +1,22 @@
+{
+  "doc_type": "runtime-module-spec",
+  "md_source": "runtime/engine/modules/04-event-router.md",
+  "module_number": 4,
+  "module_name": "Event Router",
+  "owns": "Contract 3 (Event Contract)",
+  "inputs": ["one of the four canonical events, already Validator-passed"],
+  "outputs": ["newly-eligible step notifications (artifact_completed/human_gate_response)", "raw event handed to Orchestrator (change_request/conflict_raised)"],
+  "dependencies": ["Validator (06)"],
+  "feeds": ["State Machine (01)", "Gate Engine (03)", "Execution Context Store (02)", "Execution Logger (08)"],
+  "failure_conditions": [
+    "event does not match one of the four canonical types",
+    "human_gate_response payload is a raw reply, not a structured approval-decision"
+  ],
+  "recovery_strategy": "refuse routing outright, report as invalid, never guess or coerce",
+  "boundary_never": [
+    "decide what a valid response means for the workflow",
+    "invent a fifth event type",
+    "interpret a raw human reply into a structured outcome"
+  ],
+  "canonical_rules_ref": "../EVENT_MODEL.md"
+}

@@ -1,6 +1,6 @@
-# Future CLI Specification — `apt` (AI Product Team)
+# Future CLI Specification — `ai-team` (AI Product Team)
 
-> **NONE OF THIS EXISTS YET.** There is no `apt` command, no npm/pip package, no binary, no
+> **NONE OF THIS EXISTS YET.** There is no `ai-team` command, no npm/pip package, no binary, no
 > installer, and no code implementing anything described below. This file is a specification for
 > consideration — a description of what a possible future CLI *could* do, written so a future
 > implementer has a starting design — not documentation of a tool you can run today. Every command
@@ -9,6 +9,17 @@
 > real, current, manual way to use this repository today.
 
 **This is a specification document. No runtime code exists yet; nothing here is executable.**
+
+**Scope note (Phase 0.5 — AI Team CLI & Project Initialization Experience):** this file's original
+9 commands are unchanged in shape but this revision (a) refreshes every stale count (this
+repository now defines 17 skills, 11 workflows, and 8 canonical `project_type` values, up from the
+14/8/6 this file originally described), and (b) adds `ai-team init` — the Initialization Wizard command
+— cross-referencing the now-concrete specification in `runtime/cli/`. `runtime/cli/` takes the
+generic commands below and gives three of them (`init`, the `create`/`run` combination, and
+`validate`) a fully worked specification: exact wizard question flow, exact generated-file shapes
+(`project-context.yaml`, `workflow-plan.yaml`, `runtime-state.json`) with JSON Schemas, and
+worked examples. Nothing in `runtime/cli/` makes any part of this file executable — it remains a
+specification, one level more concrete than before.
 
 ## 1. Why This Document Exists
 
@@ -19,9 +30,9 @@ manual process differs per tool). That is real and current.
 
 This document asks a forward-looking question only: *if someone later decided to automate parts of
 that manual process, what shape might that automation take?* It proposes a tentatively-named CLI,
-`apt`, purely as a design exercise, so that if a future implementer picks this up, they have a
+`ai-team`, purely as a design exercise, so that if a future implementer picks this up, they have a
 starting specification rather than a blank page. Nothing here commits the project to building
-`apt`, to the name `apt`, or to any particular technology.
+`ai-team`, to the name `ai-team`, or to any particular technology.
 
 ## 2. Relationship to Things That Actually Exist
 
@@ -29,7 +40,7 @@ Every command below is specified in terms of the ten real runtime components def
 `runtime/runtime-components.md` (Runtime Adapter, Package Loader, Skill Loader, Workflow Loader,
 Artifact Manager, Workspace Generator, Approval Manager, Execution Context, Output Writer, History
 Manager) and the real pipeline in `runtime/architecture.md`. None of those components have an
-implementation either — they too are specifications. `apt` is simply the hypothetical command-line
+implementation either — they too are specifications. `ai-team` is simply the hypothetical command-line
 surface a human or script might use to trigger them, if they were ever built. Where a command
 touches project workspace structure, it refers to `runtime/workspace-generator.md`; where it
 touches failure behavior, it refers to `runtime/error-handling.md`; where it touches validation,
@@ -38,7 +49,7 @@ it refers to the same categories of check already performed manually and recorde
 
 ## 3. Commands
 
-### `apt install`
+### `ai-team install`
 
 **Purpose:** Would load the skills system (in full or in part) into a target AI tool's context,
 replacing today's manual "clone the repo, then copy/upload/attach files by hand" process described
@@ -46,13 +57,12 @@ per-tool in `docs/installation/`.
 
 **Arguments (proposed):**
 ```
-apt install [--full-team | --skill <name>] [--tool <claude|chatgpt|gemini|cursor|qwen|local>] [--path <repo-path>]
+ai-team install [--full-team | --skill <name>] [--tool <claude|chatgpt|gemini|cursor|qwen|local>] [--path <repo-path>]
 ```
-- `--full-team` — mirrors today's `docs/installation/install-full-team.md` method (all 10 skills).
+- `--full-team` — mirrors today's `docs/installation/install-full-team.md` method (all 17 skills,
+  per `skills/index.json`'s `default_team`).
 - `--skill <name>` — mirrors today's `docs/installation/install-single-skill.md` method; `<name>`
-  would be one of the ten canonical skill names (`orchestrator`, `project-intake`,
-  `project-lifecycle-manager`, `design-intelligence-analyzer`, `technology-advisor`,
-  `business-analyst`, `product-manager`, `ux-researcher`, `ux-architect`, `ui-designer`).
+  would be one of the 17 canonical skill names in `skills/index.json`.
 - `--tool` — which of the six tools named in `package-manifest.json`'s `compatible_agents` to
   target; the value set matches that list exactly.
 - `--path` — local clone location, if not the current directory.
@@ -67,22 +77,55 @@ best, prepare and stage the right files for a human to paste or upload — it co
 ChatGPT, Gemini, or Qwen to ingest them, since none of those tools currently expose an API this
 repository controls for that purpose.
 
-**Future Notes:** Whether `apt install` could ever be more than a file-staging convenience
+**Future Notes:** Whether `ai-team install` could ever be more than a file-staging convenience
 depends entirely on which tools eventually expose a programmatic context-loading API import path
 worth wrapping — an open question at the time of writing.
 
-### `apt create`
+### `ai-team init` (Phase 0.5)
 
-**Purpose:** Would scaffold a new project workspace on disk before any skill work begins.
+**Purpose:** Would run the Initialization Wizard — a guided question flow producing a complete,
+schema-valid project bootstrap without the human needing to know this system's internal artifact
+shapes up front. This is the concrete, worked-out specification for what `ai-team create` (below) only
+sketched; see `runtime/cli/INIT_WIZARD.md` for the full question flow and
+`runtime/cli/BOOTSTRAP.md` for what it hands off to.
 
 **Arguments (proposed):**
 ```
-apt create <project-name> --type <idea|prd|existing-product|existing-design-system|feature-request|redesign>
+ai-team init [<project-name>] [--type <project-type>] [--non-interactive]
+```
+- `<project-name>` — optional; if omitted, the wizard's first question asks for it.
+- `--type` — optional pre-answer for one of the 8 canonical `project_type` values (see
+  `runtime/cli/INIT_WIZARD.md`); if omitted, the wizard's classification questions derive it, the
+  same signals `project-intake/DECISION_RULES.md` already defines.
+- `--non-interactive` — would accept all answers via flags/a config file instead of prompting,
+  for scripted use.
+
+**Expected Behavior (conceptual):** Would ask the question sequence in
+`runtime/cli/INIT_WIZARD.md`, then invoke the **Workspace Generator** (per `ai-team create`'s behavior
+below) and write the three Phase 0.5 generated files — `project-context.yaml`,
+`workflow-plan.yaml`, `runtime-state.json` — per `runtime/cli/GENERATED_FILES.md`'s exact shapes,
+which are schema-validated against `runtime/cli/schemas/*.schema.json`. It would not itself
+classify the project type or select the workflow — those remain `project-intake`'s and
+`orchestrator`'s decisions respectively; the wizard's role is only to collect the raw answers
+those two skills need, in the same shape `raw_request`/`task-assignment` already require.
+
+**Future Notes:** Same packaging/tool-coverage open questions as every other command in this file
+— see Section 4.
+
+### `ai-team create`
+
+**Purpose:** Would scaffold a new project workspace on disk before any skill work begins. `ai-team
+init` (above) is the fuller, wizard-driven version of this same action; `ai-team create` would remain
+as a lower-level, non-interactive primitive `ai-team init` calls internally.
+
+**Arguments (proposed):**
+```
+ai-team create <project-name> --type <project-type>
 ```
 - `<project-name>` — becomes the `projects/<product-name>/` folder name.
-- `--type` — one of the six canonical project types, used to pre-select the likely workflow later
-  at `apt run` time (see `architecture/workflow-map.md`, which `apt run` would consult, not
-  `apt create` itself).
+- `--type` — one of the 8 canonical project types (see `runtime/cli/INIT_WIZARD.md`), used to
+  pre-select the likely workflow later at `ai-team run` time (see `architecture/workflow-map.md`,
+  which `ai-team run` would consult, not `ai-team create` itself).
 
 **Expected Behavior (conceptual):** Would invoke the **Workspace Generator** to materialize the
 project folder structure described in `runtime/workspace-generator.md` (which itself unions the
@@ -90,21 +133,23 @@ layout in `docs/release/project-workspace-model.md` with the additional runtime-
 folders `approvals/`, `history/`, `logs/`, `exports/`). It would not invoke the Orchestrator or run
 any skill — this command only prepares an empty, correctly shaped workspace to write into.
 
-**Future Notes:** Undecided whether `apt create` should require a `--type` up front or let
+**Future Notes:** Undecided whether `ai-team create` should require a `--type` up front or let
 `project-intake` (the real skill that already determines project type per its own contract) infer
-it later during `apt run`, making `--type` an optional hint rather than a requirement.
+it later during `ai-team run`, making `--type` an optional hint rather than a requirement.
 
-### `apt run`
+### `ai-team run`
 
 **Purpose:** Would execute a workflow against a project workspace — the closest analog to actually
 "running" the product team.
 
 **Arguments (proposed):**
 ```
-apt run <project-name> [--workflow <id>] [--step <skill-name>] [--resume]
+ai-team run <project-name> [--workflow <id>] [--step <skill-name>] [--resume]
 ```
-- `--workflow <id>` — one of the eight canonical workflow ids (`new-product`, `existing-prd`,
-  `existing-product`, `redesign`, `feature-request`, `ux-only`, `ui-only`, `figma-handoff`); if
+- `--workflow <id>` — one of the 11 canonical workflow ids (`new-product`, `existing-prd`,
+  `existing-product`, `redesign`, `feature-request`, `ux-only`, `ui-only`, `figma-handoff`,
+  `design-system-only`, `migration`, `prompt-engineering-only` — Phase 0.4 added the final three);
+  if
   omitted, would be inferred from the project's stored type via `architecture/workflow-map.md`.
 - `--step <skill-name>` — run a single skill in isolation rather than the full workflow sequence.
 - `--resume` — continue from the last completed step rather than restarting.
@@ -121,19 +166,19 @@ hand off to the **Approval Manager** and pause rather than proceed automatically
 governance model (`PROJECT_CONSTITUTION.md`) requires human approval gates, and no future
 automation should be specified as bypassing them.
 
-**Future Notes:** Whether `apt run` should be a single blocking foreground process or something
+**Future Notes:** Whether `ai-team run` should be a single blocking foreground process or something
 that can be resumed across sessions (hence `--resume`) is unresolved, as is whether concurrent
 skills within a workflow (if any workflow ever allows parallel steps) would be sequenced or
 parallelized.
 
-### `apt doctor`
+### `ai-team doctor`
 
 **Purpose:** Would diagnose problems with an installation or a project workspace without changing
 anything.
 
 **Arguments (proposed):**
 ```
-apt doctor [--project <project-name>] [--tool <claude|chatgpt|gemini|cursor|qwen|local>] [--verbose]
+ai-team doctor [--project <project-name>] [--tool <claude|chatgpt|gemini|cursor|qwen|local>] [--verbose]
 ```
 
 **Expected Behavior (conceptual):** Would check for the failure conditions already cataloged in
@@ -146,12 +191,12 @@ condition, rather than inventing new ones. It would not attempt fixes itself unl
 `--fix` flag were added (deliberately not specified here, since auto-remediation raises questions
 about touching artifacts a human hasn't approved).
 
-**Future Notes:** Open question whether `apt doctor` should also check tool-side state (e.g.,
+**Future Notes:** Open question whether `ai-team doctor` should also check tool-side state (e.g.,
 "is this file actually loaded into the target tool's context right now") — for API-less tools like
 ChatGPT that may not be answerable at all, which is itself a reason this command might stay
 scoped to local, on-disk checks only.
 
-### `apt validate`
+### `ai-team validate`
 
 **Purpose:** Would check that the repository's own JSON schemas and manifests are internally
 consistent — the automated counterpart to the manual checks already recorded in
@@ -159,7 +204,7 @@ consistent — the automated counterpart to the manual checks already recorded i
 
 **Arguments (proposed):**
 ```
-apt validate [--skills | --workflows | --artifacts | --manifests | --all] [--strict]
+ai-team validate [--skills | --workflows | --artifacts | --manifests | --all] [--strict]
 ```
 
 **Expected Behavior (conceptual):** Would validate each skill's `skill-manifest.json` against its
@@ -169,7 +214,7 @@ workflow.json` only references real skill names from the canonical ten, confirm
 confirm every artifact type in `artifacts/registry/artifact-registry.json` has a matching
 `OUTPUT_SCHEMA.json` in its producing skill's folder. This mirrors, rather than replaces, the kind
 of consistency review already performed by hand for `docs/release/release-readiness-report.md`;
-`apt validate` would not touch or regenerate that report, only perform the same class of check on
+`ai-team validate` would not touch or regenerate that report, only perform the same class of check on
 demand.
 
 **Future Notes:** Undecided whether `--strict` should fail on warnings (e.g., an optional field
@@ -177,18 +222,18 @@ present in one skill's manifest but absent in another's) or only on hard inconsi
 a policy question, not a technical one, and would need a decision from whoever governs
 `PROJECT_CONSTITUTION.md`-level rules before being resolved.
 
-### `apt update`
+### `ai-team update`
 
-**Purpose:** Would refresh a previously installed set of skill files (per `apt install`) to a
+**Purpose:** Would refresh a previously installed set of skill files (per `ai-team install`) to a
 newer version of the package, e.g. moving from package version `1.1.0` to a later release.
 
 **Arguments (proposed):**
 ```
-apt update [--project <project-name>] [--check-only]
+ai-team update [--project <project-name>] [--check-only]
 ```
 
 **Expected Behavior (conceptual):** Would invoke the **Package Loader** again to compare the
-currently loaded package version (tracked wherever `apt install` recorded it — unresolved, see
+currently loaded package version (tracked wherever `ai-team install` recorded it — unresolved, see
 Future Notes) against the version field in the repo's current `package-manifest.json`, then
 re-invoke the **Skill Loader** for any changed skill contracts. It would explicitly not touch
 artifacts already produced under `projects/<project-name>/` — those remain governed by
@@ -201,14 +246,14 @@ local state (most manual-loading tools per `runtime/compatibility-matrix.md`) is
 command may only be fully meaningful for tools with genuine local/API-driven installs, such as
 Claude Code or Cursor.
 
-### `apt export`
+### `ai-team export`
 
 **Purpose:** Would produce a packaged bundle of a project's outputs ready to hand to an external
 tool or person — most concretely, a Figma Hand-Off package.
 
 **Arguments (proposed):**
 ```
-apt export <project-name> [--target figma-handoff|all-artifacts] [--out <path>]
+ai-team export <project-name> [--target figma-handoff|all-artifacts] [--out <path>]
 ```
 
 **Expected Behavior (conceptual):** Would invoke the **Output Writer** and the workspace's
@@ -223,14 +268,14 @@ be eligible for export by default, consistent with this system's approval-gated 
 **Future Notes:** Unresolved whether draft or in-review artifacts should be exportable at all
 behind an explicit override flag, or never — a governance question, not a technical one.
 
-### `apt clean`
+### `ai-team clean`
 
 **Purpose:** Would clear runtime-only, non-governed state — logs and temporary execution
 artifacts — without touching any governed project artifact.
 
 **Arguments (proposed):**
 ```
-apt clean [--project <project-name>] [--logs-only] [--dry-run]
+ai-team clean [--project <project-name>] [--logs-only] [--dry-run]
 ```
 
 **Expected Behavior (conceptual):** Would clear the contents of a project's `logs/` folder (the
@@ -241,12 +286,12 @@ a governed artifact) and any transient Execution Context scratch state, while ne
 holds a governed artifact, an approval record, or an export bundle would be explicitly out of
 scope for this command. `--dry-run` would list what would be removed without removing it.
 
-**Future Notes:** Open question whether `apt clean` should have a retention window (e.g., "keep
+**Future Notes:** Open question whether `ai-team clean` should have a retention window (e.g., "keep
 the last N runs' logs") rather than an all-or-nothing clear — not decided.
 
 ## 4. Cross-Cutting Open Questions
 
-These apply to `apt` as a whole and are intentionally left unresolved by this specification:
+These apply to `ai-team` as a whole and are intentionally left unresolved by this specification:
 
 - **Packaging:** should this ever become a real npm or pip package, a single compiled binary, or
   stay a thin wrapper script over the manual steps in `docs/installation/`? Not decided — this
@@ -254,17 +299,19 @@ These apply to `apt` as a whole and are intentionally left unresolved by this sp
   or distribution channel.
 - **Tool coverage:** per `runtime/compatibility-matrix.md`, several target tools (ChatGPT, Gemini,
   Qwen, most local models) have no API this repository controls for programmatic context loading.
-  For those, `apt` commands above would necessarily degrade to "prepare files for manual
+  For those, `ai-team` commands above would necessarily degrade to "prepare files for manual
   loading" rather than true automation — this document does not pretend otherwise.
-- **Governance boundary:** nothing in this specification should be read as proposing that `apt`
+- **Governance boundary:** nothing in this specification should be read as proposing that `ai-team`
   bypass human approval gates, edit governed files under `skills/*/[canonical files]`,
   `workflows/`, `artifacts/registry/`, `architecture/`, or `PROJECT_CONSTITUTION.md`, or act as a
   replacement for the approval process itself. Any real future implementation would need explicit
   governance sign-off for what it is and is not allowed to touch.
-- **Naming:** `apt` is a tentative, placeholder name chosen only for readability in this document.
-  It has not been checked for conflicts with existing tools (note that Debian's package manager
-  already uses this name, which a real implementation would need to address) and is not a
-  commitment.
+- **Naming:** originally specified under the placeholder `apt` (chosen only for readability, and
+  never checked against conflicts — Debian's package manager already uses that name). Phase 0.5
+  decided the command name as `ai-team`, avoiding that conflict; every command in this file and in
+  `runtime/cli/` now uses it. This is still a specification decision, not a package-registry
+  reservation — a real implementation would still need to confirm `ai-team` is free on whichever
+  package registries it targets (npm, pip, Homebrew, etc.) before shipping.
 
 ## 5. Summary
 

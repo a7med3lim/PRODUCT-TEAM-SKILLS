@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/PROJECT_CONSTITUTION.json",
+  "description": "Structured governance index for PROJECT_CONSTITUTION.md, Section 3 (Authority Boundaries) onward is policy-level only. This is NOT a content-identical mirror of the Markdown prose - it is a machine-readable projection of the governance rules Runtime consumes, per Pattern B (narrative + structured index) documented in reports/archive/runtime-foundation-alignment.md and reports/archive/constitution-hardening-plan.md. PROJECT_CONSTITUTION.md remains the sole authoritative prose source; this file is derived from it.",
+  "version": "1.1.0",
+  "ratified": "2026-07-29",
+  "effective_date": "2026-07-30",
+
+  "mission": "This framework turns a raw idea into validated, build-ready product artifacts through a governed sequence of specialized professional roles, each with exactly one accountable owner, producing versioned artifacts (never conversation alone) and requiring explicit human approval at every consequential transition.",
+
+  "principles": [
+    { "id": 1, "name": "Artifact First", "statement": "No agent's work is complete until it has emitted its owned artifact in the required form; an undocumented decision does not count as having happened.", "immutable": true },
+    { "id": 2, "name": "Single Responsibility", "statement": "Each agent owns a specific, named responsibility; no agent may duplicate another agent's authority or claim decision rights over the same concern.", "immutable": true },
+    { "id": 3, "name": "Human In The Loop", "statement": "An agent may draft, analyze, score, and recommend without limit; it may never commit the project to a direction a human has not explicitly confirmed.", "immutable": true },
+    { "id": 4, "name": "Audit Before Approval", "statement": "No artifact may reach human approval before passing independent audit review; this is a precondition of every approval gate, not an optional enhancement.", "immutable": true },
+    { "id": 5, "name": "No Self Approval", "statement": "No agent can approve its own output; approval authority is never held by the agent that produced the artifact being approved.", "immutable": true },
+    { "id": 6, "name": "Traceable Decisions", "statement": "Every major decision must carry an owner, a reason, an input, and an output; a decision missing any of these four is an ungrounded decision and a quality failure.", "immutable": true },
+    { "id": 7, "name": "Design System Reuse First", "statement": "Existing systems must be analyzed before creating new foundations; a new foundation is created only when no usable system exists, and must be grounded in real context, never invented arbitrarily.", "immutable": true },
+    { "id": 8, "name": "Technology Advisory Only", "statement": "A technology-advisory role recommends only; product or design authority always accepts or rejects that recommendation, and the decision is always recorded.", "immutable": true }
+  ],
+
+  "human_approval_policy": {
+    "human_owns_final_approval": true,
+    "no_agent_may_substitute_judgment_at_a_gate": true,
+    "no_inference_or_default_from_silence": true,
+    "no_rounding_conditional_to_unconditional": true,
+    "no_rounding_ambiguous_to_definite": true,
+    "facilitating_roles_may_only": ["assemble_summary", "capture_response", "structure_into_record"],
+    "facilitating_roles_may_never": ["approve", "infer_outcome", "default_outcome", "time_out_to_outcome"]
+  },
+
+  "authority_rules": {
+    "single_responsibility_required": true,
+    "no_overlapping_ownership": true,
+    "boundary_stated_by": "owning_agent_own_contract",
+    "current_agent_to_responsibility_mapping_maintained_at": "skill_contract_layer",
+    "roster_independence": "this document does not enumerate current agents; a future roster may grow, shrink, or rename without amending this section, provided every agent satisfies the boundary rule and extension_requirements"
+  },
+
+  "artifact_governance": {
+    "required_properties": [
+      "markdown_projection",
+      "json_projection_content_identical",
+      "owner",
+      "version",
+      "status",
+      "reviewer",
+      "approval_state"
+    ],
+    "incomplete_if_missing_any_required_property": true,
+    "lifecycle_policy": {
+      "progression_is_fixed_and_non_skippable": true,
+      "no_regression_except_new_version": true,
+      "revised_artifact_is_new_version_not_in_place_edit": true,
+      "specific_states_and_transitions_defined_at": "runtime_artifact_standard_layer"
+    },
+    "review_policy": {
+      "independent_audit_required_before_human_approval": true,
+      "every_review_resolves_to_one_closed_outcome": true,
+      "specific_stages_and_outcome_vocabulary_defined_at": "skill_contract_layer"
+    }
+  },
+
+  "change_management": {
+    "process": ["proposal", "review", "approval", "implementation"],
+    "proposal_states_impact_on": ["authority_boundaries", "artifact_lifecycle", "workflow_sequencing_touched"],
+    "review_examines_against": "every_principle_in_section_2",
+    "approval_is_human_decision": true,
+    "no_silent_change_to": ["this_document", "agent_ownership_boundary", "artifact_required_contract"],
+    "applies_to": ["skills", "agents", "workflows", "artifact_contracts"]
+  },
+
+  "extension_requirements": {
+    "required_elements": [
+      "mission",
+      "responsibilities_with_non_responsibilities",
+      "inputs",
+      "outputs",
+      "artifact_ownership",
+      "review_rules",
+      "handoff_rules_mediated_never_direct",
+      "approval_rules"
+    ],
+    "incomplete_if_missing_any_element": true,
+    "admission_follows": "change_management_process"
+  }
+}

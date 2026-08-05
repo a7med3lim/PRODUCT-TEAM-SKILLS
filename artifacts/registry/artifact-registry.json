@@ -232,6 +232,41 @@
       "approval_stage": "human_approval"
     },
     {
+      "name": "brand-guidelines",
+      "owner_skill": "product-manager",
+      "producer": "product-manager",
+      "consumers": [
+        "ui-designer",
+        "design-prompt-generator",
+        "prompt-engineer"
+      ],
+      "version": "1.0",
+      "schema_location": "skills/product-manager/OUTPUT_SCHEMA.json",
+      "description": "Brand personality, voice, values, visual tone (advisory), and communication principles, produced alongside prd.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
+    },
+    {
+      "name": "localization-rules",
+      "owner_skill": "product-manager",
+      "producer": "product-manager",
+      "consumers": [
+        "ui-designer",
+        "design-prompt-generator"
+      ],
+      "version": "1.0",
+      "schema_location": "skills/product-manager/OUTPUT_SCHEMA.json",
+      "description": "Target languages, RTL/LTR, date/time/currency/number formats, localization-specific accessibility rules, produced alongside prd.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
+    },
+    {
       "name": "ux-research-package",
       "owner_skill": "ux-researcher",
       "producer": "ux-researcher",
@@ -247,6 +282,23 @@
       "blocking": true,
       "review_stage": "audit_agent_review",
       "approval_stage": "human_approval"
+    },
+    {
+      "name": "user-psychology-profile",
+      "owner_skill": "ux-researcher",
+      "producer": "ux-researcher",
+      "consumers": [
+        "ux-architect",
+        "design-prompt-generator"
+      ],
+      "version": "1.0",
+      "schema_location": "skills/ux-researcher/OUTPUT_SCHEMA.json",
+      "description": "Mental Models, Cognitive Load, Decision-Making, Trust, Motivation, Emotional Journey, Behavioral Triggers, and Friction analyses, produced alongside ux-research-package.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
     },
     {
       "name": "ux-decision-record",
@@ -395,6 +447,66 @@
       "approval_stage": "none"
     },
     {
+      "name": "figma-design-prompt",
+      "owner_skill": "design-prompt-generator",
+      "producer": "design-prompt-generator",
+      "consumers": [
+        "figma-ai-mcp-workflows",
+        "ui-designer",
+        "human"
+      ],
+      "version": "1.0",
+      "schema_location": "skills/design-prompt-generator/OUTPUT_SCHEMA.json",
+      "description": "Conditional, Figma-specific derivative of design-generation-prompt, produced only when target_engines requests a Figma target; never an independent source of design intent.",
+      "conditional": true,
+      "produced_when": "target_engines includes a Figma-targeting value",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
+    },
+    {
+      "name": "implementation-context",
+      "owner_skill": "design-prompt-generator",
+      "producer": "design-prompt-generator",
+      "consumers": [
+        "external-ai-coding-tools",
+        "technology-advisor",
+        "human"
+      ],
+      "version": "1.0",
+      "schema_location": "skills/design-prompt-generator/OUTPUT_SCHEMA.json",
+      "description": "Conditional technical/component/state-management context derived from design-generation-prompt, produced only when target_engines names a code-generation-capable target.",
+      "conditional": true,
+      "produced_when": "target_engines includes a code-generation-capable target (e.g. cursor, v0, bolt, lovable)",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
+    },
+    {
+      "name": "component-generation-guide",
+      "owner_skill": "design-prompt-generator",
+      "producer": "design-prompt-generator",
+      "consumers": [
+        "external-ai-ui-generators",
+        "ui-designer",
+        "human"
+      ],
+      "version": "1.0",
+      "schema_location": "skills/design-prompt-generator/OUTPUT_SCHEMA.json",
+      "description": "Conditional, per-component breakdown (variants/states/props/interaction rules) derived from design-generation-prompt, produced only when explicitly requested.",
+      "conditional": true,
+      "produced_when": "component_generation_requested is true",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
+    },
+    {
       "name": "project-delivery-package",
       "owner_skill": "project-delivery-generator",
       "producer": "project-delivery-generator",
@@ -409,6 +521,61 @@
       "audit_required": true,
       "blocking": false,
       "review_stage": "audit_agent_review",
+      "approval_stage": "none"
+    },
+    {
+      "name": "existing-project-analysis",
+      "owner_skill": "existing-project-analyzer",
+      "producer": "existing-project-analyzer",
+      "consumers": [
+        "business-analyst",
+        "design-intelligence-analyzer",
+        "technology-advisor",
+        "ux-architect",
+        "ui-designer",
+        "design-system-engineer",
+        "project-lifecycle-manager"
+      ],
+      "version": "1.0",
+      "schema_location": "skills/existing-project-analyzer/OUTPUT_SCHEMA.json",
+      "description": "Evidence-traceable analysis of an existing SaaS/website/mobile app/design system/codebase: Gap Analysis, Technical Analysis, UX Audit, UI Audit, Architecture Report, Dependency Map, Improvement Roadmap, Migration Report. Produced only for Existing Product/Existing Design System project types, before business-analyst runs.",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
+    },
+    {
+      "name": "design-system-specification",
+      "owner_skill": "design-system-engineer",
+      "producer": "design-system-engineer",
+      "consumers": [
+        "ui-designer",
+        "design-prompt-generator"
+      ],
+      "version": "1.0",
+      "schema_location": "skills/design-system-engineer/OUTPUT_SCHEMA.json",
+      "description": "Engineered Token Architecture, Component Architecture, Variable Architecture, Implementation Mapping (Style Dictionary/Storybook/Figma Variables), Engineering Guide, Migration Guide, and Governance Policy for a design system. Produced only when a design-system mandate exists (design-intelligence-report Strategy/Foundation-Creation/Recovery, or explicit request).",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
+    },
+    {
+      "name": "ai-prompt-engineering-package",
+      "owner_skill": "prompt-engineer",
+      "producer": "prompt-engineer",
+      "consumers": [
+        "external development process implementing the AI feature"
+      ],
+      "version": "1.0",
+      "schema_location": "skills/prompt-engineer/OUTPUT_SCHEMA.json",
+      "description": "System/Developer/User Prompt, Prompt Chains, Evaluation Prompt, Tool-Calling Prompt, Structured Output Prompt, Prompt Templates, Prompt Library entry, Few-Shot Examples, Role Prompts, Prompt Testing, and Prompt Quality Report for one approved prd feature requiring an LLM/AI capability. Never overlaps design-prompt-generator's artifacts (external design/code-generation-tool prompts).",
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
       "approval_stage": "none"
     }
   ]

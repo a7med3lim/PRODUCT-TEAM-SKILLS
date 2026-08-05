@@ -3,7 +3,7 @@
 ## Purpose
 
 A sanctioned place for contributors to add new professional roles to the AI Product Team beyond
-the 10 core skills in `skills/`, without modifying core skill files.
+the skills already in `skills/`, without modifying core skill files.
 
 ## How Contributors Add Extensions
 

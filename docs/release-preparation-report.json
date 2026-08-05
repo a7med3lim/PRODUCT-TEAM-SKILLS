@@ -6,7 +6,7 @@
   "versioning_decision": {
     "instructed_version": "v1.0.0",
     "conflict_found": true,
-    "conflict_detail": "RELEASE_NOTES_v1.0.0.md and CHANGELOG.md already contain real historical content for the actual original v1.0.0 release; package-manifest.json was already at 1.1.0; git tags v1.0.0/v1.1.0/v1.2.0 already exist, with v1.1.0 already pushed to origin and v1.2.0 already created earlier this session for this exact frozen state.",
+    "conflict_detail": "reports/archive/RELEASE_NOTES_v1.0.0.md and CHANGELOG.md already contain real historical content for the actual original v1.0.0 release; package-manifest.json was already at 1.1.0; git tags v1.0.0/v1.1.0/v1.2.0 already exist, with v1.1.0 already pushed to origin and v1.2.0 already created earlier this session for this exact frozen state.",
     "surfaced_to_user_before_any_file_touched": true,
     "user_decision": "v1.2.0",
     "applied_consistently": true
@@ -14,7 +14,7 @@
   "version_freeze": {
     "version": "v1.2.0",
     "status": "Stable Release",
-    "consistent_across": ["package-manifest.json", "README.md", "CHANGELOG.md", "ROADMAP.md", "docs/VERSIONING.md", "RELEASE_NOTES_v1.2.0.md"]
+    "consistent_across": ["package-manifest.json", "README.md", "CHANGELOG.md", "ROADMAP.md", "docs/VERSIONING.md", "reports/archive/RELEASE_NOTES_v1.2.0.md"]
   },
   "files_changed": [
     { "file": "package-manifest.json", "change": "version 1.1.0 -> 1.2.0; installation_methods[0].description corrected from '10 skills' to '14 skills'." },
@@ -23,7 +23,7 @@
     { "file": "CHANGELOG.md", "change": "New [1.2.0] entry prepended above unmodified [1.1.0] and [1.0.0] entries." },
     { "file": "docs/VERSIONING.md", "change": "One new bullet documenting v1.2.0's Minor semver classification, inserted after the existing v1.1.0 bullet." },
     { "file": ".gitignore", "change": "Extended additively: kept .DS_Store, added OS junk, editor folders, .env/.env.local, *.log." },
-    { "file": "RELEASE_NOTES_v1.2.0.md", "change": "New file - full release notes per required outline." },
+    { "file": "reports/archive/RELEASE_NOTES_v1.2.0.md", "change": "New file - full release notes per required outline." },
     { "file": "docs/github-release-checklist.md", "change": "New file." },
     { "file": "docs/release-preparation-report.md", "change": "New file - this report." },
     { "file": "docs/release-preparation-report.json", "change": "New file - this report." }
@@ -34,8 +34,8 @@
     "any skills/* contract file",
     "artifacts/registry/*",
     "any architecture/* file",
-    "RELEASE_NOTES_v1.0.0.md",
-    "RELEASE_NOTES_v1.1.0.md"
+    "reports/archive/RELEASE_NOTES_v1.0.0.md",
+    "reports/archive/RELEASE_NOTES_v1.1.0.md"
   ],
   "release_notes_content_verification": {
     "sections_present": ["Overview", "Architecture Summary", "14 Skills", "22 Artifacts", "Workflow Summary", "Governance Summary", "Major Features", "Known Limitations", "Future Roadmap (v1.3)"],
@@ -47,14 +47,14 @@
   },
   "verification_results": [
     { "check": "json_validation", "result": "pass", "detail": "every .json file in the repository (excluding .git/) parses cleanly" },
-    { "check": "broken_links", "result": "pass", "detail": "README.md and RELEASE_NOTES_v1.2.0.md checked for relative markdown links; zero broken" },
+    { "check": "broken_links", "result": "pass", "detail": "README.md and reports/archive/RELEASE_NOTES_v1.2.0.md checked for relative markdown links; zero broken" },
     { "check": "missing_files", "result": "pass", "detail": "every referenced file exists and is readable" },
     { "check": "readme_references", "result": "pass", "detail": "version banners, skill counts, gate counts, and Release History table internally consistent" },
     { "check": "version_consistency", "result": "pass", "detail": "1.2.0 appears consistently across all version-bearing files" },
     { "check": "architecture_consistency", "result": "pass", "detail": "skills/index.json (14), artifact-registry.json (22), package-manifest.json (14), all four architecture/*.md files agree" }
   ],
   "git_instructions_provided_not_executed": [
-    "git add .gitignore CHANGELOG.md README.md ROADMAP.md docs/VERSIONING.md package-manifest.json RELEASE_NOTES_v1.2.0.md docs/github-release-checklist.md docs/release-preparation-report.md docs/release-preparation-report.json",
+    "git add .gitignore CHANGELOG.md README.md ROADMAP.md docs/VERSIONING.md package-manifest.json reports/archive/RELEASE_NOTES_v1.2.0.md docs/github-release-checklist.md docs/release-preparation-report.md docs/release-preparation-report.json",
     "git commit -m \"Release: v1.2.0 — Governance Hardening & Delivery Layer\"",
     "git push origin main",
     "git push origin v1.2.0"

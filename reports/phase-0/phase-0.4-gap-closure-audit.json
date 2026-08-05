@@ -1,0 +1,173 @@
+{
+  "artifact_type": "phase-0.4-gap-closure-audit",
+  "phase": "0.4",
+  "phase_name": "Architecture Gap Closure & Scenario Routing Alignment",
+  "mode": "READ -> AUDIT -> GAP CONFIRMATION -> IMPLEMENT ONLY APPROVED GAPS -> VALIDATE",
+  "created_at": "2026-07-31T00:00:00Z",
+  "verified_gaps": [
+    {
+      "id": "1.1",
+      "priority": 1,
+      "title": "project_type enum mismatch",
+      "evidence": "existing-project-analyzer INPUT_SCHEMA.json enum used Title Case literals not present in project-intake's real schema enum",
+      "status": "closed"
+    },
+    {
+      "id": "1.2",
+      "priority": 1,
+      "title": "existing-project-analyzer not wired into workflows/existing-product/workflow.json",
+      "evidence": "execution_order/skills_involved/generated_artifacts had zero references",
+      "status": "closed"
+    },
+    {
+      "id": "1.3",
+      "priority": 1,
+      "title": "No decision point / early-stop after existing-project-analysis",
+      "evidence": "No requested_scope-equivalent field existed in project-context",
+      "status": "closed"
+    },
+    {
+      "id": "2",
+      "priority": 2,
+      "title": "Design System Only scenario unsupported",
+      "evidence": "No project_type, workflow, or routing path existed",
+      "status": "closed"
+    },
+    {
+      "id": "3",
+      "priority": 3,
+      "title": "Migration scenario unsupported",
+      "evidence": "Zero matches for migration as a routable concept",
+      "status": "closed"
+    },
+    {
+      "id": "4",
+      "priority": 4,
+      "title": "Prompt Engineering direct entry point missing; optimization/agent capabilities missing",
+      "evidence": "prompt-engineer required an approved prd; zero mentions of optimization/agent",
+      "status": "closed"
+    },
+    {
+      "id": "5",
+      "priority": 5,
+      "title": "AI Workflow Improvement scenario unsupported",
+      "evidence": "existing-project-analyzer system_category enum had no AI-workflow value",
+      "status": "closed"
+    },
+    {
+      "id": "6",
+      "priority": 6,
+      "title": "One-directional boundary documentation",
+      "evidence": "design-intelligence-analyzer, ui-designer, technology-advisor, product-manager had zero reverse pointers to the three Phase D/E/F skills",
+      "status": "closed"
+    }
+  ],
+  "changes_made": {
+    "project_intake": {
+      "project_type_enum_added": ["design_system_only", "prompt_engineering_request"],
+      "new_field": "requested_scope",
+      "requested_scope_enum": ["product_audit", "product_enhancement", "migration", "design_system_extraction", "documentation_recovery", "full_evolution", "ai_workflow_improvement"],
+      "requested_scope_default": "full_evolution",
+      "backward_compatible": true,
+      "version_bump": "0.1.0 -> 0.2.0"
+    },
+    "existing_project_analyzer": {
+      "enum_fix": "Existing Product/Existing Design System -> existing_product/existing_design_system",
+      "system_category_added": "ai-workflow",
+      "wired_into_workflow": "workflows/existing-product/workflow.json (step 2)",
+      "version_bump": "0.1.0 -> 0.2.0"
+    },
+    "prompt_engineer": {
+      "new_input": "feature_description (oneOf with prd, exactly one required)",
+      "new_output_fields": ["prompt_optimization", "agent_prompt_definition"],
+      "direct_entry_workflow": "workflows/prompt-engineering-only",
+      "version_bump": "0.1.0 -> 0.2.0"
+    },
+    "orchestrator": {
+      "new_workflow_step": "WORKFLOW.md step 2.5 - Existing Project Decision Point",
+      "new_decision_rules_section": "Existing Project Decision Point",
+      "new_workflow_selection_rules": ["design_system_only", "prompt_engineering_request"]
+    },
+    "reverse_boundary_references_added": [
+      { "file": "skills/design-intelligence-analyzer/RESPONSIBILITIES.md", "points_to": "design-system-engineer" },
+      { "file": "skills/ui-designer/RESPONSIBILITIES.md", "points_to": "design-system-engineer" },
+      { "file": "skills/technology-advisor/RESPONSIBILITIES.md", "points_to": "prompt-engineer" },
+      { "file": "skills/product-manager/RESPONSIBILITIES.md", "points_to": "prompt-engineer" }
+    ]
+  },
+  "files_changed": [
+    "skills/existing-project-analyzer/INPUT_SCHEMA.json",
+    "skills/existing-project-analyzer/INPUT_CONTRACT.md",
+    "skills/existing-project-analyzer/WORKFLOW.md",
+    "skills/existing-project-analyzer/SKILL.md",
+    "skills/existing-project-analyzer/COLLABORATION_RULES.md",
+    "skills/existing-project-analyzer/MISSION.md",
+    "skills/existing-project-analyzer/RESPONSIBILITIES.md",
+    "skills/existing-project-analyzer/IDENTITY.md",
+    "skills/existing-project-analyzer/README.md",
+    "skills/existing-project-analyzer/THINKING_FRAMEWORK.md",
+    "skills/existing-project-analyzer/VERSION.md",
+    "skills/existing-project-analyzer/skill-manifest.json",
+    "skills/existing-project-analyzer/OUTPUT_SCHEMA.json",
+    "skills/existing-project-analyzer/OUTPUT_CONTRACT.md",
+    "skills/orchestrator/WORKFLOW.md",
+    "skills/orchestrator/DECISION_RULES.md",
+    "skills/orchestrator/skill-manifest.json",
+    "skills/project-intake/OUTPUT_SCHEMA.json",
+    "skills/project-intake/OUTPUT_CONTRACT.md",
+    "skills/project-intake/DECISION_RULES.md",
+    "skills/project-intake/WORKFLOW.md",
+    "skills/project-intake/VERSION.md",
+    "skills/project-intake/skill-manifest.json",
+    "skills/prompt-engineer/INPUT_CONTRACT.md",
+    "skills/prompt-engineer/INPUT_SCHEMA.json",
+    "skills/prompt-engineer/OUTPUT_CONTRACT.md",
+    "skills/prompt-engineer/OUTPUT_SCHEMA.json",
+    "skills/prompt-engineer/WORKFLOW.md",
+    "skills/prompt-engineer/DECISION_RULES.md",
+    "skills/prompt-engineer/CAPABILITIES.md",
+    "skills/prompt-engineer/RESPONSIBILITIES.md",
+    "skills/prompt-engineer/VERSION.md",
+    "skills/prompt-engineer/skill-manifest.json",
+    "skills/design-intelligence-analyzer/RESPONSIBILITIES.md",
+    "skills/ui-designer/RESPONSIBILITIES.md",
+    "skills/technology-advisor/RESPONSIBILITIES.md",
+    "skills/product-manager/RESPONSIBILITIES.md",
+    "workflows/existing-product/workflow.json",
+    "workflows/existing-product/WORKFLOW.md",
+    "architecture/workflow-map.md",
+    "package-manifest.json"
+  ],
+  "files_created": [
+    "workflows/design-system-only/workflow.json",
+    "workflows/design-system-only/WORKFLOW.md",
+    "workflows/migration/workflow.json",
+    "workflows/migration/WORKFLOW.md",
+    "workflows/prompt-engineering-only/workflow.json",
+    "workflows/prompt-engineering-only/WORKFLOW.md",
+    "phase-0.4-gap-closure-audit.md",
+    "phase-0.4-gap-closure-audit.json"
+  ],
+  "skills_created": [],
+  "artifacts_created": [],
+  "validation_results": {
+    "full_json_sweep": { "files_checked": "all *.json in repository", "failures": 0 },
+    "contract_completeness": { "skills_checked": 17, "missing_files": 0 },
+    "orphan_artifact_check": { "registry_artifact_count": 31, "orphans_found": 0 },
+    "missing_schema_check": { "failures": 0 },
+    "workflow_reachability": { "total_workflows": 11, "unreachable": 0 },
+    "circular_dependency_check": { "skills_checked": 17, "cycles_found": 0 },
+    "constitution_modified_this_phase": false,
+    "frozen_historical_reports_modified": false,
+    "md_json_parity": "verified for all fields/files added this phase"
+  },
+  "remaining_gaps": [
+    "No new Constitution gate added for design-system-specification/existing-project-analysis/ai-prompt-engineering-package (disclosed, deliberate, no governance violation found to justify one)",
+    "requested_scope derivation rules are prose-only, not machine-evaluable (consistent with repo-wide no-runtime-code architecture)",
+    "migration/design_system_extraction requested_scope values only reachable via the Existing Project Decision Point, not a symmetric top-level project_type (deliberate non-duplication decision)",
+    "ai_workflow_improvement routing quality depends on existing-project-analyzer's upstream evidence describing the AI feature well enough for prompt-engineer to use as feature_description"
+  ],
+  "runtime_readiness_score": 90,
+  "architecture_ready_for_runtime": true,
+  "architecture_ready_for_runtime_caveat": "Conditional-invocation logic (Existing Project Decision Point, design-system-only's entry_variants, prompt-engineer's dual scope source) lives in WORKFLOW.md/DECISION_RULES.md prose, not in machine-readable workflow.json fields. Runtime implementation should begin by making these decision points machine-readable, not by redesigning anything this phase built."
+}

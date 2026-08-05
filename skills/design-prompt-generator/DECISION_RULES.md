@@ -14,11 +14,24 @@
   the role.
 - IF `target_engines` was supplied THEN populate `engine_adaptations` for exactly those engines,
   phrasing-only, never adding new content beyond `design_intent`/`prompt_directives`.
+- IF `target_engines` includes `"figma-ai"` (or an equivalent Figma-targeting value) THEN produce
+  `figma-design-prompt` as a derivative of `design-generation-prompt`; IF it does not, THEN do not
+  produce it — this is a direct read of the precondition, not a judgment call.
+- IF `target_engines` includes a code-generation-capable target (e.g. `"cursor"`, `"v0"`, `"bolt"`,
+  `"lovable"`) THEN produce `implementation-context`; otherwise do not.
+- IF `component_generation_requested` is `true` THEN produce `component-generation-guide`;
+  otherwise do not — independent of whatever `target_engines` contains.
+- IF a conditional artifact's precondition is met but a field it needs has no supplied upstream
+  artifact (e.g. `figma-design-prompt` requested with no `brand_guidelines` supplied) THEN record
+  that field `absent_by_design`/`null` with a stated reason and proceed — this is not a blocking
+  escalation, since the artifact itself was still validly requested; only the unavailable field
+  degrades.
 
 ## Requires orchestrator routing (not a direct handoff)
-- design-prompt-generator never sends `design-generation-prompt` directly to `ui-designer`, an
-  external design tool, or a human. It always returns the artifact to `orchestrator`, which routes
-  it per `COLLABORATION_RULES.md`.
+- design-prompt-generator never sends any of its four artifacts directly to `ui-designer`, an
+  external design tool, an external AI coding tool, an external AI UI generator, or a human. It
+  always returns every produced artifact to `orchestrator`, which routes each one per
+  `COLLABORATION_RULES.md`.
 
 ## Requires orchestrator / human escalation
 - IF `ui_specification.status` is not `"approved"` THEN escalate — this skill does not generate
@@ -47,4 +60,5 @@
 - A genuine conflict between `design_system_status` and supplied `design_intelligence_report`
   findings.
 - An upstream artifact producer disputing this skill's representation of their content.
-- A `change-request` affecting a previously generated `design-generation-prompt`.
+- A `change-request` affecting a previously generated `design-generation-prompt` (also requires
+  regenerating any conditional artifact whose `source_ref` pointed at the superseded version).

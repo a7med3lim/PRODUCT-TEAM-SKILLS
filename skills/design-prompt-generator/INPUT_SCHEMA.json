@@ -58,7 +58,35 @@
     "target_engines": {
       "type": "array",
       "items": { "type": "string" },
-      "description": "Explicit list of design engines to produce engine_adaptations entries for. Empty/omitted means target-agnostic core only."
+      "description": "Explicit list of design engines/targets. Controls engine_adaptations entries and which conditional artifacts (figma-design-prompt, implementation-context) are produced. Empty/omitted means target-agnostic core only, no conditional artifacts."
+    },
+    "component_generation_requested": {
+      "type": "boolean",
+      "description": "Explicit flag requesting component-generation-guide. Independent of target_engines."
+    },
+    "business_analysis": {
+      "type": ["object", "null"],
+      "description": "Optional context for figma-design-prompt's project_overview.business_goal."
+    },
+    "prd": {
+      "type": ["object", "null"],
+      "description": "Optional context for figma-design-prompt's project_overview.business_goal and acceptance_criteria."
+    },
+    "ux_research_package": {
+      "type": ["object", "null"],
+      "description": "Optional context for figma-design-prompt's project_overview.target_users."
+    },
+    "user_psychology_profile": {
+      "type": ["object", "null"],
+      "description": "Optional context, produced by ux-researcher whenever it runs, for figma-design-prompt's experience_context.user_journey. Absent means null with a reason, never fabricated."
+    },
+    "brand_guidelines": {
+      "type": ["object", "null"],
+      "description": "Optional context, produced by product-manager alongside prd, for figma-design-prompt's project_overview.brand_reference. Absent means null with a reason, never fabricated."
+    },
+    "localization_rules": {
+      "type": ["object", "null"],
+      "description": "Optional context, produced by product-manager alongside prd, for figma-design-prompt's localization field. Absent means absent_by_design with a reason, never guessed."
     }
   },
   "additionalProperties": false

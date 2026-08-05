@@ -43,3 +43,11 @@ Self-applied by `ux-researcher` before emitting `ux-research-package`.
 - [ ] `.json` validates against `OUTPUT_SCHEMA.json`.
 - [ ] No placeholder language, invented certainty, or unattributed claims remain anywhere in the
       package.
+
+## user-psychology-profile (Expansion)
+- [ ] Every entry across all eight categories carries a non-empty `source`.
+- [ ] Any category with no supporting evidence is an empty array, logged in `open_gaps` — never
+      populated with an unsourced entry.
+- [ ] Nothing in `user-psychology-profile` contradicts `ux-research-package`'s `research_insights`.
+- [ ] `.md`/`.json` are content-identical and validate against `OUTPUT_SCHEMA.json`'s
+      `user_psychology_profile` `$def`.

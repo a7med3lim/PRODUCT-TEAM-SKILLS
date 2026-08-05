@@ -27,17 +27,17 @@ As with ChatGPT, "skill discovery" here means the user (or whoever configured a 
 files in advance) manually supplies `skills/index.json` and the relevant per-skill files — Gemini
 never reads `skills/index.json` or `package-manifest.json` from a filesystem. `docs/installation/gemini.md`'s
 Common Mistakes section specifically warns against attaching the entire `skills/` directory to a
-single Gem, since it mixes rules from all ten skills into one context and increases the risk of
-blending responsibilities that `PROJECT_CONSTITUTION.md` Principle 4 requires stay owned by
+single Gem, since it mixes rules from all seventeen skills into one context and increases the risk of
+blending responsibilities that `PROJECT_CONSTITUTION.md` Principle 2 requires stay owned by
 exactly one skill — discovery is specified to happen incrementally instead.
 
 ## How AI Discovers Workflows
 
 Same manual pattern as skill discovery: no live read of `workflows/<id>/workflow.json`. A user
 attaches or pastes the relevant workflow's files as the orchestrator's loaded
-`WORKFLOW.md`/`DECISION_RULES.md` indicate which of the 8 workflows (`new-product`,
+`WORKFLOW.md`/`DECISION_RULES.md` indicate which of the 11 workflows (`new-product`,
 `existing-prd`, `existing-product`, `redesign`, `feature-request`, `ux-only`, `ui-only`,
-`figma-handoff`) applies, consulting `architecture/workflow-map.md`'s selection table themselves
+`figma-handoff`, `design-system-only`, `migration`, `prompt-engineering-only`) applies, consulting `architecture/workflow-map.md`'s selection table themselves
 if needed. Nothing in this adapter is specified to fetch that mapping automatically.
 
 ## How Prompts Enter The System
@@ -49,13 +49,13 @@ required — consistent with `orchestrator`'s `INPUT_SCHEMA.json` accepting raw 
 ## Where Outputs Are Stored
 
 Gemini has no persistent filesystem and no `projects/` workspace equivalent. Artifacts (a skill's
-`.md`+`.json` pair, per `PROJECT_CONSTITUTION.md` Principle 3) are rendered inline in the
+`.md`+`.json` pair, per `PROJECT_CONSTITUTION.md` Principle 1) are rendered inline in the
 conversation, or handled via whatever file-attachment/download affordance Gemini's interface
 offers — not written into any structure resembling `runtime/workspace-generator.md`'s
 `projects/<name>/` layout. `docs/installation/gemini.md`'s Common Mistakes section notes Gemini
 doesn't track this system's `project-status`, so a user re-pastes or re-attaches artifacts
 produced so far (e.g. `project-context`, `prd`) into new conversations so the next skill has
-grounded input, per `PROJECT_CONSTITUTION.md` Principle 7.
+grounded input, per `PROJECT_CONSTITUTION.md` Principle 6.
 
 ## Known Limitations
 
@@ -70,7 +70,7 @@ grounded input, per `PROJECT_CONSTITUTION.md` Principle 7.
 - **No enforced approval gates.** `docs/installation/gemini.md` notes nothing in Gemini enforces
   the Constitution's human-in-the-loop gates after `prd`, `ux-decision-record`, and
   `ui-specification` — a user must actually stop and review before continuing, per
-  `PROJECT_CONSTITUTION.md` Principle 2 (see also `runtime/shared/README.md`'s shared
+  `PROJECT_CONSTITUTION.md` Principle 3 (see also `runtime/shared/README.md`'s shared
   human-approval requirement).
 
 ## Future Improvements

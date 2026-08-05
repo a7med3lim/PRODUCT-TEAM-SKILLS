@@ -72,5 +72,5 @@ Every audit report must state, at minimum:
 
 An audit verdict is never binding by itself. A `fail` does not, on its own, stop a workflow — it
 is a signal `orchestrator` and (via `approval-agent`) a human weigh alongside everything else at
-a gate. This mirrors `technology-advisor`'s advisory-only status under Constitution Principle 5:
+a gate. This mirrors `technology-advisor`'s advisory-only status under Constitution Principle 8:
 the audit role recommends attention, it does not hold decision authority.

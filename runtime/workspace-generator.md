@@ -91,11 +91,13 @@ attributed to a different component below.
 approval event, per `project-lifecycle-manager`'s `ARTIFACT_RULES.md`. `approvals/` is narrower
 and gate-specific: it is the Approval Manager's per-gate working view, one entry per human
 approval gate the project has actually reached, keyed to the gated artifact and its version — for
-example `approvals/prd-v1.md`, `approvals/ux-decision-record-v1.md`,
-`approvals/ui-specification-v1.md` for the three gates every workflow places at minimum
-(`workflows/*/workflow.json`'s `human_approval_points`, matching
-`skills/orchestrator/WORKFLOW.md` step 3.3's minimum of "after `prd`, after `ux-decision-record`,
-after `ui-specification`," which in turn implements `PROJECT_CONSTITUTION.md` Principle 2:
+example `approvals/business-analysis-v1.md`, `approvals/prd-v1.md`,
+`approvals/ux-research-package-v1.md`, `approvals/ux-decision-record-v1.md`,
+`approvals/ui-specification-v1.md` for the five gates every full-pipeline workflow places at
+minimum (`workflows/*/workflow.json`'s `human_approval_points`, matching
+`skills/orchestrator/WORKFLOW.md` step 3.3's minimum of "after `business-analysis`, after `prd`,
+after `ux-research-package`, after `ux-decision-record`, after `ui-specification`," which in turn
+implements `PROJECT_CONSTITUTION.md` Principle 3:
 "No `prd`, `ux-decision-record`, or `ui-specification` reaches `approved` status without an
 explicit human approval event"). Each entry is a runtime-side convenience view derived from
 `approval-log` at the moment that specific gate resolved — it does not carry independent
@@ -131,7 +133,7 @@ data produced as the **Runtime Adapter** (the tool-specific glue layer described
 [`runtime-adapters.md`](./runtime-adapters.md)) executes a session. A human debugging why a
 session failed would look here first; a skill or the orchestrator never reads from `logs/` as an
 input. Because it carries no governed content, `logs/` is exempt from the `.md`+`.json` pairing
-rule (`PROJECT_CONSTITUTION.md` Principle 3 governs artifacts; `logs/` contents are not
+rule (`PROJECT_CONSTITUTION.md` Principle 1 governs artifacts; `logs/` contents are not
 artifacts).
 
 ### `exports/`

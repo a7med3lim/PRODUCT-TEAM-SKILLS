@@ -7,7 +7,7 @@ packaging layer).
 
 ## What This Skill Does
 
-Classifies an incoming request into one of the six canonical project types and captures product goal, target users, platform, existing assets, MVP scope, and design system status.
+Classifies an incoming request into one of the eight canonical project types and captures product goal, target users, platform, existing assets, MVP scope, and design system status.
 
 ## Inputs
 

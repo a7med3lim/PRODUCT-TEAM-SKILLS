@@ -1,0 +1,30 @@
+{
+  "doc_type": "runtime-governance-overview",
+  "md_source": "runtime-governance/README.md",
+  "executable": false,
+  "phase": "1.3",
+  "governs": "process for changing runtime/engine/, never Runtime's content/boundaries/capabilities",
+  "modeled_on": "PROJECT_CONSTITUTION.md Section 7 (Change Management) and Section 6 (Human Approval Authority)",
+  "ownership": {
+    "owns_runtime_architecture": "the same human governance process that owns PROJECT_CONSTITUTION.md (Section 7) -- never a skill, never Runtime itself",
+    "reason": "Constitution Principle 5 (No Self Approval) applied structurally -- an enforcement layer cannot be authority over its own rules",
+    "can_propose": "anyone -- human maintainer, contributor, or AI agent acting on a human's request; no special authority required",
+    "can_approve": "a human, without exception, per Constitution Section 6; classification-dependent detail in CHANGE_MANAGEMENT.md, but human-only floor is non-negotiable at every level",
+    "can_reject": "the same human authority that can approve, plus any Validation Gate may reject automatically on objective failure (not an approval decision)"
+  },
+  "contents": [
+    { "file": "CHANGE_MANAGEMENT.md", "covers": "change classification, seven-stage lifecycle, eight-area impact analysis, four validation gates" },
+    { "file": "VERSIONING.md", "covers": "five version types and their relationships" },
+    { "file": "COMPATIBILITY.md", "covers": "backward compatibility rules" },
+    { "file": "MIGRATION.md", "covers": "schema/state/artifact migration mechanics" },
+    { "file": "RUNTIME_REGISTRY.md", "covers": "required metadata for modules, contracts, schemas" }
+  ],
+  "scope_boundary": {
+    "adds_rule_to_runtime_contracts": false,
+    "changes_module_boundary": false,
+    "expands_runtime_authority": false,
+    "touches_constitution": false,
+    "touches_orchestrator": false,
+    "touches_workflow_json": false
+  }
+}

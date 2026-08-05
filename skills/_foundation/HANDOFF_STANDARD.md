@@ -7,7 +7,7 @@ rule every skill's `ARTIFACT_RULES.md` ("Handoff" section) and `COLLABORATION_RU
 ## The Core Rule
 
 **No skill invokes another skill directly.** Every handoff is mediated by `orchestrator` via a
-`task-assignment` artifact (Constitution Principle 8's invocation rule; restated in every
+`task-assignment` artifact (Constitution Principle 2's single-responsibility boundary; restated in every
 existing skill's `COLLABORATION_RULES.md`). A skill that has finished its work returns its
 artifact pair to `orchestrator` — it never writes into another skill's working context, never
 addresses another skill by name in a way that bypasses routing, and never assumes a downstream
@@ -38,7 +38,7 @@ depth), but it does not need to re-verify the *sending* skill's review process.
 ## Expected Outputs (what a handoff must produce)
 
 Every handoff-ready artifact must include:
-- The `.md` + `.json` pair (Constitution Principle 3).
+- The `.md` + `.json` pair (Constitution Principle 1, specialized by `ARTIFACT_STANDARD.md`).
 - All required tracking fields (`ARTIFACT_STANDARD.md`).
 - A completed Self Review (`REVIEW_STANDARD.md`) — and, where the lifecycle requires it before a
   gate, a completed Audit Review (`AUDIT_STANDARD.md`).
@@ -50,7 +50,7 @@ Every handoff-ready artifact must include:
 |---|---|---|
 | Before returning to `orchestrator` | Producing skill | Its own `QUALITY_CHECKLIST.md` (Self Review). |
 | Before routing onward | `orchestrator` | Artifact validity (schema, parity, tracking fields) per `ARTIFACT_STANDARD.md`; scope match against the receiving skill's `INPUT_CONTRACT.md`. |
-| Before a Constitution Principle 2 gate | `audit-agent` (via `orchestrator`) | Independent criterion, structural, traceability, and boundary checks (`AUDIT_STANDARD.md`). |
+| Before a Constitution Principle 3 gate | `audit-agent` (via `orchestrator`) | Independent criterion, structural, traceability, and boundary checks (`AUDIT_STANDARD.md`). |
 | At the gate itself | `approval-agent` (via `orchestrator`), then the human | Package assembly and captured decision (`APPROVAL_STANDARD.md`). |
 | On receipt | Receiving skill | Its own `INPUT_CONTRACT.md`/`INPUT_SCHEMA.json`, regardless of upstream validation already performed. |
 

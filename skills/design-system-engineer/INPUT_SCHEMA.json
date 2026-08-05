@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/design-system-engineer/input.schema.json",
+  "title": "design-system-engineer Input Schema",
+  "description": "Input contract: a task-assignment envelope carrying a design-system mandate (Strategy/Foundation-Creation/Recovery, or explicit request), plus optional grounding context.",
+  "type": "object",
+  "required": ["task_assignment", "project_context"],
+  "properties": {
+    "task_assignment": {
+      "type": "object",
+      "required": ["task_id", "project_id", "assigned_skill"],
+      "properties": {
+        "task_id": { "type": "string" },
+        "project_id": { "type": "string" },
+        "assigned_skill": { "const": "design-system-engineer" },
+        "reason": { "type": "string" },
+        "explicit_request": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "project_context": {
+      "type": "object",
+      "properties": {
+        "design_system_status": { "type": "string", "enum": ["none", "informal", "documented", "unknown"] },
+        "platforms": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "design_intelligence_report": { "type": ["object", "null"] },
+    "ui_specification": { "type": ["object", "null"] },
+    "technology_recommendation": { "type": ["object", "null"] },
+    "existing_project_analysis": { "type": ["object", "null"] },
+    "brand_guidelines": { "type": ["object", "null"] },
+    "localization_rules": { "type": ["object", "null"] }
+  },
+  "additionalProperties": false
+}

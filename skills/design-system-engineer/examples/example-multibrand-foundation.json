@@ -1,0 +1,55 @@
+{
+  "artifact_type": "design-system-specification",
+  "skill": "design-system-engineer",
+  "version": "1.0.0",
+  "project_id": "proj-example-multibrand",
+  "created_at": "2026-01-20T00:00:00Z",
+  "status": "draft",
+  "mandate_source": "design_intelligence_report (mode: foundation-creation)",
+  "token_architecture": {
+    "tiers": ["primitive", "semantic", "component"],
+    "naming_convention": "tier.category.property (e.g. semantic.color.action-primary)",
+    "multi_brand": { "brands": ["brand-a", "brand-b"], "source": "brand_guidelines" },
+    "multi_theme": { "themes": ["light", "dark"] },
+    "multi_platform": ["web", "ios"],
+    "source": "design_intelligence_report.foundation_creation"
+  },
+  "component_architecture": {
+    "composition_patterns": ["atomic composition: primitives compose into semantic components"],
+    "variant_state_model": "each component declares variants (visual) and states (interaction) independently",
+    "naming_convention": "PascalCase component family, kebab-case variant/state props",
+    "versioning_policy": "semver per component family",
+    "source": "design_intelligence_report.foundation_creation"
+  },
+  "variable_architecture": {
+    "platforms": ["web", "ios"],
+    "variable_exposure_model": "CSS custom properties (web), asset catalogs (iOS), both generated from the same token source",
+    "source": "technology_recommendation"
+  },
+  "implementation_mapping": {
+    "style_dictionary_mapping": "primitive/semantic/component tiers map to Style Dictionary's own token categories, one config per brand/theme combination",
+    "storybook_mapping": "component family = one Storybook subdirectory, variant/state = controls",
+    "figma_variables_mapping": "primitive tier = Figma Variables mode per brand, semantic tier = Figma Variables mode per theme",
+    "technology_context": "React (web) + native iOS, per technology_recommendation",
+    "source": "technology_recommendation"
+  },
+  "engineering_guide": [
+    { "step": "1", "description": "Define primitive tokens per brand" },
+    { "step": "2", "description": "Define semantic tokens per theme, referencing primitives" },
+    { "step": "3", "description": "Generate platform outputs via Style Dictionary" }
+  ],
+  "migration_guide": {
+    "migration_needed": false,
+    "from_state": "no existing design system",
+    "to_state": "multi-brand, multi-theme, multi-platform foundation",
+    "steps": [],
+    "risks": [],
+    "source": "design_intelligence_report.foundation_creation"
+  },
+  "governance_policy": {
+    "contribution_policy": "changes to primitive tier require design-system-engineer review",
+    "versioning_policy": "semver, major bump on any primitive tier removal",
+    "deprecation_policy": "deprecated tokens retained one minor version with a warning before removal"
+  },
+  "open_questions": []
+}

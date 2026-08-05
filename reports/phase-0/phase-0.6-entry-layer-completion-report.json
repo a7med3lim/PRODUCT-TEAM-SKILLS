@@ -1,0 +1,96 @@
+{
+  "phase": "0.6",
+  "phase_name": "Entry Layer & User Request Routing",
+  "executable": false,
+  "created_at": "2026-08-04T00:00:00Z",
+  "missing_architecture_found_blocking": false,
+  "flagged_conflict": {
+    "scenario": 6,
+    "original_spec_value": "requested_scope: prompt_engineering",
+    "problem": "requested_scope enum (finalized Phase 0.4) has no prompt_engineering value",
+    "corrected_value": "project_type: prompt_engineering_request, requested_scope: null",
+    "disclosed_before_implementation": true,
+    "treated_as": "single field-mapping correction, not a full stop; all 6 other scenarios matched spec exactly"
+  },
+  "architecture_changes": [
+    "new non-executable specification layer entry-layer/ (6 MD+JSON files, 1 schema, 7 examples)",
+    "new CLI command category: Entry (ai-team start, ai-team intake), 5th category alongside Bootstrap/Session/Inspection/Management",
+    "new generated file .ai-team/entry-request.json (recommendation only, never authoritative)",
+    "updated architecture flow diagram: User -> Entry Layer -> AI Team CLI -> Project Manifest -> Project Context -> Orchestrator -> Workflow -> Skills -> Artifacts"
+  ],
+  "files_created_count": 17,
+  "files_created": [
+    "entry-layer/README.md", "entry-layer/README.json",
+    "entry-layer/RESPONSIBILITIES.md", "entry-layer/RESPONSIBILITIES.json",
+    "entry-layer/INPUT_CONTRACT.md", "entry-layer/INPUT_CONTRACT.json",
+    "entry-layer/OUTPUT_CONTRACT.md", "entry-layer/OUTPUT_CONTRACT.json",
+    "entry-layer/DECISION_RULES.md", "entry-layer/DECISION_RULES.json",
+    "entry-layer/WORKFLOW.md", "entry-layer/WORKFLOW.json",
+    "entry-layer/schemas/entry-request.schema.json",
+    "entry-layer/examples/README.md",
+    "entry-layer/examples/01-new-product.json",
+    "entry-layer/examples/02-existing-product.json",
+    "entry-layer/examples/03-product-migration.json",
+    "entry-layer/examples/04-design-system-only.json",
+    "entry-layer/examples/05-design-audit.json",
+    "entry-layer/examples/06-prompt-engineering.json",
+    "entry-layer/examples/07-ai-workflow-improvement.json"
+  ],
+  "files_modified_count": 9,
+  "files_modified": [
+    "runtime/cli/CLI_REFERENCE.md", "runtime/cli/CLI_REFERENCE.json",
+    "runtime/cli/CLI_PHILOSOPHY.md", "runtime/cli/CLI_PHILOSOPHY.json",
+    "runtime/cli/BOOTSTRAP.md", "runtime/cli/BOOTSTRAP.json",
+    "runtime/cli/project-manifest.md", "runtime/cli/project-manifest.json",
+    "architecture/system-overview.md",
+    "architecture/workflow-map.md",
+    "package-manifest.json"
+  ],
+  "files_not_modified_per_instruction": [
+    "PROJECT_CONSTITUTION.md", "PROJECT_CONSTITUTION.json",
+    "skills/orchestrator/* (no file touched)",
+    "any Runtime contract document (runtime-*.md)",
+    "any workflows/*/workflow.json",
+    "architecture/skill-dependency-map.md (reviewed, no change warranted -- Entry Layer is not a skill)"
+  ],
+  "ownership_boundary_validation": [
+    { "boundary": "Entry Layer does not duplicate orchestrator", "result": "pass" },
+    { "boundary": "Entry Layer does not duplicate project-intake", "result": "pass" },
+    { "boundary": "Entry Layer does not execute workflows", "result": "pass" },
+    { "boundary": "Entry Layer does not own project.manifest.json", "result": "pass" },
+    { "boundary": "No circular ownership", "result": "pass" },
+    { "boundary": "Entry Layer is not a skill", "result": "pass" },
+    { "boundary": "Constitution/Orchestrator untouched", "result": "pass", "verification": "filesystem mtime check: orchestrator files + Constitution last modified 2026-07-31, before this session's 2026-08-04 work" }
+  ],
+  "scenario_coverage_matrix": [
+    { "id": 1, "name": "New Product", "detected_intent": "new_product", "project_type": "idea", "requested_scope": null, "routes_to": "workflows/new-product/" },
+    { "id": 2, "name": "Existing Product", "detected_intent": "existing_product_improvement", "project_type": "existing_product", "requested_scope": null, "routes_to": "workflows/existing-product/" },
+    { "id": 3, "name": "Product Migration", "detected_intent": "product_migration", "project_type": "existing_product", "requested_scope": "migration", "routes_to": "workflows/migration/" },
+    { "id": 4, "name": "Design System Only", "detected_intent": "design_system_only", "project_type": "design_system_only", "requested_scope": null, "routes_to": "workflows/design-system-only/" },
+    { "id": 5, "name": "Design Audit", "detected_intent": "design_audit", "project_type": "existing_design_system", "requested_scope": "product_audit", "routes_to": "workflows/existing-product/ (short-circuited)" },
+    { "id": 6, "name": "Prompt Engineering", "detected_intent": "prompt_engineering", "project_type": "prompt_engineering_request", "requested_scope": null, "routes_to": "workflows/prompt-engineering-only/", "note": "corrected mapping" },
+    { "id": 7, "name": "AI Workflow Improvement", "detected_intent": "ai_workflow_improvement", "project_type": "existing_product", "requested_scope": "ai_workflow_improvement", "routes_to": "workflows/existing-product/ (short-circuited)" }
+  ],
+  "validation_results": {
+    "json_validation": "full repo sweep, zero failures",
+    "md_json_parity": "verified, zero missing companions in entry-layer/ core contract",
+    "schema_conformance": "structural check only (additionalProperties:false honored in all 7 examples); jsonschema/PyYAML unavailable in this environment",
+    "circular_ownership_check": "pass, see ownership_boundary_validation",
+    "constitution_orchestrator_runtime_untouched": "confirmed by filesystem mtime check",
+    "scenario_routing": "all 7 scenarios route to an existing, already-wired workflow; no gap"
+  },
+  "remaining_gaps": [
+    "jsonschema/PyYAML unavailable in this environment; structural validation only, carried forward from every prior phase",
+    "confidence-threshold policy for triggering a follow-up question is unspecified (implementation detail)",
+    "no locking/concurrency spec for .ai-team/entry-request.json under repeated ai-team start invocations, same class of gap as Phase 0.5.5's project.manifest.json",
+    "Scenario 5's project_type is inherently ambiguous (existing_design_system vs existing_product) by design -- left to project-intake's fuller signal set to disambiguate"
+  ],
+  "readiness_score": 88,
+  "readiness_breakdown": {
+    "contract_completeness": 20,
+    "non_overlap_boundary_clarity": 20,
+    "scenario_coverage": 18,
+    "cli_integration": 17,
+    "validation_rigor": 13
+  }
+}

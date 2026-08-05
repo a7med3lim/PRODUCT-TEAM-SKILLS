@@ -1,8 +1,8 @@
 {
   "name": "Design Prompt Generator",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "role": "Design Execution Bridge Engineer",
-  "description": "Transforms approved product and design specifications into structured AI execution prompts for design generation workflows.",
+  "description": "Transforms approved product and design specifications into structured, vendor-agnostic AI execution prompts and implementation context for design generation and code generation workflows.",
   "inputs": [
     "project-context.md",
     "project-context.json",
@@ -13,11 +13,29 @@
     "design-intelligence-report.md",
     "design-intelligence-report.json",
     "technology-recommendation.md",
-    "technology-recommendation.json"
+    "technology-recommendation.json",
+    "business-analysis.md",
+    "business-analysis.json",
+    "prd.md",
+    "prd.json",
+    "ux-research-package.md",
+    "ux-research-package.json",
+    "user-psychology-profile.md",
+    "user-psychology-profile.json",
+    "brand-guidelines.md",
+    "brand-guidelines.json",
+    "localization-rules.md",
+    "localization-rules.json"
   ],
   "outputs": [
     "design-generation-prompt.md",
-    "design-generation-prompt.json"
+    "design-generation-prompt.json",
+    "figma-design-prompt.md",
+    "figma-design-prompt.json",
+    "implementation-context.md",
+    "implementation-context.json",
+    "component-generation-guide.md",
+    "component-generation-guide.json"
   ],
   "next_skills": [
     "ui-designer"
@@ -63,7 +81,10 @@
     "ui-specification"
   ],
   "artifacts": [
-    "design-generation-prompt"
+    "design-generation-prompt",
+    "figma-design-prompt",
+    "implementation-context",
+    "component-generation-guide"
   ],
   "quality_checks": [
     "REVIEW_CRITERIA.md",

@@ -26,8 +26,9 @@ session.
 
 Once the orchestrator's files are loaded, Cursor can read any `workflows/<id>/workflow.json`
 directly from the open workspace, or consult `architecture/workflow-map.md`'s selection table to
-determine which of the 8 workflows (`new-product`, `existing-prd`, `existing-product`, `redesign`,
-`feature-request`, `ux-only`, `ui-only`, `figma-handoff`) matches the current request, per the
+determine which of the 11 workflows (`new-product`, `existing-prd`, `existing-product`, `redesign`,
+`feature-request`, `ux-only`, `ui-only`, `figma-handoff`, `design-system-only`, `migration`,
+`prompt-engineering-only`) matches the current request, per the
 orchestrator's `DECISION_RULES.md`. Same filesystem-read mechanism as skill discovery — no
 separate step.
 
@@ -44,7 +45,7 @@ Cursor, like Claude Code, has direct filesystem access to the open workspace and
 files. The `projects/<product-name>/` layout specified in `runtime/workspace-generator.md` could
 be materialized by a Cursor session in the same way as a Claude Code session, with each artifact's
 `.md`+`.json` pair (per `artifacts/registry/artifact-registry.md` and `PROJECT_CONSTITUTION.md`
-Principle 3) written to the workspace as skills produce them. Nothing in `docs/installation/cursor.md`
+Principle 1) written to the workspace as skills produce them. Nothing in `docs/installation/cursor.md`
 or elsewhere describes a Cursor-specific workspace tool beyond this general file-writing
 capability.
 

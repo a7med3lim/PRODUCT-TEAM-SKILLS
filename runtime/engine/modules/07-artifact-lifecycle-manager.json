@@ -1,0 +1,25 @@
+{
+  "doc_type": "runtime-module-spec",
+  "md_source": "runtime/engine/modules/07-artifact-lifecycle-manager.md",
+  "module_number": 7,
+  "module_name": "Artifact Lifecycle Manager",
+  "named_explicitly_for_first_time": true,
+  "owns": "Persistence Model 2 (Artifact Runtime Record)",
+  "inputs": ["Validator-passed artifact pair", "registry entry", "State Machine-confirmed transition (reflecting the most recent audit-report/approval-decision)"],
+  "outputs": ["Artifact Runtime Record"],
+  "dependencies": ["Validator (06)", "State Machine (01)"],
+  "not_a_dependency": { "module": "Gate Engine (03)", "reason": "Gate Engine's decisions reach this module only via a State Machine-confirmed transition, never a direct edge -- avoids a 3<->7 cycle; Gate Engine reads this module's lifecycle_status one-directionally via Execution Context Store" },
+  "feeds": ["Execution Context Store (02)", "Execution Logger (08)"],
+  "failure_conditions": [
+    "owner_skill mismatch",
+    "artifact name not among the 31 canonical registry entries",
+    "two approved non-superseded instances of the same family"
+  ],
+  "recovery_strategy": "ownership mismatch refused at Policy Engine; unrecognized name refused at Validator; duplicate-approved attempt refused at State Machine",
+  "boundary_never": [
+    "store artifact content",
+    "decide domain quality",
+    "edit a prior version's record"
+  ],
+  "specializes": "01-state-machine.md"
+}

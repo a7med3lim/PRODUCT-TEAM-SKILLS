@@ -1,0 +1,523 @@
+{
+  "doc_type": "artifact-catalog",
+  "md_source": "docs/artifacts/ARTIFACT_CATALOG.md",
+  "source_registry": "artifacts/registry/artifact-registry.json",
+  "registry_version": "1.0",
+  "artifact_count": 31,
+  "artifacts": [
+    {
+      "name": "workflow-plan",
+      "owner_skill": "orchestrator",
+      "consumers": [
+        "project-lifecycle-manager",
+        "human"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Selected workflow, execution order, and skill assignments for the current project.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/orchestrator/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "task-assignment",
+      "owner_skill": "orchestrator",
+      "consumers": [
+        "invoked-skill (per assignment)"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Single instruction to one skill: task, upstream artifacts, project/version context.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/orchestrator/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "project-status",
+      "owner_skill": "orchestrator",
+      "consumers": [
+        "human",
+        "project-lifecycle-manager"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Current project state: active workflow, completed/pending steps, pending approvals, open conflicts.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/orchestrator/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "project-context",
+      "owner_skill": "project-intake",
+      "consumers": [
+        "orchestrator",
+        "business-analyst",
+        "design-intelligence-analyzer",
+        "technology-advisor",
+        "product-manager",
+        "ux-researcher",
+        "ux-architect",
+        "ui-designer"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Classified project type, product goal, target users, platforms, existing assets, MVP scope notes, design system status.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/project-intake/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "mvp-plan",
+      "owner_skill": "project-lifecycle-manager",
+      "consumers": [
+        "orchestrator",
+        "product-manager"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Staged MVP tracking (MVP 1..N), each with scope and status.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/project-lifecycle-manager/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "change-request",
+      "owner_skill": "project-lifecycle-manager",
+      "consumers": [
+        "orchestrator",
+        "product-manager",
+        "ux-architect",
+        "ui-designer"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "A single requested change and its impact analysis against existing artifacts.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/project-lifecycle-manager/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "decision-record",
+      "owner_skill": "project-lifecycle-manager",
+      "consumers": [
+        "all-skills"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "A recorded decision, including accept/reject outcomes for technology-recommendation.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/project-lifecycle-manager/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "approval-log",
+      "owner_skill": "project-lifecycle-manager",
+      "consumers": [
+        "orchestrator",
+        "human"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "History of human approval events across all approval gates.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/project-lifecycle-manager/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "design-intelligence-report",
+      "owner_skill": "design-intelligence-analyzer",
+      "consumers": [
+        "product-manager",
+        "ux-architect",
+        "ui-designer"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Mode-selected design intelligence: system audit, system recovery, grounded foundation creation, or platform/library strategy.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/design-intelligence-analyzer/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "technology-recommendation",
+      "owner_skill": "technology-advisor",
+      "consumers": [
+        "product-manager",
+        "ui-designer"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Advisory-only recommendation (framework, UI library, architecture) with Recommendation/Reason/Alternative/Trade-offs; acceptance recorded as a decision-record.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/technology-advisor/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "business-analysis",
+      "owner_skill": "business-analyst",
+      "consumers": [
+        "product-manager",
+        "ux-researcher",
+        "design-intelligence-analyzer"
+      ],
+      "approval_required": true,
+      "approval_note": "Yes -- one of the five canonical Constitution Section 8 gates",
+      "lifecycle": "draft -> in_review -> approved -> superseded",
+      "description": "Problem analysis, business goals, stakeholders, risks, opportunities.",
+      "review_stage": "audit_agent_review",
+      "approval_stage": "human_approval",
+      "audit_required": true,
+      "schema_location": "skills/business-analyst/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "prd",
+      "owner_skill": "product-manager",
+      "consumers": [
+        "ux-researcher",
+        "ux-architect",
+        "ui-designer",
+        "orchestrator"
+      ],
+      "approval_required": true,
+      "approval_note": "Yes -- one of the five canonical Constitution Section 8 gates",
+      "lifecycle": "draft -> in_review -> approved -> superseded",
+      "description": "Product strategy, MVP 1-4 staged scope, prioritized features, user stories, acceptance criteria.",
+      "review_stage": "audit_agent_review",
+      "approval_stage": "human_approval",
+      "audit_required": true,
+      "schema_location": "skills/product-manager/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "brand-guidelines",
+      "owner_skill": "product-manager",
+      "consumers": [
+        "ui-designer",
+        "design-prompt-generator",
+        "prompt-engineer"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Brand personality, voice, values, visual tone (advisory), and communication principles, produced alongside prd.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/product-manager/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "localization-rules",
+      "owner_skill": "product-manager",
+      "consumers": [
+        "ui-designer",
+        "design-prompt-generator"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Target languages, RTL/LTR, date/time/currency/number formats, localization-specific accessibility rules, produced alongside prd.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/product-manager/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "ux-research-package",
+      "owner_skill": "ux-researcher",
+      "consumers": [
+        "ux-architect",
+        "product-manager (feedback loop via orchestrator)"
+      ],
+      "approval_required": true,
+      "approval_note": "Yes -- one of the five canonical Constitution Section 8 gates",
+      "lifecycle": "draft -> in_review -> approved -> superseded",
+      "description": "User needs, personas, pain points, confidence-tagged research insights.",
+      "review_stage": "audit_agent_review",
+      "approval_stage": "human_approval",
+      "audit_required": true,
+      "schema_location": "skills/ux-researcher/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "user-psychology-profile",
+      "owner_skill": "ux-researcher",
+      "consumers": [
+        "ux-architect",
+        "design-prompt-generator"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Mental Models, Cognitive Load, Decision-Making, Trust, Motivation, Emotional Journey, Behavioral Triggers, and Friction analyses, produced alongside ux-research-package.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/ux-researcher/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "ux-decision-record",
+      "owner_skill": "ux-architect",
+      "consumers": [
+        "ui-designer"
+      ],
+      "approval_required": true,
+      "approval_note": "Yes -- one of the five canonical Constitution Section 8 gates",
+      "lifecycle": "draft -> in_review -> approved -> superseded",
+      "description": "Information architecture, user flows, navigation, screen inventory, UX rules.",
+      "review_stage": "audit_agent_review",
+      "approval_stage": "human_approval",
+      "audit_required": true,
+      "schema_location": "skills/ux-architect/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "ui-specification",
+      "owner_skill": "ui-designer",
+      "consumers": [
+        "orchestrator",
+        "human",
+        "figma-hand-off-package (packaging step)"
+      ],
+      "approval_required": true,
+      "approval_note": "Yes -- one of the five canonical Constitution Section 8 gates",
+      "lifecycle": "draft -> in_review -> approved -> superseded",
+      "description": "Visual direction, component mapping, screen specs, design tokens, UI rules; always traceable to design-intelligence-report.",
+      "review_stage": "audit_agent_review",
+      "approval_stage": "human_approval",
+      "audit_required": true,
+      "schema_location": "skills/ui-designer/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "figma-hand-off-package",
+      "owner_skill": "ui-designer",
+      "consumers": [
+        "external-figma-build-tooling",
+        "human"
+      ],
+      "approval_required": true,
+      "approval_note": "Conditional -- registry marks approval_required:true, but this is a secondary check layered on an already-approved ui-specification, not a sixth independent Constitution gate (see docs/workflows/figma-handoff.md)",
+      "lifecycle": "draft -> in_review -> approved -> superseded",
+      "description": "Populated, build-ready hand-off package derived from an approved ui-specification. Not a .md/.json pair.",
+      "review_stage": "audit_agent_review",
+      "approval_stage": "human_approval",
+      "audit_required": false,
+      "schema_location": null
+    },
+    {
+      "name": "audit-report",
+      "owner_skill": "audit-agent",
+      "consumers": [
+        "orchestrator",
+        "approval-agent"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Independent, evidence-cited audit of one artifact + version against its producing skill's own review criteria, plus structural, traceability, and ownership-boundary checks. Advisory only.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/audit-agent/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "approval-package",
+      "owner_skill": "approval-agent",
+      "consumers": [
+        "human"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Neutral, complete package assembled for a human reviewer at one documented approval gate: artifact summary, delta, open questions, and any audit-report findings.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/approval-agent/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "approval-decision",
+      "owner_skill": "approval-agent",
+      "consumers": [
+        "project-lifecycle-manager",
+        "orchestrator"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Structured human outcome (approved / approved_with_conditions / rejected / deferred) for one artifact + version at one gate, handed to project-lifecycle-manager for logging into approval-log.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/approval-agent/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "constitution-check",
+      "owner_skill": "orchestrator",
+      "consumers": [
+        "project-lifecycle-manager",
+        "human (on failed check only)"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Structural, pre-flight record that a project's selected workflow places a human approval gate at every artifact PROJECT_CONSTITUTION.md Section 8 requires one for. Does not evaluate artifact content (that remains audit-agent's job per gate).",
+      "review_stage": "none",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/_foundation/constitution-check.schema.json"
+    },
+    {
+      "name": "design-generation-prompt",
+      "owner_skill": "design-prompt-generator",
+      "consumers": [
+        "ui-designer",
+        "external-ai-design-tools (via figma-hand-off-package)",
+        "human"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Mode-selected, execution-ready AI design instruction transformed from an approved ui-specification (plus optional design-intelligence-report/ux-decision-record/technology-recommendation context), for external AI design-generation tools.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/design-prompt-generator/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "figma-design-prompt",
+      "owner_skill": "design-prompt-generator",
+      "consumers": [
+        "figma-ai-mcp-workflows",
+        "ui-designer",
+        "human"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Conditional, Figma-specific derivative of design-generation-prompt, produced only when target_engines requests a Figma target; never an independent source of design intent.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/design-prompt-generator/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "implementation-context",
+      "owner_skill": "design-prompt-generator",
+      "consumers": [
+        "external-ai-coding-tools",
+        "technology-advisor",
+        "human"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Conditional technical/component/state-management context derived from design-generation-prompt, produced only when target_engines names a code-generation-capable target.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/design-prompt-generator/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "component-generation-guide",
+      "owner_skill": "design-prompt-generator",
+      "consumers": [
+        "external-ai-ui-generators",
+        "ui-designer",
+        "human"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Conditional, per-component breakdown (variants/states/props/interaction rules) derived from design-generation-prompt, produced only when explicitly requested.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/design-prompt-generator/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "project-delivery-package",
+      "owner_skill": "project-delivery-generator",
+      "consumers": [
+        "human",
+        "project-lifecycle-manager"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "A human-facing, version-manifested compilation of already-approved artifacts (Executive Summary, Approved Requirements, UX Documentation, UI Specification, Design Prompt, Figma Handoff, Decisions History, Approval History) for one project or MVP-stage delivery scope.",
+      "review_stage": "audit_agent_review",
+      "approval_stage": "none",
+      "audit_required": true,
+      "schema_location": "skills/project-delivery-generator/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "existing-project-analysis",
+      "owner_skill": "existing-project-analyzer",
+      "consumers": [
+        "business-analyst",
+        "design-intelligence-analyzer",
+        "technology-advisor",
+        "ux-architect",
+        "ui-designer",
+        "design-system-engineer",
+        "project-lifecycle-manager"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Evidence-traceable analysis of an existing SaaS/website/mobile app/design system/codebase: Gap Analysis, Technical Analysis, UX Audit, UI Audit, Architecture Report, Dependency Map, Improvement Roadmap, Migration Report. Produced only for Existing Product/Existing Design System project types, before business-analyst runs.",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/existing-project-analyzer/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "design-system-specification",
+      "owner_skill": "design-system-engineer",
+      "consumers": [
+        "ui-designer",
+        "design-prompt-generator"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "Engineered Token Architecture, Component Architecture, Variable Architecture, Implementation Mapping (Style Dictionary/Storybook/Figma Variables), Engineering Guide, Migration Guide, and Governance Policy for a design system. Produced only when a design-system mandate exists (design-intelligence-report Strategy/Foundation-Creation/Recovery, or explicit request).",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/design-system-engineer/OUTPUT_SCHEMA.json"
+    },
+    {
+      "name": "ai-prompt-engineering-package",
+      "owner_skill": "prompt-engineer",
+      "consumers": [
+        "external development process implementing the AI feature"
+      ],
+      "approval_required": false,
+      "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
+      "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
+      "description": "System/Developer/User Prompt, Prompt Chains, Evaluation Prompt, Tool-Calling Prompt, Structured Output Prompt, Prompt Templates, Prompt Library entry, Few-Shot Examples, Role Prompts, Prompt Testing, and Prompt Quality Report for one approved prd feature requiring an LLM/AI capability. Never overlaps design-prompt-generator's artifacts (external design/code-generation-tool prompts).",
+      "review_stage": "self_review",
+      "approval_stage": "none",
+      "audit_required": false,
+      "schema_location": "skills/prompt-engineer/OUTPUT_SCHEMA.json"
+    }
+  ]
+}

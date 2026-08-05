@@ -1,0 +1,52 @@
+{
+  "_scenario": "the human approves the prd at its gate; approval-agent has already structured the raw reply into an approval-decision before this event is submitted.",
+  "event": {
+    "event_id": "evt-0000052",
+    "event_type": "human_gate_response",
+    "source": "approval-agent",
+    "payload": {
+      "outcome": "approved",
+      "approver": "human",
+      "decided_at": "2026-08-05T15:40:03Z",
+      "conditions": null,
+      "reason": null
+    },
+    "timestamp": "2026-08-05T15:40:05Z",
+    "project_id": "proj-shiftsync-001",
+    "related_gate_id": "gate-proj-shiftsync-001-prd-v1",
+    "related_artifact_record_id": "arr-proj-shiftsync-001-prd-v1"
+  },
+  "resulting_artifact_runtime_record": {
+    "artifact_record_id": "arr-proj-shiftsync-001-prd-v1",
+    "artifact_type": "prd",
+    "skill": "product-manager",
+    "version": "1.0",
+    "project_id": "proj-shiftsync-001",
+    "lifecycle_status": "approved",
+    "audit_status": "pass",
+    "approval_status": "approved",
+    "owner_skill": "product-manager",
+    "consumers": ["ux-researcher", "ux-architect", "ui-designer", "orchestrator"],
+    "registry_reference": "artifacts/registry/artifact-registry.json#prd",
+    "content_reference": "projects/shiftsync/product/prd.md"
+  },
+  "resulting_gate_record": {
+    "gate_id": "gate-proj-shiftsync-001-prd-v1",
+    "related_artifact_record_id": "arr-proj-shiftsync-001-prd-v1",
+    "gate_type": "human_approval",
+    "required_conditions": ["audit_pass_or_conditional_pass", "recorded_approval_decision"],
+    "current_state": "cleared",
+    "decision_history_ref": "evt-0000052"
+  },
+  "resulting_runtime_state_excerpt": {
+    "project_id": "proj-shiftsync-001",
+    "workflow_id": "new-product",
+    "execution_state": "running",
+    "active_steps": ["ux-researcher"],
+    "history_ref": "evt-0000052"
+  },
+  "event_router_notification_to_orchestrator": {
+    "type": "eligibility_report",
+    "message": "prd v1.0 approved; ux-researcher is now eligible (its required input prd is approved)."
+  }
+}

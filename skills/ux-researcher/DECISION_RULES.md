@@ -8,6 +8,9 @@
 - Confidence level and evidence-basis note assigned to each research insight.
 - Whether a pain point can be linked to a specific `prd` flow/feature, or must be recorded as
   unlinked.
+- Whether a given `user-psychology-profile` category (e.g. `trust_analysis`) has enough supporting
+  evidence to populate, or must be left empty with an `open_gaps` entry — same evidentiary
+  standard as `research_insights`.
 
 ## Requires orchestrator routing (not unilateral)
 - Any finding that implies the `prd`'s scope, priorities, or stated target user should change.
@@ -38,6 +41,9 @@
   silently drop it and do not silently expand `prd` scope on its behalf.
 - IF two personas would be near-duplicates, THEN merge them rather than inflating the persona
   count for appearance of thoroughness.
+- IF a `user-psychology-profile` category has no traceable supporting evidence, THEN leave that
+  array empty and record the gap in `open_gaps` — never populate it with a plausible-sounding but
+  unsourced entry.
 
 ## Escalation triggers
 - Missing or invalid required input (see above).

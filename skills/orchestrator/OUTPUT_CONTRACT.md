@@ -22,7 +22,10 @@ approval gates. Emitted at project start and re-emitted whenever a change reques
 resolution changes the plan (prior version's `status` becomes `superseded`).
 
 Required fields:
-- `project_type` — the six-way canonical classification, copied verbatim from `project-context`.
+- `project_type` — the eight-way canonical classification (`idea`, `prd`, `existing_product`,
+  `existing_design_system`, `feature_request`, `redesign`, `design_system_only`,
+  `prompt_engineering_request` — Phase 0.4 added the final two), copied verbatim from
+  `project-context`.
 - `steps[]` — ordered list; each step has `step_id`, `skill`, `required_inputs[]` (artifact names),
   `produces[]` (artifact names), `condition` (`required` | `conditional:<reason>`),
   `parallel_group` (id shared with any step it can run concurrently with, or null), `gate_after`
@@ -42,7 +45,7 @@ to one `workflow-plan` step.
 
 Required fields:
 - `task_assignment_id` — unique within the project.
-- `assigned_skill` — one of the ten roster skill names.
+- `assigned_skill` — one of the 17 roster skill names (`skills/index.json`).
 - `workflow_step_id` — references the `workflow-plan` step this assignment fulfills.
 - `objective` — one to two sentences stating what artifact the skill must produce.
 - `inputs[]` — the exact upstream artifacts/fields being handed to the skill, each with

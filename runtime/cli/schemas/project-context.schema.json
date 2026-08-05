@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/cli/project-context.schema.json",
+  "title": "project-context.yaml Schema (Phase 0.5 CLI generated file)",
+  "description": "Schema for the CLI-generated project-context.yaml, a field-for-field YAML mirror of project-intake's project-context artifact (skills/project-intake/OUTPUT_SCHEMA.json). See runtime/cli/GENERATED_FILES.md's Parity Rule: this schema adds no field project-intake's own OUTPUT_SCHEMA.json doesn't already define.",
+  "type": "object",
+  "required": [
+    "artifact_type", "schema", "project_id", "version", "created_at", "status",
+    "project_type", "classification", "product_goal", "target_users", "platforms",
+    "existing_assets", "mvp_scope_notes", "design_system_status", "raw_request_excerpt",
+    "open_questions"
+  ],
+  "properties": {
+    "artifact_type": { "const": "project-context" },
+    "schema": { "const": "runtime/cli/schemas/project-context.schema.json" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "version": { "type": "integer", "minimum": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+    "project_type": {
+      "type": "string",
+      "enum": ["idea", "prd", "existing_product", "existing_design_system", "feature_request", "redesign", "design_system_only", "prompt_engineering_request", "unknown"]
+    },
+    "requested_scope": {
+      "type": "string",
+      "enum": ["product_audit", "product_enhancement", "migration", "design_system_extraction", "documentation_recovery", "full_evolution", "ai_workflow_improvement"],
+      "description": "Optional; meaningful only when project_type is existing_product/existing_design_system, per skills/project-intake/OUTPUT_SCHEMA.json's Phase 0.4 addition."
+    },
+    "classification": {
+      "type": "object",
+      "required": ["confidence", "rationale"],
+      "properties": {
+        "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+        "rationale": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "product_goal": { "type": "string", "minLength": 1 },
+    "target_users": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "platforms": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["web", "ios", "android", "desktop", "api", "cross-platform", "unknown"] },
+      "minItems": 1
+    },
+    "existing_assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "description"],
+        "properties": {
+          "type": { "type": "string" },
+          "description": { "type": "string" },
+          "reference": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "mvp_scope_notes": { "type": "string" },
+    "design_system_status": { "type": "string", "enum": ["none", "informal", "documented", "unknown"] },
+    "raw_request_excerpt": { "type": "string", "minLength": 1 },
+    "open_questions": { "type": "array", "items": { "type": "string" } },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": false
+}

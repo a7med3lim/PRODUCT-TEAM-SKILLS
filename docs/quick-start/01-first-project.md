@@ -120,11 +120,15 @@ approval in `approval-log` and the Figma Hand-Off package is finalized as build-
 
 ## What you end up with
 
-For the ShiftSync example, after all three gates: `project-context`, `business-analysis`,
-`design-intelligence-report`, `technology-recommendation`, `prd`, `ux-research-package`,
-`ux-decision-record`, `ui-specification`, and a populated Figma Hand-Off package — the same set
-listed under "Generated Artifacts" in `workflows/new-product/WORKFLOW.md`. Cross-check any
-artifact's shape against `artifacts/registry/artifact-registry.md`.
+For the ShiftSync example, once every gate this guide walks through is cleared: `project-context`,
+`business-analysis`, `design-intelligence-report`, `technology-recommendation`, `prd`,
+`ux-research-package`, `ux-decision-record`, `ui-specification`, and a populated Figma Hand-Off
+package — the same set listed under "Generated Artifacts" in
+`workflows/new-product/WORKFLOW.md`. Cross-check any artifact's shape against
+`artifacts/registry/artifact-registry.md`. (This guide narrates approval checkpoints after `prd`,
+`ux-decision-record`, and `ui-specification`; see
+[Governance and Approval](../concepts/governance-and-approval.md) for the full five-gate model,
+which also gates `business-analysis` and `ux-research-package`.)
 
 Next: if you later need to add a discrete feature to this same project, see
 [`04-feature-request.md`](./04-feature-request.md), which assumes a project that has already been

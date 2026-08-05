@@ -1,0 +1,50 @@
+{
+  "doc_type": "cli-command-experience-audit",
+  "md_source": "docs/user-experience/COMMAND_EXPERIENCE.md",
+  "commands_audited": ["start", "intake", "init", "create", "open", "status"],
+  "naming_consistency": {
+    "verb_pattern_consistent": true,
+    "verb_choice_matches_action": true,
+    "no_duplicate_verbs_for_same_action": true,
+    "category_grouping_visible": true,
+    "result": "pass"
+  },
+  "descriptions": {
+    "all_imperative_tense": true,
+    "consistent_length_vocabulary": true,
+    "result": "pass, no change required"
+  },
+  "examples": {
+    "start": "pass -- two forms shown",
+    "intake": "gap -- no worked output example",
+    "init": "pass, but flag list has no minimal-path callout (gap)",
+    "create": "pass",
+    "open": "pass",
+    "status": "pass"
+  },
+  "error_states": {
+    "covered": ["init", "create", "open", "status"],
+    "gap_found": ["start", "intake"],
+    "gap_description": "ERROR_HANDLING.md predates Phase 0.6 start/intake commands; neither was mapped to the 9 conditions",
+    "fixed_this_phase": true,
+    "fix_location": "runtime/cli/ERROR_HANDLING.md"
+  },
+  "help_messages": {
+    "help_lists_all_commands_correctly_categorized": true,
+    "help_command_resolves_start_intake": true,
+    "exit_expectations_documented_uniformly": true,
+    "result": "pass"
+  },
+  "first_time_user_experience": {
+    "path_a": "ai-team start first -> pre-filled wizard -> fewer questions",
+    "path_b": "ai-team init directly -> full wizard from scratch",
+    "convergence": "both paths produce identical project.manifest.json/project-context.yaml output",
+    "continue_status_bypass_entry_layer": "correct, intentional boundary per entry-layer/WORKFLOW.md",
+    "result": "pass, no confusion-causing divergence"
+  },
+  "findings": [
+    { "id": 1, "finding": "intake has no worked output example", "severity": "minor", "action": "documented as gap, not fixed" },
+    { "id": 2, "finding": "init flag list has no minimal-path visual callout", "severity": "minor", "action": "documented as gap, not fixed (formatting concern)" },
+    { "id": 3, "finding": "ERROR_HANDLING.md never mapped start/intake failure modes", "severity": "real gap", "action": "fixed in runtime/cli/ERROR_HANDLING.md" }
+  ]
+}

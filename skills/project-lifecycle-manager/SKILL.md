@@ -153,4 +153,4 @@ which routes it onward. Downstream targets per `COLLABORATION_RULES.md`/the arti
 Full rules: `skills/_foundation/HANDOFF_STANDARD.md`.
 
 ### Human Approval Requirements
-**Not a Principle 2 gate itself.** `mvp-plan`, `change-request`, `decision-record`, `approval-log` is not one of the three artifacts (`prd`, `ux-decision-record`, `ui-specification`) named as mandatory human-approval gates in `architecture/workflow-map.md`. It may still surface at a gate as supporting context (e.g. a `blocking` risk, an `audit-report` finding), but does not itself require a standalone human sign-off.
+**Not a Principle 3 gate itself.** `mvp-plan`, `change-request`, `decision-record`, `approval-log` is not one of the five artifacts (`business-analysis`, `prd`, `ux-research-package`, `ux-decision-record`, `ui-specification`) named as mandatory human-approval gates in `architecture/workflow-map.md`. It may still surface at a gate as supporting context (e.g. a `blocking` risk, an `audit-report` finding), but does not itself require a standalone human sign-off.

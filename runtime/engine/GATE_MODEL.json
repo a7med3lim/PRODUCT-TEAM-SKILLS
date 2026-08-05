@@ -1,0 +1,24 @@
+{
+  "doc_type": "runtime-engine-gate-model",
+  "md_source": "runtime/engine/GATE_MODEL.md",
+  "canonical_source": "skills/orchestrator/DECISION_RULES.md",
+  "mandatory_gates_full_pipeline": ["business-analysis", "prd", "ux-research-package", "ux-decision-record", "ui-specification"],
+  "gate_count_by_workflow_category": {
+    "full_pipeline": 5,
+    "feature_request_ux_only": 4,
+    "ui_only": 1,
+    "figma_handoff": 0,
+    "design_system_only_migration_prompt_engineering_only": 0
+  },
+  "gate_types": [
+    { "type": "human_approval", "condition": "approval_required: true", "example": "the five mandatory gates", "requires": "recorded approval-decision" },
+    { "type": "audit_required", "condition": "audit_required: true, approval_required: false", "example": "project-delivery-package", "requires": "audit verdict pass/conditional_pass" },
+    { "type": "informational", "condition": "both flags false", "example": "workflow-plan, task-assignment", "requires": "none" }
+  ],
+  "gate_stages": ["Skill Execution", "Self Review", "Audit Agent Review", "Approval Agent Package", "Human Approval Gate", "Project Lifecycle Manager Record", "Next Skill Handoff"],
+  "preconditions_to_open": "artifact is in_review; audit verdict pass/conditional_pass on record",
+  "postcondition_of_clearance": "approval-decision exists referencing exact artifact+version",
+  "invariant": "no workflow step depending on a gated artifact becomes eligible while the gate is open, per Constitution Principle 3",
+  "retry_escalation": "owned by Recovery Manager via retry-record.schema.json",
+  "owning_module": "Gate Engine (modules/03-gate-engine.md)"
+}

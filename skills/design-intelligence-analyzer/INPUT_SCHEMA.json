@@ -4,59 +4,113 @@
   "title": "design-intelligence-analyzer Input Schema",
   "description": "Input contract for the design-intelligence-analyzer skill: task-assignment plus project-context and any already-produced grounding artifacts.",
   "type": "object",
-  "required": ["task_assignment", "project_context"],
+  "required": [
+    "task_assignment",
+    "project_context"
+  ],
   "properties": {
     "task_assignment": {
       "type": "object",
       "description": "Invocation object from orchestrator (task-assignment artifact).",
-      "required": ["project_id", "skill", "assigned_at"],
+      "required": [
+        "project_id",
+        "skill",
+        "assigned_at"
+      ],
       "properties": {
-        "project_id": { "type": "string", "minLength": 1 },
-        "skill": { "const": "design-intelligence-analyzer" },
-        "assigned_at": { "type": "string", "format": "date-time" },
-        "notes": { "type": "string" }
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "skill": {
+          "const": "design-intelligence-analyzer"
+        },
+        "assigned_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string"
+        }
       },
       "additionalProperties": true
     },
     "project_context": {
       "type": "object",
       "description": "project-context artifact from project-intake.",
-      "required": ["project_type"],
+      "required": [
+        "project_type"
+      ],
       "properties": {
         "project_type": {
           "type": "string",
-          "enum": ["Idea", "PRD", "Existing Product", "Existing Design System", "Feature Request", "Redesign"]
+          "enum": [
+            "idea",
+            "prd",
+            "existing_product",
+            "existing_design_system",
+            "feature_request",
+            "redesign",
+            "design_system_only",
+            "unknown"
+          ]
         },
         "platform_signal": {
           "type": "string",
-          "enum": ["web", "native-ios", "native-android", "hybrid", "multi-platform", "unspecified"]
+          "enum": [
+            "web",
+            "native-ios",
+            "native-android",
+            "hybrid",
+            "multi-platform",
+            "unspecified"
+          ]
         },
         "design_system_state": {
           "type": "string",
           "description": "Free-text or enum note captured at intake describing whether/how a design system exists.",
-          "enum": ["documented", "undocumented-shipped", "none", "unknown"]
+          "enum": [
+            "documented",
+            "undocumented-shipped",
+            "none",
+            "unknown"
+          ]
         },
         "design_strategy_undecided": {
           "type": "object",
           "properties": {
-            "platform": { "type": "boolean" },
-            "ui_library": { "type": "boolean" },
-            "design_approach": { "type": "boolean" }
+            "platform": {
+              "type": "boolean"
+            },
+            "ui_library": {
+              "type": "boolean"
+            },
+            "design_approach": {
+              "type": "boolean"
+            }
           },
           "additionalProperties": false
         },
         "existing_screens": {
           "type": "array",
           "description": "Screen inventory/descriptions supplied at intake, used by Recovery mode.",
-          "items": { "type": "object" }
+          "items": {
+            "type": "object"
+          }
         },
         "existing_system_evidence": {
           "type": "array",
           "description": "Component/token/variable/pattern/library evidence supplied at intake, used by Audit mode.",
-          "items": { "type": "object" }
+          "items": {
+            "type": "object"
+          }
         },
-        "audience_notes": { "type": "string" },
-        "industry": { "type": "string" }
+        "audience_notes": {
+          "type": "string"
+        },
+        "industry": {
+          "type": "string"
+        }
       },
       "additionalProperties": true
     },
@@ -78,8 +132,18 @@
     "knowledge_refs": {
       "type": "object",
       "properties": {
-        "industries": { "type": "array", "items": { "type": "string" } },
-        "accessibility": { "type": "array", "items": { "type": "string" } }
+        "industries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "accessibility": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       },
       "additionalProperties": false
     }

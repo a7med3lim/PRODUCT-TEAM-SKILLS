@@ -11,12 +11,17 @@ project-intake              → project-context
    ↓
 [orchestrator: Constitution Check — self-performed, not a skill invocation]  → constitution-check
    ↓  (PASS continues; FAIL blocks and escalates to human)
+[existing-project-analyzer]  → existing-project-analysis   (Existing Product/Existing Design
+   ↓                            System project types only, before business-analyst)
 business-analyst             → business-analysis                    ── AUDIT → APPROVAL → HUMAN APPROVAL → PLM RECORD ──
    ↓
 [design-intelligence-analyzer]  → design-intelligence-report      (parallel with technology-advisor)
 [technology-advisor]            → technology-recommendation        (conditional; advisory only)
-   ↓
-product-manager               → prd                                 ── AUDIT → APPROVAL → HUMAN APPROVAL → PLM RECORD ──
+[design-system-engineer]        → design-system-specification    (conditional on a design-system
+   ↓                               mandate — Strategy/Foundation-Creation/Recovery or explicit request)
+product-manager               → prd, brand-guidelines, localization-rules ── AUDIT → APPROVAL → HUMAN APPROVAL → PLM RECORD (prd only; brand/localization non-gated) ──
+[prompt-engineer]              → ai-prompt-engineering-package  (conditional — only if prd names an
+   ↓                              LLM/AI feature; one instance per feature)
    ↓
 ux-researcher                  → ux-research-package                ── AUDIT → APPROVAL → HUMAN APPROVAL → PLM RECORD ──
    ↓
@@ -25,6 +30,8 @@ ux-architect                    → ux-decision-record                 ── AU
 ui-designer                      → ui-specification                   ── AUDIT → APPROVAL → HUMAN APPROVAL → PLM RECORD ──
    ↓
 design-prompt-generator          → design-generation-prompt          (non-gated transformation; no audit, no approval)
+   ↓                                + figma-design-prompt / implementation-context /
+   ↓                                  component-generation-guide (conditional derivatives; same terms)
    ↓
 ui-designer                      → figma-hand-off-package            (populates hand-off package; not a separate gate)
    ↓
@@ -33,7 +40,7 @@ project-delivery-generator       → project-delivery-package          (non-gate
 [orchestrator: Continue / Complete]
 ```
 
-The `project-delivery-generator` step above is wired into six of the eight workflows
+The `project-delivery-generator` step above is wired into six of the eleven workflows
 (`new-product`, `existing-product`, `redesign`, `feature-request`, `ui-only`, `figma-handoff`) —
 `existing-prd` and `ux-only` were not wired in Phase 4.2.4 (see
 `docs/project-delivery-generator-implementation-report.md` for the disclosed scoping decision).
@@ -70,12 +77,21 @@ assignment; a `fail` result blocks it and escalates to the human — specified i
 
 `design-prompt-generator` sits between `ui-designer`'s two artifacts in the Core Chain above,
 once `ui-specification` reaches `status: approved`: it consumes the approved specification (plus,
-optionally, `design-intelligence-report`/`ux-decision-record`/`technology-recommendation`) and
-produces `design-generation-prompt` — a mode-selected (`reuse-existing`/`new-foundation`/
-`extend-existing`), execution-ready AI design instruction for external design-generation tools
-(Figma AI, Claude, Figma Make, MCP-based workflows). `ui-designer` then consumes that artifact
-when it populates the Figma Hand-Off package's `00-ai-design-instructions` stage. This is a
-**transformation, not a governance gate**: it does not own UI design decisions, does not create
+optionally, `design-intelligence-report`/`ux-decision-record`/`technology-recommendation`/
+`business-analysis`/`prd`/`ux-research-package`, and, when they exist for a project,
+`user-psychology-profile`/`brand-guidelines`/`localization-rules`) and always produces
+`design-generation-prompt` — a mode-selected (`reuse-existing`/`new-foundation`/
+`extend-existing`), execution-ready, vendor-agnostic AI design instruction for external
+design-generation tools (Figma AI, Claude, GPT, Gemini, Lovable, v0, Bolt, Cursor, Figma Make,
+MCP-based workflows, future engines). When a project's invocation requests it via
+`target_engines`/`component_generation_requested`, it additionally produces up to three
+conditional derivative artifacts — `figma-design-prompt` (Figma AI/MCP workflows),
+`implementation-context` (external AI coding tools), `component-generation-guide` (external AI UI
+generators) — each a strict rendering of `design-generation-prompt`, never an independent source
+of design intent, and never produced by default. `ui-designer` then consumes
+`design-generation-prompt` (and, if produced, `figma-design-prompt`) when it populates the Figma
+Hand-Off package's `00-ai-design-instructions` stage. This is a **transformation, not a governance
+gate**, for all four artifacts: it does not own UI design decisions, does not create
 `ui-specification`, does not require human approval, and introduces no `audit-agent`/
 `approval-agent` invocation of its own — the content it transforms was already audited and
 approved as `ui-specification`. Wired into every workflow that reaches `ui-specification` except
@@ -96,7 +112,7 @@ any source artifact, does not replace any product/UX/UI skill's responsibility, 
 require human approval (`approval_required: false`). **Unlike `design-prompt-generator`, its
 output IS independently audited** (`audit_required: true`) — `audit-agent` checks the Executive
 Summary section's source traceability before the package is considered final, per
-`docs/project-delivery-layer-governance-decision.md`. Wired into six of the eight workflows (all
+`docs/project-delivery-layer-governance-decision.md`. Wired into six of the eleven workflows (all
 but `existing-prd` and `ux-only`) — see `workflow-map.md`.
 
 ## The Governance Pair: `audit-agent` and `approval-agent`
@@ -138,9 +154,12 @@ whichever artifact currently needs it, per `skills/_foundation/AUDIT_STANDARD.md
 | `product-manager` | `business-analysis`, `project-context`, `design-intelligence-report`?, `technology-recommendation`? | ux-researcher, ux-architect, ui-designer, orchestrator |
 | `ux-researcher` | `prd`, `business-analysis` | ux-architect (+ product-manager feedback loop) |
 | `ux-architect` | `prd`, `ux-research-package`, `design-intelligence-report` | ui-designer |
-| `ui-designer` | `ux-decision-record`, `design-intelligence-report`, `technology-recommendation`?, `design-generation-prompt` (for hand-off packaging) | orchestrator, human, design-prompt-generator, Figma Hand-Off |
-| `design-prompt-generator` | approved `ui-specification`; `design-intelligence-report`?, `ux-decision-record`?, `technology-recommendation`? | ui-designer (Figma Hand-Off stage 00), orchestrator |
+| `ui-designer` | `ux-decision-record`, `design-intelligence-report`, `technology-recommendation`?, `design-generation-prompt` (for hand-off packaging), `figma-design-prompt`? (optional supplement) | orchestrator, human, design-prompt-generator, Figma Hand-Off |
+| `design-prompt-generator` | approved `ui-specification`; `design-intelligence-report`?, `ux-decision-record`?, `technology-recommendation`?, `business-analysis`?, `prd`?, `ux-research-package`?, `user-psychology-profile`?, `brand-guidelines`?, `localization-rules`? | ui-designer (Figma Hand-Off stage 00), Figma AI/MCP workflows, external AI coding tools, external AI UI generators, orchestrator |
 | `project-delivery-generator` | whichever of `business-analysis`?, `prd`?, `ux-research-package`?, `ux-decision-record`?, `ui-specification`?, `design-generation-prompt`?, `figma-hand-off-package`?, `decision-record-<n>`?, `approval-log`? the project produced; `mvp-plan`? | orchestrator, audit-agent, project-lifecycle-manager, human |
+| `existing-project-analyzer` | `project-context` (Existing Product/Existing Design System only), `existing_system_material` | business-analyst, design-intelligence-analyzer, technology-advisor, ux-architect, ui-designer, design-system-engineer |
+| `design-system-engineer` | `design-intelligence-report` (mandate), `ui-specification`?, `technology-recommendation`?, `existing-project-analysis`?, `brand-guidelines`?, `localization-rules`? | ui-designer, design-prompt-generator |
+| `prompt-engineer` | `prd` (must name an LLM/AI feature), `technology-recommendation`?, `brand-guidelines`?, `ui-specification`?, `ux-decision-record`? | external development process (outside this system's roster) |
 | `audit-agent` | whichever artifact + producing-skill contract references `orchestrator` assigns (any of the above) | orchestrator, approval-agent |
 | `approval-agent` | whichever artifact + `audit-report` `orchestrator` assigns, plus the human's response | project-lifecycle-manager, orchestrator |
 
@@ -192,3 +211,21 @@ concerns, so no two skills claim the same decision. The clearest boundary cases:
   no approval authority of its own (`approval_required: false`) and does not replace
   `project-lifecycle-manager` as the system of record for `decision-record`/`approval-log` — it
   reads from that ledger, it does not maintain it.
+- `existing-project-analyzer` analyzes; every domain skill still decides — it reports what
+  exists (technical/UX/UI/architecture findings) and never recommends a technology
+  (`technology-advisor`'s call), never redesigns anything (`ux-architect`'s/`ui-designer`'s call),
+  and never performs `design-intelligence-analyzer`'s detailed design-system audit — it may only
+  note a design system's high-level existence/condition.
+- `design-system-engineer` engineers the system; `ui-designer` still decides the screen —
+  `design-system-engineer` never picks which token/component a specific screen uses (that remains
+  `ui-designer`'s `ui-specification`), never determines whether a design system is needed at all
+  (that remains `design-intelligence-analyzer`'s Strategy), and never recommends a technology
+  stack (`technology-advisor`'s call) — it only maps an already-engineered architecture onto
+  Style Dictionary/Storybook/Figma Variables tooling.
+- `prompt-engineer` and `design-prompt-generator` never overlap, despite both producing
+  "prompts" — `design-prompt-generator`'s four artifacts translate this framework's own approved
+  artifacts for external design/code-generation tools building the product;
+  `prompt-engineer`'s artifact is the prompt layer the finished product runs as one of its own
+  runtime features. Neither skill ever produces, consumes, or references the other's artifact
+  type; a request that would blur the two is rejected and re-routed by `orchestrator` per each
+  skill's own `RESPONSIBILITIES.md`.

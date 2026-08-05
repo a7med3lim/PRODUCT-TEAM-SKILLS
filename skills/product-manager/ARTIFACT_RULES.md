@@ -1,6 +1,6 @@
 # Artifact Rules — product-manager
 
-Specializes the universal Artifact Rule (shared spec §5) to this skill's single artifact.
+Specializes the universal Artifact Rule (shared spec §5) to this skill's three artifacts.
 
 ## Artifact: `prd`
 
@@ -23,3 +23,13 @@ Specializes the universal Artifact Rule (shared spec §5) to this skill's single
   version `superseded` and the new version starts again at `draft`.
 - `product-manager` never marks its own artifact `approved` — that transition follows human
   approval routed through `orchestrator`.
+
+## Artifacts: `brand-guidelines` and `localization-rules` (new)
+
+- Each ships as a `.md`+`.json` pair, same identical-content rule as `prd`.
+- Non-numbered/singleton-per-project, same supersession model as `prd`.
+- Produced alongside `prd` in the same invocation — not a separately triggered step.
+- Neither is a Constitution-gated artifact (`approval_required: false`) — both are reviewed as
+  supporting context wherever `prd` is reviewed, not at a separate human gate.
+- Every emitted instance carries the same required tracking fields as `prd`
+  (`artifact_type`/`skill`/`version`/`project_id`/`created_at`/`status`).

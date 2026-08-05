@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "entry-request.schema.json",
+  "title": "Entry Request",
+  "description": "Structured, non-binding recommendation produced by the Entry Layer from a raw human request. Not project-context, not project.manifest.json, not a workflow plan.",
+  "type": "object",
+  "required": ["identity", "intent", "project"],
+  "additionalProperties": false,
+  "properties": {
+    "identity": {
+      "type": "object",
+      "required": ["user_request_id", "created_at"],
+      "additionalProperties": false,
+      "properties": {
+        "user_request_id": { "type": "string", "format": "uuid" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "intent": {
+      "type": "object",
+      "required": ["raw_request", "detected_intent", "confidence"],
+      "additionalProperties": false,
+      "properties": {
+        "raw_request": { "type": "string", "minLength": 1 },
+        "detected_intent": {
+          "type": "string",
+          "enum": [
+            "new_product",
+            "existing_product_improvement",
+            "product_migration",
+            "design_system_only",
+            "design_audit",
+            "prompt_engineering",
+            "ai_workflow_improvement"
+          ]
+        },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "project": {
+      "type": "object",
+      "required": ["project_type"],
+      "additionalProperties": false,
+      "properties": {
+        "project_name": { "type": ["string", "null"] },
+        "project_type": {
+          "type": "string",
+          "enum": [
+            "idea",
+            "prd",
+            "existing_product",
+            "existing_design_system",
+            "feature_request",
+            "redesign",
+            "design_system_only",
+            "prompt_engineering_request"
+          ]
+        },
+        "requested_scope": {
+          "type": ["string", "null"],
+          "enum": [
+            "product_audit",
+            "product_enhancement",
+            "migration",
+            "design_system_extraction",
+            "documentation_recovery",
+            "full_evolution",
+            "ai_workflow_improvement",
+            null
+          ]
+        },
+        "domain": { "type": ["string", "null"] },
+        "platform": { "type": ["string", "null"] }
+      }
+    },
+    "preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "language": { "type": ["string", "null"] },
+        "brand": { "type": ["string", "null"] },
+        "technology_preferences": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "references": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "existing_repository": { "type": ["string", "null"], "format": "uri" },
+        "existing_design_files": {
+          "type": ["array", "null"],
+          "items": { "type": "string", "format": "uri" }
+        },
+        "documentation": {
+          "type": ["array", "null"],
+          "items": { "type": "string", "format": "uri" }
+        }
+      }
+    }
+  }
+}

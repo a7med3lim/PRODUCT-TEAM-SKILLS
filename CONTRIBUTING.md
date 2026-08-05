@@ -2,14 +2,17 @@
 
 Thank you for your interest in contributing to the AI Product Team Skills System.
 
+For technical extension guides: see [`docs/development/`](docs/development/README.md).
+
 ## Current Phase
 
-The project is in **Phase 3: Release Preparation (v1.0.0)**. The foundation architecture
-(Phase 1), the full intelligence for all 10 core skills (Phase 2), and the governance layer —
-`PROJECT_CONSTITUTION.md`, the artifact registry, and per-skill/per-workflow contracts (Phase
-2.5) — are complete. Phase 3 finishes the public-release surface: contribution process,
-governance docs, and community infrastructure. From this point on, the system is a real,
-structured thing to contribute to — not a scaffold.
+The project is at **v1.4.0** (Phases 0.4–1.4.3). The full framework is complete and internally
+consistent: **17 skills**, **11 workflows**, **31 artifacts**, and **8 canonical project types**,
+plus the governance layer (`PROJECT_CONSTITUTION.md`, the artifact registry, and per-skill/
+per-workflow contracts), the Runtime Engine specification (`runtime/`) and its Runtime Governance
+layer (`runtime-governance/`), and the AI Team CLI. See `CHANGELOG.md` for the full phase-by-phase
+history and `docs/VERSIONING.md` for how repo-level and per-skill versions relate. From this
+point on, the system is a real, structured thing to contribute to — not a scaffold.
 
 This means the rules below are not aspirational. A PR that doesn't follow them will be asked to
 change before review, regardless of how good the underlying idea is.
@@ -25,6 +28,34 @@ playbook, template, and extension must conform to. Two matter most for contribut
   `workflows/`, `artifacts/registry/`, `architecture/`, or `PROJECT_CONSTITUTION.md` itself is
   changed silently. Additive work under `extensions/` gets a lighter review, but still requires
   review before `orchestrator` treats it as selectable by default.
+
+## Contribution Boundaries
+
+Different parts of the repository carry different review weight. Know which one your change
+touches before you start:
+
+- **Skills changes** (`skills/`) — changing a core skill's `RESPONSIBILITIES.md`,
+  `INPUT_CONTRACT.md`/`OUTPUT_CONTRACT.md`, or a schema is an architecture change under
+  Principle 8 (see "What You Can Contribute" §2 below) and requires proposal review before any
+  implementation PR. Adding a wholly new skill goes through `extensions/custom-skills/` instead
+  (§1 below), not by editing `skills/` directly.
+- **Runtime changes** (`runtime/`, `runtime-governance/`) — the Runtime Engine mediates
+  execution (state, gates, events, persistence) but never makes business decisions
+  (`runtime/engine/ARCHITECTURE.md`'s boundary rules). Any change to a module's
+  `boundary_never`/`boundary_always` list, the gate model, or the approval model is a Runtime
+  architecture change. `runtime-governance/CHANGE_MANAGEMENT.md` defines Runtime's own
+  change-classification process — read it first; it governs anything under `runtime/` and takes
+  precedence over the general Principle 8 process for that directory.
+- **Governance changes** (`PROJECT_CONSTITUTION.md`, `artifacts/registry/`, `architecture/`) —
+  the highest review bar in the repository. A `PROJECT_CONSTITUTION.md` principle amendment is a
+  breaking, major-version-level change (`docs/VERSIONING.md`) and requires explicit maintainer
+  sign-off beyond standard proposal review. Artifact registry and architecture-doc changes follow
+  Principle 8's standard proposal process.
+- **Documentation changes** (`docs/`, README-level files, and prose fixes elsewhere) — no
+  proposal required for typo, broken-link, or clarity fixes (§3 below). A structural
+  documentation change (a new doc-index page, reorganizing `docs/`) should still be flagged in
+  the PR description so navigation consistency (`docs/KNOWLEDGE_INDEX.md`, `docs/system-map/`)
+  can be checked, but it doesn't need pre-approval.
 
 ## What You Can Contribute
 

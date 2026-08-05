@@ -1,0 +1,34 @@
+{
+  "doc_type": "runtime-engine-state-model",
+  "md_source": "runtime/engine/RUNTIME_STATE.md",
+  "canonical_source": "reports/archive/runtime-persistence-model.md Model 1 (Project Execution Context Model)",
+  "existing_instance": "runtime/cli/schemas/runtime-state.schema.json (Phase 0.5)",
+  "schema": "runtime/cli/schemas/runtime-state.schema.json (reused directly, not duplicated)",
+  "fields": [
+    { "field": "project_id", "type": "string" },
+    { "field": "workflow_id", "type": "string" },
+    { "field": "workflow_plan_version", "type": "string" },
+    { "field": "execution_state", "type": "enum", "values": ["running", "blocked_on_gate", "blocked_on_conflict", "blocked_on_missing_input", "complete"] },
+    { "field": "active_steps", "type": "array of strings" },
+    { "field": "history_ref", "type": "string or null" },
+    { "field": "recovery_info", "type": "object", "properties": ["in_flight_operation", "last_confirmed_event"] },
+    { "field": "created_at", "type": "timestamp" },
+    { "field": "updated_at", "type": "timestamp" }
+  ],
+  "relationship_to_workflow_plan": "tracks position within the plan, never duplicates plan content",
+  "relationship_to_project_status": "project-status is the human-facing projection; Runtime State is authoritative on disagreement",
+  "authority_invariant": "any component finding disagreement defers to Runtime State and re-derives its own belief",
+  "concurrency_invariant": "two concurrent writes to the same step/artifact may not both succeed; enforced by Recovery Manager's Lock Model",
+  "owning_module": "Execution Context Store (modules/02-execution-context-store.md)",
+  "cross_file_authority_rule_vs_project_manifest": {
+    "closes_audit_finding": "F3",
+    "overlapping_fields": ["workflow_id/workflow_plan_version (runtime-state.json)", "active_workflow_reference/workflow_plan_reference (project.manifest.json)"],
+    "canonical_ownership": {
+      "project_manifest_json": "project identity and configuration references",
+      "runtime_state_json": "active execution state"
+    },
+    "synchronization_rule": "references may be copied between files, never duplicated content; on disagreement, Runtime State wins for active execution, Manifest wins for project configuration",
+    "reconciliation_direction": "project.manifest.json's reference fields are reconciled to match runtime-state.json during active execution, never the reverse",
+    "changes_ownership_scope": false
+  }
+}

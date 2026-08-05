@@ -1,0 +1,55 @@
+{
+  "artifact_type": "ai-prompt-engineering-package",
+  "skill": "prompt-engineer",
+  "version": "1.0.0",
+  "project_id": "proj-example-ai-search",
+  "created_at": "2026-01-25T00:00:00Z",
+  "status": "draft",
+  "source_feature_ref": "feat-12",
+  "target_model_context": { "provider": "anthropic", "model": "claude", "api": "Messages API" },
+  "system_prompt": {
+    "content": "You are a search assistant. Rank the supplied results by relevance to the user's query and explain each ranking in one concise sentence, no jargon.",
+    "rationale": "Grounded in feat-12's stated behavior and brand_guidelines' concise/no-jargon tone.",
+    "source": "prd.feat-12; brand_guidelines.brand_voice"
+  },
+  "developer_prompt": {
+    "content": "Return only the structured_output_prompt JSON shape. Do not include prose outside the JSON.",
+    "rationale": "Feature requires the product to parse the response programmatically.",
+    "source": "prd.feat-12"
+  },
+  "user_prompt": {
+    "content": "{{user_query}}",
+    "rationale": "Direct passthrough of the user's natural-language query.",
+    "source": "prd.feat-12"
+  },
+  "prompt_chains": [],
+  "evaluation_prompt": {
+    "content": "Given a query and the ranked results with explanations, rate relevance (1-5) and flag any explanation over one sentence.",
+    "evaluation_criteria": ["ranking relevance", "explanation length <= 1 sentence", "tone match"],
+    "source": "prd.feat-12"
+  },
+  "tool_calling_prompt": null,
+  "structured_output_prompt": {
+    "output_schema_description": "{results: [{id: string, explanation: string}]}",
+    "format": "json"
+  },
+  "prompt_templates": [],
+  "prompt_library_entry": {
+    "entry_name": "ai-search-ranking-prompt",
+    "description": "Ranks and explains search results for feat-12.",
+    "reuse_scope": "project"
+  },
+  "few_shot_examples": [],
+  "role_prompts": [],
+  "prompt_testing": {
+    "test_design": "Run 10 representative queries against the target model, verify JSON shape and evaluation_criteria.",
+    "results": [],
+    "source": "no live_evaluation_results supplied yet"
+  },
+  "prompt_quality_report": {
+    "summary": "Prompt layer designed and ready for a live test pass.",
+    "passed": [],
+    "known_limitations": ["Not yet run against a live model — no live_evaluation_results were supplied for this invocation."]
+  },
+  "open_questions": []
+}

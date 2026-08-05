@@ -69,7 +69,7 @@ request.
   only means you can run the model yourself; it still can't read your filesystem unless your own
   client code feeds it the file contents.
 - **Pasting the entire `skills/` tree just because the context window is large.** Even with a
-  generous context window, mixing all ten skills' rules together increases the risk of Qwen
+  generous context window, mixing all seventeen skills' rules together increases the risk of Qwen
   blending responsibilities that belong to exactly one skill (Constitution Principle 4). Load
   what the current step needs.
 - **Assuming every Qwen deployment has the same context limit.** Context length varies

@@ -1,0 +1,45 @@
+artifact_type: workflow-plan
+schema: runtime/cli/schemas/workflow-plan.schema.json
+project_id: proj-example-legacy-crm-migration
+version: "1.0"
+created_at: "2026-07-31T10:00:20Z"
+status: draft
+project_type: existing_product
+workflow_id: migration
+steps:
+  - step_id: "0"
+    skill: project-intake
+    required_inputs: []
+    produces: ["project-context"]
+    condition: required
+    parallel_group: null
+    gate_after: false
+  - step_id: "0a"
+    skill: existing-project-analyzer
+    required_inputs: ["project-context"]
+    produces: ["existing-project-analysis"]
+    condition: required
+    parallel_group: null
+    gate_after: false
+  - step_id: "1"
+    skill: technology-advisor
+    required_inputs: ["existing-project-analysis"]
+    produces: ["technology-recommendation"]
+    condition: required
+    parallel_group: null
+    gate_after: false
+  - step_id: "2"
+    skill: design-system-engineer
+    required_inputs: ["existing-project-analysis", "technology-recommendation"]
+    produces: ["design-system-specification"]
+    condition: "conditional:existing-project-analysis.architecture_report indicates the design system is in migration scope"
+    parallel_group: null
+    gate_after: false
+rationale: >
+  project_type "existing_product" + requested_scope "migration" triggers orchestrator's Existing
+  Project Decision Point (skills/orchestrator/DECISION_RULES.md): after existing-project-analyzer
+  (step 0a, which always runs for existing_product/existing_design_system regardless of
+  requested_scope), the decision point reroutes to the migration workflow template instead of
+  continuing into the full existing-product pipeline. Steps 0/0a are inherited from
+  workflows/existing-product's own execution_order, not re-numbered into workflows/migration's
+  own 1-2 sequence, to preserve the record of what already ran before the reroute.

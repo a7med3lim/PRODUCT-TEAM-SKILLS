@@ -13,7 +13,7 @@ If anything here ever appears to disagree with the root `architecture/` folder o
 ## What the system is
 
 The AI Product Team Skills System makes an AI behave like a real product organization: a fixed
-roster of ten skills, each owning exactly one responsibility, coordinated by an orchestrator that
+roster of seventeen skills, each owning exactly one responsibility, coordinated by an orchestrator that
 routes every artifact hand-off, gates every irreversible decision behind human approval, and
 records every decision so the whole run is auditable after the fact. It is model-agnostic — every
 skill is a Markdown/JSON definition, not model-specific code.
@@ -82,8 +82,8 @@ flowchart TD
   selected, full vs. change-scoped vs. partial-scope workflows.
 - [`artifact-registry.md`](./artifact-registry.md) — what `artifacts/registry/` catalogs, the
   `.md`+`.json` rule, producer/consumer model, status-based versioning.
-- [`skill-dependency-graph.md`](./skill-dependency-graph.md) — expanded view of all ten skills and
-  their artifact-mediated dependencies.
+- [`skill-dependency-graph.md`](./skill-dependency-graph.md) — expanded view of all seventeen skills
+  and their artifact-mediated dependencies.
 - [`project-lifecycle.md`](./project-lifecycle.md) — MVP staging, versioning, change requests,
   decision records, approval history, walked through a worked example.
 - [`design-intelligence.md`](./design-intelligence.md) — the four modes of

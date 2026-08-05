@@ -9,7 +9,7 @@ regenerated, or targeted at a different build tool configuration.
 
 ## When to Use
 
-Not tied to a single `project_type` — triggers on any of the six canonical project types
+Not tied to a single `project_type` — triggers on any of the eight canonical project types
 (`idea`, `prd`, `existing_product`, `existing_design_system`, `feature_request`, `redesign`).
 Selected when the raw user request explicitly asks for the Figma Hand-Off package to be
 produced/refreshed **and** an approved `ui-specification` already exists for this `project_id`.
@@ -52,3 +52,21 @@ Rough sequence of outputs:
 2. `ui-designer` re-reads the approved `ui-specification` and (re)populates all nine Figma
    Hand-Off stages, producing a fresh `figma-hand-off-package`. Workflow completes with no human
    approval step needed.
+
+## Runtime Contract (Phase 1.2)
+
+Machine-checkable entry/exit metadata for this workflow, per `runtime/engine/GATE_MODEL.md`'s
+per-workflow gate table and the audit's Findings F5/F6. This section documents expectations —
+it does not change `workflow.json`'s own logic; `skills/orchestrator/DECISION_RULES.md` remains
+the sole authority for actual routing.
+
+| Field | Value |
+|---|---|
+| **Supported `project_type`** | `any project type + explicit hand-off packaging request` |
+| **Supported `requested_scope`** | not applicable -- selected via orchestrator's workflow_override mechanism |
+| **Routing source** | orchestrator's explicit scope-override detection; precondition-checked against an existing approved ui-specification before switching |
+| **Required upstream artifacts** | approved_ui_specification_ref (precondition) |
+| **`execution_scope`** | narrowest -- packaging only, no gate by default |
+| **`exit_condition`** | figma-hand-off-package populated -- project-status.phase set to complete |
+| **`generated_artifacts`** | `design-generation-prompt`, `figma-design-prompt`, `implementation-context`, `component-generation-guide`, `figma-hand-off-package`, `project-delivery-package` |
+| **`approval_points`** | none |

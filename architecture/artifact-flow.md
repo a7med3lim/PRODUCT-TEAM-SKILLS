@@ -1,7 +1,7 @@
 # Artifact Flow
 
 How artifacts move through the system. Full catalog: `artifacts/registry/artifact-registry.md`.
-22 artifact families, each carrying governance metadata (`approval_required`, `audit_required`,
+31 artifact families, each carrying governance metadata (`approval_required`, `audit_required`,
 `blocking`, `review_stage`, `approval_stage`) in the registry.
 
 ## Per-Artifact Lifecycle
@@ -95,8 +95,13 @@ ui-specification ──→ audit-report ──→ approval-package ──→ [Hu
    ↓
 design-generation-prompt ◄── Design Prompt Generator (non-gated transformation of the now-approved
    ↓                          ui-specification; no audit, no human approval, no new gate)
+   ↓                          [conditional, only if requested via target_engines /
+   ↓                          component_generation_requested] figma-design-prompt,
+   ↓                          implementation-context, component-generation-guide — each a strict
+   ↓                          derivative of design-generation-prompt, same non-gated terms
 figma-hand-off-package ◄── ui-designer (populates the package from ui-specification +
-   ↓                        design-generation-prompt; not a separate gate)
+   ↓                        design-generation-prompt, plus figma-design-prompt if produced;
+   ↓                        not a separate gate)
 project-delivery-package ──→ audit-report ──→ Project Lifecycle Manager (delivery event) ──→ [human reads]
    ↓                        (Project Delivery Generator compiles from whichever source artifacts
    ↓                         the project produced; audited for traceability, no human approval
@@ -124,7 +129,8 @@ schema-validated pair).
 - Numbered artifacts (`change-request-<n>`, `decision-record-<n>`) are append-only; superseding
   writes a new artifact, it does not edit history in place.
 - Non-numbered artifacts (`project-context`, `prd`, `ux-decision-record`, `ui-specification`,
-  `design-generation-prompt`, `project-delivery-package`, `audit-report`, `approval-package`,
+  `design-generation-prompt`, `figma-design-prompt`, `implementation-context`,
+  `component-generation-guide`, `project-delivery-package`, `audit-report`, `approval-package`,
   `constitution-check`, …) version via `status` (`draft` → `in_review` → `approved` →
   `superseded`), tracked by `project-lifecycle-manager`.
 - `approval-decision` is immutable once finalized (any non-`deferred` outcome) — a re-review
@@ -156,7 +162,12 @@ itself) passes through.
 - `design-generation-prompt`'s every `prompt_directives` entry carries a non-empty `source` field
   pointing back into `ui-specification` (or, when supplied, `design-intelligence-report`) — the
   same sourcing discipline `ui-designer` applies to its own `design_tokens`/`component_mapping`.
-  `design-prompt-generator` never invents an execution instruction; it only restates content
+  `design-prompt-generator` never invents an execution instruction; it only restates content.
+  Its three conditional derivatives (`figma-design-prompt`, `implementation-context`,
+  `component-generation-guide`) each carry a required `source_ref` pointing back to the exact
+  `design-generation-prompt` instance they render, and never state design intent absent from it —
+  any field with no supplied upstream artifact is recorded `absent_by_design`/`null` with a
+  reason, never invented
   already decided in the approved `ui-specification`.
 - `project-delivery-package`'s `executive_summary.statements` (and every other section's content)
   each carry a `source_ref` (artifact type + version + field) resolving to real content in a

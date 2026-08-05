@@ -1,0 +1,21 @@
+{
+  "doc_type": "entry-layer-workflow",
+  "md_source": "entry-layer/WORKFLOW.md",
+  "steps": [
+    { "step": 1, "name": "Receive raw request", "detail": "stored verbatim as intent.raw_request" },
+    { "step": 2, "name": "Match against the 7 scenario signal sets", "detail": "apply DECISION_RULES.md signal matching, producing detected_intent + project_type + requested_scope + confidence", "branches": [
+      "single clean match, high confidence -> proceed with fields populated",
+      "multiple signals match, low confidence -> proceed with clarifying question naming the ambiguity",
+      "no signal matches -> ask human to rephrase, do not fabricate detected_intent"
+    ] },
+    { "step": 3, "name": "Collect missing project information", "detail": "minimum follow-up questions to fill OUTPUT_CONTRACT.md gaps; lighter-weight and earlier than runtime/cli/INIT_WIZARD.md Phase 1, which still runs in full later" },
+    { "step": 4, "name": "Assemble entry_request", "detail": "populate identity/intent/project/preferences/references; generate user_request_id and created_at" },
+    { "step": 5, "name": "Hand off, never execute", "detail": "entry_request handed to ai-team start; Entry Layer does not write project.manifest.json, does not invoke project-intake, does not invoke orchestrator, does not select a workflow" },
+    { "step": "5a", "name": "Optional human review (ai-team intake)", "detail": "human may view/edit entry_request before ai-team start proceeds to Bootstrap" }
+  ],
+  "not_part_of_this_workflow": [
+    "re-running project-intake's own classification logic",
+    "anything after handoff (Bootstrap, classification, workflow selection, skill execution, artifact generation)",
+    "already-initialized projects (ai-team continue / ai-team status bypass the Entry Layer entirely)"
+  ]
+}

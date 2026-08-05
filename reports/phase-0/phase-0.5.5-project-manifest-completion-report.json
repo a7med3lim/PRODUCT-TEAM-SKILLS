@@ -1,0 +1,76 @@
+{
+  "phase": "0.5.5",
+  "phase_name": "Project Manifest & Project Identity Layer",
+  "executable": false,
+  "created_at": "2026-07-31T00:00:00Z",
+  "missing_architecture_found_blocking": false,
+  "design_reconciliation_note": ".ai-team/ layout restructured from Phase 0.5's flat config.yaml/session.json to config/ and sessions/ directories -- authorized additive change, not a stop-worthy conflict, since this task explicitly requested updating Phase 0.5's CLI docs",
+  "files_created_count": 9,
+  "files_created": [
+    "runtime/cli/project-manifest.md",
+    "runtime/cli/project-manifest.json",
+    "runtime/cli/schemas/project.manifest.schema.json",
+    "runtime/cli/examples/idea-new-product/.ai-team/project.manifest.json",
+    "runtime/cli/examples/idea-new-product/.ai-team/project-context.json",
+    "runtime/cli/examples/existing-product-migration/.ai-team/project.manifest.json",
+    "runtime/cli/examples/existing-product-migration/.ai-team/project-context.json",
+    "runtime/cli/examples/design-system-only/.ai-team/project.manifest.json",
+    "runtime/cli/examples/design-system-only/.ai-team/project-context.json"
+  ],
+  "files_modified_count": 8,
+  "files_modified": [
+    "runtime/cli/README.md", "runtime/cli/README.json",
+    "runtime/cli/CLI_PHILOSOPHY.md", "runtime/cli/CLI_PHILOSOPHY.json",
+    "runtime/cli/BOOTSTRAP.md", "runtime/cli/BOOTSTRAP.json",
+    "runtime/cli/GENERATED_FILES.md", "runtime/cli/GENERATED_FILES.json",
+    "runtime/cli/CLI_REFERENCE.md", "runtime/cli/CLI_REFERENCE.json",
+    "runtime/cli/CONFIG.md", "runtime/cli/CONFIG.json",
+    "runtime/cli/examples/README.md", "runtime/cli/examples/README.json"
+  ],
+  "files_not_modified_per_instruction": [
+    "PROJECT_CONSTITUTION.md", "PROJECT_CONSTITUTION.json",
+    "skills/orchestrator/* (no file touched)",
+    "any skill RESPONSIBILITIES.md",
+    "root-level runtime-*.md Runtime contract documents",
+    "any workflows/*/workflow.json"
+  ],
+  "architecture_decisions": [
+    "config/ and sessions/ directories replace Phase 0.5's flat config.yaml/session.json -- additive, same schema",
+    "project.manifest.json created in 3 Bootstrap stages (1a/4a/8a), matching when each section's real data becomes known",
+    "project-context.json is a cache of project-context.yaml, not a 4th independent generated file -- same schema, never authoritative",
+    "active_workflow_reference stores only the workflow_id string, never a workflow-plan copy",
+    "lifecycle_summary deliberately coarse -- current_phase/last_completed_milestone/last_activity only, no execution_state",
+    "workspace/ is CLI-internal scratch space, distinct from the project's own projects/<name>/ root"
+  ],
+  "ownership_boundary_validation": [
+    { "boundary": "Not a Runtime state machine", "result": "pass" },
+    { "boundary": "Not a workflow executor", "result": "pass" },
+    { "boundary": "Not a policy engine", "result": "pass" },
+    { "boundary": "Not an artifact database", "result": "pass" },
+    { "boundary": "Not an approval system", "result": "pass" },
+    { "boundary": "Not a skill registry", "result": "pass" },
+    { "boundary": "No duplicate ownership", "result": "pass" },
+    { "boundary": "No Orchestrator responsibility leakage", "result": "pass" }
+  ],
+  "validation_results": {
+    "json_validation": "full repo sweep, zero failures",
+    "md_json_parity": "verified programmatically, zero missing companions in runtime/cli/",
+    "manifest_example_structural_check": "all 3 examples contain all 6 required top-level sections",
+    "broken_reference_found_and_fixed": "project-manifest.md was missing from README.md's Contents index -- fixed",
+    "constitution_orchestrator_runtime_untouched": "confirmed by filesystem timestamp check",
+    "validation_tooling_caveat": "jsonschema/PyYAML unavailable in this environment; structural validation only, carried forward from Phase 0.5"
+  },
+  "remaining_gaps": [
+    "Packaging/name-conflict open questions carried forward from Phase 0.5",
+    "Concurrent-write safety for project.manifest.json not specified (no lock/merge strategy)",
+    "No migration path specified for existing Phase-0.5-only workspaces to adopt the 0.5.5 layout"
+  ],
+  "readiness_score": 89,
+  "readiness_breakdown": {
+    "fields_schema_completeness": 20,
+    "ownership_boundary_clarity": 20,
+    "cli_integration": 18,
+    "documentation_example_completeness": 19,
+    "validation_rigor": 12
+  }
+}

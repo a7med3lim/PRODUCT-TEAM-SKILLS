@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/cli/session.schema.json",
+  "title": "session.json Schema (Phase 0.5 CLI Session tier)",
+  "description": "Schema for projects/<name>/.ai-team/session.json, per runtime/cli/CONFIG.md's Session Management section. Pure CLI convenience state, not a governed artifact, not cross-referenced by any skill contract.",
+  "type": "object",
+  "required": ["active_project", "opened_at"],
+  "properties": {
+    "active_project": { "type": "string", "minLength": 1 },
+    "opened_at": { "type": "string", "format": "date-time" },
+    "last_command": { "type": "string" },
+    "last_command_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

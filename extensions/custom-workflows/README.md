@@ -3,7 +3,7 @@
 ## Purpose
 
 A sanctioned place for contributors to define new named execution paths through the skill
-roster (core or core+custom) beyond the 8 workflows in `workflows/`, without modifying the core
+roster (core or core+custom) beyond the 11 workflows in `workflows/`, without modifying the core
 workflow registry.
 
 ## How Contributors Add Extensions

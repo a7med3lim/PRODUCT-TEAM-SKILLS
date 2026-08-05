@@ -19,7 +19,7 @@ request (any time) → Complete**. A returning project skips classification and 
 
 ## Routing logic
 
-1. `project-intake` classifies the raw request into one of six canonical `project_type` values.
+1. `project-intake` classifies the raw request into one of eight canonical `project_type` values.
    `orchestrator` treats the resulting `project-context.project_type` as ground truth — it never
    re-interprets or overrides it.
 2. `orchestrator` selects a workflow template matching that type (see

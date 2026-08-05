@@ -1,8 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ai-product-team-skills/schemas/product-manager/output.schema.json",
-  "title": "prd (product-manager output schema)",
-  "description": "JSON projection of the prd artifact (PRD.json) produced by product-manager.",
+  "title": "product-manager Output Schema",
+  "description": "JSON projection of the three artifacts product-manager produces: prd (always), brand-guidelines (always-attempted), localization-rules (always-attempted).",
+  "oneOf": [
+    { "$ref": "#/$defs/prd" },
+    { "$ref": "#/$defs/brand_guidelines" },
+    { "$ref": "#/$defs/localization_rules" }
+  ],
+  "$defs": {
+    "prd": {
   "type": "object",
   "required": [
     "artifact_type",
@@ -111,7 +118,8 @@
       "items": { "type": "string" }
     }
   },
-  "$defs": {
+  "additionalProperties": false
+    },
     "mvp_stage": {
       "type": "object",
       "required": ["goal", "feature_ids"],
@@ -123,7 +131,84 @@
           "items": { "type": "string" }
         }
       }
+    },
+    "brand_guidelines": {
+      "type": "object",
+      "required": [
+        "artifact_type", "skill", "version", "project_id", "created_at", "status",
+        "brand_personality", "brand_voice", "brand_values", "visual_tone",
+        "communication_principles", "open_questions"
+      ],
+      "properties": {
+        "artifact_type": { "const": "brand-guidelines" },
+        "skill": { "const": "product-manager" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "project_id": { "type": "string", "minLength": 1 },
+        "created_at": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+        "brand_personality": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["trait", "source"],
+            "properties": {
+              "trait": { "type": "string" },
+              "source": { "type": "string" }
+            }
+          }
+        },
+        "brand_voice": {
+          "type": "object",
+          "required": ["tone", "vocabulary_notes"],
+          "properties": {
+            "tone": { "type": "string" },
+            "vocabulary_notes": { "type": "string" },
+            "examples": { "type": "array", "items": { "type": "string" } },
+            "assumption": { "type": "boolean" },
+            "reason": { "type": "string" }
+          }
+        },
+        "brand_values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["value", "source"],
+            "properties": {
+              "value": { "type": "string" },
+              "source": { "type": "string" }
+            }
+          }
+        },
+        "visual_tone": { "type": "array", "items": { "type": "string" } },
+        "communication_principles": { "type": "array", "items": { "type": "string" } },
+        "open_questions": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "localization_rules": {
+      "type": "object",
+      "required": [
+        "artifact_type", "skill", "version", "project_id", "created_at", "status",
+        "languages", "rtl_ltr", "date_time_format", "currency_format", "number_format",
+        "accessibility_localization_rules", "open_questions"
+      ],
+      "properties": {
+        "artifact_type": { "const": "localization-rules" },
+        "skill": { "const": "product-manager" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "project_id": { "type": "string", "minLength": 1 },
+        "created_at": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+        "languages": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "rtl_ltr": { "type": "string", "enum": ["ltr", "rtl", "both"] },
+        "date_time_format": { "type": "string" },
+        "currency_format": { "type": "string" },
+        "number_format": { "type": "string" },
+        "accessibility_localization_rules": { "type": "array", "items": { "type": "string" } },
+        "assumptions": { "type": "array", "items": { "type": "string" } },
+        "open_questions": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
     }
-  },
-  "additionalProperties": false
+  }
 }

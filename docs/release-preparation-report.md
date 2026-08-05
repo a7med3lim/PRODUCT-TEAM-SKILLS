@@ -10,7 +10,7 @@ or artifact change was made. `PROJECT_CONSTITUTION.md` was not modified.
 The task's literal instructions specified "v1.0.0 Stable Release." Before executing, this was
 checked against the actual repository state and found to conflict:
 
-- `RELEASE_NOTES_v1.0.0.md` and `CHANGELOG.md` already contain real historical content for the
+- `reports/archive/RELEASE_NOTES_v1.0.0.md` and `CHANGELOG.md` already contain real historical content for the
   actual, original v1.0.0 release (July 2026, Phases 1–3.5).
 - `package-manifest.json` was already at version `1.1.0`.
 - Git tags `v1.0.0`, `v1.1.0`, and `v1.2.0` already exist locally; `v1.1.0`'s tag is already
@@ -32,7 +32,7 @@ Stable Release."
 - **Version:** v1.2.0
 - **Status:** Stable Release
 - Confirmed consistent across `package-manifest.json`, `README.md`, `CHANGELOG.md`, `ROADMAP.md`,
-  `docs/VERSIONING.md`, and the new `RELEASE_NOTES_v1.2.0.md`.
+  `docs/VERSIONING.md`, and the new `reports/archive/RELEASE_NOTES_v1.2.0.md`.
 
 ## 2. Files Changed
 
@@ -44,19 +44,19 @@ Stable Release."
 | `CHANGELOG.md` | New `## [1.2.0]` entry prepended above the unmodified `## [1.1.0]` and `## [1.0.0]` entries — full historical content preserved verbatim below the new entry. |
 | `docs/VERSIONING.md` | One new bullet added documenting `v1.2.0`'s semver classification (Minor), inserted after the existing `v1.1.0` bullet; the `v1.0.0`/`v1.1.0` bullets and everything else in the file left untouched. |
 | `.gitignore` | Extended additively: kept the existing `.DS_Store` entry, added OS junk (`Thumbs.db`), editor folders (`.vscode/`, `.idea/`, `*.swp`), local secrets (`.env`, `.env.local`), and log files (`*.log`). |
-| `RELEASE_NOTES_v1.2.0.md` | **New file.** Full release notes per the required outline (Overview, Architecture Summary, 14 Skills, 22 Artifacts, Workflow Summary, Governance Summary, Major Features, Known Limitations, Future Roadmap v1.3). |
+| `reports/archive/RELEASE_NOTES_v1.2.0.md` | **New file.** Full release notes per the required outline (Overview, Architecture Summary, 14 Skills, 22 Artifacts, Workflow Summary, Governance Summary, Major Features, Known Limitations, Future Roadmap v1.3). |
 | `docs/github-release-checklist.md` | **New file.** |
 | `docs/release-preparation-report.md` / `.json` | **New files.** This report. |
 
 **Explicitly not touched:** `PROJECT_CONSTITUTION.md`, any `workflows/*` file, any `skills/*`
-contract file, `artifacts/registry/*`, any `architecture/*` file, `RELEASE_NOTES_v1.0.0.md`,
-`RELEASE_NOTES_v1.1.0.md` — all confirmed zero-diff or entirely absent from this task's own change
+contract file, `artifacts/registry/*`, any `architecture/*` file, `reports/archive/RELEASE_NOTES_v1.0.0.md`,
+`reports/archive/RELEASE_NOTES_v1.1.0.md` — all confirmed zero-diff or entirely absent from this task's own change
 set (the pre-existing diffs visible in `git status` from Phases 4.2.4/4.2.5 predate this task and
 were not touched further here).
 
 ## 3. Release Notes Content Verification
 
-`RELEASE_NOTES_v1.2.0.md` includes every section the task required: Overview, Architecture
+`reports/archive/RELEASE_NOTES_v1.2.0.md` includes every section the task required: Overview, Architecture
 Summary, 14 Skills (table), 22 Artifacts, Workflow Summary (per-workflow gate/step table),
 Governance Summary, Major Features, Known Limitations, and Future Roadmap (labeled v1.3, since
 v1.2.0 is this release, not the next one).
@@ -74,10 +74,10 @@ entries (`[1.1.0]`, `[1.0.0]`) are preserved exactly as they were.
 | Check | Result |
 |---|---|
 | JSON validation | ✅ Pass — every `.json` file in the repository (excluding `.git/`) parses cleanly, checked fresh this task. |
-| Broken links | ✅ Pass — `README.md` and `RELEASE_NOTES_v1.2.0.md` checked for relative markdown links; zero broken. |
-| Missing files | ✅ Pass — every file this report references (`RELEASE_NOTES_v1.2.0.md`, `CHANGELOG.md`, `docs/VERSIONING.md`, `ROADMAP.md`, `docs/github-release-checklist.md`) exists and was verified readable. |
+| Broken links | ✅ Pass — `README.md` and `reports/archive/RELEASE_NOTES_v1.2.0.md` checked for relative markdown links; zero broken. |
+| Missing files | ✅ Pass — every file this report references (`reports/archive/RELEASE_NOTES_v1.2.0.md`, `CHANGELOG.md`, `docs/VERSIONING.md`, `ROADMAP.md`, `docs/github-release-checklist.md`) exists and was verified readable. |
 | README references | ✅ Pass — all version banners, skill counts, gate counts, and the Release History table are internally consistent with each other and with `package-manifest.json`/`skills/index.json`/`artifacts/registry/artifact-registry.json`. |
-| Version consistency | ✅ Pass — `1.2.0` appears consistently in `package-manifest.json`, `README.md`, `CHANGELOG.md`, `ROADMAP.md`, `docs/VERSIONING.md`, `RELEASE_NOTES_v1.2.0.md`. |
+| Version consistency | ✅ Pass — `1.2.0` appears consistently in `package-manifest.json`, `README.md`, `CHANGELOG.md`, `ROADMAP.md`, `docs/VERSIONING.md`, `reports/archive/RELEASE_NOTES_v1.2.0.md`. |
 | Architecture consistency | ✅ Pass — `skills/index.json` (14), `artifacts/registry/artifact-registry.json` (22), `package-manifest.json` (`available_skills: 14`), and all four `architecture/*.md` files agree; this task made no changes to any of them (all already synchronized by the prior Phase 4.2.4 implementation). |
 
 ## 6. Git Instructions (NOT executed — provided for the human to run)

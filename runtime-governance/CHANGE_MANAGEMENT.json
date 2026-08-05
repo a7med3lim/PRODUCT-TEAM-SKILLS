@@ -1,0 +1,54 @@
+{
+  "doc_type": "runtime-change-management",
+  "md_source": "runtime-governance/CHANGE_MANAGEMENT.md",
+  "elaborates": "PROJECT_CONSTITUTION.md Section 7 (Proposal -> Review -> Approval -> Implementation)",
+  "change_classification": {
+    "patch": {
+      "definition": "corrects a defect without changing state/gate/event/approval/boundary",
+      "approval_requirement": "one human reviewer confirms description-only; no Architecture Review",
+      "required_artifacts": "Change Proposal only, explicit no-impact statement",
+      "validation_required": ["contract validation"]
+    },
+    "minor_capability_change": {
+      "definition": "additive detail within an existing module's boundary; never a new module/contract/canonical value/boundary change",
+      "approval_requirement": "one human reviewer, informed by completed Impact Analysis; lightweight Architecture Review",
+      "required_artifacts": ["Change Proposal", "Impact Analysis (all 8 areas)", "Implementation Specification"],
+      "validation_required": ["contract validation", "boundary validation", "documentation validation", "dependency validation (if Inputs/Outputs/Dependencies touched)"]
+    },
+    "major_architecture_change": {
+      "definition": "new module, new contract, canonical value change, module boundary change, or state-ownership change",
+      "approval_requirement": "two human reviewers minimum, one must be the Runtime architecture owner; full Architecture Review; Constitution Section 7 amendment check",
+      "required_artifacts": ["Change Proposal", "complete Impact Analysis (all 8 areas, substantive)", "Architecture Review record", "Implementation Specification", "Migration plan if any shape changes"],
+      "validation_required": ["contract validation", "boundary validation", "dependency validation", "documentation validation"]
+    }
+  },
+  "seven_stage_lifecycle": [
+    "Proposal", "Impact Analysis", "Architecture Review (skipped for Patch)", "Approval",
+    "Implementation Specification", "Validation", "Release"
+  ],
+  "lifecycle_to_constitution_mapping": [
+    { "lifecycle_stages": ["Proposal"], "constitution_stage": "Proposal" },
+    { "lifecycle_stages": ["Impact Analysis", "Architecture Review"], "constitution_stage": "Review" },
+    { "lifecycle_stages": ["Approval"], "constitution_stage": "Approval" },
+    { "lifecycle_stages": ["Implementation Specification", "Validation", "Release"], "constitution_stage": "Implementation" }
+  ],
+  "impact_analysis_areas": [
+    "Constitution", "Orchestrator", "Entry Layer", "CLI", "Skills", "Workflows", "Artifacts", "Documentation"
+  ],
+  "validation_gates": [
+    { "gate": "contract validation", "checks": "consistent with all six contracts, no new unowned rule" },
+    { "gate": "boundary validation", "checks": "no boundary_never violation, Runtime never expands its own authority" },
+    { "gate": "dependency validation", "checks": "module dependency graph remains a clean DAG" },
+    { "gate": "documentation validation", "checks": "MD+JSON pairing maintained, system-map/knowledge-index updated if discoverable" }
+  ],
+  "automatic_rejection": {
+    "triggers_on": "any required validation gate failing",
+    "is_an_approval_decision": false,
+    "mechanism": "Validator/Policy Engine pattern applied to Runtime's own change process"
+  },
+  "change_proposal_shape": {
+    "location": "runtime-governance/proposals/<proposal-id>.md/.json (once a real proposal exists)",
+    "required_fields": ["proposal_id", "classification", "summary", "affected_files", "impact_analysis", "architecture_review", "approval_record", "validation_gate_results"],
+    "is_a_registry_artifact_family": false
+  }
+}

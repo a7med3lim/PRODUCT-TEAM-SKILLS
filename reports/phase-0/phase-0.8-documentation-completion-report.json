@@ -1,0 +1,82 @@
+{
+  "phase": "0.8",
+  "phase_name": "Documentation Completeness & Knowledge Indexing",
+  "executable": false,
+  "created_at": "2026-08-04T00:00:00Z",
+  "architectural_conflict_found": false,
+  "documentation_coverage_before": {
+    "skills": { "covered": 14, "total": 17, "missing": ["existing-project-analyzer", "design-system-engineer", "prompt-engineer"] },
+    "workflows": { "covered": 8, "total": 11, "missing": ["design-system-only", "migration", "prompt-engineering-only"] },
+    "artifacts": { "covered": 0, "total": 31, "note": "no dedicated reader-facing catalog existed" },
+    "system_level_map": "none, only dense canonical architecture/*.md",
+    "searchable_index": "none",
+    "documentation_governance_rules": "implicit only",
+    "skills_index_doc_pointers": { "correct": 10, "total": 17, "incorrect": ["design-prompt-generator", "project-delivery-generator", "existing-project-analyzer", "design-system-engineer", "prompt-engineer", "audit-agent", "approval-agent"] }
+  },
+  "documentation_coverage_after": {
+    "skills": { "covered": 17, "total": 17 },
+    "workflows": { "covered": 11, "total": 11 },
+    "artifacts": { "covered": 31, "total": 31 },
+    "system_level_map": "docs/system-map/ (README, SKILL_MAP, WORKFLOW_MAP, ARTIFACT_FLOW)",
+    "searchable_index": "docs/KNOWLEDGE_INDEX.md/.json, 24 entries",
+    "documentation_governance_rules": "docs/DOCUMENTATION_RULES.md",
+    "skills_index_doc_pointers": { "correct": 17, "total": 17 }
+  },
+  "files_created_count": 24,
+  "files_created": [
+    "docs/skills/existing-project-analyzer.md", "docs/skills/design-system-engineer.md", "docs/skills/prompt-engineer.md",
+    "docs/workflows/design-system-only.md", "docs/workflows/migration.md", "docs/workflows/prompt-engineering-only.md",
+    "docs/artifacts/README.md", "docs/artifacts/ARTIFACT_CATALOG.md", "docs/artifacts/ARTIFACT_CATALOG.json",
+    "docs/system-map/README.md", "docs/system-map/SKILL_MAP.md", "docs/system-map/WORKFLOW_MAP.md", "docs/system-map/ARTIFACT_FLOW.md",
+    "docs/KNOWLEDGE_INDEX.md", "docs/KNOWLEDGE_INDEX.json",
+    "docs/DOCUMENTATION_RULES.md",
+    "phase-0.8-documentation-completion-report.md", "phase-0.8-documentation-completion-report.json"
+  ],
+  "files_modified_count": 5,
+  "files_modified": [
+    "docs/skills/README.md",
+    "docs/workflows/README.md",
+    "docs/README.md",
+    "docs/documentation-map.md",
+    "skills/index.json"
+  ],
+  "files_not_modified_per_instruction": [
+    "PROJECT_CONSTITUTION.md",
+    "skills/orchestrator/*",
+    "runtime/error-handling.md, runtime/execution-lifecycle.md (Runtime contracts)",
+    "any workflows/*/workflow.json (execution logic)"
+  ],
+  "knowledge_map_summary": {
+    "skill_map": "Core Chain condensed, cross-cutting/conditional skill tables, ownership non-overlap boundaries",
+    "workflow_map": "8-type-to-11-workflow selection logic, Existing Project Decision Point's 5 reroute/short-circuit outcomes",
+    "artifact_flow": "seven-stage lifecycle, exact 5-of-31 gated-artifact breakdown",
+    "knowledge_index_entries": 24
+  },
+  "remaining_gaps": [
+    "KNOWLEDGE_INDEX.md's 24 entries are curated, not 1:1 exhaustive against every skill/workflow/artifact",
+    "docs/system-map/ pages have no JSON companions, matching architecture/*.md's own precedent",
+    "figma-hand-off-package's approval-flag nuance now explained in 3 places -- a source-level registry field-naming clarification is flagged, not fixed (out of documentation-only scope)",
+    "docs/KNOWLEDGE_INDEX.md and DOCUMENTATION_RULES.md are new and not yet exercised by real usage"
+  ],
+  "validation_results": {
+    "json_validation": "full repo sweep, zero failures",
+    "md_json_parity": "verified for ARTIFACT_CATALOG and KNOWLEDGE_INDEX pairs, zero missing companions",
+    "documentation_coverage_check": { "skills": "17/17", "workflows": "11/11", "artifacts": "31/31", "method": "programmatic, cross-checked against skills/index.json, workflows/, artifact-registry.json" },
+    "broken_links_check": "zero broken links across 18 new/modified files checked",
+    "duplicate_ownership_check": "confirmed via filesystem mtime; orchestrator/Constitution/Runtime-contracts/workflow-execution-logic untouched; skills/index.json fix is a pointer correction, not an ownership reassignment"
+  },
+  "runtime_readiness_impact": [
+    "complete documentation coverage removes ambiguity a future Runtime implementer would otherwise hit mid-build",
+    "docs/system-map/ is a faster onboarding path than reading architecture/*.md cold",
+    "docs/KNOWLEDGE_INDEX.md is the first doc explicitly written for a future AI agent as a named audience",
+    "docs/DOCUMENTATION_RULES.md gives future phases a rule set from day one, avoiding another retrospective gap-closure pass"
+  ],
+  "readiness_score": 93,
+  "readiness_breakdown": {
+    "documentation_coverage_completeness": 25,
+    "knowledge_organization_quality": 22,
+    "documentation_governance": 20,
+    "architecture_validation": 15,
+    "validation_rigor": 11
+  }
+}

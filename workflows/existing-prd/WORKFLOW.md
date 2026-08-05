@@ -45,8 +45,11 @@ Specification) carry the full sequence; `project-intake`, `design-intelligence-a
 7. `ux-architect` — produces `ux-decision-record`. *(Full 7-stage sequence — governed gate.)*
 8. `ui-designer` — produces `ui-specification`. *(Full 7-stage sequence — governed gate.)*
 9. `design-prompt-generator` — consumes the now-approved `ui-specification`; produces
-   `design-generation-prompt`. **Not a governed gate** — a transformation of already-approved
-   content, no new human approval. *(Stages 1, 2, 7 only.)*
+   `design-generation-prompt`, plus, only if requested via `target_engines`/
+   `component_generation_requested`, any of `figma-design-prompt`, `implementation-context`,
+   `component-generation-guide` (each a strict derivative, never independent design intent).
+   **Not a governed gate** — a transformation of already-approved content, no new human approval.
+   *(Stages 1, 2, 7 only.)*
 10. `ui-designer` — consumes `ui-specification` and `design-generation-prompt`; populates the
     Figma Hand-Off package. **Not a separately governed gate.** *(Stages 1, 2, 7 only.)*
 

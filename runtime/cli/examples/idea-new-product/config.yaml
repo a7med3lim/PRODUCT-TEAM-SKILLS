@@ -1,0 +1,10 @@
+# projects/proj-example-inbox-triage/.ai-team/config.yaml (Project tier, per runtime/cli/CONFIG.md)
+project:
+  language: en
+  workspace_path: ./projects/proj-example-inbox-triage
+  extensions: []
+  ai_providers:
+    - claude
+  figma_enabled: true
+  git_init: init
+  output_path: ./projects/proj-example-inbox-triage

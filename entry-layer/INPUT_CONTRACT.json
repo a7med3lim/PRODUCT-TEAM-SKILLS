@@ -1,0 +1,24 @@
+{
+  "doc_type": "entry-layer-input-contract",
+  "md_source": "entry-layer/INPUT_CONTRACT.md",
+  "accepts": "single raw, unstructured free-text request",
+  "accepted_forms": [
+    "minimal text only",
+    "text plus known project facts (name, repo url, design file links, platform)",
+    "text referencing existing artifacts (repo, design files, docs)"
+  ],
+  "does_not_require": [
+    "pre-classified project_type or requested_scope",
+    "structured YAML/JSON from the human (that is runtime/cli/INIT_WIZARD.md's job)",
+    "a prior .ai-team/ directory or existing project.manifest.json"
+  ],
+  "raw_request_fields": [
+    { "field": "raw_request", "type": "free text", "required": true, "notes": "preserved verbatim in entry_request.intent.raw_request" },
+    { "field": "follow_up_answers", "type": "free text or short structured picks", "required": false, "notes": "collected only if raw_request alone is insufficient; see WORKFLOW.md Step 3" }
+  ],
+  "boundary": [
+    "never validates raw request against PROJECT_CONSTITUTION.md",
+    "never rejects a request for policy reasons",
+    "never requires human pre-classification"
+  ]
+}

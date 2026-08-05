@@ -6,7 +6,7 @@
   artifact), including `project_id` and the skill's assigned task.
 - **`project_context`** — the `project-context` artifact from `project-intake`, at minimum
   containing:
-  - `project_type` (one of the six canonical types, §3 of the shared spec) — drives mode
+  - `project_type` (one of the canonical types, §3 of the shared spec) — drives mode
     selection; this skill does not re-classify it.
   - `platform_signal` (if known) — web / native / hybrid / unspecified.
   - Design-relevant notes captured at intake (e.g., "has a documented design system named X",
@@ -37,7 +37,7 @@
 ## Rejection conditions
 
 This skill returns a blocking gap to `orchestrator` (does not proceed to produce a report) when:
-- `project_context.project_type` is absent or not one of the six canonical types.
+- `project_context.project_type` is absent or not one of the canonical types.
 - The mode implied by `project_type` cannot be determined even after applying the inheritance
   rules in DECISION_RULES.md (e.g., a `Redesign` with no indication of the prior system's state).
 - Audit mode is selected but zero design-system evidence is supplied (an audit cannot run against

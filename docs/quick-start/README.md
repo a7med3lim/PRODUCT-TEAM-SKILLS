@@ -45,6 +45,16 @@ to expect at each handoff so you recognize a normal step versus something worth 
 
 Three of the five guides (01, 02, 03) and the redesign guide (05) run the **full pipeline**:
 `business-analyst` → `design-intelligence-analyzer`/`technology-advisor` → `product-manager` →
-`ux-researcher` → `ux-architect` → `ui-designer`, with three human approval gates (after `prd`,
-after `ux-decision-record`, after `ui-specification`). The feature-request guide (04) runs a
-shorter **change-scoped** path through `project-lifecycle-manager`'s change-request mechanism.
+`ux-researcher` → `ux-architect` → `ui-designer`, with five human approval gates (after
+`business-analysis`, `prd`, `ux-research-package`, `ux-decision-record`, `ui-specification`) — see
+[Governance and Approval](../concepts/governance-and-approval.md) for the full model. The
+feature-request guide (04) runs a shorter **change-scoped** path through
+`project-lifecycle-manager`'s change-request mechanism.
+
+## Where to go next
+
+Once you've run a guide end to end, [`examples/`](../../examples/README.md) has six fully worked
+scenarios showing every artifact a complete run produces, and
+[`docs/user-guides/`](../user-guides/README.md) covers the recurring tasks (MVPs, change requests,
+human approval, Figma hand-off, delivery packages) you'll reach for using the system for real
+work.

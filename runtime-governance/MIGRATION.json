@@ -1,0 +1,27 @@
+{
+  "doc_type": "runtime-migration-mechanics",
+  "md_source": "runtime-governance/MIGRATION.md",
+  "executable": false,
+  "when_required": "any Major-classified change that would invalidate an already-valid schema instance, state record, or artifact",
+  "schema_migration_procedure": [
+    "author explicit field mapping (old -> new, defaults for new required fields)",
+    "validate the mapping is total -- every old-valid instance has a defined path to new-valid",
+    "never mutate in place -- migrated record is new, references the superseded one",
+    "old schema version remains valid for reading historical records indefinitely"
+  ],
+  "state_migration_procedure": [
+    "confirm project is at rest -- no in-flight operation, no held lock",
+    "apply schema migration procedure to the state record specifically",
+    "re-derive execution_state from Event Store replay, never hand-edit"
+  ],
+  "artifact_migration_procedure": {
+    "new_procedure": false,
+    "basis": "ARTIFACT_STANDARD.md's existing new-version rule, restated for migration context",
+    "artifact_content_touched_by_runtime": false
+  },
+  "rollback": {
+    "mechanism_specified": false,
+    "reason": "append-only design; a wrong migration is corrected by a new forward Major change, never an in-place undo"
+  },
+  "post_migration_validation": "same 4 Validation Gates as any Major change, applied to migrated records specifically"
+}

@@ -1,6 +1,6 @@
 # Installing the Full Team
 
-The default, recommended installation: load all 10 skills so the complete pipeline —
+The default, recommended installation: load all 17 skills so the complete pipeline —
 **Product → UX → UI → Handoff** — is available and `orchestrator` can route work through the
 whole team.
 
@@ -13,7 +13,7 @@ loaded into your AI tool's context.
 
 ## What Gets Loaded
 
-Per [`skills/index.json`](../../skills/index.json)'s `default_team` list — the same 10 skills
+Per [`skills/index.json`](../../skills/index.json)'s `default_team` list — the same 17 skills
 approved for the hybrid distribution model:
 
 1. `orchestrator` — AI Product Director
@@ -26,6 +26,13 @@ approved for the hybrid distribution model:
 8. `ux-researcher` — UX Researcher
 9. `ux-architect` — UX Architect
 10. `ui-designer` — UI Designer
+11. `design-prompt-generator` — Design Execution Bridge
+12. `audit-agent` — Independent Quality Auditor
+13. `approval-agent` — Governance & Human Approval Facilitator
+14. `project-delivery-generator` — Project Delivery Compiler
+15. `existing-project-analyzer` — Existing System Analyst
+16. `design-system-engineer` — Design Systems Engineering Lead
+17. `prompt-engineer` — AI/LLM Prompt Engineer
 
 ## How to Install
 
@@ -35,11 +42,11 @@ approved for the hybrid distribution model:
    the entry point, using your tool's own loading mechanism:
    [Claude Code](claude-code.md) · [Cursor](cursor.md) · [ChatGPT](chatgpt.md) ·
    [Gemini](gemini.md) · [Qwen](qwen.md) · [Local Models](local-models.md).
-3. You do not need to individually load each of the other 9 skills up front — `orchestrator`'s
+3. You do not need to individually load each of the other 16 skills up front — `orchestrator`'s
    own `WORKFLOW.md` directs it to read a specialist skill's files at the point it invokes that
    skill. Tools with large context windows (or that can read files on demand, like Claude Code
    and Cursor) can rely on this. Tools where you must manually paste/upload files (ChatGPT,
-   Gemini, ad hoc ChatGPT/Gemini-style workflows) should keep the other 9 skills' `SKILL.md`
+   Gemini, ad hoc ChatGPT/Gemini-style workflows) should keep the other 13 skills' `SKILL.md`
    files ready to paste in as the conversation reaches each pipeline stage — see that tool's
    guide for specifics.
 4. Confirm the install by starting your first project:

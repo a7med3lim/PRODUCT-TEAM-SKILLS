@@ -19,10 +19,12 @@ Existing Product/Existing Design System when scope touches user-facing behavior)
 conflict, a `change-request`, or a revised `prd`.
 
 ## What it produces
-One artifact pair: `ux-research-package.md` + `ux-research-package.json`. Consumed by
-`ux-architect` (primary input to the `ux-decision-record`) and, via a feedback loop routed through
-`orchestrator`, by `product-manager` when research surfaces something that should change PRD scope.
-`ux-researcher` never edits the `prd` directly.
+Two artifact pairs, always together: `ux-research-package.md`/`.json` and
+`user-psychology-profile.md`/`.json` (Expansion — eight psychology analyses structured from the
+same evidence). Consumed by `ux-architect` (primary input to the `ux-decision-record`), by
+`design-prompt-generator` automatically whenever `user-psychology-profile` is available, and, via
+a feedback loop routed through `orchestrator`, by `product-manager` when research surfaces
+something that should change PRD scope. `ux-researcher` never edits the `prd` directly.
 
 ## How to use this skill file set
 Read in this order for full context:
@@ -101,11 +103,11 @@ or a `change-request` affecting its owned content. Full rules: `DECISION_RULES.m
 - `prd.json`
 
 ### Outputs
-- `ux-research-package.md`
-- `ux-research-package.json`
+- `ux-research-package.md` / `.json`
+- `user-psychology-profile.md` / `.json`
 
 ### Produced Artifacts
-`ux-research-package`
+`ux-research-package`, `user-psychology-profile`
 
 ### Quality Standards
 Self-applied via `REVIEW_CRITERIA.md` and `QUALITY_CHECKLIST.md` before any handoff (`REVIEW_STANDARD.md` — Self Review). No
@@ -124,10 +126,10 @@ skill's artifact reaches a human approval gate. `audit-agent` never fixes this s
 Full rules: `skills/_foundation/AUDIT_STANDARD.md`.
 
 ### Handoff Rules
-This skill never hands its artifact to another skill directly. It always returns to `orchestrator`,
-which routes it onward. Downstream targets per `COLLABORATION_RULES.md`/the artifact registry:
-`ux-architect`, `product-manager`.
+This skill never hands its artifacts to another skill directly. It always returns to
+`orchestrator`, which routes them onward. Downstream targets per `COLLABORATION_RULES.md`/the
+artifact registry: `ux-architect`, `product-manager`, `design-prompt-generator`.
 Full rules: `skills/_foundation/HANDOFF_STANDARD.md`.
 
 ### Human Approval Requirements
-**Not a Principle 2 gate itself.** `ux-research-package` is not one of the three artifacts (`prd`, `ux-decision-record`, `ui-specification`) named as mandatory human-approval gates in `architecture/workflow-map.md`. It may still surface at a gate as supporting context (e.g. a `blocking` risk, an `audit-report` finding), but does not itself require a standalone human sign-off.
+**Not a Principle 3 gate itself.** `ux-research-package` is not one of the five artifacts (`business-analysis`, `prd`, `ux-research-package`, `ux-decision-record`, `ui-specification`) named as mandatory human-approval gates in `architecture/workflow-map.md`. It may still surface at a gate as supporting context (e.g. a `blocking` risk, an `audit-report` finding), but does not itself require a standalone human sign-off.

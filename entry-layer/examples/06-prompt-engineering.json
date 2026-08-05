@@ -1,0 +1,28 @@
+{
+  "identity": {
+    "user_request_id": "a8e6b7f5-6f70-4182-e39e-0f1021324354",
+    "created_at": "2026-08-01T09:55:00Z"
+  },
+  "intent": {
+    "raw_request": "I need better prompts for my AI customer-support agent.",
+    "detected_intent": "prompt_engineering",
+    "confidence": 0.89
+  },
+  "project": {
+    "project_name": "Support Agent Prompts",
+    "project_type": "prompt_engineering_request",
+    "requested_scope": null,
+    "domain": "customer support",
+    "platform": null
+  },
+  "preferences": {
+    "language": "en",
+    "brand": null,
+    "technology_preferences": []
+  },
+  "references": {
+    "existing_repository": null,
+    "existing_design_files": null,
+    "documentation": null
+  }
+}

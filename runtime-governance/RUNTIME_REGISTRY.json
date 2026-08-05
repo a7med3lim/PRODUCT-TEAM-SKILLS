@@ -1,0 +1,38 @@
+{
+  "doc_type": "runtime-registry",
+  "md_source": "runtime-governance/RUNTIME_REGISTRY.md",
+  "registry_version": "1.0",
+  "required_metadata_schema": {
+    "module": ["module_id", "name", "owns", "spec_file", "dependencies", "version"],
+    "contract": ["contract_id", "name", "source", "version"],
+    "schema": ["schema_id", "file", "models", "version"]
+  },
+  "modules": [
+    { "module_id": 1, "name": "State Machine", "owns": "reports/archive/runtime-contract-design.md Contract 1 (State Machine Contract)", "spec_file": "runtime/engine/modules/01-state-machine.md", "dependencies": ["Validator (06)"], "version": "1.0.0 (Phase 1 baseline)" },
+    { "module_id": 2, "name": "Execution Context Store", "owns": ["Contract 4 (Execution Context Contract)", "Persistence Model 1 (Project Execution Context)"], "spec_file": "runtime/engine/modules/02-execution-context-store.md", "dependencies": ["State Machine (01)"], "version": "1.0.0 (Phase 1 baseline)" },
+    { "module_id": 3, "name": "Gate Engine", "owns": ["Contract 2 (Gate Contract)", "Persistence Model 3 (Gate Record)"], "spec_file": "runtime/engine/modules/03-gate-engine.md", "dependencies": ["Artifact Lifecycle Manager (07)", "Policy Engine (05)", "Event Router (04)"], "version": "1.0.0 (Phase 1 baseline)" },
+    { "module_id": 4, "name": "Event Router", "owns": "Contract 3 (Event Contract)", "spec_file": "runtime/engine/modules/04-event-router.md", "dependencies": ["Validator (06)"], "version": "1.0.0 (Phase 1 baseline)" },
+    { "module_id": 5, "name": "Policy Engine", "owns": "Contract 5 (Runtime Authority Contract)", "spec_file": "runtime/engine/modules/05-policy-engine.md", "dependencies": [], "version": "1.0.0 (Phase 1 baseline)" },
+    { "module_id": 6, "name": "Validator", "owns": "Contract 6 (Validation Contract)", "spec_file": "runtime/engine/modules/06-validator.md", "dependencies": [], "version": "1.0.0 (Phase 1 baseline)" },
+    { "module_id": 7, "name": "Artifact Lifecycle Manager", "owns": "Persistence Model 2 (Artifact Runtime Record)", "spec_file": "runtime/engine/modules/07-artifact-lifecycle-manager.md", "dependencies": ["Validator (06)", "State Machine (01)"], "version": "1.0.0 (Phase 1 baseline)" },
+    { "module_id": 8, "name": "Execution Logger", "owns": "Persistence Model 4 (Event Store)", "spec_file": "runtime/engine/modules/08-execution-logger.md", "dependencies": ["Event Router (04)", "Artifact Lifecycle Manager (07)", "Gate Engine (03)"], "version": "1.0.0 (Phase 1 baseline)" },
+    { "module_id": 9, "name": "Recovery Manager", "owns": ["Persistence Model 5 (Lock)", "Persistence Model 6 (Retry and Recovery)"], "spec_file": "runtime/engine/modules/09-recovery-manager.md", "dependencies": ["Execution Context Store (02)", "Gate Engine (03)", "Execution Logger (08)"], "version": "1.0.0 (Phase 1 baseline)" },
+    { "module_id": 10, "name": "Runtime API", "owns": "no contract of its own -- a surface over Contracts 1-6", "spec_file": "runtime/engine/modules/10-runtime-api.md", "dependencies": [], "version": "1.0.0 (Phase 1 baseline)" }
+  ],
+  "contracts": [
+    { "contract_id": 1, "name": "State Machine Contract", "source": "reports/archive/runtime-contract-design.md Section 1", "version": "1.0.0 (Phase 1 baseline)" },
+    { "contract_id": 2, "name": "Gate Contract", "source": "reports/archive/runtime-contract-design.md Section 2", "version": "1.0.0 (Phase 1 baseline)" },
+    { "contract_id": 3, "name": "Event Contract", "source": "reports/archive/runtime-contract-design.md Section 3", "version": "1.0.0 (Phase 1 baseline)" },
+    { "contract_id": 4, "name": "Execution Context Contract", "source": "reports/archive/runtime-contract-design.md Section 4", "version": "1.0.0 (Phase 1 baseline)" },
+    { "contract_id": 5, "name": "Runtime Authority Contract", "source": "reports/archive/runtime-contract-design.md Section 5", "version": "1.0.0 (Phase 1 baseline)" },
+    { "contract_id": 6, "name": "Validation Contract", "source": "reports/archive/runtime-contract-design.md Section 6", "version": "1.0.0 (Phase 1 baseline)" }
+  ],
+  "schemas": [
+    { "schema_id": "runtime-event", "file": "runtime/engine/schemas/runtime-event.schema.json", "models": "Persistence Model 4 (Event Store)", "version": "1.0.0" },
+    { "schema_id": "gate-record", "file": "runtime/engine/schemas/gate-record.schema.json", "models": "Persistence Model 3 (Gate Record)", "version": "1.0.0" },
+    { "schema_id": "artifact-runtime-record", "file": "runtime/engine/schemas/artifact-runtime-record.schema.json", "models": "Persistence Model 2 (Artifact Runtime Record)", "version": "1.0.0" },
+    { "schema_id": "lock-record", "file": "runtime/engine/schemas/lock-record.schema.json", "models": "Persistence Model 5 (Lock)", "version": "1.0.0" },
+    { "schema_id": "retry-record", "file": "runtime/engine/schemas/retry-record.schema.json", "models": "Persistence Model 6 (Retry and Recovery)", "version": "1.0.0" },
+    { "schema_id": "runtime-state", "file": "runtime/cli/schemas/runtime-state.schema.json", "models": "Persistence Model 1 (Project Execution Context) -- reused, not owned by runtime/engine/", "version": "1.0.0 (Phase 0.5 baseline, description-clarified Phase 1.2)" }
+  ]
+}

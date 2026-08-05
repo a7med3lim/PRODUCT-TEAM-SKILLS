@@ -4,16 +4,32 @@
   "title": "ux-architect Input Schema",
   "description": "Input contract for the ux-architect skill: the task-assignment payload and the upstream artifacts it references (prd, ux-research-package, and conditionally design-intelligence-report).",
   "type": "object",
-  "required": ["task_assignment", "prd", "ux_research_package"],
+  "required": [
+    "task_assignment",
+    "prd",
+    "ux_research_package"
+  ],
   "properties": {
     "task_assignment": {
       "type": "object",
       "description": "The task-assignment artifact from orchestrator that invokes this skill.",
-      "required": ["project_id", "skill", "assigned_at"],
+      "required": [
+        "project_id",
+        "skill",
+        "assigned_at"
+      ],
       "properties": {
-        "project_id": { "type": "string", "minLength": 1 },
-        "skill": { "const": "ux-architect" },
-        "assigned_at": { "type": "string", "format": "date-time" },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "skill": {
+          "const": "ux-architect"
+        },
+        "assigned_at": {
+          "type": "string",
+          "format": "date-time"
+        },
         "reason": {
           "type": "string",
           "description": "Why this skill was invoked, e.g. 'initial run' or 'rework: change-request-3'."
@@ -24,24 +40,41 @@
     "prd": {
       "type": "object",
       "description": "The prd artifact (.json projection) produced by product-manager.",
-      "required": ["artifact_type", "project_id", "status", "features"],
+      "required": [
+        "artifact_type",
+        "project_id",
+        "status",
+        "features"
+      ],
       "properties": {
-        "artifact_type": { "const": "prd" },
-        "project_id": { "type": "string" },
-        "version": { "type": "string" },
+        "artifact_type": {
+          "const": "prd"
+        },
+        "project_id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
         "status": {
           "type": "string",
-          "enum": ["draft", "in_review", "approved", "superseded"]
+          "enum": [
+            "draft",
+            "in_review",
+            "approved",
+            "superseded"
+          ]
         },
         "project_type": {
           "type": "string",
           "enum": [
-            "Idea",
-            "PRD",
-            "Existing Product",
-            "Existing Design System",
-            "Feature Request",
-            "Redesign"
+            "idea",
+            "prd",
+            "existing_product",
+            "existing_design_system",
+            "feature_request",
+            "redesign",
+            "unknown"
           ]
         },
         "features": {
@@ -49,22 +82,40 @@
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["id", "name"],
+            "required": [
+              "id",
+              "name"
+            ],
             "properties": {
-              "id": { "type": "string" },
-              "name": { "type": "string" },
-              "description": { "type": "string" },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
               "user_stories": {
                 "type": "array",
                 "items": {
                   "type": "object",
-                  "required": ["id", "story"],
+                  "required": [
+                    "id",
+                    "story"
+                  ],
                   "properties": {
-                    "id": { "type": "string" },
-                    "story": { "type": "string" },
+                    "id": {
+                      "type": "string"
+                    },
+                    "story": {
+                      "type": "string"
+                    },
                     "acceptance_criteria": {
                       "type": "array",
-                      "items": { "type": "string" }
+                      "items": {
+                        "type": "string"
+                      }
                     }
                   },
                   "additionalProperties": true
@@ -80,38 +131,93 @@
     "ux_research_package": {
       "type": "object",
       "description": "The ux-research-package artifact (.json projection) produced by ux-researcher.",
-      "required": ["artifact_type", "project_id", "status"],
+      "required": [
+        "artifact_type",
+        "project_id",
+        "status"
+      ],
       "properties": {
-        "artifact_type": { "const": "ux-research-package" },
-        "project_id": { "type": "string" },
-        "version": { "type": "string" },
+        "artifact_type": {
+          "const": "ux-research-package"
+        },
+        "project_id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
         "status": {
           "type": "string",
-          "enum": ["draft", "in_review", "approved", "superseded"]
+          "enum": [
+            "draft",
+            "in_review",
+            "approved",
+            "superseded"
+          ]
         },
-        "personas": { "type": "array", "items": { "type": "object" } },
-        "pain_points": { "type": "array", "items": { "type": "object" } },
-        "journeys": { "type": "array", "items": { "type": "object" } }
+        "personas": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "pain_points": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "journeys": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
       },
       "additionalProperties": true
     },
     "design_intelligence_report": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "description": "Conditional. The design-intelligence-report artifact (.json projection) produced by design-intelligence-analyzer, when one exists for the project. Its mode governs how it constrains this skill's navigation/IA decisions (see DECISION_RULES.md).",
-      "required": ["artifact_type", "project_id", "mode"],
+      "required": [
+        "artifact_type",
+        "project_id",
+        "mode"
+      ],
       "properties": {
-        "artifact_type": { "const": "design-intelligence-report" },
-        "project_id": { "type": "string" },
-        "version": { "type": "string" },
+        "artifact_type": {
+          "const": "design-intelligence-report"
+        },
+        "project_id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
         "mode": {
           "type": "string",
-          "enum": ["audit", "recovery", "foundation-creation", "strategy"]
+          "enum": [
+            "audit",
+            "recovery",
+            "foundation-creation",
+            "strategy"
+          ]
         },
         "platform": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
-        "existing_navigation_pattern": { "type": ["object", "null"] }
+        "existing_navigation_pattern": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
       },
       "additionalProperties": true
     }

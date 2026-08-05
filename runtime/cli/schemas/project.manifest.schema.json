@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/cli/project.manifest.schema.json",
+  "title": "project.manifest.json Schema (Phase 0.5.5 CLI generated file)",
+  "description": "Schema for .ai-team/project.manifest.json, the single canonical identity record for an AI Team project. See runtime/cli/project-manifest.md for full field-by-field explanation, ownership boundary, and lifecycle. This file is identity/metadata/references ONLY -- it is never a state machine, workflow executor, policy engine, artifact database, approval system, or skill registry (see project-manifest.md's Core Principle section).",
+  "type": "object",
+  "required": ["identity", "classification", "architecture_references", "capability_configuration", "lifecycle_summary", "repository_information"],
+  "properties": {
+    "identity": {
+      "type": "object",
+      "required": ["project_id", "project_name", "description", "created_at", "updated_at", "version"],
+      "properties": {
+        "project_id": { "type": "string", "minLength": 1, "description": "Same identifier orchestrator mints and every artifact's tracking fields carry -- never a second identifier space (per reports/archive/runtime-persistence-model.md Section 1's existing rule for runtime-state.json, extended here)." },
+        "project_name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "version": { "type": "integer", "minimum": 1, "description": "Manifest's own version, incremented on each rewrite -- distinct from workflow_plan_reference's or project_context_reference's own version fields." }
+      },
+      "additionalProperties": false
+    },
+    "classification": {
+      "type": "object",
+      "required": ["project_type", "domain", "platform"],
+      "properties": {
+        "project_type": {
+          "type": "string",
+          "enum": ["idea", "prd", "existing_product", "existing_design_system", "feature_request", "redesign", "design_system_only", "prompt_engineering_request", "unknown"],
+          "description": "Copied verbatim from project-context -- this manifest never classifies, only mirrors project-intake's classification (see project-manifest.md's ownership boundary)."
+        },
+        "requested_scope": {
+          "type": "string",
+          "enum": ["product_audit", "product_enhancement", "migration", "design_system_extraction", "documentation_recovery", "full_evolution", "ai_workflow_improvement"],
+          "description": "Optional; copied verbatim from project-context when project_type is existing_product/existing_design_system."
+        },
+        "domain": { "type": "string", "description": "Free-text industry/problem domain, carried from project-context.product_goal context -- descriptive only, not a classification the manifest itself performs." },
+        "platform": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["web", "ios", "android", "desktop", "api", "cross-platform", "unknown"] },
+          "description": "Copied verbatim from project-context.platforms."
+        }
+      },
+      "additionalProperties": false
+    },
+    "architecture_references": {
+      "type": "object",
+      "required": ["project_context_reference", "active_workflow_reference", "workflow_plan_reference", "artifact_registry_reference"],
+      "properties": {
+        "project_context_reference": { "type": "string", "description": "Path to the project's project-context.yaml (Phase 0.5) / real project-context.md+.json pair once produced -- a pointer, never a copy of the content itself." },
+        "active_workflow_reference": { "type": "string", "description": "The workflow_id currently governing this project, per workflow-plan.yaml -- a pointer, read from architecture/workflow-map.md's Selection Logic output, never independently decided here. Phase 1.2: mirrors runtime-state.json's workflow_id; on disagreement during active execution, runtime-state.json wins and this field is reconciled to match (see runtime/engine/RUNTIME_STATE.md's Cross-File Authority Rule)." },
+        "workflow_plan_reference": { "type": "string", "description": "Path to the project's workflow-plan.yaml (Phase 0.5) / real workflow-plan.md+.json pair once produced. Phase 1.2: this field's version currency follows the same authority rule as active_workflow_reference, above." },
+        "artifact_registry_reference": { "const": "artifacts/registry/artifact-registry.json", "description": "Always the repository's single artifact registry -- this manifest never maintains its own artifact list (see project-manifest.md's IS NOT: artifact database)." }
+      },
+      "additionalProperties": false
+    },
+    "capability_configuration": {
+      "type": "object",
+      "required": ["enabled_skills", "enabled_extensions", "ai_providers", "integrations"],
+      "properties": {
+        "enabled_skills": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Subset of skills/index.json's 17-skill roster this project actually uses -- a pointer/filter into the existing roster, never a second skill registry (see project-manifest.md's IS NOT: skill registry)."
+        },
+        "enabled_extensions": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["custom-skills", "custom-workflows", "custom-playbooks", "custom-knowledge"] }
+        },
+        "ai_providers": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["claude", "chatgpt", "gemini", "cursor", "qwen", "local-models"] },
+          "description": "Matches package-manifest.json's compatible_agents exactly."
+        },
+        "integrations": {
+          "type": "object",
+          "properties": {
+            "figma_enabled": { "type": "boolean" },
+            "git_enabled": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "lifecycle_summary": {
+      "type": "object",
+      "required": ["current_phase", "last_completed_milestone", "last_activity"],
+      "description": "References only -- NOT execution state. execution_state/active_steps/recovery_info live exclusively in runtime-state.json (Phase 0.5); this section never duplicates them.",
+      "properties": {
+        "current_phase": { "type": "string", "enum": ["intake", "discovery", "product_definition", "ux", "ui", "handoff", "complete"], "description": "The same domain-facing label project-status.phase already reports -- mirrored, not independently derived." },
+        "last_completed_milestone": { "type": ["string", "null"], "description": "Name/reference of the last approved gate or terminal artifact, e.g. 'ui-specification approved' -- a pointer to history, never the history itself." },
+        "last_activity": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "repository_information": {
+      "type": "object",
+      "required": ["workspace_path", "source_control", "repository_url"],
+      "properties": {
+        "workspace_path": { "type": "string", "description": "projects/<project-name>/ -- the same path runtime/workspace-generator.md's Combined Layout already establishes." },
+        "source_control": { "type": "string", "enum": ["git", "none"] },
+        "repository_url": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

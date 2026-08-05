@@ -1,6 +1,6 @@
 {
   "name": "UX Researcher",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "role": "UX Researcher",
   "description": "Surfaces user needs, personas, pain points, and confidence-tagged research insights synthesized from upstream artifacts.",
   "inputs": [
@@ -13,7 +13,9 @@
   ],
   "outputs": [
     "ux-research-package.md",
-    "ux-research-package.json"
+    "ux-research-package.json",
+    "user-psychology-profile.md",
+    "user-psychology-profile.json"
   ],
   "next_skills": [
     "ux-architect"
@@ -59,7 +61,8 @@
     "business-analyst"
   ],
   "artifacts": [
-    "ux-research-package"
+    "ux-research-package",
+    "user-psychology-profile"
   ],
   "quality_checks": [
     "REVIEW_CRITERIA.md",
@@ -67,7 +70,8 @@
   ],
   "handoff_targets": [
     "ux-architect",
-    "product-manager"
+    "product-manager",
+    "design-prompt-generator"
   ],
   "approval_required": false
 }

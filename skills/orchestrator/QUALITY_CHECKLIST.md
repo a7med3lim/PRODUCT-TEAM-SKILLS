@@ -16,7 +16,8 @@ Self-applied before emitting `workflow-plan`, `task-assignment`, or `project-sta
 
 ## Before emitting a `task-assignment`
 
-- [ ] `assigned_skill` is one of the ten roster skills, spelled exactly per the roster.
+- [ ] `assigned_skill` is one of the 17 roster skills, spelled exactly per the roster
+      (`skills/index.json`).
 - [ ] `inputs[]` matches the assigned skill's `INPUT_CONTRACT.md` required/optional set — nothing
       missing, nothing extraneous.
 - [ ] `objective` names exactly one unit of work and the artifact(s) expected back.

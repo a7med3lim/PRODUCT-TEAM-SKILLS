@@ -1,0 +1,48 @@
+{
+  "workflow_id": "prompt-engineering-only",
+  "name": "Prompt Engineering Only",
+  "purpose": "Engineer and test a prompt layer for an LLM/AI capability with no accompanying product-development request — 'I need prompt engineering,' no PRD, no product wrapper.",
+  "when_to_use": "project-context.project_type == \"prompt_engineering_request\".",
+  "trigger_project_types": [
+    "prompt_engineering_request"
+  ],
+  "required_inputs": [
+    "raw_user_request"
+  ],
+  "governed_lifecycle_note": "No step in this workflow is a PROJECT_CONSTITUTION.md Section 8 gate — ai-prompt-engineering-package is self_review only (approval_required: false), same as its product-embedded invocation.",
+  "skills_involved": [
+    "orchestrator",
+    "project-intake",
+    "project-lifecycle-manager",
+    "prompt-engineer"
+  ],
+  "execution_order": [
+    {
+      "step": 1,
+      "skill": "project-intake",
+      "produces": ["project-context"],
+      "lifecycle_stages": [
+        { "stage": 1, "name": "Skill Execution", "actor": "project-intake", "produces": "project-context" },
+        { "stage": 2, "name": "Self Review", "actor": "project-intake", "reference": "skills/project-intake/QUALITY_CHECKLIST.md" },
+        { "stage": 7, "name": "Next Skill Handoff", "actor": "orchestrator", "next_step": 2 }
+      ]
+    },
+    {
+      "step": 2,
+      "skill": "prompt-engineer",
+      "produces": ["ai-prompt-engineering-package"],
+      "note": "Invoked with feature_description (source: project-context) instead of prd, per skills/prompt-engineer/INPUT_CONTRACT.md's Phase 0.4 direct-entry capability. No business-analyst, product-manager, or UX/UI step precedes it.",
+      "lifecycle_stages": [
+        { "stage": 1, "name": "Skill Execution", "actor": "prompt-engineer", "produces": "ai-prompt-engineering-package" },
+        { "stage": 2, "name": "Self Review", "actor": "prompt-engineer", "reference": "skills/prompt-engineer/QUALITY_CHECKLIST.md" },
+        { "stage": 7, "name": "Next Skill Handoff", "actor": "orchestrator", "next_step": "complete" }
+      ]
+    }
+  ],
+  "human_approval_points": [],
+  "human_approval_points_note": "None — ai-prompt-engineering-package is self_review only in every entry mode, product-embedded or direct.",
+  "generated_artifacts": [
+    "project-context",
+    "ai-prompt-engineering-package"
+  ]
+}

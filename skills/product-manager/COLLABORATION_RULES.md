@@ -21,7 +21,8 @@ directly.
 |---|---|
 | `ux-researcher` | Grounding `ux-research-package` in the stated product strategy, MVPs, and user stories |
 | `ux-architect` | Deriving information architecture, flows, and screen inventory for `ux-decision-record` |
-| `ui-designer` | Understanding scope/priority context feeding `ui-specification` |
+| `ui-designer` | Understanding scope/priority context feeding `ui-specification`, plus `brand-guidelines`/`localization-rules` as advisory context |
+| `design-prompt-generator` | `brand-guidelines`/`localization-rules`, automatically whenever available, for `figma-design-prompt` |
 | `orchestrator` | Managing the human approval gate and advancing `workflow-plan` |
 
 ## Conflict Handling

@@ -1,0 +1,53 @@
+{
+  "doc_type": "cli-generated-files-spec",
+  "title": "Generated Files Specification",
+  "md_source": "runtime/cli/GENERATED_FILES.md",
+  "executable": false,
+  "generated_files": [
+    {
+      "file": "project-context.yaml",
+      "format": "yaml",
+      "mirrors": "project-intake's project-context artifact",
+      "schema": "runtime/cli/schemas/project-context.schema.json",
+      "authoritative_counterpart": "skills/project-intake/OUTPUT_SCHEMA.json (project-context.md/.json)"
+    },
+    {
+      "file": "workflow-plan.yaml",
+      "format": "yaml",
+      "mirrors": "orchestrator's workflow-plan artifact",
+      "schema": "runtime/cli/schemas/workflow-plan.schema.json",
+      "authoritative_counterpart": "skills/orchestrator/OUTPUT_SCHEMA.json $defs.workflowPlan"
+    },
+    {
+      "file": "runtime-state.json",
+      "format": "json",
+      "mirrors": "reports/archive/runtime-persistence-model.md Section 1 Project Execution Context Model",
+      "schema": "runtime/cli/schemas/runtime-state.schema.json",
+      "authoritative_counterpart": null,
+      "note": "New file, but not a new design -- first concrete instantiation of an already-designed model."
+    },
+    {
+      "file": ".ai-team/project.manifest.json",
+      "format": "json",
+      "mirrors": "canonical identity record -- see project-manifest.md for full spec",
+      "schema": "runtime/cli/schemas/project.manifest.schema.json",
+      "authoritative_counterpart": null,
+      "phase": "0.5.5"
+    },
+    {
+      "file": ".ai-team/project-context.json",
+      "format": "json",
+      "mirrors": "project-context.yaml, exact JSON cache",
+      "schema": "runtime/cli/schemas/project-context.schema.json",
+      "authoritative_counterpart": "skills/project-intake/OUTPUT_SCHEMA.json (project-context.md/.json)",
+      "phase": "0.5.5",
+      "note": "Not an independent generated file -- always regenerated from project-context.yaml, never hand-edited."
+    }
+  ],
+  "cross_file_consistency_rules": [
+    "project_id identical across all three files",
+    "workflow-plan.yaml project_type copied verbatim from project-context.yaml",
+    "runtime-state.json workflow_id/workflow_plan_version match workflow-plan.yaml exactly",
+    "None of the three files is ever the sole source of truth for a governed decision"
+  ]
+}

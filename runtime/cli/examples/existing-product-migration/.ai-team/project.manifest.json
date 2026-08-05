@@ -1,0 +1,41 @@
+{
+  "identity": {
+    "project_id": "proj-example-legacy-crm-migration",
+    "project_name": "Legacy CRM Migration",
+    "description": "Migrate a 6-year-old internal CRM off a PHP monolith onto a modern stack, no redesign in scope.",
+    "created_at": "2026-07-31T10:00:00Z",
+    "updated_at": "2026-07-31T10:00:25Z",
+    "version": 1
+  },
+  "classification": {
+    "project_type": "existing_product",
+    "requested_scope": "migration",
+    "domain": "internal sales tooling",
+    "platform": ["web"]
+  },
+  "architecture_references": {
+    "project_context_reference": "projects/proj-example-legacy-crm-migration/project-context.yaml",
+    "active_workflow_reference": "migration",
+    "workflow_plan_reference": "projects/proj-example-legacy-crm-migration/workflow-plan.yaml",
+    "artifact_registry_reference": "artifacts/registry/artifact-registry.json"
+  },
+  "capability_configuration": {
+    "enabled_skills": ["project-intake", "existing-project-analyzer", "technology-advisor", "design-system-engineer"],
+    "enabled_extensions": [],
+    "ai_providers": ["claude"],
+    "integrations": {
+      "figma_enabled": false,
+      "git_enabled": true
+    }
+  },
+  "lifecycle_summary": {
+    "current_phase": "discovery",
+    "last_completed_milestone": "project-context completed",
+    "last_activity": "2026-07-31T10:00:25Z"
+  },
+  "repository_information": {
+    "workspace_path": "projects/proj-example-legacy-crm-migration",
+    "source_control": "git",
+    "repository_url": null
+  }
+}

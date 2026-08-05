@@ -1,0 +1,29 @@
+{
+  "doc_type": "runtime-engine-architecture",
+  "md_source": "runtime/engine/ARCHITECTURE.md",
+  "source_document": "reports/archive/runtime-architecture-blueprint.md",
+  "mediation_layer": {
+    "runtime_never_originates": true,
+    "actors": ["Orchestrator (proposes)", "Runtime (validates/records/blocks/permits)", "Skills (produce content)", "Human (recorded decisions only)"]
+  },
+  "component_boundaries": [
+    { "neighbor": "Constitution", "crosses_in": "Principle-derived predicates (read-only)", "never": "amend or invent a principle" },
+    { "neighbor": "Orchestrator", "crosses_in": "Proposed actions", "never": "select workflow, draft assignment content, adjudicate conflict substance" },
+    { "neighbor": "Workflow registry", "crosses_in": "declarative shape of active workflow", "never": "edit a workflow definition" },
+    { "neighbor": "Skills", "crosses_in": "artifact pairs returned", "never": "invoke a skill, inspect its reasoning" },
+    { "neighbor": "Artifacts", "crosses_in": ".md+.json content", "never": "author or edit artifact content" },
+    { "neighbor": "Human", "crosses_in": "recorded approval-decision events only", "never": "infer, default, or substitute for a decision" },
+    { "neighbor": "Project Manifest", "crosses_in": "capability configuration, architecture references (read-only)", "never": "write to project.manifest.json", "note": "new citation, same boundary shape as the other five" }
+  ],
+  "storage_responsibility": {
+    "runtime_owns": "execution/state storage",
+    "runtime_never_owns": "artifact content storage"
+  },
+  "skill_adapter_boundary": "unchanged -- artifact pair + task-assignment is the only surface",
+  "orchestrator_integration_rule": "Orchestrator may decide anything within bounded discretion, but nothing takes effect until Runtime confirms it is legal",
+  "ten_module_flow": [
+    "06 Validator", "05 Policy Engine", "01 State Machine", "07 Artifact Lifecycle Manager",
+    "02 Execution Context Store", "03 Gate Engine", "04 Event Router"
+  ],
+  "cross_cutting_modules": ["08 Execution Logger", "09 Recovery Manager", "10 Runtime API"]
+}

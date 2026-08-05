@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "phase-5.2.3-user-guides-skill-documentation-report",
+  "mode": "implementation_documentation_only",
+  "governance_files_modified": false,
+  "architecture_files_modified": false,
+  "skill_contracts_modified": false,
+  "workflow_json_modified": false,
+  "artifact_registry_modified": false,
+  "package_governance_files_modified": false,
+  "new_skills_created": false,
+  "new_artifacts_created": false,
+  "ownership_changed": false,
+  "workflow_behavior_changed": false,
+  "authority_boundaries_changed": false,
+  "files_created": [
+    {
+      "file": "docs/skills/audit-agent.md",
+      "summary": "Full skill page, task-specified 11-section structure, sourced from skills/audit-agent/* contract files"
+    },
+    {
+      "file": "docs/skills/approval-agent.md",
+      "summary": "Full skill page, same structure, sourced from skills/approval-agent/*"
+    },
+    {
+      "file": "docs/skills/design-prompt-generator.md",
+      "summary": "Full skill page, same structure, sourced from skills/design-prompt-generator/*"
+    },
+    {
+      "file": "docs/skills/project-delivery-generator.md",
+      "summary": "Full skill page, same structure, sourced from skills/project-delivery-generator/*"
+    },
+    {
+      "file": "docs/user-guides/generating-a-delivery-package.md",
+      "summary": "New user guide, task-specified structure, includes the exact Idea-to-Delivery-Package process flow and four governance-boundary statements requested"
+    }
+  ],
+  "files_updated": [
+    {
+      "file": "docs/skills/README.md",
+      "change": "Corrected 'ten skills' to 'fourteen skills'; added audit-agent and approval-agent to Cross-cutting table; added design-prompt-generator (step 8) and project-delivery-generator (step 9) to Pipeline table; replaced trailing inline 3-gate restatement with a pointer to docs/concepts/governance-and-approval.md and the new delivery-package guide"
+    },
+    {
+      "file": "docs/user-guides/README.md",
+      "change": "Added one new guide entry, 'Generating a Delivery Package', matching the existing list style; no other not-yet-implemented guide added"
+    }
+  ],
+  "issues_found": [
+    {
+      "issue": "docs/skills/README.md's trailing sentence restated the pre-Phase-5.2.2 3-gate list (missing business-analysis and ux-research-package); this file was not in Phase 5.2.2's file list so it had survived that pass",
+      "severity": "low",
+      "resolution": "corrected in this task's edit of the same file, replacing the inline restatement with a pointer to the canonical docs/concepts/governance-and-approval.md"
+    }
+  ],
+  "validation_results": [
+    {
+      "check": "documentation_count_14_of_14",
+      "method": "diff of skills/*/ directory names (excluding _foundation) against docs/skills/*.md filenames (excluding README.md)",
+      "result": "pass",
+      "detail": "exact match, 14/14 skills documented"
+    },
+    {
+      "check": "no_10_skills_or_ten_skills_references",
+      "method": "regex search across all files touched/created in this phase",
+      "result": "pass"
+    },
+    {
+      "check": "no_three_gates_or_3_gates_references",
+      "method": "regex search across all files touched/created in this phase",
+      "result": "pass",
+      "detail": "includes correction of the pre-existing instance found in docs/skills/README.md"
+    },
+    { "check": "constitution_diff", "method": "git diff --stat PROJECT_CONSTITUTION.md", "result": "pass", "detail": "empty diff" },
+    { "check": "architecture_diff", "method": "git diff --stat architecture/", "result": "pass", "detail": "empty diff" },
+    { "check": "skills_diff", "method": "git diff --stat skills/", "result": "pass", "detail": "empty diff" },
+    { "check": "workflow_json_diff", "method": "git diff --stat -- 'workflows/*/workflow.json'", "result": "pass", "detail": "empty diff" },
+    { "check": "artifact_registry_diff", "method": "git diff --stat artifacts/registry/", "result": "pass", "detail": "empty diff" },
+    { "check": "package_manifest_diff", "method": "git diff --stat package-manifest.json", "result": "pass", "detail": "empty diff" },
+    {
+      "check": "markdown_link_validation",
+      "method": "custom relative-link resolver across all 14 touched/created files in this phase, excluding http(s) and same-file anchors",
+      "result": "pass",
+      "detail": "0 broken links on first run"
+    }
+  ],
+  "scope_notes": [
+    "All four new skill pages describe only behavior already defined in that skill's own contract files; no capability, input, output, or boundary was invented.",
+    "The Delivery Package guide's Required Inputs section lists all nine governed artifact names the task specified, while accurately noting only one terminal-scope artifact is strictly required per skills/project-delivery-generator/INPUT_CONTRACT.md.",
+    "Only the one new user guide named in the task was added to docs/user-guides/README.md; no additional not-yet-implemented guide was added.",
+    "Pre-existing untracked files unrelated to this task (docs/constitution-governance-review.*, docs/final-repository-health-check.*, and the Phase 5.2.2 report pair) remain in the working tree, unaffected."
+  ],
+  "final_status": "All Phase 5.2.3 objectives are met. 14/14 skills now have public documentation pages, the Delivery Package capability has a dedicated user guide, both index files reflect the current skill/guide roster, and one pre-existing stale gate reference discovered in docs/skills/README.md was corrected in the same pass. No governed file was touched. Ready for Phase 5.2.4."
+}

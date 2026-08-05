@@ -1,0 +1,28 @@
+{
+  "doc_type": "runtime-module-spec",
+  "md_source": "runtime/engine/modules/05-policy-engine.md",
+  "module_number": 5,
+  "module_name": "Policy Engine",
+  "owns": "Contract 5 (Runtime Authority Contract)",
+  "policy_inputs": ["Constitution (read-only)", "Contracts (this specification's rules)", "Registry (governance fields)", "Project Manifest (capability_configuration/architecture_references, read-only)"],
+  "never_consumes": "business logic / artifact domain content",
+  "outputs": ["PASS", "FAIL (with predicate and principle cited)"],
+  "dependencies": [],
+  "consulted_by": ["Validator (06)", "State Machine (01)", "Gate Engine (03)", "Recovery Manager (09)"],
+  "failure_conditions": [
+    "predicate has no traceable Constitution principle or registry field",
+    "two predicates conflict for the same action"
+  ],
+  "recovery_strategy": "untraceable predicate never invented or enforced; conflicts resolve to the more restrictive interpretation",
+  "boundary_never": [
+    "originate a predicate",
+    "decide workflow selection, task-assignment content, or conflict substance",
+    "write to project.manifest.json"
+  ],
+  "example_predicates": [
+    "Audit Review verdict recorded before gate routing (Principle 4)",
+    "producing skill != approving skill (Principle 5)",
+    "owner_skill matches proposing skill (Principle 2)",
+    "skill listed in Project Manifest's enabled_skills"
+  ]
+}

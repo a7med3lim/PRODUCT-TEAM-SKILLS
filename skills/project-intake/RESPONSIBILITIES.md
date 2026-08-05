@@ -2,8 +2,9 @@
 
 ## In Scope
 
-- Classifying the incoming request into exactly one of the six canonical Project Types: Idea,
-  PRD, Existing Product, Existing Design System, Feature Request, Redesign (spec §3).
+- Classifying the incoming request into exactly one of the eight canonical Project Types: Idea,
+  PRD, Existing Product, Existing Design System, Feature Request, Redesign, Design System Only,
+  Prompt Engineering Request (spec §3).
 - Recording a confidence level and rationale for that classification.
 - Extracting and structuring the six required context dimensions from the raw request:
   - **Product Goal** — what the product/feature is meant to achieve.

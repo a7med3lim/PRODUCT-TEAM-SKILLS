@@ -9,7 +9,7 @@ visual design).
 
 ## When to Use
 
-Not tied to a single `project_type` — any of the six canonical types can request this workflow.
+Not tied to a single `project_type` — any of the eight canonical types can request this workflow.
 Selected when the raw user request explicitly scopes the deliverable to UX only (`orchestrator`
 records this as a `workflow_override` on `workflow-plan`, since `project-intake`'s
 `project_type` classification is orthogonal to the requested scope).

@@ -45,7 +45,7 @@ Claude Code will read those files (and, as the orchestrator's own workflow calls
 turn read `skills/project-intake/SKILL.md` and other skill files as needed) and begin operating
 under that role. Because every skill folder follows the same file layout (`SKILL.md`,
 `WORKFLOW.md`, `DECISION_RULES.md`, `INPUT_CONTRACT.md`, `OUTPUT_CONTRACT.md`, etc. — see
-`repository-tree.md`), you can ask it to read any additional file from a skill's folder at any
+`reports/archive/repository-tree.md`), you can ask it to read any additional file from a skill's folder at any
 point if it needs more detail than `SKILL.md` alone provides.
 
 **CLAUDE.md pointer approach (for repeated use in this project):** If you want every Claude Code

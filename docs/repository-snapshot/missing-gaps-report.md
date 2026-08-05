@@ -110,7 +110,7 @@ per-workflow breakdown):
 ## Responsibility Conflicts
 
 **None found.** This snapshot re-confirms the finding already established across two prior
-audits (`AUDIT_REPORT.md`, `docs/skill-audit/skill-audit-report.md`): zero artifact families
+audits (`reports/archive/AUDIT_REPORT.md`, `docs/skill-audit/skill-audit-report.md`): zero artifact families
 claimed by more than one skill across all 12 skills' `skill-manifest.json` `artifacts` fields, and
 zero identical responsibility strings across skills. The gap identified throughout this report is
 entirely one of missing *wiring* — agents and artifacts that are fully specified but not

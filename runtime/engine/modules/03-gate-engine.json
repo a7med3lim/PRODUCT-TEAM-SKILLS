@@ -1,0 +1,25 @@
+{
+  "doc_type": "runtime-module-spec",
+  "md_source": "runtime/engine/modules/03-gate-engine.md",
+  "module_number": 3,
+  "module_name": "Gate Engine",
+  "absorbs": "prior runtime-components.md 'Approval Manager' component",
+  "owns": ["Contract 2 (Gate Contract)", "Persistence Model 3 (Gate Record)"],
+  "inputs": ["artifact reaching in_review", "human_gate_response event", "per-workflow gate table (read-only)"],
+  "outputs": ["Gate Record", "in_review -> approved transition request on clearance"],
+  "dependencies": ["Artifact Lifecycle Manager (07)", "Policy Engine (05)", "Event Router (04)"],
+  "feeds": ["State Machine (01)", "Execution Context Store (02)"],
+  "failure_conditions": [
+    "human decision required but never arrives",
+    "gate requested at a non-gated step",
+    "conflicting approvals for the same artifact version",
+    "repeated same-reason rejection at the same gate"
+  ],
+  "recovery_strategy": "hold at blocked_on_gate indefinitely; defer to workflow-map.md's gate table; surface conflicting approvals to human; hand repeated rejection to Recovery Manager",
+  "boundary_never": [
+    "infer, default, or time out to an approval outcome",
+    "judge domain quality",
+    "open a gate for a human on a failed audit verdict"
+  ],
+  "canonical_rules_ref": "../GATE_MODEL.md"
+}

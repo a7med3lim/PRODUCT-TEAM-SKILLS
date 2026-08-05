@@ -77,3 +77,21 @@ Rough sequence of outputs:
    analytics section. Human approves.
 7. `ui-designer` produces `ui-specification` applying the recovered/normalized design system, and
    populates the Figma Hand-Off package. Human approves, completing the workflow.
+
+## Runtime Contract (Phase 1.2)
+
+Machine-checkable entry/exit metadata for this workflow, per `runtime/engine/GATE_MODEL.md`'s
+per-workflow gate table and the audit's Findings F5/F6. This section documents expectations —
+it does not change `workflow.json`'s own logic; `skills/orchestrator/DECISION_RULES.md` remains
+the sole authority for actual routing.
+
+| Field | Value |
+|---|---|
+| **Supported `project_type`** | `existing_product`, `existing_design_system` |
+| **Supported `requested_scope`** | product_enhancement, full_evolution, or absent (the Existing Project Decision Point's default fallthrough -- see workflows/migration/ and workflows/design-system-only/ for the other requested_scope outcomes this same entry point can produce) |
+| **Routing source** | project-intake classification, then skills/orchestrator/DECISION_RULES.md's Existing Project Decision Point (default path) |
+| **Required upstream artifacts** | existing_assets (repository, docs, or other evidence of the current system) |
+| **`execution_scope`** | full pipeline, seeded with existing-project-analysis ahead of business analysis |
+| **`exit_condition`** | figma-hand-off-package populated (all 5 gates cleared) -- project-status.phase set to complete |
+| **`generated_artifacts`** | `project-context`, `existing-project-analysis`, `business-analysis`, `design-intelligence-report`, `technology-recommendation`, `prd`, `ux-research-package`, `ux-decision-record`, `ui-specification`, `design-generation-prompt`, `figma-design-prompt`, `implementation-context`, `component-generation-guide`, `figma-hand-off-package`, `audit-report`, `approval-package`, `approval-decision`, `project-delivery-package` |
+| **`approval_points`** | after business-analysis, after prd, after ux-research-package, after ux-decision-record, after ui-specification |

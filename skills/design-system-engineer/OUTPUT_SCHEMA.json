@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/design-system-engineer/output.schema.json",
+  "title": "design-system-engineer Output Schema",
+  "description": "JSON projection of the design-system-specification artifact produced by design-system-engineer.",
+  "type": "object",
+  "required": [
+    "artifact_type", "skill", "version", "project_id", "created_at", "status",
+    "mandate_source", "token_architecture", "component_architecture",
+    "variable_architecture", "implementation_mapping", "engineering_guide",
+    "migration_guide", "governance_policy", "open_questions"
+  ],
+  "properties": {
+    "artifact_type": { "const": "design-system-specification" },
+    "skill": { "const": "design-system-engineer" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+    "mandate_source": { "type": "string" },
+    "token_architecture": {
+      "type": "object",
+      "required": ["tiers", "naming_convention", "multi_brand", "multi_theme", "multi_platform", "source"],
+      "properties": {
+        "tiers": { "type": "array", "items": { "type": "string" } },
+        "naming_convention": { "type": "string" },
+        "multi_brand": { "type": ["object", "null"] },
+        "multi_theme": { "type": ["object", "null"] },
+        "multi_platform": { "type": "array", "items": { "type": "string" } },
+        "source": { "type": "string" }
+      }
+    },
+    "component_architecture": {
+      "type": "object",
+      "required": ["composition_patterns", "variant_state_model", "naming_convention", "versioning_policy", "source"],
+      "properties": {
+        "composition_patterns": { "type": "array", "items": { "type": "string" } },
+        "variant_state_model": { "type": "string" },
+        "naming_convention": { "type": "string" },
+        "versioning_policy": { "type": "string" },
+        "source": { "type": "string" }
+      }
+    },
+    "variable_architecture": {
+      "type": "object",
+      "required": ["platforms", "variable_exposure_model", "source"],
+      "properties": {
+        "platforms": { "type": "array", "items": { "type": "string" } },
+        "variable_exposure_model": { "type": "string" },
+        "source": { "type": "string" }
+      }
+    },
+    "implementation_mapping": {
+      "type": "object",
+      "required": ["style_dictionary_mapping", "storybook_mapping", "figma_variables_mapping", "technology_context", "source"],
+      "properties": {
+        "style_dictionary_mapping": { "type": "string" },
+        "storybook_mapping": { "type": "string" },
+        "figma_variables_mapping": { "type": "string" },
+        "technology_context": { "type": ["string", "null"] },
+        "source": { "type": "string" }
+      }
+    },
+    "engineering_guide": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step", "description"],
+        "properties": {
+          "step": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "migration_guide": {
+      "type": "object",
+      "required": ["migration_needed", "from_state", "to_state", "steps", "risks", "source"],
+      "properties": {
+        "migration_needed": { "type": "boolean" },
+        "from_state": { "type": "string" },
+        "to_state": { "type": "string" },
+        "steps": { "type": "array", "items": { "type": "string" } },
+        "risks": { "type": "array", "items": { "type": "string" } },
+        "source": { "type": "string" }
+      }
+    },
+    "governance_policy": {
+      "type": "object",
+      "required": ["contribution_policy", "versioning_policy", "deprecation_policy"],
+      "properties": {
+        "contribution_policy": { "type": "string" },
+        "versioning_policy": { "type": "string" },
+        "deprecation_policy": { "type": "string" }
+      }
+    },
+    "open_questions": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

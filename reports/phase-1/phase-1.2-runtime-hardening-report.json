@@ -1,0 +1,67 @@
+{
+  "phase": "1.2",
+  "phase_name": "Runtime Integration Hardening",
+  "mode": "specification only",
+  "executable": false,
+  "created_at": "2026-08-06T00:00:00Z",
+  "fixes_applied": ["F1", "F3", "F5", "F6", "F7"],
+  "fixes_not_applied": [
+    { "id": "F2", "reason": "not in this task's requested fix list" },
+    { "id": "F4", "reason": "deliberately left open per audit's own recommendation" }
+  ],
+  "fix_f1_orchestrator_runtime_awareness": {
+    "files_modified": ["skills/orchestrator/RESPONSIBILITIES.md", "skills/orchestrator/WORKFLOW.md"],
+    "change_type": "new section + 2 inline notes, additive only",
+    "decision_authority_moved": false,
+    "existing_bullets_edited_or_removed": 0,
+    "observed_not_fixed": "pre-existing stale six-type/three-gate text in RESPONSIBILITIES.md, out of scope for this fix"
+  },
+  "fix_f3_workflow_state_authority": {
+    "files_modified": ["runtime/engine/RUNTIME_STATE.md", "runtime/engine/RUNTIME_STATE.json", "runtime/cli/project-manifest.md", "runtime/cli/project-manifest.json", "runtime/cli/schemas/project.manifest.schema.json", "runtime/cli/schemas/runtime-state.schema.json"],
+    "canonical_ownership": { "project_manifest_json": "project identity and configuration references", "runtime_state_json": "active execution state" },
+    "synchronization_rule": "Runtime State wins for active execution; Manifest wins for project configuration",
+    "schema_changes": "description text only, no field/type/requirement changed"
+  },
+  "fix_f5_f6_workflow_entry_exit_contract": {
+    "files_modified": [
+      "docs/workflows/README.md",
+      "docs/workflows/new-product.md","docs/workflows/existing-prd.md","docs/workflows/existing-product.md",
+      "docs/workflows/redesign.md","docs/workflows/feature-request.md","docs/workflows/ux-only.md",
+      "docs/workflows/ui-only.md","docs/workflows/figma-handoff.md","docs/workflows/design-system-only.md",
+      "docs/workflows/migration.md","docs/workflows/prompt-engineering-only.md"
+    ],
+    "files_not_modified": "all 11 workflows/*/workflow.json (execution logic), confirmed untouched by mtime check",
+    "block_fields": ["supported project_type", "supported requested_scope", "routing source", "required upstream artifacts", "execution_scope", "exit_condition", "generated_artifacts", "approval_points"],
+    "workflows_covered": 11
+  },
+  "fix_f7_documentation_sync": {
+    "files_created": ["docs/system-map/RUNTIME_MAP.md"],
+    "files_modified": ["docs/system-map/README.md", "docs/system-map/SKILL_MAP.md", "docs/system-map/WORKFLOW_MAP.md", "docs/system-map/ARTIFACT_FLOW.md", "docs/KNOWLEDGE_INDEX.md", "docs/KNOWLEDGE_INDEX.json"],
+    "knowledge_index_new_entries": 3
+  },
+  "validation_results": {
+    "json_validation": "full repo sweep, zero failures",
+    "md_json_parity": "confirmed for all touched pairs; docs/workflows and docs/system-map correctly have no JSON companions",
+    "runtime_consistency": "RUNTIME_MAP.md cross-checked against runtime/engine/README.md's reconciliation table, no discrepancy",
+    "contract_consistency": "re-verified programmatically: 5 gates, 4 approvals, 4 events, all unchanged",
+    "boundary_verification": "every new sentence re-checked against Contract 5 (Runtime Authority); no decision language found",
+    "broken_links_check": "zero broken links across 22 files"
+  },
+  "confirmations": {
+    "no_constitution_changes": true,
+    "no_business_logic_changes": true,
+    "no_skill_ownership_changes": true,
+    "verification_method": "filesystem mtime check -- PROJECT_CONSTITUTION.md, all workflows/*/workflow.json, all skills/*/skill-manifest.json confirmed to predate this session"
+  },
+  "files_created_count": 1,
+  "files_modified_count": 22,
+  "findings_closed": ["F1", "F3", "F5", "F6", "F7"],
+  "findings_remaining_open": ["F2", "F4"],
+  "runtime_readiness_score": 95,
+  "readiness_breakdown": {
+    "fix_completeness": 25,
+    "boundary_preservation": 25,
+    "documentation_consistency": 22,
+    "validation_rigor": 23
+  }
+}

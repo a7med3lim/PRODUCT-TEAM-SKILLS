@@ -1,0 +1,30 @@
+{
+  "doc_type": "entry-layer-overview",
+  "title": "Entry Layer",
+  "md_source": "entry-layer/README.md",
+  "executable": false,
+  "phase": "0.6",
+  "is_a_skill": false,
+  "sits_between": ["User (raw request)", "AI Team CLI (ai-team start)"],
+  "produces": "entry_request (recommendation only)",
+  "contents": [
+    { "file": "RESPONSIBILITIES.md", "covers": "in-scope/out-of-scope, non-overlap vs orchestrator and project-intake" },
+    { "file": "INPUT_CONTRACT.md", "covers": "raw unstructured request" },
+    { "file": "OUTPUT_CONTRACT.md", "covers": "entry_request object shape" },
+    { "file": "DECISION_RULES.md", "covers": "7 scenario intent-detection rules + Decision Boundary" },
+    { "file": "WORKFLOW.md", "covers": "step-by-step process" },
+    { "file": "schemas/entry-request.schema.json", "covers": "JSON Schema" },
+    { "file": "examples/", "covers": "one entry_request example per scenario" }
+  ],
+  "boundary_statement": {
+    "recommends_classification_only": true,
+    "selects_workflow": false,
+    "invokes_skill": false,
+    "produces_governed_artifact": false,
+    "approves_anything": false,
+    "changes_policy": false,
+    "constitution_modified": false,
+    "orchestrator_redesigned": false,
+    "runtime_state_machine_event_bus_policy_engine_implemented": false
+  }
+}

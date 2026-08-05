@@ -24,7 +24,7 @@ The full machine-checkable schema lives alongside this document at
 | `dependencies` | array of strings | Upstream skill name(s) this skill's `task_assignment` requires to have already run (e.g. `["project-intake"]`) — matches `COLLABORATION_RULES.md` "Upstream inputs." |
 | `quality_checks` | array of strings | Filenames of this skill's own review documents, e.g. `["REVIEW_CRITERIA.md", "QUALITY_CHECKLIST.md"]`, resolved relative to `skills/<skill_id>/`. |
 | `handoff_targets` | array of strings | Downstream skill name(s) this skill's output is routed to (e.g. `["product-manager", "ux-researcher"]`) — matches `COLLABORATION_RULES.md` "Downstream consumers." |
-| `approval_required` | boolean | `true` if this skill's primary artifact is a Constitution Principle 2 human-approval gate (`prd`, `ux-decision-record`, `ui-specification`, or a workflow-specific gate); `false` for internal/advisory artifacts (e.g. `technology-recommendation`, `audit-report`). |
+| `approval_required` | boolean | `true` if this skill's primary artifact is a Constitution Principle 3 human-approval gate (`prd`, `ux-decision-record`, `ui-specification`, or a workflow-specific gate); `false` for internal/advisory artifacts (e.g. `technology-recommendation`, `audit-report`). |
 
 **Amendment note (Skill Contract Migration v1.0):** `quality_checks` was originally drafted here as
 an object (`{"review_criteria": ..., "quality_checklist": ...}`). During the migration pass that

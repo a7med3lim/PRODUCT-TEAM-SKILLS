@@ -1,0 +1,20 @@
+{
+  "doc_type": "cli-error-handling-spec",
+  "title": "CLI Error Handling",
+  "md_source": "runtime/cli/ERROR_HANDLING.md",
+  "executable": false,
+  "reused_conditions_source": "runtime/error-handling.md (Eight Conditions, unchanged)",
+  "conditions": [
+    { "id": 1, "name": "Missing Skill", "commands": ["install", "continue", "run", "doctor"] },
+    { "id": 2, "name": "Invalid Manifest", "commands": ["validate", "doctor", "skills"] },
+    { "id": 3, "name": "Broken Workflow", "commands": ["validate", "workflows", "continue", "run"] },
+    { "id": 4, "name": "Missing Artifact", "commands": ["continue", "run", "status", "artifacts"] },
+    { "id": 5, "name": "Approval Failure", "commands": ["continue", "run"] },
+    { "id": 6, "name": "Workspace Corruption", "commands": ["open", "doctor", "status"] },
+    { "id": 7, "name": "Unknown Project Type", "commands": ["init", "create"] },
+    { "id": 8, "name": "Unsupported AI Tool", "commands": ["install", "config"] },
+    { "id": 9, "name": "Invalid Generated File", "commands": ["open", "status", "continue", "doctor", "validate"], "phase_0_5_addition": true },
+    { "id": 10, "name": "Unparseable Entry Request", "commands": ["start"], "phase_0_7_addition": true, "escalation": "none needed, recoverable input state" },
+    { "id": 11, "name": "Missing Entry Request", "commands": ["intake"], "phase_0_7_addition": true, "escalation": "none needed, same posture as Condition 10" }
+  ]
+}

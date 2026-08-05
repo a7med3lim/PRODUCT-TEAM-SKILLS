@@ -1,0 +1,40 @@
+{
+  "identity": {
+    "project_id": "proj-example-brandkit-tokens",
+    "project_name": "Brandkit Token Architecture",
+    "description": "Establish a multi-brand token architecture and component library foundation ahead of any specific product being built on it.",
+    "created_at": "2026-07-31T11:00:00Z",
+    "updated_at": "2026-07-31T11:05:00Z",
+    "version": 2
+  },
+  "classification": {
+    "project_type": "design_system_only",
+    "domain": "internal design tooling foundation",
+    "platform": ["web", "ios"]
+  },
+  "architecture_references": {
+    "project_context_reference": "projects/proj-example-brandkit-tokens/project-context.yaml",
+    "active_workflow_reference": "design-system-only",
+    "workflow_plan_reference": "projects/proj-example-brandkit-tokens/workflow-plan.yaml",
+    "artifact_registry_reference": "artifacts/registry/artifact-registry.json"
+  },
+  "capability_configuration": {
+    "enabled_skills": ["project-intake", "design-intelligence-analyzer", "design-system-engineer"],
+    "enabled_extensions": [],
+    "ai_providers": ["claude", "cursor"],
+    "integrations": {
+      "figma_enabled": true,
+      "git_enabled": true
+    }
+  },
+  "lifecycle_summary": {
+    "current_phase": "complete",
+    "last_completed_milestone": "design-system-specification completed",
+    "last_activity": "2026-07-31T11:05:00Z"
+  },
+  "repository_information": {
+    "workspace_path": "projects/proj-example-brandkit-tokens",
+    "source_control": "git",
+    "repository_url": null
+  }
+}

@@ -15,6 +15,7 @@
   "skills_involved": [
     "orchestrator",
     "project-intake",
+    "existing-project-analyzer",
     "project-lifecycle-manager",
     "business-analyst",
     "design-intelligence-analyzer",
@@ -52,12 +53,40 @@
           "stage": 7,
           "name": "Next Skill Handoff",
           "actor": "orchestrator",
-          "next_step": 2
+          "next_step": 3
         }
       ]
     },
     {
       "step": 2,
+      "skill": "existing-project-analyzer",
+      "produces": [
+        "existing-project-analysis"
+      ],
+      "lifecycle_stages": [
+        {
+          "stage": 1,
+          "name": "Skill Execution",
+          "actor": "existing-project-analyzer",
+          "produces": "existing-project-analysis"
+        },
+        {
+          "stage": 2,
+          "name": "Self Review",
+          "actor": "existing-project-analyzer",
+          "reference": "skills/existing-project-analyzer/QUALITY_CHECKLIST.md"
+        },
+        {
+          "stage": 7,
+          "name": "Next Skill Handoff",
+          "actor": "orchestrator",
+          "next_step": 3,
+          "note": "orchestrator's Existing Project Decision Point (DECISION_RULES.md) evaluates project-context.requested_scope here; product_audit/documentation_recovery/migration/design_system_extraction/ai_workflow_improvement branch out of this workflow entirely (see workflow-map.md), product_enhancement/full_evolution continue to step 3 below."
+        }
+      ]
+    },
+    {
+      "step": 3,
       "skill": "business-analyst",
       "produces": [
         "business-analysis"
@@ -121,12 +150,12 @@
           "name": "Next Skill Handoff",
           "actor": "orchestrator",
           "condition": "approval-decision.outcome in [approved, approved_with_conditions]",
-          "next_step": 3
+          "next_step": 4
         }
       ]
     },
     {
-      "step": 3,
+      "step": 4,
       "skill": "design-intelligence-analyzer",
       "mode": "audit (if design_system_status=documented) | recovery (if not)",
       "parallel_with": [
@@ -152,12 +181,12 @@
           "stage": 7,
           "name": "Next Skill Handoff",
           "actor": "orchestrator",
-          "next_step": 4
+          "next_step": 5
         }
       ]
     },
     {
-      "step": 3,
+      "step": 4,
       "skill": "technology-advisor",
       "condition": "technology context missing from project-context",
       "parallel_with": [
@@ -183,12 +212,12 @@
           "stage": 7,
           "name": "Next Skill Handoff",
           "actor": "orchestrator",
-          "next_step": 4
+          "next_step": 5
         }
       ]
     },
     {
-      "step": 4,
+      "step": 5,
       "skill": "product-manager",
       "produces": [
         "prd"
@@ -252,12 +281,12 @@
           "name": "Next Skill Handoff",
           "actor": "orchestrator",
           "condition": "approval-decision.outcome in [approved, approved_with_conditions]",
-          "next_step": 5
+          "next_step": 6
         }
       ]
     },
     {
-      "step": 5,
+      "step": 6,
       "skill": "ux-researcher",
       "produces": [
         "ux-research-package"
@@ -321,12 +350,12 @@
           "name": "Next Skill Handoff",
           "actor": "orchestrator",
           "condition": "approval-decision.outcome in [approved, approved_with_conditions]",
-          "next_step": 6
+          "next_step": 7
         }
       ]
     },
     {
-      "step": 6,
+      "step": 7,
       "skill": "ux-architect",
       "note": "reuses existing IA/nav pattern when mode == audit",
       "produces": [
@@ -391,12 +420,12 @@
           "name": "Next Skill Handoff",
           "actor": "orchestrator",
           "condition": "approval-decision.outcome in [approved, approved_with_conditions]",
-          "next_step": 7
+          "next_step": 8
         }
       ]
     },
     {
-      "step": 7,
+      "step": 8,
       "skill": "ui-designer",
       "note": "reuses audited system verbatim in audit mode",
       "produces": [
@@ -461,15 +490,18 @@
           "name": "Next Skill Handoff",
           "actor": "orchestrator",
           "condition": "approval-decision.outcome in [approved, approved_with_conditions]",
-          "next_step": 8
+          "next_step": 9
         }
       ]
     },
     {
-      "step": 8,
+      "step": 9,
       "skill": "design-prompt-generator",
       "produces": [
-        "design-generation-prompt"
+        "design-generation-prompt",
+        "figma-design-prompt",
+        "implementation-context",
+        "component-generation-guide"
       ],
       "lifecycle_stages": [
         {
@@ -488,12 +520,13 @@
           "stage": 7,
           "name": "Next Skill Handoff",
           "actor": "orchestrator",
-          "next_step": 9
+          "next_step": 10
         }
-      ]
+      ],
+      "conditional_produces_note": "figma-design-prompt, implementation-context, and component-generation-guide are produced only when target_engines/component_generation_requested request them (see skills/design-prompt-generator/INPUT_CONTRACT.md Preconditions); design-generation-prompt is always produced."
     },
     {
-      "step": 9,
+      "step": 10,
       "skill": "ui-designer",
       "produces": [
         "figma-hand-off-package"
@@ -515,12 +548,12 @@
           "stage": 7,
           "name": "Next Skill Handoff",
           "actor": "orchestrator",
-          "next_step": 10
+          "next_step": 11
         }
       ]
     },
     {
-      "step": 10,
+      "step": 11,
       "skill": "project-delivery-generator",
       "produces": [
         "project-delivery-package"
@@ -567,6 +600,7 @@
   ],
   "generated_artifacts": [
     "project-context",
+    "existing-project-analysis",
     "business-analysis",
     "design-intelligence-report",
     "technology-recommendation",
@@ -575,6 +609,9 @@
     "ux-decision-record",
     "ui-specification",
     "design-generation-prompt",
+    "figma-design-prompt",
+    "implementation-context",
+    "component-generation-guide",
     "figma-hand-off-package",
     "audit-report",
     "approval-package",

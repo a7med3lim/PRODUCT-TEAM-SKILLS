@@ -5,8 +5,8 @@
 ### `project-context` (from `project-intake`)
 
 The Project Context Artifact. Must include, at minimum: `project_id`, `project_type` (one of the
-six canonical types: Idea, PRD, Existing Product, Existing Design System, Feature Request,
-Redesign), a description of the request, target platform(s), and any stated timeline/constraint
+canonical types: `idea`, `prd`, `existing_product`, `existing_design_system`, `feature_request`,
+`redesign`), a description of the request, target platform(s), and any stated timeline/constraint
 signals. `product-manager` treats `project_type` as fixed — it does not re-classify.
 
 ### `business-analysis` (from `business-analyst`)
@@ -37,6 +37,6 @@ Advisory-only technical guidance. When present, `product-manager` evaluates it f
 - `project-context` and `business-analysis` must each validate against their own producing skill's
   `OUTPUT_SCHEMA.json` before being accepted here (assumed done upstream, but `product-manager`
   re-validates the subset of fields it depends on per `INPUT_SCHEMA.json`).
-- If `project-context.project_type == "PRD"`, the prior PRD content referenced by
+- If `project-context.project_type == "prd"`, the prior PRD content referenced by
   `project-context` must be resolvable — if not, `product-manager` treats the project as type
-  **Idea** for the purposes of authoring and flags the discrepancy to `orchestrator`.
+  **`idea`** for the purposes of authoring and flags the discrepancy to `orchestrator`.

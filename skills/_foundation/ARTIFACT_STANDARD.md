@@ -1,6 +1,6 @@
 # Artifact Standard v1.0
 
-Specializes `PROJECT_CONSTITUTION.md` principle 3 ("every artifact has `.md` + `.json`") into the
+Specializes `PROJECT_CONSTITUTION.md` principle 1 ("every artifact has `.md` + `.json`") into the
 universal Artifact Rule every skill's own `ARTIFACT_RULES.md` inherits and specializes further.
 This document defines the shared rules; it does not define any one skill's specific artifact
 fields — that is each skill's own `OUTPUT_CONTRACT.md`/`OUTPUT_SCHEMA.json`.
@@ -18,7 +18,7 @@ draft → in_review → approved → superseded
 - **`in_review`** — under Self Review, Peer Review, or Audit Review (see `REVIEW_STANDARD.md`),
   or awaiting a human decision at an approval gate (see `APPROVAL_STANDARD.md`).
 - **`approved`** — accepted, either by passing review with no gate required, or by an explicit
-  human approval decision where Constitution Principle 2 applies.
+  human approval decision where Constitution Principle 3 applies.
 - **`superseded`** — a newer version of the same artifact family (same `project_id`, same
   `artifact_type`) has reached `approved`; the superseded version is retained as historical
   record, never deleted.
@@ -65,7 +65,7 @@ An artifact is valid only when all of the following hold:
    `project_id` matches the originating `project-context`, `skill` matches the actual producer).
 4. **Self-reviewed** — the producing skill's own `QUALITY_CHECKLIST.md` has been run (see
    `REVIEW_STANDARD.md`).
-5. **Audited where required** — for any artifact reaching a Constitution Principle 2 gate, an
+5. **Audited where required** — for any artifact reaching a Constitution Principle 3 gate, an
    `audit-report` has been run per `AUDIT_STANDARD.md` before the approval package is assembled.
 
 A skill or `orchestrator` that hands off an artifact failing any of these checks has violated this
@@ -88,6 +88,6 @@ applies — this is not left to inference.
 ## Handoff Requirement
 
 An artifact is never hand-delivered directly from one skill to another. Per every existing
-skill's `COLLABORATION_RULES.md` and Constitution Principle 8's invocation rule, an artifact is
+skill's `COLLABORATION_RULES.md` and Constitution Principle 2's single-responsibility boundary, an artifact is
 always returned to `orchestrator`, which places it in the project workspace and routes it onward.
 See `HANDOFF_STANDARD.md` for the full mechanics.

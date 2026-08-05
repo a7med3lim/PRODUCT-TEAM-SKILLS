@@ -1,0 +1,21 @@
+{
+  "doc_type": "runtime-module-spec",
+  "md_source": "runtime/engine/modules/01-state-machine.md",
+  "module_number": 1,
+  "module_name": "State Machine",
+  "owns": "reports/archive/runtime-contract-design.md Contract 1 (State Machine Contract)",
+  "inputs": ["proposed status transition", "current recorded status"],
+  "outputs": ["legal/illegal verdict", "new status (on legal, handed to Execution Context Store)"],
+  "dependencies": ["Validator (06)"],
+  "feeds": ["Artifact Lifecycle Manager (07)", "Gate Engine (03)", "Execution Context Store (02)"],
+  "failure_conditions": [
+    "transition skips a required prior state",
+    "transition would create a second non-superseded approved instance"
+  ],
+  "recovery_strategy": "refuse the transition outright, hold at last legal status, never auto-correct",
+  "boundary_never": [
+    "decide whether content is good enough to advance",
+    "invent a fifth artifact status or a state outside the four canonical values"
+  ],
+  "canonical_rules_ref": "../ARTIFACT_LIFECYCLE.md"
+}

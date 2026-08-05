@@ -14,18 +14,43 @@ full Audit → Approval → Human Approval → Project Lifecycle Manager Record 
 
 ## Selection Logic
 
-1. `project-intake` classifies the request into one of six canonical project types (`idea`,
-   `prd`, `existing_product`, `existing_design_system`, `feature_request`, `redesign`).
+**Phase 0.5 note:** this section's Selection Logic table and the Existing Project Decision Point
+below are the exact, sole source `runtime/cli/BOOTSTRAP.md`'s automatic workflow selection reuses
+— the CLI specification layer reads this logic, it never re-derives or parameterizes a second
+copy of it.
+
+**Phase 0.6 note:** `entry-layer/` may run before any of this (via `ai-team start`), producing a
+*recommended* `project_type`/`requested_scope` that pre-fills the Initialization Wizard. Step 1
+below — `project-intake`'s classification — is unaffected and unchanged: it remains the sole
+authoritative classifier, re-applied regardless of whether an Entry Layer recommendation preceded
+it. See `entry-layer/DECISION_RULES.md`'s Decision Boundary.
+
+1. `project-intake` classifies the request into one of eight canonical project types (`idea`,
+   `prd`, `existing_product`, `existing_design_system`, `feature_request`, `redesign`,
+   `design_system_only` (Phase 0.4), `prompt_engineering_request` (Phase 0.4)).
 2. `orchestrator` maps that type to a default workflow (Workflow Selection):
 
    | project_type | default workflow |
    |---|---|
    | `idea` | `new-product` |
    | `prd` | `existing-prd` |
-   | `existing_product` | `existing-product` |
-   | `existing_design_system` | `existing-product` |
+   | `existing_product` | `existing-product`, further narrowed by `requested_scope` (see the Existing Project Decision Point below) |
+   | `existing_design_system` | `existing-product`, further narrowed by `requested_scope` |
    | `feature_request` | `feature-request` |
    | `redesign` | `redesign` |
+   | `design_system_only` | `design-system-only` (Phase 0.4) |
+   | `prompt_engineering_request` | `prompt-engineering-only` (Phase 0.4) |
+
+2a. **Existing Project Decision Point (Phase 0.4).** For `existing_product`/
+    `existing_design_system` only: after `existing-project-analyzer` runs (unconditionally, per
+    `orchestrator/WORKFLOW.md` step 2.4), `orchestrator` reads `project-context.requested_scope`
+    (`product_audit`, `product_enhancement`, `migration`, `design_system_extraction`,
+    `documentation_recovery`, `full_evolution`, `ai_workflow_improvement` — see
+    `skills/orchestrator/DECISION_RULES.md`'s Existing Project Decision Point) and either
+    terminates early (`product_audit`, `documentation_recovery`, `ai_workflow_improvement`),
+    reroutes to a different workflow template (`migration` → `workflows/migration/`,
+    `design_system_extraction` → `workflows/design-system-only/`), or proceeds into
+    `existing-product` as before Phase 0.4 (`product_enhancement`/`full_evolution`/absent).
 
 3. If the raw request explicitly scopes the deliverable narrower than the default workflow would
    produce, `orchestrator` records a `workflow_override` on `workflow-plan` and selects
@@ -117,16 +142,23 @@ execution steps 6.1–6.7.
 Every workflow that reaches an approved `ui-specification` (all eight except `ux-only`) now runs
 `design-prompt-generator` as one additional step immediately after the UI Specification gate and
 before the Figma Hand-Off packaging step: `ui-designer` (produces `ui-specification`, gated) →
-`design-prompt-generator` (produces `design-generation-prompt`, **not** gated) → `ui-designer`
-(populates `figma-hand-off-package`, **not** a separate gate). This step:
+`design-prompt-generator` (always produces `design-generation-prompt`, plus, only if requested via
+`target_engines`/`component_generation_requested`, any of `figma-design-prompt`,
+`implementation-context`, `component-generation-guide` — none of the four **is** gated) →
+`ui-designer` (populates `figma-hand-off-package`, **not** a separate gate). This step:
 
 - Does **not** own UI design decisions — it transforms `ui-specification`'s already-approved
-  content, never originates one.
+  content (and other supplied approved context), never originates one, for any of its four
+  artifacts.
 - Does **not** create `ui-specification` — that remains `ui-designer`'s sole artifact.
-- Does **not** require human approval — `design-generation-prompt`'s registry entry carries
+- Does **not** require human approval — every one of its artifacts' registry entries carries
   `approval_required: false`.
 - Introduces **no** new governance gate — the gate counts in "The Five Governed Approval Gates"
   and "Human Approval Points," below, are unchanged from before this step existed.
+- Never produces `figma-design-prompt`, `implementation-context`, or `component-generation-guide`
+  unconditionally — each is produced only per its stated precondition in
+  `skills/design-prompt-generator/INPUT_CONTRACT.md`, and `design-prompt-generator` cannot be
+  invoked before the UI Specification gate resolves.
 
 See `skill-dependency-map.md`'s "Design Prompt Generator" section for the full dependency detail.
 
@@ -151,7 +183,7 @@ Approval History, Version Manifest). This step:
   Approval Agent Package (stages 1, 2, 3, 7 only — skipping 4–6).
 - Introduces **no** new governance gate — the gate counts in "The Five Governed Approval Gates"
   and "Human Approval Points," below, are unchanged.
-- **Wired into six of the eight workflows**: `new-product`, `existing-product`, `redesign`,
+- **Wired into six of the eleven workflows**: `new-product`, `existing-product`, `redesign`,
   `feature-request`, `ui-only`, `figma-handoff`. **Not wired into `existing-prd` or `ux-only`** in
   Phase 4.2.4 — `ux-only` never reaches `ui-specification`/`figma-hand-off-package`, and
   `existing-prd` was not included in the approved governance decision's analyzed workflow set; see
@@ -159,6 +191,63 @@ Approval History, Version Manifest). This step:
 
 See `skill-dependency-map.md`'s "Project Delivery Generator" section for the full dependency
 detail.
+
+## Existing Project Analyzer: A Non-Gated, Conditional First Step
+
+For `"Existing Product"`/`"Existing Design System"` project types only, `existing-project-analyzer`
+runs immediately after `project-intake` (per `orchestrator/WORKFLOW.md` step 2.4), before
+`business-analyst`. This step:
+
+- Does **not** decide business goals, product scope, technology, or design — it reports what
+  exists (Gap Analysis, Technical Analysis, UX Audit, UI Audit, Architecture Report, Dependency
+  Map, Improvement Roadmap, Migration Report) as optional grounding for the skills that run after
+  it.
+- Does **not** require human approval — `existing-project-analysis`'s registry entry carries
+  `approval_required: false`.
+- Introduces **no** new governance gate.
+- **Never invoked for Idea, PRD, Feature Request, or Redesign projects** — this is the one skill
+  in the roster whose invocation is gated on `project_type` itself, not on an artifact's content
+  or mode.
+- Not currently wired into any `workflows/*/workflow.json` file — `orchestrator` invokes it per
+  `WORKFLOW.md` step 2.4's rule directly, the same pattern used for the Constitution Check
+  pre-flight step, rather than a per-workflow `execution_order` entry. See Section 7 (Remaining
+  Gaps) of `reports/archive/design-system-and-existing-project-architecture-completion.md` for the disclosed
+  scoping decision.
+
+## Design System Engineer: A Non-Gated, Conditional Step
+
+`design-system-engineer` runs only when a design-system mandate exists — a
+`design-intelligence-report` in `foundation-creation`/`recovery`/`strategy` mode, or an explicit
+project request — typically after `design-intelligence-analyzer` and alongside or after
+`ui-designer`. This step:
+
+- Does **not** decide a screen's visual direction — that remains `ui-designer`'s.
+- Does **not** determine whether a design system is needed — that remains
+  `design-intelligence-analyzer`'s Strategy determination, which this step consumes rather than
+  re-decides.
+- Does **not** require human approval — `design-system-specification`'s registry entry carries
+  `approval_required: false`.
+- Introduces **no** new governance gate.
+- Not currently wired into any `workflows/*/workflow.json` file — invoked conditionally by
+  `orchestrator` per `WORKFLOW.md` step 6.9, the same non-`execution_order`-based pattern as
+  `existing-project-analyzer`.
+
+## Prompt Engineer: A Non-Gated, Conditional Step
+
+`prompt-engineer` runs only when an approved `prd` names a feature requiring an LLM/AI capability,
+after `product-manager`, one invocation per such feature. This step:
+
+- Does **not** decide whether the product needs an AI feature — that remains
+  `product-manager`'s.
+- Does **not** choose the AI provider/model — that remains `technology-advisor`'s.
+- **Never overlaps `design-prompt-generator`'s step above** — the two are structurally distinct
+  (see `skill-dependency-map.md`'s Ownership Non-Overlap section) and never share an artifact.
+- Does **not** require human approval — `ai-prompt-engineering-package`'s registry entry carries
+  `approval_required: false`.
+- Introduces **no** new governance gate.
+- Not currently wired into any `workflows/*/workflow.json` file — invoked conditionally by
+  `orchestrator` per `WORKFLOW.md` step 6.10 whenever a project's `prd` actually names an AI
+  feature, which not every project does.
 
 ## The Five Governed Approval Gates
 

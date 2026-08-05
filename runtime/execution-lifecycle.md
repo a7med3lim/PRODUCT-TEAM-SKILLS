@@ -17,7 +17,7 @@ this phase. Each step below states which is which.
 | 3. Select Workflow | Existing: `architecture/workflow-map.md` (Selection Logic), `skills/orchestrator/WORKFLOW.md` §2–3. |
 | 4. Run Intake | Existing: `skills/project-intake/` contract files, producing `project-context`. |
 | 5. Run Skills | Existing: the selected `workflows/<id>/workflow.json`'s `execution_order`, executed via `skills/orchestrator/WORKFLOW.md` §4–5. |
-| 6. Human Review | Existing: `PROJECT_CONSTITUTION.md` Principle 2, `architecture/workflow-map.md` ("Human Approval Points"), `skills/orchestrator/WORKFLOW.md` §6. |
+| 6. Human Review | Existing: `PROJECT_CONSTITUTION.md` Principle 3, `architecture/workflow-map.md` ("Human Approval Points"), `skills/orchestrator/WORKFLOW.md` §6. |
 | 7. Approval | Existing: same as above, plus `project-lifecycle-manager`'s `approval-log` artifact. |
 | 8. Artifact Generation | Existing: each skill's `OUTPUT_CONTRACT.md`/`OUTPUT_SCHEMA.json`, cataloged in `artifacts/registry/artifact-registry.md`. |
 | 9. Figma Hand-Off | Existing: `skills/ui-designer/ARTIFACT_RULES.md`, `templates/figma-hand-off/00`–`08`. |
@@ -35,7 +35,7 @@ produces no artifact of its own — it is the runtime state that makes Step 2 po
 ### 2. Discover Skills
 
 The loaded tool (or the user, reading manually) resolves what skills are available and what each
-one needs and produces, by reading `skills/index.json` — the discovery catalog listing all 10
+one needs and produces, by reading `skills/index.json` — the discovery catalog listing all 17
 skills, their `role`, `category`, `dependencies`, `outputs`, and pointers to each skill's
 `skill-manifest.json` and `definition` (`SKILL.md`). Per `docs/skills-system/
 how-ai-agents-discover-skills.md`, this is how a host model builds its map of the skill roster
@@ -48,15 +48,18 @@ it resolves just the one loaded skill's entry.
 `orchestrator` maps the request to a workflow, per `skills/orchestrator/WORKFLOW.md` §2–3 and the
 selection logic documented in `architecture/workflow-map.md`:
 
-1. `project-intake` (invoked in Step 4) classifies the request into one of the six canonical
+1. `project-intake` (invoked in Step 4) classifies the request into one of the eight canonical
    project types — `idea`, `prd`, `existing_product`, `existing_design_system`,
-   `feature_request`, `redesign`.
+   `feature_request`, `redesign`, `design_system_only`, `prompt_engineering_request`.
 2. `orchestrator` maps that type to a default workflow (`idea` → `new-product`, `prd` →
    `existing-prd`, `existing_product`/`existing_design_system` → `existing-product`,
-   `feature_request` → `feature-request`, `redesign` → `redesign`), per the table in
-   `architecture/workflow-map.md`.
+   `feature_request` → `feature-request`, `redesign` → `redesign`, `design_system_only` →
+   `design-system-only`, `prompt_engineering_request` → `prompt-engineering-only`), per the table
+   in `architecture/workflow-map.md`.
 3. If the raw request explicitly scopes the deliverable narrower than the default workflow would
-   produce, `orchestrator` instead selects `ux-only`, `ui-only`, or `figma-handoff`, recording a
+   produce, `orchestrator` instead selects `ux-only`, `ui-only`, `figma-handoff`, `migration`, or
+   an existing-project short-circuit (per the Existing Project Decision Point,
+   `skills/orchestrator/DECISION_RULES.md`), recording a
    `workflow_override` on `workflow-plan`, subject to each partial workflow's precondition (see
    its own `workflows/<id>/WORKFLOW.md`).
 
@@ -94,21 +97,24 @@ At each phase boundary the selected workflow designates as a gate, `orchestrator
 just-produced artifact and a structural summary to the human, referencing the producing skill's
 `REVIEW_CRITERIA.md`, and holds all downstream assignment for dependent steps until the human
 responds (`skills/orchestrator/WORKFLOW.md` §6.1–6.2). This mechanism implements
-`PROJECT_CONSTITUTION.md` Principle 2 ("Human-in-the-Loop Approval"): no `prd`,
+`PROJECT_CONSTITUTION.md` Principle 3 ("Human In The Loop"): no `prd`,
 `ux-decision-record`, or `ui-specification` reaches `approved` status without an explicit human
-approval event. Per `architecture/workflow-map.md`'s "Human Approval Points" table, the three
+approval event. Per `architecture/workflow-map.md`'s "Human Approval Points" table, the five
 mandatory gates for a full-pipeline workflow are:
 
-1. **After `prd`** — review the product strategy summary, prioritized features, and MVP plan.
-2. **After `ux-decision-record`** — review information architecture, user flows, and screen
+1. **After `business-analysis`** — review the problem framing and supporting evidence.
+2. **After `prd`** — review the product strategy summary, prioritized features, and MVP plan.
+3. **After `ux-research-package`** — review research findings and confidence-tagged insights.
+4. **After `ux-decision-record`** — review information architecture, user flows, and screen
    inventory.
-3. **After `ui-specification`** (final gate) — review visual direction and screen specs against
+5. **After `ui-specification`** (final gate) — review visual direction and screen specs against
    the approved `ux-decision-record`, immediately before Figma Hand-Off packaging is finalized.
 
-`docs/quick-start/01-first-project.md` walks these three gates concretely for the `new-product`
-workflow's ShiftSync example. Partial workflows have fewer gates (`ux-only` ends at
-`ux-decision-record`; `ui-only` has a sole gate after `ui-specification`; `figma-handoff` has none
-by default), per the same table in `architecture/workflow-map.md`.
+`docs/quick-start/01-first-project.md` walks the `prd`/`ux-decision-record`/`ui-specification`
+gates concretely for the `new-product` workflow's ShiftSync example. Partial workflows have fewer
+gates (`ux-only` ends at `ux-decision-record`; `ui-only` has a sole gate after
+`ui-specification`; `figma-handoff` has none by default), per the same table in
+`architecture/workflow-map.md`.
 
 ### 7. Approval
 
@@ -119,19 +125,17 @@ requested changes, `project-lifecycle-manager` records the decision, the produci
 re-assigned with the human's feedback appended to a new `task-assignment`, and the gate holds
 until a subsequent approval (`WORKFLOW.md` §6.4). `approval-log` is owned by
 `project-lifecycle-manager` per `artifacts/registry/artifact-registry.md` and is the durable
-record this step writes to — it is the mechanism that makes Principle 2 auditable, not just
+record this step writes to — it is the mechanism that makes Principle 3 auditable, not just
 enforced in the moment.
 
 ### 8. Artifact Generation
 
 Every skill invoked in Step 5 produces its declared artifact as a `.md` + `.json` pair, per
-`PROJECT_CONSTITUTION.md` Principle 3 ("Every Artifact Has `.md` + `.json`") and that skill's own
+`PROJECT_CONSTITUTION.md` Principle 1 ("Artifact First") and that skill's own
 `OUTPUT_CONTRACT.md`/`OUTPUT_SCHEMA.json`. The full catalog of which skill produces which
-artifact, its consumers, and its schema location is `artifacts/registry/artifact-registry.md` (16
-artifact families: `workflow-plan`, `task-assignment`, `project-status`, `project-context`,
-`mvp-plan`, `change-request`, `decision-record`, `approval-log`, `design-intelligence-report`,
-`technology-recommendation`, `business-analysis`, `prd`, `ux-research-package`,
-`ux-decision-record`, `ui-specification`, `figma-hand-off-package`). This step is not a single
+artifact, its consumers, and its schema location is `artifacts/registry/artifact-registry.md`
+(31 artifact families as of Phase 0.4's expansion — see `docs/artifacts/ARTIFACT_CATALOG.md` for
+the complete, reader-friendly list). This step is not a single
 event but recurs throughout Step 5 — each completed skill invocation is one artifact-generation
 event, validated by the runtime's Artifact Manager component
 (`runtime/runtime-components.md`) against the producing skill's `OUTPUT_SCHEMA.json`.
@@ -140,7 +144,7 @@ event, validated by the runtime's Artifact Manager component
 
 Once `ui-specification` reaches `status: approved` in Step 7's final gate, `ui-designer`
 populates the Figma Hand-Off package as the last step of its own workflow, per
-`skills/ui-designer/ARTIFACT_RULES.md`. Unlike the other 15 artifact families, the Figma Hand-Off
+`skills/ui-designer/ARTIFACT_RULES.md`. Unlike the other 30 artifact families, the Figma Hand-Off
 package is not a `.md` + `.json` pair — it is the nine numbered stage folders at
 `templates/figma-hand-off/00-ai-design-instructions/` through `08-figma-build-instructions/`,
 each populated with the content proper to that stage per `ui-designer`'s `WORKFLOW.md` and
@@ -195,10 +199,10 @@ flowchart TD
 - `architecture/workflow-map.md`, `skills/orchestrator/WORKFLOW.md` — Step 3.
 - `skills/project-intake/` (SKILL.md, OUTPUT_CONTRACT.md) — Step 4.
 - `workflows/<id>/workflow.json`, `skills/orchestrator/WORKFLOW.md` §4–5 — Step 5.
-- `PROJECT_CONSTITUTION.md` Principle 2, `architecture/workflow-map.md` — Step 6.
+- `PROJECT_CONSTITUTION.md` Principle 3, `architecture/workflow-map.md` — Step 6.
 - `skills/orchestrator/WORKFLOW.md` §6, `artifacts/registry/artifact-registry.md`
   (`approval-log`) — Step 7.
-- `PROJECT_CONSTITUTION.md` Principle 3, `artifacts/registry/artifact-registry.md` — Step 8.
+- `PROJECT_CONSTITUTION.md` Principle 1, `artifacts/registry/artifact-registry.md` — Step 8.
 - `skills/ui-designer/ARTIFACT_RULES.md`, `templates/figma-hand-off/` — Step 9.
 - `runtime/workspace-generator.md` — Step 10's `exports/` folder.
 - `docs/quick-start/01-first-project.md` — a worked example spanning Steps 3–9.

@@ -1,0 +1,106 @@
+{
+  "phase": "0.5",
+  "phase_name": "AI Team CLI & Project Initialization Experience",
+  "cli_command_name": "ai-team",
+  "superseded_placeholder_name": "apt",
+  "executable": false,
+  "created_at": "2026-07-31T00:00:00Z",
+  "files_created_count": 44,
+  "files_modified_count": 10,
+  "files_created": [
+    "runtime/cli/README.md", "runtime/cli/README.json",
+    "runtime/cli/CLI_PHILOSOPHY.md", "runtime/cli/CLI_PHILOSOPHY.json",
+    "runtime/cli/CLI_REFERENCE.md", "runtime/cli/CLI_REFERENCE.json",
+    "runtime/cli/INIT_WIZARD.md", "runtime/cli/INIT_WIZARD.json",
+    "runtime/cli/BOOTSTRAP.md", "runtime/cli/BOOTSTRAP.json",
+    "runtime/cli/GENERATED_FILES.md", "runtime/cli/GENERATED_FILES.json",
+    "runtime/cli/CONFIG.md", "runtime/cli/CONFIG.json",
+    "runtime/cli/ERROR_HANDLING.md", "runtime/cli/ERROR_HANDLING.json",
+    "runtime/cli/OUTPUT_FORMATTING.md", "runtime/cli/OUTPUT_FORMATTING.json",
+    "runtime/cli/QUICK_START.md", "runtime/cli/QUICK_START.json",
+    "runtime/cli/FAQ_TROUBLESHOOTING.md", "runtime/cli/FAQ_TROUBLESHOOTING.json",
+    "runtime/cli/VERSION.md", "runtime/cli/VERSION.json",
+    "runtime/cli/schemas/project-context.schema.json",
+    "runtime/cli/schemas/workflow-plan.schema.json",
+    "runtime/cli/schemas/runtime-state.schema.json",
+    "runtime/cli/schemas/config.schema.json",
+    "runtime/cli/schemas/session.schema.json",
+    "runtime/cli/examples/README.md", "runtime/cli/examples/README.json",
+    "runtime/cli/examples/idea-new-product/project-context.yaml",
+    "runtime/cli/examples/idea-new-product/workflow-plan.yaml",
+    "runtime/cli/examples/idea-new-product/runtime-state.json",
+    "runtime/cli/examples/idea-new-product/config.yaml",
+    "runtime/cli/examples/existing-product-migration/project-context.yaml",
+    "runtime/cli/examples/existing-product-migration/workflow-plan.yaml",
+    "runtime/cli/examples/existing-product-migration/runtime-state.json",
+    "runtime/cli/examples/design-system-only/project-context.yaml",
+    "runtime/cli/examples/design-system-only/workflow-plan.yaml",
+    "runtime/cli/examples/design-system-only/runtime-state.json",
+    "docs/installation/cli.md", "docs/installation/cli.json",
+    "phase-0.5-cli-completion-report.md", "phase-0.5-cli-completion-report.json"
+  ],
+  "files_modified": [
+    "runtime/future-cli.md",
+    "skills/orchestrator/OUTPUT_SCHEMA.json",
+    "skills/orchestrator/OUTPUT_CONTRACT.md",
+    "skills/orchestrator/QUALITY_CHECKLIST.md",
+    "architecture/system-overview.md",
+    "architecture/workflow-map.md",
+    "docs/installation/README.md",
+    "package-manifest.json"
+  ],
+  "pre_existing_bugs_fixed": [
+    {
+      "file": "skills/orchestrator/OUTPUT_SCHEMA.json",
+      "bug": "workflowPlan.project_type enum used Title Case values never matching real project-context values, and missing Phase 0.4's 2 newest types"
+    },
+    {
+      "file": "skills/orchestrator/OUTPUT_CONTRACT.md, QUALITY_CHECKLIST.md",
+      "bug": "stale 'ten roster skills' references, actual count is 17"
+    }
+  ],
+  "missing_architecture_found_blocking": false,
+  "missing_architecture_check_notes": [
+    "extensions/custom-* already existed with README conventions -- reused, not invented",
+    "automatic workflow selection logic already existed in architecture/workflow-map.md + orchestrator/DECISION_RULES.md -- reused verbatim",
+    "runtime-state.json's model already existed in reports/archive/runtime-persistence-model.md Section 1 -- concretized, not invented"
+  ],
+  "architecture_decisions": [
+    "Command name decided as ai-team, superseding apt placeholder",
+    "Three generated files live at project workspace root, alongside existing governed subfolders",
+    "project-context.yaml/workflow-plan.yaml are YAML (human-read/correct); runtime-state.json is JSON (machine-only)",
+    "session.json is JSON for the same reason",
+    "Session folded into CONFIG.md rather than a separate document",
+    "FAQ and Troubleshooting combined into one document",
+    "No new Constitution gate, skill, or artifact family introduced"
+  ],
+  "compatibility_check": {
+    "constitution_edited": false,
+    "orchestrator_authority_changed": false,
+    "orchestrator_files_touched": "stale-count/enum corrections only, no logic change",
+    "runtime_boundary_preserved": true,
+    "entry_layer_implemented": false,
+    "skill_responsibilities_changed": false,
+    "duplicated_responsibility_introduced": false
+  },
+  "backward_compatibility": {
+    "existing_commands_unchanged_behavior": true,
+    "value_set_growth_only_additive": true,
+    "no_removed_or_renamed_fields": true
+  },
+  "open_questions": [
+    "Packaging (npm/pip/binary/wrapper) still undecided",
+    "ai-team name not checked against real package-registry conflicts",
+    "Whether doctor/validate should ever auto-fix Condition 9 left unresolved",
+    "jsonschema/PyYAML not available in this environment -- validation was structural/manual, not tool-verified"
+  ],
+  "readiness_score": 87,
+  "readiness_breakdown": {
+    "command_surface": 20,
+    "generated_files": 20,
+    "configuration": 18,
+    "documentation_completeness": 19,
+    "validation_rigor": 10
+  },
+  "next_recommended_phase": "Formalize automatic-workflow-selection and config-precedence logic into machine-evaluable form (rule table / decision-tree JSON), continuing Phase 0.4's carried-forward recommendation, before any Runtime implementation begins."
+}

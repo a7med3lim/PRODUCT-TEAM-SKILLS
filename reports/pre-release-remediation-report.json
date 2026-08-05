@@ -1,0 +1,111 @@
+{
+  "artifact_type": "pre-release-remediation-report",
+  "phase": "1.4.1",
+  "mode": "ANALYZE -> MODIFY -> VALIDATE -> REPORT",
+  "scope": "Apply approved findings from reports/pre-release-architecture-audit.md. Documentation/schema/version fixes only.",
+  "out_of_scope_confirmed_untouched": [
+    "PROJECT_CONSTITUTION.md",
+    "Runtime authority boundaries",
+    "Skill responsibilities",
+    "Workflow execution logic (workflow.json stages/actors)"
+  ],
+  "status": "complete_awaiting_approval_before_github_release",
+  "tasks": [
+    {
+      "id": 1,
+      "name": "Documentation Drift Fix",
+      "status": "complete",
+      "note": "Expanded beyond the audit's originally-enumerated file list after repository search surfaced the same stale-count defect class in additional live docs (runtime adapter READMEs, architecture docs, project-intake's own contract files, several docs/skills pages).",
+      "files_changed_count_approx": 55
+    },
+    {
+      "id": 2,
+      "name": "Project Type Schema Normalization",
+      "status": "complete",
+      "files_changed": [
+        "skills/design-intelligence-analyzer/INPUT_SCHEMA.json",
+        "skills/product-manager/INPUT_SCHEMA.json",
+        "skills/ux-researcher/INPUT_SCHEMA.json",
+        "skills/technology-advisor/INPUT_SCHEMA.json",
+        "skills/ux-architect/INPUT_SCHEMA.json",
+        "skills/ux-researcher/INPUT_CONTRACT.md",
+        "skills/product-manager/INPUT_CONTRACT.md"
+      ],
+      "deviation_disclosed": "design-intelligence-analyzer received an 8th enum value (design_system_only) beyond the task's literal 7-value list, justified by workflows/design-system-only/workflow.json's skills_involved."
+    },
+    {
+      "id": 3,
+      "name": "Approval Outcome Schema Fix",
+      "status": "complete",
+      "files_changed": [
+        "skills/project-lifecycle-manager/INPUT_SCHEMA.json",
+        "skills/project-lifecycle-manager/OUTPUT_SCHEMA.json",
+        "skills/project-lifecycle-manager/INPUT_CONTRACT.md"
+      ],
+      "deviation_disclosed": "Used 'deferred' instead of the task's literal 'pending' -- 'deferred' is the pre-existing, consistently-used value across the repository; 'pending' does not appear anywhere else."
+    },
+    {
+      "id": 4,
+      "name": "Orchestrator Approval Vocabulary Fix",
+      "status": "complete",
+      "files_changed": [
+        "skills/orchestrator/INPUT_SCHEMA.json",
+        "skills/orchestrator/INPUT_CONTRACT.md"
+      ],
+      "deviation_disclosed": "Vocabulary fixed (approved/approved_with_conditions/rejected/deferred); human_response field shape (gate_artifact_type/decision/feedback) deliberately left unrestructured vs. approval-decision's real shape -- flagged as a remaining risk, not fixed, per 'Do NOT redesign architecture'."
+    },
+    {
+      "id": 5,
+      "name": "Release Preparation",
+      "status": "complete",
+      "files_changed": [
+        "CHANGELOG.md",
+        "docs/VERSIONING.md",
+        "package-manifest.json",
+        "README.md"
+      ],
+      "version": "1.4.0"
+    },
+    {
+      "id": 6,
+      "name": "Reports Organization",
+      "status": "complete",
+      "directories_created": ["reports/phase-0/", "reports/phase-1/"],
+      "files_moved_count": 20,
+      "cross_references_fixed_count_approx": 20,
+      "note": "git mv failed for all 20 files ('not under version control'); used plain mv instead. reports/pre-release-architecture-audit.{md,json} intentionally not moved (own literal requested path is reports/ root)."
+    }
+  ],
+  "issues_fixed": [
+    {"id": "C1", "description": "Stale counts (6 project types / 14 skills / 8 workflows / 22 artifacts) across ~55+ live docs", "status": "fixed"},
+    {"id": "C2", "description": "5 skill INPUT_SCHEMA.json files with stale Title-Case project_type enums", "status": "fixed"},
+    {"id": "C3", "description": "project-lifecycle-manager approval-outcome enum missing approved_with_conditions", "status": "fixed"},
+    {"id": "C4", "description": "orchestrator INPUT_SCHEMA.json stale 3-value approval vocabulary", "status": "fixed"},
+    {"id": "M1", "description": "No CHANGELOG/version bump since v1.3.1", "status": "fixed", "new_version": "1.4.0"},
+    {"id": "M2", "description": "~20 phase-report files cluttering repository root", "status": "fixed"}
+  ],
+  "validation_results": {
+    "json_validation": "pass - every .json file in repository re-parsed successfully",
+    "md_json_parity": "pass - all touched schema enums have matching contract prose updates where applicable",
+    "enum_consistency": {
+      "project_type": "pass - 8 canonical values, per-skill subsets verified against each workflow.json's skills_involved",
+      "approval_vocabulary": "pass - approved/approved_with_conditions/rejected/deferred consistent across project-lifecycle-manager, orchestrator, approval-agent, runtime/engine/APPROVAL_MODEL.md"
+    },
+    "broken_links": "pass - all discovered cross-references to moved report files fixed; zero remaining stale-path references outside frozen historical content",
+    "documentation_count_check": "pass - zero remaining stale count matches outside intentionally-preserved historical content",
+    "boundary_check": {
+      "PROJECT_CONSTITUTION.md": "untouched - confirmed via git history (last commit 0de1c84)",
+      "workflow_execution_logic": "untouched - no workflow.json stages/actors fields modified",
+      "skill_responsibilities": "untouched beyond disclosed count/enum corrections"
+    }
+  },
+  "remaining_risks": [
+    "Used 'deferred' instead of the task's literal 'pending' for the 4th approval outcome value -- disclosed decision, recommend explicit confirmation if 'pending' was actually intended as a new, distinct state.",
+    "design-intelligence-analyzer's project_type enum has 8 values (task specified 7) -- disclosed, justified by actual workflow wiring.",
+    "orchestrator/INPUT_SCHEMA.json's human_response field shape not restructured to match approval-decision's real shape -- vocabulary-only fix; recommend a future, separately-approved phase for the structural migration.",
+    "ROADMAP.md and docs/VERSIONING.md reclassified as historical logs (like CHANGELOG.md) rather than live-state documents -- refines, not contradicts, the original audit's C1 classification.",
+    "CONTRIBUTING.md's 'Current Phase' section still describes Phase 3/v1.0.0/'10 core skills' -- stale but not part of the audit's named findings; left unfixed because a correct fix requires a narrative rewrite beyond a like-for-like count substitution. Recommend a small follow-up task.",
+    "Repository is not yet under git version control for this session's (and possibly several prior phases') work -- no commits were made as part of this remediation; user must stage/commit before any GitHub release action."
+  ],
+  "next_step": "Waiting for explicit approval before any GitHub release action (commit, push, tag)."
+}

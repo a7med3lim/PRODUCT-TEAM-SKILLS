@@ -1,0 +1,28 @@
+{
+  "identity": {
+    "user_request_id": "e6c4f5d3-4d5e-4f60-c17c-8d9e0f102132",
+    "created_at": "2026-08-01T09:40:00Z"
+  },
+  "intent": {
+    "raw_request": "I need to build a design system for my company's products.",
+    "detected_intent": "design_system_only",
+    "confidence": 0.91
+  },
+  "project": {
+    "project_name": "Acme Design System",
+    "project_type": "design_system_only",
+    "requested_scope": null,
+    "domain": "internal platform",
+    "platform": "web"
+  },
+  "preferences": {
+    "language": "en",
+    "brand": "Acme",
+    "technology_preferences": []
+  },
+  "references": {
+    "existing_repository": null,
+    "existing_design_files": null,
+    "documentation": null
+  }
+}

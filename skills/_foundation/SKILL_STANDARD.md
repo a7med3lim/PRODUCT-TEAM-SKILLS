@@ -135,31 +135,32 @@ Notes on stages that are conditional rather than universal:
   artifact requires a peer pass, but every skill must define whether and when one applies.
 - **Audit Review** applies when `orchestrator` routes the artifact to `audit-agent` — typically
   before a human approval gate, per `AUDIT_STANDARD.md`. Not mandatory for every internal
-  artifact, but mandatory before any artifact reaching a Constitution Principle 2 approval gate
+  artifact, but mandatory before any artifact reaching a Constitution Principle 3 approval gate
   (`prd`, `ux-decision-record`, `ui-specification`, and any workflow-specific gate).
 - **Fix Loop** only triggers on a blocking finding; a clean pass proceeds straight through.
 - **Approval Package / Human Decision** apply only to artifacts that require Constitution
-  Principle 2 human sign-off. Internal, non-gated artifacts (e.g. an intermediate
+  Principle 3 human sign-off. Internal, non-gated artifacts (e.g. an intermediate
   `design-intelligence-report`) still pass through Self Review before Handoff, but do not require
   an Approval Package unless a workflow names them as a gate.
 - **Handoff** never happens directly between skills — it always passes through `orchestrator`,
-  per Constitution Principle 8's invocation rule (see every existing skill's
+  per Constitution Principle 2's single-responsibility boundary (see every existing skill's
   `COLLABORATION_RULES.md`: "no skill invokes another skill directly").
 
 ## Core Principles
 
 1. **Single Responsibility.** Each Skill owns a specific, named responsibility — stated as a short
    list of nouns in its `RESPONSIBILITIES.md`, not a vague mandate. No two skills may claim the
-   same decision (Constitution Principle 4). A skill proposal that cannot state its responsibility
+   same decision (Constitution Principle 2). A skill proposal that cannot state its responsibility
    in one sentence is not ready to be built.
 2. **Artifact First.** A skill is not "done" with a unit of work until it has emitted its owned
-   artifact as a `.md`+`.json` pair with required tracking fields (Constitution Principle 3).
-   Reasoning, analysis, and conversation are inputs to the artifact, not substitutes for it.
+   artifact as a `.md`+`.json` pair with required tracking fields (Constitution Principle 1,
+   specialized by `ARTIFACT_STANDARD.md`). Reasoning, analysis, and conversation are inputs to the
+   artifact, not substitutes for it.
 3. **Review Before Progression.** No artifact proceeds to the next skill or to a human approval
    gate without passing Self Review, and without Audit Review where the lifecycle requires it. A
    skill that skips its own `QUALITY_CHECKLIST.md` has not completed its work.
 4. **Human Decision Authority.** AI skills recommend, analyze, score, and draft. Only a human
-   approves, rejects, or conditions an artifact that Constitution Principle 2 gates. No skill —
+   approves, rejects, or conditions an artifact that Constitution Principle 3 gates. No skill —
    including `approval-agent` — may infer, default, or time out to an approval outcome.
 5. **Model Agnostic.** A skill's definition is plain Markdown and JSON — no model-specific prompt
    syntax, no proprietary tool-call format, no assumption about a specific host's context window
@@ -168,7 +169,7 @@ Notes on stages that are conditional rather than universal:
 6. **Traceability.** Every non-trivial decision a skill records must be traceable to:
    - **Why** — the reasoning or rule that produced it.
    - **Evidence** — the input, upstream artifact, or knowledge source it's grounded in
-     (Constitution Principle 7 — no AI-generated decision without context).
+     (Constitution Principle 6 — no AI-generated decision without context).
    - **Owner** — which skill (or which human, at an approval gate) is accountable for it.
    - **Date** — when it was decided (the artifact's `created_at`, or a `decision-record`'s
      `decision_at`).
@@ -218,7 +219,7 @@ Four distinct review mechanisms exist, each with a different owner and a differe
 - **Audit Agent Review** — an independent, evidence-cited pass against the producing skill's own
   `REVIEW_CRITERIA.md`, run by `audit-agent`. Question: "does this actually meet the bar it
   claims to meet, checked by someone other than its author?" (`AUDIT_STANDARD.md`).
-- **Approval Review** — a human's judgment call at a Constitution Principle 2 gate, facilitated by
+- **Approval Review** — a human's judgment call at a Constitution Principle 3 gate, facilitated by
   `approval-agent`. Question: "should this be allowed to stand, regardless of whether it passed
   every automated check?" (`APPROVAL_STANDARD.md`).
 
@@ -230,7 +231,7 @@ pass because Audit Review later approves it; the omission itself is a Foundation
 ## Extension Rules
 
 Adding a new skill to this system in the future follows a fixed shape, per Constitution
-Principle 8 (architecture changes require proposal review):
+Section 7 (Change Management — architecture changes require proposal review):
 
 ```
 New Skill Package
@@ -251,7 +252,7 @@ Concretely, to add a new skill:
 3. Define the skill's JSON contract per `SKILL_CONTRACT_STANDARD.md`.
 4. Register every new artifact family in `artifacts/registry/`.
 5. Add the skill to `skills/index.json` and `package-manifest.json`.
-6. Submit for proposal review (Constitution Principle 8) before `orchestrator` treats it as
+6. Submit for proposal review (Constitution Section 7) before `orchestrator` treats it as
    selectable by default — this Foundation does not itself grant that authority.
 
 This Foundation does not build any domain skill. It defines the shape every domain skill —

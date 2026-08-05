@@ -29,9 +29,10 @@ Optional: `design-intelligence-report`, `technology-recommendation`.
 
 ## Outputs
 
-Produces the `prd` artifact as `PRD.md` + `PRD.json` (see `OUTPUT_CONTRACT.md` /
-`OUTPUT_SCHEMA.json`). Consumed by `ux-researcher`, `ux-architect`, `ui-designer`, and
-`orchestrator`.
+Produces `prd` (`PRD.md` + `PRD.json`), and, alongside it (Expansion), `brand-guidelines` and
+`localization-rules` (see `OUTPUT_CONTRACT.md` / `OUTPUT_SCHEMA.json`). Consumed by
+`ux-researcher`, `ux-architect`, `ui-designer`, `design-prompt-generator` (brand/localization,
+automatically whenever available), and `orchestrator`.
 
 ## Reference Map
 
@@ -120,11 +121,12 @@ or a `change-request` affecting its owned content. Full rules: `DECISION_RULES.m
 - `business-analysis.json`
 
 ### Outputs
-- `prd.md`
-- `prd.json`
+- `prd.md` / `.json`
+- `brand-guidelines.md` / `.json`
+- `localization-rules.md` / `.json`
 
 ### Produced Artifacts
-`prd`
+`prd`, `brand-guidelines`, `localization-rules`
 
 ### Quality Standards
 Self-applied via `REVIEW_CRITERIA.md` and `QUALITY_CHECKLIST.md` before any handoff (`REVIEW_STANDARD.md` — Self Review). No
@@ -149,4 +151,4 @@ which routes it onward. Downstream targets per `COLLABORATION_RULES.md`/the arti
 Full rules: `skills/_foundation/HANDOFF_STANDARD.md`.
 
 ### Human Approval Requirements
-**Required.** This skill's primary artifact (`prd`) is a `PROJECT_CONSTITUTION.md` Principle 2 human-approval gate. It does not reach `approved` status without an explicit human decision, facilitated by `approval-agent` and logged by `project-lifecycle-manager` in `approval-log`.
+**Required.** This skill's primary artifact (`prd`) is a `PROJECT_CONSTITUTION.md` Principle 3 human-approval gate. It does not reach `approved` status without an explicit human decision, facilitated by `approval-agent` and logged by `project-lifecycle-manager` in `approval-log`.

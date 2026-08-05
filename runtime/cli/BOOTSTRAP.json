@@ -1,0 +1,50 @@
+{
+  "doc_type": "cli-bootstrap-system",
+  "title": "Project Bootstrap System",
+  "md_source": "runtime/cli/BOOTSTRAP.md",
+  "executable": false,
+  "phase_0_6_entry_note": {
+    "relationship": "ai-team start is optional and precedes Bootstrap step 1; never a required precondition",
+    "effect": "if .ai-team/entry-request.json exists, Step 1's wizard answers are pre-filled from it; human still confirms/corrects",
+    "unchanged": "running ai-team init directly (no prior ai-team start) works exactly as Phase 0.5 specified"
+  },
+  "bootstrap_sequence": [
+    "1. Run Initialization Wizard -> raw answers (pre-filled from entry-request.json if present, Phase 0.6)",
+    "1a. Write project.manifest.json Identity + Repository Information sections (Phase 0.5.5)",
+    "2. Write draft project-context.yaml",
+    "3. Invoke project-intake's classification logic",
+    "4. Re-write project-context.yaml, classified",
+    "4a. Write project-context.json cache; update manifest Classification section (Phase 0.5.5)",
+    "5. Invoke orchestrator's Workflow Selection (+ Existing Project Decision Point if applicable)",
+    "6. Materialize workspace folder structure (.ai-team/ incl. Phase 0.5.5 additions)",
+    "7. Write workflow-plan.yaml",
+    "8. Write runtime-state.json",
+    "8a. Finalize manifest Architecture References + Capability Configuration sections (Phase 0.5.5)",
+    "9. Report selected workflow and next step; stop"
+  ],
+  "phase_0_5_5_dot_ai_team_additions": [
+    "project.manifest.json", "project-context.json", "config/project.yaml (was config.yaml)",
+    "sessions/current.json (was session.json)", "workspace/ (CLI-internal scratch, new)"
+  ],
+  "workflow_selection_reused_sources": [
+    "architecture/workflow-map.md Selection Logic table",
+    "skills/orchestrator/DECISION_RULES.md Existing Project Decision Point"
+  ],
+  "project_type_to_workflow": {
+    "idea": "new-product",
+    "prd": "existing-prd",
+    "existing_product": "existing-product (subject to requested_scope branch)",
+    "existing_design_system": "existing-product (subject to requested_scope branch)",
+    "feature_request": "feature-request",
+    "redesign": "redesign",
+    "design_system_only": "design-system-only",
+    "prompt_engineering_request": "prompt-engineering-only"
+  },
+  "generated_files_location": "projects/<project-name>/ (root, alongside existing governed subfolders)",
+  "bootstrap_never_does": [
+    "Invoke a domain skill",
+    "Write to existing governed-artifact subfolders",
+    "Bypass a human approval gate",
+    "Introduce a project_type, workflow, or artifact not already defined elsewhere"
+  ]
+}

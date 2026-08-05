@@ -9,6 +9,9 @@
 - Whether to accept or reject a `technology-recommendation` from a product-fit standpoint (cost,
   timeline, scope impact) — but the decision must be recorded via `project-lifecycle-manager` as a
   `decision-record`, per §6 of the shared collaboration graph.
+- The content of `brand-guidelines` and `localization-rules` within the bounds of supplied
+  `business-analysis`/`project-context` — including whether a given field has enough signal to
+  populate or must be marked `assumption`/`open_question`.
 
 ## Requires Orchestrator Routing (Not Unilateral)
 
@@ -53,3 +56,7 @@
 - A downstream skill (`ux-researcher`, `ux-architect`, `ui-designer`) reports the `prd` is
   insufficient to proceed.
 - A human rejects the `prd` at the approval gate.
+- IF neither `business-analysis` nor `project-context` states any brand/language signal, THEN
+  `brand-guidelines`/`localization-rules` are still emitted (never skipped), with every affected
+  field marked `assumption` (defaulting `languages: ["en"]`) and the gap named in `open_questions`
+  — never fabricated as if directly evidenced.

@@ -21,9 +21,12 @@ How to Load the Skills, How to Start the First Workflow — so you can compare t
 a Common Mistakes section specific to that tool's quirks.
 
 Separately from *which tool* you use, there are two *installation methods* — see
-[install-full-team.md](install-full-team.md) (the default: load all 10 skills) and
+[install-full-team.md](install-full-team.md) (the default: load all 17 skills) and
 [install-single-skill.md](install-single-skill.md) (advanced: load one skill on its own). Pick
 your tool guide below, then follow whichever installation method fits your goal.
+
+A future `ai-team` CLI would automate both installation methods above — see
+[cli.md](cli.md) for its specification status (not yet built; nothing to install today).
 
 ## Tool Guides
 

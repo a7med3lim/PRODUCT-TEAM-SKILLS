@@ -1,0 +1,28 @@
+{
+  "identity": {
+    "user_request_id": "d5b3e4c2-3c4d-4e5f-b06b-7c8d9e0f1021",
+    "created_at": "2026-08-01T09:31:00Z"
+  },
+  "intent": {
+    "raw_request": "I need to migrate my product from Angular to React.",
+    "detected_intent": "product_migration",
+    "confidence": 0.95
+  },
+  "project": {
+    "project_name": "Acme Dashboard",
+    "project_type": "existing_product",
+    "requested_scope": "migration",
+    "domain": "internal tools",
+    "platform": "web"
+  },
+  "preferences": {
+    "language": "en",
+    "brand": "Acme",
+    "technology_preferences": ["React"]
+  },
+  "references": {
+    "existing_repository": "https://github.com/acme/dashboard",
+    "existing_design_files": null,
+    "documentation": null
+  }
+}

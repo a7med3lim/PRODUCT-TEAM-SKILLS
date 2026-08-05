@@ -1,0 +1,40 @@
+{
+  "identity": {
+    "project_id": "proj-example-inbox-triage",
+    "project_name": "Inbox Triage Assistant",
+    "description": "Helps small support teams triage incoming email into priority buckets automatically.",
+    "created_at": "2026-07-31T09:00:00Z",
+    "updated_at": "2026-07-31T09:00:10Z",
+    "version": 1
+  },
+  "classification": {
+    "project_type": "idea",
+    "domain": "customer support tooling",
+    "platform": ["web"]
+  },
+  "architecture_references": {
+    "project_context_reference": "projects/proj-example-inbox-triage/project-context.yaml",
+    "active_workflow_reference": "new-product",
+    "workflow_plan_reference": "projects/proj-example-inbox-triage/workflow-plan.yaml",
+    "artifact_registry_reference": "artifacts/registry/artifact-registry.json"
+  },
+  "capability_configuration": {
+    "enabled_skills": ["project-intake", "business-analyst", "design-intelligence-analyzer", "technology-advisor", "product-manager", "ux-researcher", "ux-architect", "ui-designer", "design-prompt-generator", "project-delivery-generator"],
+    "enabled_extensions": [],
+    "ai_providers": ["claude"],
+    "integrations": {
+      "figma_enabled": true,
+      "git_enabled": true
+    }
+  },
+  "lifecycle_summary": {
+    "current_phase": "intake",
+    "last_completed_milestone": null,
+    "last_activity": "2026-07-31T09:00:10Z"
+  },
+  "repository_information": {
+    "workspace_path": "projects/proj-example-inbox-triage",
+    "source_control": "git",
+    "repository_url": null
+  }
+}

@@ -5,6 +5,127 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to the versioning strategy described in [`docs/VERSIONING.md`](docs/VERSIONING.md).
 
+## [1.4.0] — Existing-Project Flows, Runtime Specification & Pre-Release Hardening (Phases 0.4–1.4.3)
+
+### Added
+
+- **Phase 0.4 — Gap Closure & Scenario Routing.** Wired `existing-project-analyzer` into
+  `workflows/existing-product/`; added the `requested_scope` decision point; added the
+  `design-system-only`, `migration`, and `prompt-engineering-only` workflows and their
+  corresponding `project_type`/`requested_scope` routing (bringing the roster to 17 skills, 11
+  workflows, 31 artifact families, 8 canonical `project_type` values).
+- **Phase 0.5 — AI Team CLI & Project Initialization.** `runtime/cli/` — the full, specification-only
+  `ai-team` command reference, Initialization Wizard, Bootstrap sequence, and three CLI-generated
+  files (`project-context.yaml`, `workflow-plan.yaml`, `runtime-state.json`) with JSON Schemas and
+  worked examples.
+- **Phase 0.5.5 — Project Manifest.** `project.manifest.json` — the canonical per-project identity
+  record, its schema, and CLI integration.
+- **Phase 0.6 — Entry Layer.** `entry-layer/` — the pre-CLI recommendation layer converting a raw
+  human request into a structured, non-authoritative `entry_request`; `ai-team start`/`ai-team
+  intake` CLI integration.
+- **Phase 0.7 — UX Unification.** `docs/user-experience/` — unified idea-to-delivered-project
+  journeys for all 7 supported entry scenarios, a CLI experience audit, and canonical question
+  flows.
+- **Phase 0.8 — Documentation Completion.** Full documentation coverage for all 17 skills, 11
+  workflows, and 31 artifacts; `docs/system-map/`, `docs/KNOWLEDGE_INDEX.md`, and
+  `docs/DOCUMENTATION_RULES.md`.
+- **Phase 1 — Runtime Engine Specification.** `runtime/engine/` — the complete, technology-agnostic
+  Runtime Engine specification: ten modules (State Machine, Execution Context Store, Gate Engine,
+  Event Router, Policy Engine, Validator, Artifact Lifecycle Manager, Execution Logger, Recovery
+  Manager, Runtime API), the canonical four-state artifact lifecycle, five-gate model, four-outcome
+  approval vocabulary, four-event model, and validation pipeline. Specification only — no
+  executable code.
+- **Phase 1.1 — Runtime Integration Audit.** Read-only audit confirming zero authority-boundary
+  violations between Runtime and the existing architecture; 7 disclosed cross-reference gaps
+  (documentation only, no contract conflicts).
+- **Phase 1.2 — Runtime Hardening.** Applied the 5 approved audit fixes: Orchestrator/Runtime
+  relationship documentation, a workflow-state cross-file authority rule, a "Runtime Contract"
+  metadata block on all 11 workflow doc pages, and full documentation sync.
+- **Phase 1.3 — Runtime Governance.** `runtime-governance/` — change classification (Patch/Minor/
+  Major), a seven-stage change lifecycle, backward-compatibility and migration rules, five-level
+  versioning, and a Runtime component registry.
+- **Phase 1.4 / 1.4.1 — Pre-Release Architecture Review & Remediation.** Repository-wide audit
+  across architecture integrity, documentation, schemas, naming, dependencies, governance, and
+  GitHub readiness; remediated all 4 critical findings (see Fixed, below).
+- **Phase 1.4.2 — Final Verification.** Independent, read-only re-audit confirming the Phase
+  1.4.1 remediation held, with zero new content defects found; raised the GitHub readiness score
+  from 74 to 88 and identified the outstanding git-commit gap and root-directory clutter as the
+  remaining release blockers.
+- **Phase 1.4.3 — Release Polish.** Moved 18 historical planning/audit/release-note documents
+  into `reports/archive/` (nothing deleted, all cross-references updated); refreshed
+  `CONTRIBUTING.md`'s release-phase framing and added explicit Skills/Runtime/Governance/
+  Documentation contribution boundaries; corrected a batch of stale skill/workflow counts in
+  `README.md`'s introduction, Vision, and Key Features sections that had survived every prior
+  documentation-drift pass; published `RELEASE_NOTES_v1.4.0.md`.
+
+### Fixed
+
+- Corrected stale skill/workflow/artifact/project-type counts (14→17 skills, 8→11 workflows,
+  22/16→31 artifacts, six→eight project types, 18→20 contract files) across `README.md` and ~18
+  other live-facing documentation files, including the reader-facing `docs/architecture/`
+  subdirectory and a stale three-gate claim in `docs/architecture/workflow-registry.md`.
+- Corrected five skill `INPUT_SCHEMA.json` files (`design-intelligence-analyzer`,
+  `product-manager`, `ux-researcher`, `technology-advisor`, `ux-architect`) whose `project_type`
+  enum used stale, Title-Case, six-value strings instead of the current eight-value lowercase
+  `snake_case` set — these would have rejected every real `project-context.project_type` value.
+  Matching `INPUT_CONTRACT.md` prose corrected on the two files that also stated it in prose.
+- Added the missing `approved_with_conditions` outcome to
+  `skills/project-lifecycle-manager`'s `INPUT_SCHEMA.json`/`OUTPUT_SCHEMA.json`/`INPUT_CONTRACT.md`
+  approval-outcome enum (previously three values, missing one of the four canonical outcomes).
+- Corrected `skills/orchestrator/INPUT_SCHEMA.json`'s `human_response.decision` enum from the
+  stale, pre-`approval-agent` three-value vocabulary (`approve`/`reject`/`request_changes`) to the
+  current four-value `approval-agent` vocabulary (`approved`/`approved_with_conditions`/
+  `rejected`/`deferred`).
+
+### Changed
+
+- Reorganized historical phase-report files at the repository root into `reports/phase-0/` and
+  `reports/phase-1/` (nothing deleted; cross-references updated).
+- Reorganized 18 historical planning/audit/release-note documents at the repository root into
+  `reports/archive/` (nothing deleted; all cross-references updated) — repository root now holds
+  only the standard OSS file set.
+
+## [1.3.1] — Public Documentation Hardening (Phase 5.2)
+
+### Added
+
+- `docs/getting-started/`, `docs/concepts/`, `docs/development/`, `docs/reference/`,
+  `docs/contributing/` — previously empty or placeholder sections, now populated with real,
+  cross-linked navigation and content.
+- `docs/skills/audit-agent.md`, `approval-agent.md`, `design-prompt-generator.md`,
+  `project-delivery-generator.md` — the four skills added in Phases 4.1–4.2 now have public
+  documentation pages; all 14 skills are documented.
+- `docs/user-guides/generating-a-delivery-package.md` — dedicated guide for the
+  `project-delivery-package` capability.
+- `docs/documentation-map.md` — single-page overview of the full documentation surface, the
+  first-time-user journey, and a purpose/audience/entry-point table per area.
+- `docs/concepts/governance-and-approval.md` — the single canonical explanation of the five-gate
+  human-approval model; other pages now link here instead of restating it.
+
+### Fixed
+
+- Corrected every currently-live, reader-facing reference to a stale "three gates" governance
+  model to the accurate five-gate model (`business-analysis`, `prd`, `ux-research-package`,
+  `ux-decision-record`, `ui-specification`).
+- Corrected `skills/index.json`'s `default_team` list, which omitted `design-prompt-generator`
+  despite including the system's other three newer skills.
+- Fixed two independent placeholder-vs-populated contradictions in `examples/README.md` (repo
+  root) and `docs/examples/README.md` (a separate, previously-uncaught file).
+- Closed remaining cross-link dead ends across the documentation navigation graph.
+- Synced `package-manifest.json`'s `version` field (previously `1.2.0`) to the current release.
+
+### Notes
+
+- **No `PROJECT_CONSTITUTION.md`, `architecture/`, skill contract, `workflow.json`, or artifact
+  registry change anywhere in this release.** Verified by `git diff --stat` against all of them,
+  both before and after this phase's work.
+- A bounded set of reader-facing files (installation guides, `docs/skills-system/`,
+  `docs/architecture/` explainer docs, and the `runtime/` specification layer) still describe a
+  10-skill baseline; this was identified, classified, and deliberately deferred — see
+  `docs/phase-5.2.7-cleanup-report.md` for the full list and rationale.
+- This is a **Patch** release per [`docs/VERSIONING.md`](docs/VERSIONING.md): documentation and
+  metadata only, no contract-level change.
+
 ## [1.3.0] — Delivery Layer commit completion
 
 ### Added
@@ -91,7 +212,7 @@ adheres to the versioning strategy described in [`docs/VERSIONING.md`](docs/VERS
   the entirety of Phases 4.1–4.2.
 - Every phase of this work (impact analysis, governance decision, implementation, workflow
   integration, documentation synchronization, and a final independent audit) has its own report
-  pair preserved under `docs/` — see [`RELEASE_NOTES_v1.2.0.md`](RELEASE_NOTES_v1.2.0.md) for the
+  pair preserved under `docs/` — see [`reports/archive/RELEASE_NOTES_v1.2.0.md`](RELEASE_NOTES_v1.2.0.md) for the
   consolidated summary.
 
 ## [1.1.0] — Phase 4 complete (Agent Skills Packaging & Distribution Layer)

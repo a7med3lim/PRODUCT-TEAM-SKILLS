@@ -14,7 +14,7 @@ if already produced, `business-analysis`.
 
 2. **Extract the four analysis axes.**
    - **Platform** — web, mobile, hybrid, or embedded/touch (e.g., POS, kiosk).
-   - **Product Type** — one of the six canonical project types, taken as-is from
+   - **Product Type** — one of the canonical project types, taken as-is from
      `project-context` (never re-classified here).
    - **Scale** — expected user count, data volume, concurrency, and growth trajectory, from
      `project-context` and/or `business-analysis`.

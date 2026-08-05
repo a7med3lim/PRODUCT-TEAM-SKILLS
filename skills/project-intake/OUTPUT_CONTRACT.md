@@ -19,9 +19,19 @@
 
 ### Content fields
 
-- `project_type` — one of the six canonical values: `"idea"`, `"prd"`, `"existing_product"`,
-  `"existing_design_system"`, `"feature_request"`, `"redesign"` (or `"unknown"` only in the
-  degenerate case described in `INPUT_CONTRACT.md`).
+- `project_type` — one of the eight canonical values: `"idea"`, `"prd"`, `"existing_product"`,
+  `"existing_design_system"`, `"feature_request"`, `"redesign"`, `"design_system_only"` (Phase
+  0.4 — no existing product, no product idea, the request is scoped entirely to building or
+  improving a design system), `"prompt_engineering_request"` (Phase 0.4 — the request is scoped
+  entirely to engineering/optimizing AI prompts, with no accompanying product-development request)
+  (or `"unknown"` only in the degenerate case described in `INPUT_CONTRACT.md`).
+- `requested_scope` — optional; only meaningful when `project_type` is `"existing_product"` or
+  `"existing_design_system"` (Phase 0.4). One of `"product_audit"`, `"product_enhancement"`,
+  `"migration"`, `"design_system_extraction"`, `"documentation_recovery"`, `"full_evolution"`,
+  `"ai_workflow_improvement"` — narrows how much of the `existing-product` workflow actually runs
+  after `existing-project-analyzer` (see `orchestrator/DECISION_RULES.md`'s Existing Project
+  Decision Point). Omitted is treated as `"full_evolution"`, preserving pre-Phase-0.4 behavior
+  for any caller that doesn't supply it.
 - `classification` — object with `confidence` (`"high"` / `"medium"` / `"low"`) and `rationale`
   (short paragraph explaining the classification, referencing the specific signals used).
 - `product_goal` — string (or `"unknown"` with a note) describing what the product/feature is

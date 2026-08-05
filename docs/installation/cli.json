@@ -1,0 +1,12 @@
+{
+  "doc_type": "installation-guide",
+  "title": "CLI Installation Guide",
+  "md_source": "docs/installation/cli.md",
+  "cli_exists_today": false,
+  "current_installation_path": [
+    "docs/installation/install-full-team.md",
+    "docs/installation/install-single-skill.md"
+  ],
+  "future_cli_specification": "runtime/cli/",
+  "packaging_decided": false
+}

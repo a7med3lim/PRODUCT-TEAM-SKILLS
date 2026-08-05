@@ -4,7 +4,7 @@
 
 - **`project-context`** (produced by `project-intake`, routed via `orchestrator`'s
   `task-assignment`) — must include:
-  - `project_id` and the classified `project_type` (one of the six canonical project types).
+  - `project_id` and the classified `project_type` (one of the canonical project types).
   - Enough descriptive content to derive at least one of the four analysis axes (Platform,
     Product Type, Scale, Team Needs). Product Type is always available since it equals
     `project_type`; the other three may be partially or fully absent.

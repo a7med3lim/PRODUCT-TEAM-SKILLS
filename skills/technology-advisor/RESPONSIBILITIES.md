@@ -34,3 +34,8 @@
   `project-context` is missing technology context before invoking this skill.
 - **Sequencing or timeline estimation** → owned by `product-manager` /
   `project-lifecycle-manager`.
+- **Engineering the actual prompt content (system/developer/user prompts, few-shot examples, tool-
+  calling/structured-output prompts) for an AI/LLM feature** (Phase 0.4) → owned by
+  `prompt-engineer` (`ai-prompt-engineering-package`), which consumes this skill's accepted
+  provider/model recommendation as its target-model context; this skill recommends *which*
+  provider/model, never *how* to prompt it.

@@ -1,0 +1,50 @@
+{
+  "doc_type": "faq-and-question-flows",
+  "md_source": "docs/user-experience/FAQ.md",
+  "question_flows": [
+    {
+      "scenario": "New Product",
+      "questions": ["What are you building?", "Who are the target users?", "What platform (web, mobile, cross-platform)?", "Preferred language?", "Existing brand, or new?", "Any specific design requirements?"],
+      "populates": ["project.project_name", "project.platform", "project.domain", "preferences.language", "preferences.brand"]
+    },
+    {
+      "scenario": "Existing Product Improvement",
+      "questions": ["What's the repository?", "What's the current technology stack?", "What problems are you trying to solve?", "What's the desired outcome?"],
+      "populates": ["references.existing_repository", "preferences.technology_preferences"]
+    },
+    {
+      "scenario": "Migration",
+      "questions": ["What's the repository?", "What's the current technology?", "What's the target technology?", "Are there constraints on the migration?"],
+      "populates": ["references.existing_repository", "preferences.technology_preferences"],
+      "note": "extension of Existing Product question set"
+    },
+    {
+      "scenario": "Design System Only",
+      "questions": ["Do you have an existing Figma file?", "What's your brand?", "Which platforms (web, iOS, Android, all)?", "Do you already have design tokens?", "Preferred implementation framework?"],
+      "populates": ["references.existing_design_files", "preferences.brand", "preferences.technology_preferences"]
+    },
+    {
+      "scenario": "Design Audit",
+      "questions": ["What's the scope of the audit?", "Do you have existing Figma/design files to review?", "Any known pain points you want flagged?"],
+      "note": "narrower version of Design System Only question set"
+    },
+    {
+      "scenario": "Prompt Engineering",
+      "questions": ["Which AI model(s) are you using?", "What's your current prompt (if any)?", "What behavior do you expect from the AI?", "What criteria would you use to evaluate a good response?"],
+      "populates": ["project.domain"]
+    },
+    {
+      "scenario": "AI Workflow Improvement",
+      "questions": ["What's your current AI automation workflow?", "What's the AI model or agent involved?", "What isn't working, or what would 'improved' look like?", "Any existing documentation of the current workflow?"],
+      "note": "merge of Existing Product and Prompt Engineering question sets"
+    }
+  ],
+  "general_faq": [
+    { "q": "Do I have to answer every question up front?", "a": "No -- ai-team start asks only the minimum to fill entry_request's gaps; the Init Wizard fills the rest. ai-team init directly also works." },
+    { "q": "What if the Entry Layer guesses my scenario wrong?", "a": "Its recommendation is never final; project-intake re-classifies regardless, and a human can review/correct via ai-team intake." },
+    { "q": "Why do some scenarios have no approval gate?", "a": "Only the New Product/Existing Product Improvement path reaches a Constitution-mandated gate; other scenarios are intentionally narrower or advisory-only." },
+    { "q": "Can I run ai-team start on an already-initialized project?", "a": "No -- the Entry Layer is first-contact only; use ai-team continue/status/open instead." },
+    { "q": "Where do I see expected artifacts before running the full workflow?", "a": "SCENARIO_MATRIX.md's Expected Artifacts column, or ai-team workflows/artifacts once the CLI exists." },
+    { "q": "Is any of this actually runnable today?", "a": "No -- every document under entry-layer/, runtime/cli/, and docs/user-experience/ is a specification, not executable code." }
+  ]
+}

@@ -49,7 +49,7 @@ Not every finding stops a handoff. A finding is **blocking** when any of the fol
 - A required tracking field is missing or incorrect.
 - `.md`/`.json` parity is broken.
 - The `.json` projection fails `OUTPUT_SCHEMA.json` validation.
-- Content claims a decision explicitly owned by another skill (a Constitution Principle 4
+- Content claims a decision explicitly owned by another skill (a Constitution Principle 2
   violation).
 - A required field is present but empty/defaulted in a way that hides a real gap (e.g. every risk
   rated `medium` with no differentiation).

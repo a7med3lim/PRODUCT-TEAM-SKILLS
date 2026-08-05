@@ -33,7 +33,10 @@
       "skill": "design-prompt-generator",
       "note": "reads the already-approved ui-specification referenced by approved_ui_specification_ref; produces the execution prompt consumed by ui-designer's packaging step",
       "produces": [
-        "design-generation-prompt"
+        "design-generation-prompt",
+        "figma-design-prompt",
+        "implementation-context",
+        "component-generation-guide"
       ],
       "lifecycle_stages": [
         {
@@ -54,7 +57,8 @@
           "actor": "orchestrator",
           "next_step": 2
         }
-      ]
+      ],
+      "conditional_produces_note": "figma-design-prompt, implementation-context, and component-generation-guide are produced only when target_engines/component_generation_requested request them (see skills/design-prompt-generator/INPUT_CONTRACT.md Preconditions); design-generation-prompt is always produced."
     },
     {
       "step": 2,
@@ -128,6 +132,9 @@
   "conditional_human_gate": "only if the referenced ui-specification is not the current approved version",
   "generated_artifacts": [
     "design-generation-prompt",
+    "figma-design-prompt",
+    "implementation-context",
+    "component-generation-guide",
     "figma-hand-off-package",
     "project-delivery-package"
   ]

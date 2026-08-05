@@ -47,14 +47,17 @@ triggered on every state transition throughout.
   supplied `prd` as a seed input rather than authoring from zero. `design-intelligence-analyzer`
   runs in foundation-creation mode unless the PRD references an existing system, in which case
   audit mode. `technology-advisor` runs if the PRD is silent on technology.
-- **IF `project_type == "Existing Product"` THEN** run `business-analyst`.
-  `design-intelligence-analyzer` runs in **recovery mode** (mode 2) — no documented system exists
-  to audit, but a live product does, so tokens/patterns must be recovered from it, not invented.
-  `technology-advisor` runs if the existing stack is unstated.
-- **IF `project_type == "Existing Design System"` THEN** run `business-analyst`.
-  `design-intelligence-analyzer` runs in **audit mode** (mode 1) against the documented system.
-  `ui-designer` must reuse that system verbatim (see `COLLABORATION_RULES.md`).
-  `technology-advisor` runs only if the stack is unstated.
+- **IF `project_type == "existing_product"` THEN** run `existing-project-analyzer` first (per
+  `WORKFLOW.md` step 2.4), then `business-analyst` (consuming `existing-project-analysis` as
+  optional grounding). `design-intelligence-analyzer` runs in **recovery mode** (mode 2) — no
+  documented system exists to audit, but a live product does, so tokens/patterns must be
+  recovered from it, not invented. `technology-advisor` runs if the existing stack is unstated.
+- **IF `project_type == "existing_design_system"` THEN** run `existing-project-analyzer` first,
+  then `business-analyst`. `design-intelligence-analyzer` runs in **audit mode** (mode 1) against
+  the documented system, consuming `existing-project-analysis`'s high-level design-system
+  observation as optional grounding, never a replacement for its own audit. `ui-designer` must
+  reuse that system verbatim (see `COLLABORATION_RULES.md`). `technology-advisor` runs only if the
+  stack is unstated.
 - **IF `project_type == "Feature Request"` THEN** run a lighter `business-analyst` pass scoped to
   the feature. `design-intelligence-analyzer` runs in audit mode if a system exists, otherwise
   recovery mode. `technology-advisor` runs only if introducing the feature raises a technology
@@ -65,6 +68,42 @@ triggered on every state transition throughout.
   foundation-creation pass if the redesign intentionally replaces the foundation — this
   escalation is a conflict/decision routed through step 7 of `WORKFLOW.md`, recorded as a
   `decision-record-<n>`. `technology-advisor` runs if the redesign opens a technology question.
+- **IF `project_type == "design_system_only"` THEN** run the `design-system-only` workflow:
+  `project-intake` → `design-intelligence-analyzer` (foundation-creation mode if no existing
+  system was referenced, audit mode if one was) → `design-system-engineer`. No `business-analyst`,
+  `product-manager`, `ux-researcher`, `ux-architect`, or `ui-designer` step — there is no product
+  to build scope/UX/UI for. Never merge `design-intelligence-analyzer`'s
+  audit/analysis/foundation-assessment role with `design-system-engineer`'s tokens/components/
+  variables/implementation-architecture role (see `skill-dependency-map.md`'s Ownership
+  Non-Overlap).
+- **IF `project_type == "prompt_engineering_request"` THEN** run the
+  `prompt-engineering-only` workflow: `project-intake` → `prompt-engineer`, consuming
+  `project-context`'s captured feature description directly (per `prompt-engineer`'s Phase 0.4
+  direct-entry capability) instead of requiring an approved `prd`. No `business-analyst`,
+  `product-manager`, or any UX/UI step.
+
+## Existing Project Decision Point (Phase 0.4)
+
+Applies only when `project_type` is `existing_product`/`existing_design_system` — evaluated at
+`WORKFLOW.md` step 2.5, immediately after `existing-project-analysis` is received:
+
+- **IF `requested_scope == "product_audit"` THEN** terminate after `existing-project-analysis`
+  (optionally through `audit-agent`'s self-review-tier check, never a Constitution gate) — do not
+  select `business-analyst` or any further step.
+- **IF `requested_scope == "documentation_recovery"` THEN** run only `design-intelligence-analyzer`
+  in Recovery mode beyond `existing-project-analyzer`, then terminate.
+- **IF `requested_scope == "migration"` THEN** select the `migration` workflow template instead of
+  `existing-product` at `WORKFLOW.md` step 3.1.
+- **IF `requested_scope == "design_system_extraction"` THEN** select the `design-system-only`
+  workflow template instead of `existing-product` at step 3.1 (seeded with the
+  `existing-project-analysis` already produced — its own `existing-project-analyzer` step is
+  skipped on this entry path only, to avoid a duplicate invocation).
+- **IF `requested_scope == "ai_workflow_improvement"` THEN** route directly to `prompt-engineer`
+  (skipping `business-analyst`/`product-manager`/UX/UI), carrying `existing-project-analysis` as
+  the feature-description source; terminate at `ai-prompt-engineering-package`.
+- **IF `requested_scope` is `"product_enhancement"`, `"full_evolution"`, or absent THEN** proceed
+  to `WORKFLOW.md` step 3 and select the `existing-product` workflow template — the unchanged,
+  pre-Phase-0.4 default behavior.
 
 ## Parallel execution
 
@@ -132,3 +171,10 @@ triggered on every state transition throughout.
   proceed, escalate to the human.
 - A human rejects an artifact at a gate more than once for the same reason → escalate to a
   broader conversation with the human rather than a third automated re-assignment loop.
+- `existing-project-analyzer` reports no `existing_system_material` was supplied for an Existing
+  Product/Existing Design System project → surface to the human rather than proceeding without an
+  existing-system grounding.
+- A request (direct or implied) to route a design/Figma/code-generation-tool prompt to
+  `prompt-engineer`, or an in-product AI-feature prompt to `design-prompt-generator` → reject and
+  route to the correct skill per each skill's own `RESPONSIBILITIES.md` boundary statement; never
+  let either skill produce the other's artifact type.

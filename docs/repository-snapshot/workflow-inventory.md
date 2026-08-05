@@ -124,6 +124,6 @@ artifacts) — neither of which any current `workflow.json` implements yet.
   place exactly 3 gates (after `prd`, `ux-decision-record`, `ui-specification`); no workflow
   places a gate after `business-analysis` or `ux-research-package`.
 - **No `workflow.json` anywhere in `workflows/` references `audit-agent` or `approval-agent`** —
-  confirmed by direct search; this matches the same finding already on record in `AUDIT_REPORT.md`.
+  confirmed by direct search; this matches the same finding already on record in `reports/archive/AUDIT_REPORT.md`.
 - **`design-intelligence-analyzer` and `technology-advisor` are the only pair ever marked
   `parallel_with`** each other across all 8 workflows — no other step pair runs concurrently.

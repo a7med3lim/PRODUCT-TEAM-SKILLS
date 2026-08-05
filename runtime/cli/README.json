@@ -1,0 +1,30 @@
+{
+  "doc_type": "cli-directory-overview",
+  "title": "runtime/cli/ — AI Team CLI Specification (Phase 0.5)",
+  "md_source": "runtime/cli/README.md",
+  "executable": false,
+  "contents": [
+    { "file": "CLI_PHILOSOPHY.md", "covers": "philosophy, folder structure, command architecture, lifecycle" },
+    { "file": "CLI_REFERENCE.md", "covers": "full command documentation, 14 commands, 4 categories" },
+    { "file": "INIT_WIZARD.md", "covers": "initialization wizard question flow (2 phases)" },
+    { "file": "BOOTSTRAP.md", "covers": "project bootstrap system, automatic workflow selection" },
+    { "file": "GENERATED_FILES.md", "covers": "field-by-field spec for project-context.yaml/workflow-plan.yaml/runtime-state.json + project-context.json cache (0.5.5)" },
+    { "file": "project-manifest.md", "covers": "canonical project identity record (.ai-team/project.manifest.json) -- Phase 0.5.5" },
+    { "file": "CONFIG.md", "covers": "5-tier configuration hierarchy, session management, config/sessions dirs (0.5.5)" },
+    { "file": "ERROR_HANDLING.md", "covers": "CLI error handling, reuses runtime/error-handling.md" },
+    { "file": "OUTPUT_FORMATTING.md", "covers": "text/json output modes" },
+    { "file": "QUICK_START.md", "covers": "first-session walkthrough" },
+    { "file": "FAQ_TROUBLESHOOTING.md", "covers": "FAQ + troubleshooting (combined)" },
+    { "file": "VERSION.md", "covers": "spec set version/changelog" },
+    { "file": "schemas/", "covers": "6 JSON Schemas (5 Phase 0.5 + project.manifest.schema.json)" },
+    { "file": "examples/", "covers": "3 worked example projects, each including .ai-team/project.manifest.json (0.5.5)" }
+  ],
+  "phase_0_5_5_addition": "project.manifest.json project identity layer",
+  "boundary_statement": {
+    "changes_skill_responsibility": false,
+    "changes_artifact_ownership": false,
+    "changes_constitution_principle": false,
+    "orchestrator_remains_sole_workflow_authority": true,
+    "runtime_boundary_preserved": true
+  }
+}

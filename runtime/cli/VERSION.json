@@ -1,0 +1,18 @@
+{
+  "doc_type": "cli-version",
+  "title": "Version — runtime/cli/ Specification Set",
+  "md_source": "runtime/cli/VERSION.md",
+  "current_version": "0.1.0",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "phase": "0.5",
+      "summary": "Initial concrete specification of the ai-team CLI: philosophy, command reference (14 commands), init wizard, bootstrap system, generated files, config/session, error handling, output formatting. Decided command name ai-team, superseding apt."
+    }
+  ],
+  "semver_policy": {
+    "patch": "wording clarifications, non-breaking doc fixes",
+    "minor": "additive changes -- new command, new config key, new generated-file field",
+    "major": "command rename, removed/renamed field, or a change to the Governance Boundary"
+  }
+}

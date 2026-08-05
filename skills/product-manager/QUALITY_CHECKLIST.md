@@ -50,3 +50,9 @@ Self-applied before emitting the `prd`. Every box must be checkable "yes" before
       the shared spec — e.g. `business-analysis`, `ux-research-package`, `ux-decision-record`,
       `ui-specification`).
 - [ ] `open_questions` contains no unresolved `blocking: true` item.
+
+## Brand & Localization (Expansion)
+- [ ] `brand-guidelines` and `localization-rules` are both emitted alongside `prd` (never skipped).
+- [ ] Every field is sourced or explicitly marked `assumption`.
+- [ ] Neither artifact states a token value, color, typography, or layout rule (advisory only).
+- [ ] Both `.json` projections validate against `OUTPUT_SCHEMA.json`'s respective `$def`.

@@ -2,138 +2,272 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ai-product-team-skills/schemas/ux-researcher/output.schema.json",
   "title": "ux-researcher Output Schema",
-  "description": "JSON projection of the ux-research-package artifact produced by ux-researcher.",
-  "type": "object",
-  "required": [
-    "artifact_type",
-    "skill",
-    "version",
-    "project_id",
-    "created_at",
-    "status",
-    "evidence_disclosure",
-    "user_needs",
-    "personas",
-    "pain_points",
-    "research_insights",
-    "prd_feedback",
-    "open_gaps"
+  "description": "JSON projection of the two artifacts ux-researcher produces: ux-research-package (always) and user-psychology-profile (always, alongside it).",
+  "oneOf": [
+    { "$ref": "#/$defs/ux_research_package" },
+    { "$ref": "#/$defs/user_psychology_profile" }
   ],
-  "properties": {
-    "artifact_type": { "const": "ux-research-package" },
-    "skill": { "const": "ux-researcher" },
-    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-    "project_id": { "type": "string" },
-    "created_at": { "type": "string", "format": "date-time" },
-    "status": {
-      "type": "string",
-      "enum": ["draft", "in_review", "approved", "superseded"]
-    },
-    "evidence_disclosure": {
-      "type": "string",
-      "description": "Mandatory statement that this package is synthesized from supplied inputs and knowledge packs, not live/primary user research, unless primary research data was explicitly supplied (in which case it names what was supplied)."
-    },
-    "user_needs": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["id", "statement", "source"],
-        "properties": {
-          "id": { "type": "string" },
-          "statement": { "type": "string" },
-          "source": {
-            "type": "string",
-            "description": "The prd feature/goal or business-analysis item this need traces to."
-          }
-        }
-      }
-    },
-    "personas": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["id", "name", "goals", "frustrations", "context_of_use"],
-        "properties": {
-          "id": { "type": "string" },
-          "name": { "type": "string" },
-          "role_context": { "type": "string" },
-          "goals": { "type": "array", "items": { "type": "string" } },
-          "frustrations": { "type": "array", "items": { "type": "string" } },
-          "context_of_use": {
+  "$defs": {
+    "ux_research_package": {
+      "type": "object",
+      "required": [
+        "artifact_type",
+        "skill",
+        "version",
+        "project_id",
+        "created_at",
+        "status",
+        "evidence_disclosure",
+        "user_needs",
+        "personas",
+        "pain_points",
+        "research_insights",
+        "prd_feedback",
+        "open_gaps"
+      ],
+      "properties": {
+        "artifact_type": { "const": "ux-research-package" },
+        "skill": { "const": "ux-researcher" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "project_id": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "in_review", "approved", "superseded"]
+        },
+        "evidence_disclosure": {
+          "type": "string",
+          "description": "Mandatory statement that this package is synthesized from supplied inputs and knowledge packs, not live/primary user research, unless primary research data was explicitly supplied (in which case it names what was supplied)."
+        },
+        "user_needs": {
+          "type": "array",
+          "items": {
             "type": "object",
+            "required": ["id", "statement", "source"],
             "properties": {
-              "device": { "type": "string" },
-              "environment": { "type": "string" },
-              "frequency_of_use": { "type": "string" },
-              "technical_proficiency": { "type": "string" }
-            },
-            "additionalProperties": true
-          },
-          "assumptions": {
-            "type": "array",
-            "items": { "type": "string" },
-            "description": "Traits inferred rather than directly evidenced."
+              "id": { "type": "string" },
+              "statement": { "type": "string" },
+              "source": {
+                "type": "string",
+                "description": "The prd feature/goal or business-analysis item this need traces to."
+              }
+            }
           }
-        }
-      }
-    },
-    "pain_points": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["id", "description", "severity", "affected_personas", "linked_flow"],
-        "properties": {
-          "id": { "type": "string" },
-          "description": { "type": "string" },
-          "severity": { "type": "string", "enum": ["low", "medium", "high"] },
-          "affected_personas": { "type": "array", "items": { "type": "string" } },
-          "linked_flow": {
-            "type": ["string", "null"],
-            "description": "Name of the prd flow/feature this pain point is tied to, or null if unlinked."
-          },
-          "unlinked_reason": {
-            "type": "string",
-            "description": "Required when linked_flow is null."
+        },
+        "personas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "goals", "frustrations", "context_of_use"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "role_context": { "type": "string" },
+              "goals": { "type": "array", "items": { "type": "string" } },
+              "frustrations": { "type": "array", "items": { "type": "string" } },
+              "context_of_use": {
+                "type": "object",
+                "properties": {
+                  "device": { "type": "string" },
+                  "environment": { "type": "string" },
+                  "frequency_of_use": { "type": "string" },
+                  "technical_proficiency": { "type": "string" }
+                },
+                "additionalProperties": true
+              },
+              "assumptions": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Traits inferred rather than directly evidenced."
+              }
+            }
           }
-        }
-      }
-    },
-    "research_insights": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["id", "statement", "confidence", "evidence_basis"],
-        "properties": {
-          "id": { "type": "string" },
-          "statement": { "type": "string" },
-          "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
-          "evidence_basis": {
-            "type": "string",
-            "description": "What the insight is derived from, e.g. 'prd feature description', 'business-analysis stakeholder notes', 'knowledge/industries/<domain>', 'inferred pattern, no direct evidence supplied'."
-          },
-          "design_implication": {
-            "type": "string",
-            "description": "Optional note on what this suggests for ux-architect."
+        },
+        "pain_points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "description", "severity", "affected_personas", "linked_flow"],
+            "properties": {
+              "id": { "type": "string" },
+              "description": { "type": "string" },
+              "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+              "affected_personas": { "type": "array", "items": { "type": "string" } },
+              "linked_flow": {
+                "type": ["string", "null"],
+                "description": "Name of the prd flow/feature this pain point is tied to, or null if unlinked."
+              },
+              "unlinked_reason": {
+                "type": "string",
+                "description": "Required when linked_flow is null."
+              }
+            }
           }
+        },
+        "research_insights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "statement", "confidence", "evidence_basis"],
+            "properties": {
+              "id": { "type": "string" },
+              "statement": { "type": "string" },
+              "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+              "evidence_basis": {
+                "type": "string",
+                "description": "What the insight is derived from, e.g. 'prd feature description', 'business-analysis stakeholder notes', 'knowledge/industries/<domain>', 'inferred pattern, no direct evidence supplied'."
+              },
+              "design_implication": {
+                "type": "string",
+                "description": "Optional note on what this suggests for ux-architect."
+              }
+            }
+          }
+        },
+        "prd_feedback": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "description", "rationale"],
+            "properties": {
+              "id": { "type": "string" },
+              "description": { "type": "string" },
+              "rationale": { "type": "string" }
+            }
+          }
+        },
+        "open_gaps": {
+          "type": "array",
+          "items": { "type": "string" }
         }
-      }
+      },
+      "additionalProperties": true
     },
-    "prd_feedback": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["id", "description", "rationale"],
-        "properties": {
-          "id": { "type": "string" },
-          "description": { "type": "string" },
-          "rationale": { "type": "string" }
-        }
-      }
-    },
-    "open_gaps": {
-      "type": "array",
-      "items": { "type": "string" }
+    "user_psychology_profile": {
+      "type": "object",
+      "required": [
+        "artifact_type", "skill", "version", "project_id", "created_at", "status",
+        "evidence_disclosure", "mental_models", "cognitive_load_analysis",
+        "decision_making_analysis", "trust_analysis", "motivation_analysis",
+        "emotional_journey", "behavioral_triggers", "friction_analysis", "open_gaps"
+      ],
+      "properties": {
+        "artifact_type": { "const": "user-psychology-profile" },
+        "skill": { "const": "ux-researcher" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "project_id": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+        "evidence_disclosure": { "type": "string" },
+        "mental_models": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["model_name", "description", "applies_to_personas", "source"],
+            "properties": {
+              "model_name": { "type": "string" },
+              "description": { "type": "string" },
+              "applies_to_personas": { "type": "array", "items": { "type": "string" } },
+              "source": { "type": "string" }
+            }
+          }
+        },
+        "cognitive_load_analysis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["flow_or_screen", "load_factors", "severity", "source"],
+            "properties": {
+              "flow_or_screen": { "type": "string" },
+              "load_factors": { "type": "array", "items": { "type": "string" } },
+              "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+              "source": { "type": "string" }
+            }
+          }
+        },
+        "decision_making_analysis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["decision_point", "influencing_factors", "persona", "source"],
+            "properties": {
+              "decision_point": { "type": "string" },
+              "influencing_factors": { "type": "array", "items": { "type": "string" } },
+              "persona": { "type": "string" },
+              "source": { "type": "string" }
+            }
+          }
+        },
+        "trust_analysis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["trust_factor", "concern_or_strength", "persona", "source"],
+            "properties": {
+              "trust_factor": { "type": "string" },
+              "concern_or_strength": { "type": "string", "enum": ["concern", "strength"] },
+              "persona": { "type": "string" },
+              "source": { "type": "string" }
+            }
+          }
+        },
+        "motivation_analysis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["motivator_type", "description", "persona", "source"],
+            "properties": {
+              "motivator_type": { "type": "string", "enum": ["intrinsic", "extrinsic"] },
+              "description": { "type": "string" },
+              "persona": { "type": "string" },
+              "source": { "type": "string" }
+            }
+          }
+        },
+        "emotional_journey": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["stage", "emotion", "trigger", "persona", "source"],
+            "properties": {
+              "stage": { "type": "string" },
+              "emotion": { "type": "string" },
+              "trigger": { "type": "string" },
+              "persona": { "type": "string" },
+              "source": { "type": "string" }
+            }
+          }
+        },
+        "behavioral_triggers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["trigger_type", "description", "expected_behavior", "source"],
+            "properties": {
+              "trigger_type": { "type": "string" },
+              "description": { "type": "string" },
+              "expected_behavior": { "type": "string" },
+              "source": { "type": "string" }
+            }
+          }
+        },
+        "friction_analysis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["friction_point", "cause", "severity", "linked_flow", "source"],
+            "properties": {
+              "friction_point": { "type": "string" },
+              "cause": { "type": "string" },
+              "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+              "linked_flow": { "type": ["string", "null"] },
+              "source": { "type": "string" }
+            }
+          }
+        },
+        "open_gaps": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
     }
-  },
-  "additionalProperties": true
+  }
 }

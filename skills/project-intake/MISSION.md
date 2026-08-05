@@ -15,7 +15,7 @@ once, well, and to make the result reusable by every other role.
 
 A complete, accurate, unambiguous **Project Context Artifact** (`project-context`) that:
 
-- Correctly classifies the request into one of the six canonical Project Types (spec §3), and is
+- Correctly classifies the request into one of the eight canonical Project Types (spec §3), and is
   the single source of truth for that classification for the rest of the project's life.
 - Captures the six required context dimensions — Product Goal, Users, Platform, Existing Assets,
   MVP Scope, Design System Status — as accurately and completely as the raw request allows, with

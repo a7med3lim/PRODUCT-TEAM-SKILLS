@@ -1,0 +1,55 @@
+{
+  "doc_type": "cli-project-manifest-spec",
+  "title": "Project Manifest — Project Identity Layer",
+  "md_source": "runtime/cli/project-manifest.md",
+  "executable": false,
+  "phase": "0.5.5",
+  "file_governed": ".ai-team/project.manifest.json",
+  "schema": "runtime/cli/schemas/project.manifest.schema.json",
+  "owner": "CLI specification layer (runtime/cli/), same tier as project-context.yaml/workflow-plan.yaml/runtime-state.json",
+  "phase_0_6_note": "ai-team start (entry-layer/) creates .ai-team/entry-request.json and may pre-fill ai-team init's wizard from it, but never creates/writes/owns project.manifest.json -- ownership unchanged",
+  "phase_1_2_note": {
+    "closes_audit_finding": "F3",
+    "overlapping_fields": "active_workflow_reference/workflow_plan_reference (this file) vs workflow_id/workflow_plan_version (runtime-state.json)",
+    "canonical_ownership": { "project_manifest_json": "project identity and configuration references", "runtime_state_json": "active execution state" },
+    "on_disagreement": "Runtime State wins for active execution; Manifest wins for project configuration",
+    "full_statement": "runtime/engine/RUNTIME_STATE.md's Cross-File Authority Rule section"
+  },
+  "is": [
+    "project identity",
+    "project metadata",
+    "project references",
+    "project configuration pointers",
+    "project lifecycle summary"
+  ],
+  "is_not": [
+    "Runtime state machine",
+    "workflow executor",
+    "policy engine",
+    "artifact database",
+    "approval system",
+    "skill registry"
+  ],
+  "sections": [
+    { "name": "identity", "fields": ["project_id", "project_name", "description", "created_at", "updated_at", "version"], "source_of_truth": "assigned at ai-team init; project_id shared with orchestrator's own identifier" },
+    { "name": "classification", "fields": ["project_type", "requested_scope", "domain", "platform"], "source_of_truth": "project-context (project-intake)" },
+    { "name": "architecture_references", "fields": ["project_context_reference", "active_workflow_reference", "workflow_plan_reference", "artifact_registry_reference"], "source_of_truth": "pointers only" },
+    { "name": "capability_configuration", "fields": ["enabled_skills", "enabled_extensions", "ai_providers", "integrations"], "source_of_truth": "skills/index.json, extensions/, package-manifest.json compatible_agents, all filtered" },
+    { "name": "lifecycle_summary", "fields": ["current_phase", "last_completed_milestone", "last_activity"], "source_of_truth": "project-status.phase, mirrored, coarse-grained only" },
+    { "name": "repository_information", "fields": ["workspace_path", "source_control", "repository_url"], "source_of_truth": "runtime/workspace-generator.md, INIT_WIZARD.md Phase 2" }
+  ],
+  "lifecycle": [
+    "Created by ai-team init/create immediately after Bootstrap materializes the workspace",
+    "Refreshed by ai-team status (read-only) and ai-team continue (rewrites lifecycle_summary/updated_at/version)",
+    "Loaded first by ai-team open, before the other 3 generated files",
+    "Never superseded/versioned like a governed artifact -- exactly one per project, simple version counter"
+  ],
+  "can_change": ["own version/updated_at/lifecycle_summary/reference fields", "capability_configuration via ai-team config set project.*"],
+  "cannot_change": ["project_type/requested_scope", "active_workflow_reference", "artifact_registry_reference content", "any Constitution gate/approval outcome/skill responsibility", "project_id"],
+  "relationships": {
+    "constitution": "none directly -- no gate policy, no principle, no approval rule represented",
+    "orchestrator": "read-only downstream consumer -- mirrors workflow selection and phase, never feeds back a decision",
+    "cli": "owned by it -- first file read by init/open/status",
+    "runtime_not_yet_implemented": "would read this file as an existing input, same as runtime-state.json, never redefined by Runtime"
+  }
+}

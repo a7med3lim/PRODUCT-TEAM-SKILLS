@@ -1,0 +1,16 @@
+{
+  "artifact_type": "runtime-state",
+  "schema": "runtime/cli/schemas/runtime-state.schema.json",
+  "project_id": "proj-example-legacy-crm-migration",
+  "workflow_id": "migration",
+  "workflow_plan_version": "1.0",
+  "execution_state": "running",
+  "active_steps": ["0a"],
+  "history_ref": "projects/proj-example-legacy-crm-migration/history/2026-07-31T10-00-20Z.json",
+  "recovery_info": {
+    "in_flight_operation": "existing-project-analyzer task-assignment issued, awaiting existing-project-analysis",
+    "last_confirmed_event": "project-context completed"
+  },
+  "created_at": "2026-07-31T10:00:25Z",
+  "updated_at": "2026-07-31T10:00:25Z"
+}

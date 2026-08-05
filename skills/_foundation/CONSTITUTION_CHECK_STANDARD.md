@@ -13,14 +13,15 @@ Spec Kit's `plan.md` template re-validates a project's plan against its constitu
 research begins and after design completes — a named, repeatable gate. This framework already
 performs the *substance* of that check today: `audit-agent`'s `OUTPUT_CONTRACT.md` already
 requires a `boundary_flags` field that catches content claiming another skill's owned decision (a
-Constitution Principle 4 violation), applied at each of the five existing approval gates. What's
+Constitution Principle 2 violation), applied at each of the five existing approval gates. What's
 missing is not the checking mechanism — it's a **named, pre-flight instance of it**, run once per
 project at workflow-selection time, before `project-intake` runs, rather than only after each
 domain artifact is produced.
 
 `constitution-check` is that named instance: a lightweight, structural record that a given
-project's selected workflow was validated against `PROJECT_CONSTITUTION.md` Section 8's mandatory
-gate list before work began.
+project's selected workflow was validated against the mandatory gate list defined at the Skill
+Contract Layer (`skills/orchestrator/DECISION_RULES.md`, per `PROJECT_CONSTITUTION.md` Section 5's
+Review Policy) before work began.
 
 ## The Artifact
 

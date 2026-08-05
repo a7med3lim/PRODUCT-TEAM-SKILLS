@@ -51,14 +51,14 @@ resolved by which tool the user picks in Stage 4, not by this stage itself.
 Before loading anything into an AI tool, the user (or the guide they're following) decides
 between two installation methods, independent of which tool they'll use:
 
-- **Full Team** (`docs/installation/install-full-team.md`) — the default. Loads all 10 skills
+- **Full Team** (`docs/installation/install-full-team.md`) — the default. Loads all 17 skills
   per `skills/index.json`'s `default_team` list, entry point `skills/orchestrator/SKILL.md`.
-  Required for `orchestrator` to sequence any of the 8 workflows in `workflows/`.
+  Required for `orchestrator` to sequence any of the 11 workflows in `workflows/`.
 - **Single Skill** (`docs/installation/install-single-skill.md`) — the advanced path. Loads
   exactly one skill's `SKILL.md` plus its `INPUT_CONTRACT.md`/`INPUT_SCHEMA.json`/
   `OUTPUT_CONTRACT.md`/`OUTPUT_SCHEMA.json`, with the user supplying that skill's inputs and
   approvals manually — no `orchestrator`, no automatic approval-gate handling per
-  `PROJECT_CONSTITUTION.md` Principle 2.
+  `PROJECT_CONSTITUTION.md` Principle 3.
 
 `docs/installation/README.md`'s "Installation Methods" table is the canonical decision point;
 `docs/skills-system/how-users-install-skills.md` documents the same choice as the "hybrid

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/existing-project-analyzer/output.schema.json",
+  "title": "existing-project-analyzer Output Schema",
+  "description": "JSON projection of the existing-project-analysis artifact produced by existing-project-analyzer.",
+  "type": "object",
+  "required": [
+    "artifact_type", "skill", "version", "project_id", "created_at", "status",
+    "system_category", "evidence_disclosure", "gap_analysis", "technical_analysis",
+    "ux_audit", "ui_audit", "architecture_report", "dependency_map",
+    "improvement_roadmap", "migration_report", "open_questions"
+  ],
+  "properties": {
+    "artifact_type": { "const": "existing-project-analysis" },
+    "skill": { "const": "existing-project-analyzer" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+    "system_category": {
+      "type": "string",
+      "enum": ["saas", "website", "mobile-app", "design-system", "codebase", "ai-workflow", "mixed"]
+    },
+    "evidence_disclosure": { "type": "string" },
+    "gap_analysis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["area", "current_state", "desired_state_reference", "severity", "source"],
+        "properties": {
+          "area": { "type": "string" },
+          "current_state": { "type": "string" },
+          "desired_state_reference": { "type": ["string", "null"] },
+          "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "technical_analysis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["component_or_system", "finding", "risk_level", "source"],
+        "properties": {
+          "component_or_system": { "type": "string" },
+          "finding": { "type": "string" },
+          "risk_level": { "type": "string", "enum": ["low", "medium", "high"] },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "ux_audit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["area", "finding", "severity", "source"],
+        "properties": {
+          "area": { "type": "string" },
+          "finding": { "type": "string" },
+          "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "ui_audit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["area", "finding", "severity", "source"],
+        "properties": {
+          "area": { "type": "string" },
+          "finding": { "type": "string" },
+          "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "architecture_report": {
+      "type": "object",
+      "required": ["summary", "components", "integration_points", "design_system_observation", "source"],
+      "properties": {
+        "summary": { "type": "string" },
+        "components": { "type": "array", "items": { "type": "string" } },
+        "integration_points": { "type": "array", "items": { "type": "string" } },
+        "design_system_observation": { "type": ["string", "null"] },
+        "source": { "type": "string" }
+      }
+    },
+    "dependency_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dependency_name", "type", "notes", "risk_level", "source"],
+        "properties": {
+          "dependency_name": { "type": "string" },
+          "type": { "type": "string" },
+          "notes": { "type": "string" },
+          "risk_level": { "type": "string", "enum": ["low", "medium", "high"] },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "improvement_roadmap": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["recommendation", "priority", "rationale", "depends_on"],
+        "properties": {
+          "recommendation": { "type": "string" },
+          "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+          "rationale": { "type": "string" },
+          "depends_on": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "migration_report": {
+      "type": "object",
+      "required": ["migration_needed", "migration_scope", "risks", "source"],
+      "properties": {
+        "migration_needed": { "type": "boolean" },
+        "migration_scope": { "type": "string" },
+        "risks": { "type": "array", "items": { "type": "string" } },
+        "source": { "type": "string" }
+      }
+    },
+    "open_questions": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

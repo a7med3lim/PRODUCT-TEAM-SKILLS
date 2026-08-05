@@ -20,7 +20,9 @@ existing project state.
   project: `artifact_completed`, `human_gate_response`, `change_request`, `conflict_raised`. When
   absent, the orchestrator treats the call as a fresh request.
 - **`human_response`** — present when `resume_signal == "human_gate_response"`; carries the
-  human's decision (`approve` / `reject` / `request_changes`) and optional free-text feedback.
+  human's decision, already structured by `approval-agent` into `approval-decision`'s vocabulary
+  (`approved` / `approved_with_conditions` / `rejected` / `deferred`, per `WORKFLOW.md` Step 6.5–6.7)
+  and optional free-text feedback.
 - **`change_request_text`** — present when `resume_signal == "change_request"`; the human or a
   skill's description of the desired change.
 - **`conflict_report`** — present when `resume_signal == "conflict_raised"`; carries the objecting

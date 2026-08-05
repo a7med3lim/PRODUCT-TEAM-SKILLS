@@ -39,6 +39,11 @@ to read them in order.
   Figma Hand-Off package `ui-designer` populates from an approved `ui-specification`, and the
   standalone `figma-handoff` workflow for re-packaging without redoing any design work.
 
+- **[Generating a Delivery Package](./generating-a-delivery-package.md)** — how
+  `project-delivery-generator` compiles a final, human-facing `project-delivery-package` from
+  whichever already-approved artifacts a project produced, and why it's audited but not itself a
+  human-approval gate.
+
 ## A note on scope
 
 This is a Markdown/JSON skill-definition framework loaded into an AI model's context — not a

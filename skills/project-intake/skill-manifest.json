@@ -1,8 +1,8 @@
 {
   "name": "Intake Analyst",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "role": "Intake Analyst",
-  "description": "Classifies an incoming request into one of the six canonical project types and captures product goal, target users, platform, existing assets, MVP scope, and design system status.",
+  "description": "Classifies an incoming request into one of one of eight canonical project types and captures product goal, target users, platform, existing assets, MVP scope, and design system status.",
   "inputs": [],
   "outputs": [
     "project-context.md",
@@ -26,7 +26,7 @@
     "artifact_registry": "artifacts/registry/artifact-registry.json"
   },
   "skill_id": "project-intake",
-  "mission": "Classifies an incoming request into one of the six canonical project types and captures product goal, target users, platform, existing assets, MVP scope, and design system status.",
+  "mission": "Classifies an incoming request into one of one of eight canonical project types and captures product goal, target users, platform, existing assets, MVP scope, and design system status.",
   "responsibilities": [
     "Classifying the incoming request into a canonical project type",
     "Recording classification confidence and rationale",
@@ -64,7 +64,10 @@
     "product-manager",
     "ux-researcher",
     "ux-architect",
-    "ui-designer"
+    "ui-designer",
+    "existing-project-analyzer",
+    "design-system-engineer",
+    "prompt-engineer"
   ],
   "approval_required": false
 }

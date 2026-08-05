@@ -92,7 +92,7 @@ conflicting or duplicate producers. Every artifact's `owner_skill` and `producer
 
 | Layer | Present in repo | Notes |
 |---|---|---|
-| Core Framework | `PROJECT_CONSTITUTION.md`, `repository-tree.md`, `architecture/` | Governance and structural source of truth |
+| Core Framework | `PROJECT_CONSTITUTION.md`, `reports/archive/repository-tree.md`, `architecture/` | Governance and structural source of truth |
 | Skills | `skills/` (10) | Independent, contract-bound, unchanged since Phase 2 |
 | Workflows | `workflows/` (8) | Pure sequencing over skills, no embedded logic |
 | Orchestrator | `skills/orchestrator/` | Sole invoker; all skills confirm this in `COLLABORATION_RULES.md` |

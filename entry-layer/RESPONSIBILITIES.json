@@ -1,0 +1,32 @@
+{
+  "doc_type": "entry-layer-responsibilities",
+  "md_source": "entry-layer/RESPONSIBILITIES.md",
+  "non_overlap": {
+    "vs_project_intake": {
+      "relationship": "entry-layer runs before project-intake is ever invoked, on raw unstructured text",
+      "entry_layer_output": "non-binding recommendation (intent.detected_intent, intent.confidence, project.project_type, project.requested_scope)",
+      "authoritative_classifier": "project-intake",
+      "entry_layer_never": ["emits project-context artifact", "sets status: approved", "is an orchestrator-assigned skill"]
+    },
+    "vs_orchestrator": {
+      "relationship": "orchestrator remains sole authority over workflow selection, skill sequencing, gate management",
+      "entry_layer_never": ["selects a workflow", "sequences skills", "manages gates"]
+    }
+  },
+  "in_scope": [
+    "receiving a raw, unstructured user request",
+    "understanding intent category (reusing project-intake's existing signal set, no new signals invented)",
+    "collecting missing project information via minimal follow-up questions",
+    "creating a structured intake request (entry_request)",
+    "preparing project initialization (handoff to ai-team start)"
+  ],
+  "out_of_scope": [
+    { "item": "final project_type/requested_scope classification", "owned_by": "project-intake" },
+    { "item": "workflow selection, skill sequencing, conflict resolution, gate management", "owned_by": "orchestrator" },
+    { "item": "executing any skill or producing any governed artifact", "owned_by": "skill roster (skills/index.json)" },
+    { "item": "approving anything", "owned_by": "human via approval-agent" },
+    { "item": "changing policy, Constitution principle, or gate rule", "owned_by": "PROJECT_CONSTITUTION.md change-management process" },
+    { "item": "creating project.manifest.json", "owned_by": "AI Team CLI / Project Initialization Layer (runtime/cli/, Phase 0.5.5)" },
+    { "item": "Runtime, State Machine, Event Bus, Policy Engine", "owned_by": "none exist yet; out of scope for this phase" }
+  ]
+}

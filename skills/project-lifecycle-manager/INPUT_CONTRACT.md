@@ -17,7 +17,7 @@
   `source_recommendation_ref` (e.g. a `technology-recommendation` id, when recording an
   accept/reject outcome).
 - `approval` → `artifact_ref` (name + version being approved), `approver`, `gate_name`, `outcome`
-  (`approved`/`rejected`/`deferred`), optionally `conditions`.
+  (`approved`/`approved_with_conditions`/`rejected`/`deferred`), optionally `conditions`.
 - `version_cut` → `target_mvp_stage`, optionally `forced_bump` (`major`/`minor`/`patch`) to override
   the default rule-set computation.
 

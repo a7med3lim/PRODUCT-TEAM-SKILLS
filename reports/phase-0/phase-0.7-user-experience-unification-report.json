@@ -1,0 +1,83 @@
+{
+  "phase": "0.7",
+  "phase_name": "AI Team Experience Unification & Documentation Completion",
+  "executable": false,
+  "created_at": "2026-08-04T00:00:00Z",
+  "missing_architecture_found_blocking": false,
+  "architectural_conflict_found": false,
+  "ux_architecture_summary": {
+    "unified_stage_sequence": ["User Intent", "Entry Layer Detection", "Required Questions", "Project Manifest Creation", "Project Context Creation", "Workflow Selection", "Skills Execution", "Artifacts Produced", "Approval Points", "Completion"],
+    "new_directory": "docs/user-experience/",
+    "nature": "documentation only, not a new architecture layer -- every claim traces to entry-layer/, runtime/cli/, skills/, workflows/, or artifacts/registry/"
+  },
+  "user_journey_matrix": {
+    "scenarios_documented": 7,
+    "files": ["docs/user-experience/USER_JOURNEYS.md", "docs/user-experience/USER_JOURNEYS.json", "docs/user-experience/SCENARIO_MATRIX.md", "docs/user-experience/SCENARIO_MATRIX.json"],
+    "key_finding": "only 2 of 7 scenarios (New Product, Existing Product Improvement) reach a Constitution-mandated approval gate; the other 5 are intentionally narrower/advisory/short-circuited by the Existing Project Decision Point -- now stated explicitly as one cross-scenario pattern for the first time"
+  },
+  "cli_experience_audit": {
+    "commands_audited": ["start", "intake", "init", "create", "open", "status"],
+    "result": "naming, descriptions, help messages consistent, no fix needed",
+    "gaps_documented_not_fixed": ["intake has no worked output example", "init flag list has no minimal-path visual callout"],
+    "real_gap_found_and_fixed": "runtime/cli/ERROR_HANDLING.md never mapped start/intake failure modes -- added Conditions 10 (Unparseable Entry Request) and 11 (Missing Entry Request)"
+  },
+  "documentation_changes": {
+    "files_created_count": 10,
+    "files_created": [
+      "docs/user-experience/README.md",
+      "docs/user-experience/USER_JOURNEYS.md", "docs/user-experience/USER_JOURNEYS.json",
+      "docs/user-experience/SCENARIO_MATRIX.md", "docs/user-experience/SCENARIO_MATRIX.json",
+      "docs/user-experience/COMMAND_EXPERIENCE.md", "docs/user-experience/COMMAND_EXPERIENCE.json",
+      "docs/user-experience/FAQ.md", "docs/user-experience/FAQ.json"
+    ],
+    "files_modified_count": 6,
+    "files_modified": [
+      "runtime/cli/ERROR_HANDLING.md", "runtime/cli/ERROR_HANDLING.json",
+      "docs/README.md",
+      "docs/documentation-map.md",
+      "docs/skills/README.md",
+      "docs/workflows/README.md"
+    ],
+    "files_not_modified_per_instruction": [
+      "PROJECT_CONSTITUTION.md",
+      "skills/orchestrator/*",
+      "runtime/error-handling.md, runtime/execution-lifecycle.md (Runtime contracts)",
+      "any skill's responsibilities"
+    ]
+  },
+  "missing_gaps": [
+    {
+      "gap": "docs/skills/README.md and docs/workflows/README.md missing 6 individual summary pages",
+      "items": ["existing-project-analyzer", "design-system-engineer", "prompt-engineer", "design-system-only workflow", "migration workflow", "prompt-engineering-only workflow"],
+      "note": "pre-existing gap from Phase D/E/F and Phase 0.4; canonical definitions complete and current; stale counts referencing them corrected this phase; individual pages not authored to avoid scope creep"
+    },
+    { "gap": "intake command has no worked output example", "severity": "minor" },
+    { "gap": "init flag list has no minimal-path visual callout", "severity": "minor" },
+    { "gap": "Entry Layer confidence-threshold policy unspecified", "note": "carried forward from Phase 0.6, unchanged" }
+  ],
+  "validation_results": {
+    "json_validation": "full repo sweep, zero failures",
+    "md_json_parity": "verified, zero missing companions in docs/user-experience/ core contract",
+    "scenario_coverage_check": "all 7 scenarios present in USER_JOURNEYS/SCENARIO_MATRIX/FAQ, exact match against entry-layer/DECISION_RULES.md",
+    "broken_links_check": "zero broken links found in docs/user-experience/README.md, docs/README.md, docs/documentation-map.md",
+    "duplicate_responsibility_check": "confirmed via filesystem mtime -- orchestrator/Constitution/Runtime contracts untouched this session",
+    "architecture_validation": {
+      "entry_layer_no_duplication_of_project_intake_orchestrator_cli_runtime": true,
+      "cli_no_duplication_of_entry_layer_runtime": true,
+      "documentation_creates_no_new_authority": true
+    }
+  },
+  "runtime_readiness_impact": [
+    "single cross-referenced map of every user-facing stage a future Execution Engine would need to drive",
+    "explicit list of gated vs ungated terminal states, informing a future Policy Engine's gate logic",
+    "complete 11-condition CLI error taxonomy with no command-surface gaps"
+  ],
+  "readiness_score": 90,
+  "readiness_breakdown": {
+    "journey_scenario_documentation_completeness": 20,
+    "cli_experience_audit_rigor": 18,
+    "documentation_governance": 17,
+    "architecture_validation": 20,
+    "validation_rigor": 15
+  }
+}

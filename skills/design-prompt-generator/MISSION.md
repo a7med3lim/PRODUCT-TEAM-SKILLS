@@ -25,6 +25,13 @@ correctly on an approved specification — specifically:
 - A clean separation between target-agnostic design intent and target-specific phrasing, so the
   same artifact serves multiple present and future design engines without a schema break per
   engine.
+- When a project's invocation names a broader consuming tool — Figma AI, an external AI coding
+  tool (Cursor, v0, Bolt, Lovable), or an external AI UI generator — the corresponding derivative
+  artifact (`figma-design-prompt`, `implementation-context`, `component-generation-guide`) carries
+  the same fidelity and traceability guarantee as `design-generation-prompt` itself: every field
+  resolves to a named upstream artifact or is marked `absent_by_design`/`null` with a reason, never
+  invented. This is the same mandate applied to a wider, still strictly vendor-agnostic set of
+  consuming tools — not a broadening of what this role is accountable for.
 
 `design-prompt-generator` is accountable for the *fidelity and traceability* of the transformation
 — not for the underlying design decisions themselves (owned by `ui-designer`,

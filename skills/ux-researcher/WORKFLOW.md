@@ -25,9 +25,14 @@
    `orchestrator` to route to `product-manager`.
 9. **Self-review** the draft package against `QUALITY_CHECKLIST.md` and `REVIEW_CRITERIA.md`;
    revise for gaps, invented certainty, or unlinked pain points that could be linked.
-10. **Emit** `ux-research-package.md` + `ux-research-package.json` per `ARTIFACT_RULES.md`, with
-    `status: draft`, and return control to `orchestrator`.
-11. **Await routing**: `orchestrator` may forward the package to `ux-architect`, request revision,
+10. **Structure the psychology layer.** From the same evidence gathered in steps 3–7, draft the
+    eight `user-psychology-profile` analyses (Mental Models, Cognitive Load, Decision-Making,
+    Trust, Motivation, Emotional Journey, Behavioral Triggers, Friction) per `OUTPUT_CONTRACT.md`.
+    Every entry cites a `source`; a category with no supporting evidence is left as an empty array
+    and logged in `open_gaps`, never fabricated.
+11. **Emit** `ux-research-package.md` + `.json` and `user-psychology-profile.md` + `.json` per
+    `ARTIFACT_RULES.md`, both with `status: draft`, and return control to `orchestrator`.
+12. **Await routing**: `orchestrator` may forward the packages to `ux-architect`, request revision,
     or route a scope conflict to `product-manager`. On revision request, return to step 3 with the
     added context; on approval, `orchestrator` updates `status` to `in_review`/`approved` via
-    `project-lifecycle-manager`.
+    `project-lifecycle-manager` for both artifacts.

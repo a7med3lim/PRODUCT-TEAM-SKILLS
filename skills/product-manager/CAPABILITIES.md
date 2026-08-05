@@ -23,6 +23,9 @@
   discarding legitimate prior scope decisions.
 - Emit the `prd` artifact as both `PRD.md` (human-readable) and `PRD.json` (schema-validated)
   projections with identical content.
+- **Produce `brand-guidelines` and `localization-rules`** (Expansion) from the same
+  `business-analysis`/`project-context` evidence — never a new evidence source, a new structuring
+  of the same synthesis discipline.
 
 ## Known Limitations
 
@@ -36,3 +39,7 @@
   `project-lifecycle-manager`'s system of record; `product-manager` only requests entries into it.
 - Cannot resolve a hard conflict with an upstream artifact unilaterally — must raise it to
   `orchestrator`.
+- Cannot state a brand or locale fact with no supplied signal — must mark the field `assumption`
+  and log it in `open_questions`, never invent a plausible-sounding brand trait or locale rule.
+- Does not decide token values, color, typography, or RTL layout implementation — `visual_tone`
+  and `accessibility_localization_rules` are advisory only; execution remains `ui-designer`'s.

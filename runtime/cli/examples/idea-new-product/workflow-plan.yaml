@@ -1,0 +1,89 @@
+artifact_type: workflow-plan
+schema: runtime/cli/schemas/workflow-plan.schema.json
+project_id: proj-example-inbox-triage
+version: "1.0"
+created_at: "2026-07-31T09:00:05Z"
+status: draft
+project_type: idea
+workflow_id: new-product
+steps:
+  - step_id: "1"
+    skill: project-intake
+    required_inputs: []
+    produces: ["project-context"]
+    condition: required
+    parallel_group: null
+    gate_after: false
+  - step_id: "2"
+    skill: business-analyst
+    required_inputs: ["project-context"]
+    produces: ["business-analysis"]
+    condition: required
+    parallel_group: null
+    gate_after: true
+  - step_id: "3"
+    skill: design-intelligence-analyzer
+    required_inputs: ["project-context", "business-analysis"]
+    produces: ["design-intelligence-report"]
+    condition: "conditional:foundation-creation mode, no existing system"
+    parallel_group: "3-4"
+    gate_after: false
+  - step_id: "4"
+    skill: technology-advisor
+    required_inputs: ["project-context"]
+    produces: ["technology-recommendation"]
+    condition: "conditional:no stated technology constraints"
+    parallel_group: "3-4"
+    gate_after: false
+  - step_id: "5"
+    skill: product-manager
+    required_inputs: ["business-analysis", "design-intelligence-report", "technology-recommendation"]
+    produces: ["prd", "brand-guidelines", "localization-rules"]
+    condition: required
+    parallel_group: null
+    gate_after: true
+  - step_id: "6"
+    skill: ux-researcher
+    required_inputs: ["prd", "business-analysis"]
+    produces: ["ux-research-package", "user-psychology-profile"]
+    condition: required
+    parallel_group: null
+    gate_after: true
+  - step_id: "7"
+    skill: ux-architect
+    required_inputs: ["prd", "ux-research-package", "design-intelligence-report"]
+    produces: ["ux-decision-record"]
+    condition: required
+    parallel_group: null
+    gate_after: true
+  - step_id: "8"
+    skill: ui-designer
+    required_inputs: ["ux-decision-record", "design-intelligence-report", "technology-recommendation"]
+    produces: ["ui-specification"]
+    condition: required
+    parallel_group: null
+    gate_after: true
+  - step_id: "9"
+    skill: design-prompt-generator
+    required_inputs: ["ui-specification"]
+    produces: ["design-generation-prompt"]
+    condition: required
+    parallel_group: null
+    gate_after: false
+  - step_id: "10"
+    skill: ui-designer
+    required_inputs: ["ui-specification", "design-generation-prompt"]
+    produces: ["figma-hand-off-package"]
+    condition: required
+    parallel_group: null
+    gate_after: false
+  - step_id: "11"
+    skill: project-delivery-generator
+    required_inputs: ["prd", "ux-research-package", "ux-decision-record", "ui-specification", "figma-hand-off-package"]
+    produces: ["project-delivery-package"]
+    condition: required
+    parallel_group: null
+    gate_after: false
+rationale: >
+  project_type "idea" maps to the new-product workflow per architecture/workflow-map.md's
+  Selection Logic table -- the full pipeline, since no existing system exists to scope against.

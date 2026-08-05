@@ -1,0 +1,149 @@
+{
+  "artifact_type": "git-release-preparation-audit",
+  "phase": "1.4.4",
+  "mode": "READ -> ANALYZE -> REPORT ONLY",
+  "files_modified": [],
+  "git_commands_executed": ["status", "diff", "log", "remote -v", "check-ignore", "ls-files", "rev-list", "config --get/--list"],
+  "commit_performed": false,
+  "push_performed": false,
+  "summary": {
+    "1_git_state": "INFORMATIONAL_ACTION_REQUIRED",
+    "2_repository_tracking": "PASS_WITH_FINDINGS",
+    "3_gitignore_audit": "PASS",
+    "4_release_scope": "PASS",
+    "5_version_validation": "PASS_WITH_FINDINGS",
+    "6_final_github_readiness": "SCORED"
+  },
+  "github_readiness_score": 85,
+  "score_out_of": 100,
+  "areas": [
+    {
+      "area": "Git State",
+      "branch": "main",
+      "head_commit": "698e325624580b5841d4e785ecf818cca7bbfeee",
+      "head_summary": "Release: v1.3.0 -- Project Delivery Layer",
+      "head_date": "2026-07-30",
+      "remote": {
+        "name": "origin",
+        "url": "https://github.com/a7med3lim/PRODUCT-TEAM-SKILLS.git",
+        "ahead_of_origin_main": 0,
+        "behind_origin_main": 0,
+        "note": "origin/main is at the same commit as local HEAD (698e325) -- a push right now would publish nothing new"
+      },
+      "working_tree_diff": {
+        "tracked_files_modified": 198,
+        "untracked_files_true_count": 312,
+        "untracked_files_porcelain_collapsed_count": 74,
+        "porcelain_collapse_note": "default git status collapses whole untracked directories into one '??' line; true per-file count requires git ls-files --others --exclude-standard",
+        "files_staged": 6,
+        "staged_file_note": "6 renames (AUDIT_REPORT.md, RELEASE_NOTES_v1.0.0-v1.3.0.md, repository-tree.md -> reports/archive/) were already staged when this audit began; this audit did not stage them and did not unstage them",
+        "files_deleted_git_sense": 0,
+        "total_distinct_changed_files": 510
+      },
+      "intended_v1_4_0_state_matches_push": false,
+      "match_note": "A push today publishes nothing (HEAD == origin/main). Publishing v1.4.0 requires an explicit commit first. Once committed, the working tree content is a coherent, internally consistent v1.4.0 snapshot per this and the three preceding audits."
+    },
+    {
+      "area": "Repository Tracking",
+      "result": "PASS_WITH_FINDINGS",
+      "important_files_tracked": "files exist on disk (confirmed in Phases 1.4.1-1.4.3); git tracking state is the finding below",
+      "untracked_directories_never_committed": [
+        "runtime/engine/", "runtime/cli/", "runtime-governance/", "entry-layer/",
+        "skills/existing-project-analyzer/", "skills/design-system-engineer/", "skills/prompt-engineer/",
+        "workflows/design-system-only/", "workflows/migration/", "workflows/prompt-engineering-only/",
+        "docs/system-map/", "docs/artifacts/", "docs/user-experience/", "docs/contributing/",
+        "docs/development/", "docs/reference/", "reports/phase-0/", "reports/phase-1/",
+        "reports/archive/ (12 of 18 files there)"
+      ],
+      "finding_high": "The entire Runtime Engine specification and Runtime Governance layer -- this release's headline feature -- is completely invisible to git until the next commit. A narrowly-scoped or manually curated git add risks omitting it entirely.",
+      "critical_docs_ignored": false,
+      "runtime_governance_spec_files_missing_from_tracking": true,
+      "accidental_generated_files_found": false,
+      "generated_file_scan": "searched for __pycache__, *.pyc, node_modules, files over 1MB -- none found; every untracked file is legitimate hand-authored content",
+      "project_constitution_md_note": "shows modified vs HEAD (78 insertions, 160 deletions); predates Phase 1.4.1-1.4.4 entirely (mtime 2026-07-30, before this remediation arc); independently re-confirmed untouched by every phase since"
+    },
+    {
+      "area": "Gitignore Audit",
+      "result": "PASS",
+      "gitignore_path": ".gitignore",
+      "gitignore_tracked": true,
+      "gitignore_last_commit": "d503cda",
+      "gitignore_rules": [".DS_Store", "Thumbs.db", ".vscode/", ".idea/", "*.swp", ".env", ".env.local", "*.log"],
+      "ds_store_files_found": 4,
+      "ds_store_locations": ["./.DS_Store", "playbooks/.DS_Store", "templates/.DS_Store", "skills/.DS_Store"],
+      "ds_store_ignored_correctly": true,
+      "node_modules_found": false,
+      "node_modules_note": "not applicable -- Markdown/JSON-only repository, no package manager",
+      "temp_files_found": false,
+      "ide_files_found": false,
+      "local_reports_concern": "not applicable -- reports/ is intentional, committed release documentation, not local-only scratch output",
+      "secrets_found": false,
+      "secret_scan_patterns": ["AWS key pattern", "PEM/private-key headers", "generic api_key= assignments", ".env* files"],
+      "globally_ignored_file": {
+        "path": ".claude/settings.local.json",
+        "ignored_via": "~/.config/git/ignore (**/.claude/settings.local.json)",
+        "not_repo_gitignore": true,
+        "content_risk": "none -- local Bash-permission allowlist only, no credentials"
+      },
+      "conclusion": "no sensitive files will be pushed"
+    },
+    {
+      "area": "Release Scope",
+      "result": "PASS",
+      "phases_verified": [
+        {"phase": "0.4", "deliverable": "requested_scope decision point, 3 new workflows", "present": true},
+        {"phase": "0.5", "deliverable": "runtime/cli/ (wizard, bootstrap, generated files, reference, 6 schemas)", "present": true},
+        {"phase": "0.6", "deliverable": "entry-layer/ (6-file contract)", "present": true},
+        {"phase": "0.7", "deliverable": "docs/user-experience/", "present": true},
+        {"phase": "0.8", "deliverable": "docs/system-map/, docs/artifacts/, docs/KNOWLEDGE_INDEX.md, docs/DOCUMENTATION_RULES.md", "present": true},
+        {"phase": "1", "deliverable": "runtime/engine/ (9 core spec files, 10 modules, schemas, examples)", "present": true},
+        {"phase": "1.1", "deliverable": "reports/phase-1/phase-1.1-runtime-integration-audit.{md,json}", "present": true},
+        {"phase": "1.2", "deliverable": "reports/phase-1/phase-1.2-runtime-hardening-report.{md,json}", "present": true},
+        {"phase": "1.3", "deliverable": "runtime-governance/ (6 doc pairs)", "present": true},
+        {"phase": "1.4", "deliverable": "reports/pre-release-architecture-audit.{md,json}", "present": true},
+        {"phase": "1.4.1", "deliverable": "reports/pre-release-remediation-report.{md,json}", "present": true},
+        {"phase": "1.4.2", "deliverable": "reports/pre-release-final-verification.{md,json}", "present": true},
+        {"phase": "1.4.3", "deliverable": "reports/release-polish-report.{md,json}, reports/archive/, RELEASE_NOTES_v1.4.0.md", "present": true}
+      ],
+      "documentation_included": true,
+      "runtime_specification_included": true,
+      "governance_specification_included": true,
+      "schemas_included": true,
+      "schemas_locations": ["runtime/cli/schemas/ (6 files)", "runtime/engine/schemas/ (5 files)"],
+      "examples_included": true,
+      "examples_locations": ["examples/ (6 projects + README)", "runtime/engine/examples/ (3 files)"],
+      "reports_included": true,
+      "reports_organization": "reports/phase-0/ (12 files), reports/phase-1/ (8 files), reports/archive/ (18 files), reports/ root (8 files)"
+    },
+    {
+      "area": "Version Validation",
+      "result": "PASS_WITH_FINDINGS",
+      "package_manifest_json": {"version": "1.4.0", "available_skills": 17, "available_workflows": 11, "consistent": true},
+      "changelog_md_latest_entry": "## [1.4.0] -- Existing-Project Flows, Runtime Specification & Pre-Release Hardening (Phases 0.4-1.4.1)",
+      "readme_current_row": "v1.4.0 (current) | Phases 0.4-1.4.1 | ...",
+      "versioning_md_v1_4_0_bullet": "describes Phases 0.4-1.4.1 scope",
+      "release_notes_v1_4_0_md_scope": "explicitly covers Phases 0.4 through 1.4.3",
+      "finding_medium": "CHANGELOG.md, README.md, and docs/VERSIONING.md's v1.4.0 entries say 'Phases 0.4-1.4.1', written during Phase 1.4.1 before Phases 1.4.2/1.4.3 existed. RELEASE_NOTES_v1.4.0.md (written in 1.4.3) correctly covers through 1.4.3. This repository's own DOCUMENTATION_RULES.md establishes that historical version-log entries are not rewritten after the fact, so this is an expected, explainable gap rather than a fabrication -- but it is a real inconsistency a release author should resolve (append an addendum, or confirm the omission is intentional). Not fixed by this audit (read-only).",
+      "other_inconsistencies_found": false,
+      "canonical_counts_agreement": "all 4 documents agree on 17 skills / 11 workflows / 31 artifacts / 8 project types"
+    }
+  ],
+  "recommended_git_commands_not_executed": [
+    "git status",
+    "git add -A",
+    "git status",
+    "git commit -m \"Release: v1.4.0 -- Existing-Project Flows, Runtime Engine & Pre-Release Hardening\"",
+    "git push origin main",
+    "git tag -a v1.4.0 -m \"v1.4.0 -- Existing-Project Flows, Runtime Engine & Pre-Release Hardening\"",
+    "git push origin v1.4.0"
+  ],
+  "score_rationale": "85/100. All content-level checks (documentation, schemas, enums, boundaries, links) independently re-confirmed clean and unaffected by git-specific findings. -10 for the git-commit gap (HEAD still at v1.3.0, push publishes nothing). -3 for the Phases-0.4-1.4.1 vs 0.4-1.4.3 version-label inconsistency. -2 for the Runtime Engine/Governance layer being entirely untracked, risking accidental omission from a narrowly-scoped commit.",
+  "remaining_risks": [
+    "Nothing committed past v1.3.0 -- a push right now publishes nothing new",
+    "6 files already staged for reasons outside this audit's visibility -- verify intent before committing",
+    "Runtime Engine, Runtime Governance, Entry Layer, and 3 newest skills/workflows entirely untracked by git -- a scoped/manual git add risks omitting them",
+    "Version-label inconsistency: CHANGELOG.md/README.md/docs/VERSIONING.md say Phases 0.4-1.4.1; RELEASE_NOTES_v1.4.0.md correctly covers through 1.4.3 -- not fixed (read-only)",
+    "Carried forward unchanged from Phases 1.4.1-1.4.3: deferred-vs-pending vocabulary decision, design-intelligence-analyzer's 8-value enum, orchestrator's un-restructured human_response field shape, 4 remaining .DS_Store files (git-ignored, cosmetic)"
+  ],
+  "next_step": "Waiting for approval before any commit or push. No files were modified. No git commit or push was performed."
+}

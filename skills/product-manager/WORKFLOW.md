@@ -33,8 +33,14 @@
     revise steps 7–11 before proceeding. Do not emit an artifact that fails its own checklist.
 13. **Assemble the `prd`** artifact per `OUTPUT_CONTRACT.md`, populate both `PRD.md` and
     `PRD.json` with identical content, and set `status: "draft"`.
-14. **Return the `prd`** to `orchestrator`, along with any pending `decision-record` request from
-    step 5 and any conflicts flagged against upstream artifacts.
-15. **On revision request** (from `orchestrator`, following human or downstream-skill feedback):
-    re-enter at the relevant step, bump the `prd`'s `version`, and re-run the checklist before
-    re-emitting.
+14. **Draft `brand-guidelines` and `localization-rules`** (Expansion): from the same
+    `business-analysis`/`project-context` evidence, populate each field or mark it an `assumption`/
+    `open_question` where no signal exists. Never invent a brand trait or locale rule with no
+    traceable basis.
+15. **Emit `brand-guidelines.md`/`.json` and `localization-rules.md`/`.json`** per
+    `ARTIFACT_RULES.md`, `status: "draft"`.
+16. **Return all three artifacts** to `orchestrator`, along with any pending `decision-record`
+    request from step 5 and any conflicts flagged against upstream artifacts.
+17. **On revision request** (from `orchestrator`, following human or downstream-skill feedback):
+    re-enter at the relevant step, bump the affected artifact's `version`, and re-run the
+    checklist before re-emitting.

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "constitution-finalization-report",
+  "mode": "implementation_executed_with_approval",
+  "phase": "Runtime Phase 0.3 - Constitution MD/JSON Finalization",
+  "stop_after_this_phase": true,
+
+  "files_changed": {
+    "created": [
+      { "file": "PROJECT_CONSTITUTION.json", "description": "Structured governance index; Pattern B (not a content mirror); matches required schema exactly; contains none of the forbidden categories" }
+    ],
+    "modified": [
+      { "file": "PROJECT_CONSTITUTION.md", "change": "Sections 3-8 hardened/removed/renumbered; version 1.0.0 -> 1.1.0; Change History entry added" },
+      { "file": "skills/_foundation/SKILL_STANDARD.md", "citation_corrections": 8 },
+      { "file": "skills/_foundation/HANDOFF_STANDARD.md", "citation_corrections": 3 },
+      { "file": "skills/_foundation/REVIEW_STANDARD.md", "citation_corrections": 1 },
+      { "file": "skills/_foundation/APPROVAL_STANDARD.md", "citation_corrections": 3 },
+      { "file": "skills/_foundation/AUDIT_STANDARD.md", "citation_corrections": 1 },
+      { "file": "skills/_foundation/README.md", "citation_corrections": 2 },
+      { "file": "skills/_foundation/ARTIFACT_STANDARD.md", "citation_corrections": 4 },
+      { "file": "skills/_foundation/CONSTITUTION_CHECK_STANDARD.md", "citation_corrections": 1, "additional_fix": "stale reference to removed Constitution Section 8 repointed to Skill Contract Layer (skills/orchestrator/DECISION_RULES.md)" },
+      { "file": "skills/_foundation/SKILL_FILE_STANDARD.md", "citation_corrections": 1 },
+      { "file": "skills/_foundation/REFERENCES.md", "citation_corrections": 1 },
+      { "file": "skills/_foundation/SKILL_CONTRACT_STANDARD.md", "citation_corrections": 1 },
+      { "file": "skills/_foundation/skill-contract.schema.json", "citation_corrections": 1 },
+      { "file": "runtime/installation-lifecycle.md", "citation_corrections": 1 },
+      { "file": "runtime/workspace-generator.md", "citation_corrections": 2 },
+      { "file": "runtime/execution-lifecycle.md", "citation_corrections": 6 },
+      { "file": "runtime/error-handling.md", "citation_corrections": 6, "note": "includes resolving one ambiguous dual citation ('Principles 4 and 7') to 'Principles 1 and 6'" },
+      { "file": "runtime/cursor/README.md", "citation_corrections": 1 },
+      { "file": "runtime/chatgpt/README.md", "citation_corrections": 3 },
+      { "file": "runtime/claude/README.md", "citation_corrections": 1 },
+      { "file": "runtime/shared/README.md", "citation_corrections": 3 },
+      { "file": "runtime/gemini/README.md", "citation_corrections": 4 }
+    ],
+    "total_files_changed": 23,
+    "total_citation_corrections": 55
+  },
+
+  "sections_moved": [
+    { "section": "3 - Agent Authority Model (12-role table)", "destination": "Skill Contract Layer - each skill's own RESPONSIBILITIES.md" },
+    { "section": "4 - Artifact Lifecycle (six-stage diagram)", "destination": "Runtime/Artifact Standard Layer - skills/_foundation/ARTIFACT_STANDARD.md" },
+    { "section": "5 - Review System (five-stage sequence + four-value outcome list)", "destination": "Skill Contract Layer - REVIEW_STANDARD.md, AUDIT_STANDARD.md" },
+    { "section": "6 - Approval Governance (Approval Agent can/cannot list)", "destination": "Skill Contract Layer - skills/approval-agent/RESPONSIBILITIES.md" },
+    { "section": "7 - Orchestrator Rules (entire section)", "destination": "Skill Contract Layer - skills/orchestrator/RESPONSIBILITIES.md, DECISION_RULES.md" },
+    { "section": "8 - Standard Product Flow (entire section, including Figma Handoff Prompt naming)", "destination": "Workflow/Architecture Layer - architecture/workflow-map.md; Figma-specific naming dropped, not relocated" }
+  ],
+
+  "vocabulary_fixed": {
+    "artifact_lifecycle": {
+      "before": ["Draft", "Review", "Audit", "Approval", "Approved", "Consumed"],
+      "after_canonical": ["draft", "in_review", "approved", "superseded"],
+      "constitution_now_states": "policy only (fixed, non-skippable, no regression except new-version re-entry), points to Artifact Standard for the specific model"
+    },
+    "approval_outcomes": {
+      "before": ["Approved", "Needs Revision", "Rejected", "Blocked"],
+      "after_canonical": ["approved", "approved_with_conditions", "rejected", "deferred"],
+      "constitution_now_states": "policy only (every review resolves to one closed-set outcome), points to Skill Contract Layer for the specific vocabulary"
+    },
+    "old_terminology_confirmed_removed": true,
+    "principle_citation_corrections": 55
+  },
+
+  "constitution_health_score": {
+    "before": 68,
+    "after": 93,
+    "deductions_after": [
+      { "points": 5, "reason": "Principle 8's own text still reads 'Product Owner' not 'Product Manager' - a pre-existing wording issue inside Section 2's immutable principle text, which this phase's scope (Sections 3-8 only, 'do not introduce new principles') did not authorize touching. Flagged for a future, separately-scoped Change Management proposal, not silently corrected." },
+      { "points": 2, "reason": "No fully independent re-audit was separately commissioned for this specific implementation pass, beyond the verification run inline during this phase." }
+    ]
+  },
+
+  "runtime_compatibility_status": {
+    "status": "ready",
+    "constitution_json_schema_match": true,
+    "forbidden_categories_absent": true,
+    "policy_engine_ready": true,
+    "note": "PROJECT_CONSTITUTION.json's principles[] array now gives a Policy Engine correct-by-construction citations for the first time; the 55 citation corrections mean a Policy Engine built from skills/_foundation/ or runtime/* today would not inherit any previously wrong-numbered rule."
+  },
+
+  "validation_results": [
+    { "check": "markdown_consistency", "method": "header sequence 1-8, no gaps, no dangling section-number cross-references", "result": "pass" },
+    { "check": "json_validation", "method": "python3 json.load on PROJECT_CONSTITUTION.json", "result": "pass" },
+    { "check": "forbidden_term_figma_handoff", "result": "pass", "detail": "none found, removed with Section 8" },
+    { "check": "forbidden_term_product_owner", "result": "found_not_fixed", "detail": "found once, in Principle 8's own pre-existing text; disclosed, not corrected in this pass since Section 2 was out of this phase's authorized scope" },
+    { "check": "forbidden_term_specific_skill_names", "result": "pass", "detail": "none in force; one historical mention of 'Orchestrator' survives only inside the past-tense Change History entry describing what was removed" },
+    { "check": "forbidden_term_workflow_names", "result": "pass" },
+    { "check": "forbidden_term_project_types", "result": "pass" },
+    { "check": "independence_from_current_skills", "result": "pass", "detail": "Section 3 makes no reference to any specific agent" },
+    { "check": "independence_from_current_workflows", "result": "pass", "detail": "Section 8 removed in full" },
+    { "check": "independence_from_runtime_implementation", "result": "pass", "detail": "Section 4's lifecycle is now a policy pointer, not a runtime-specific diagram" }
+  ],
+
+  "final_status": "Phase complete. Constitution hardened to framework-level, product-agnostic, domain-agnostic, runtime-independent form per the six-category allow list. PROJECT_CONSTITUTION.json created matching the required structured schema. Canonical vocabulary (4-state artifact lifecycle, 4-value approval outcome) confirmed as the only vocabulary the Constitution references. 55 principle-citation errors corrected across 22 files in skills/_foundation/ and runtime/*. One pre-existing issue (Principle 8's 'Product Owner' wording) disclosed but not fixed, as out of this phase's authorized scope. Stopping per instruction - no further phase begins without separate approval."
+}

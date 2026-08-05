@@ -46,6 +46,11 @@ Used by `orchestrator` (automated pass) and the human approval gate to approve o
   `status`) are all present and correctly typed.
 - No placeholder or filler language anywhere in the artifact.
 
+## Brand & Localization (Expansion)
+- `brand-guidelines`/`localization-rules` are present alongside `prd`.
+- Every field is sourced or marked `assumption`; no fabricated brand/locale claim.
+- Neither artifact makes a token/visual/layout decision.
+
 ## Rejection Triggers
 
 - Any of the above checks fails.

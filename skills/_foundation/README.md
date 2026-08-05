@@ -12,7 +12,7 @@ and is not listed in `skills/index.json`'s roster) — it is the shared rulebook
 | [`SKILL_STANDARD.md`](SKILL_STANDARD.md) | The main constitution: what a Skill is, the three-layer architecture (Universal/Domain/Project), the mandatory lifecycle, six core principles, responsibility boundaries, artifact-driven execution, review philosophy, extension rules. |
 | [`SKILL_FILE_STANDARD.md`](SKILL_FILE_STANDARD.md) | The mandatory 20-file structure every skill directory must have, with a full section-to-file map. |
 | [`SKILL_CONTRACT_STANDARD.md`](SKILL_CONTRACT_STANDARD.md) + [`skill-contract.schema.json`](skill-contract.schema.json) | The JSON contract (`skill-manifest.json`) every skill must provide, and its machine-checkable schema. |
-| [`ARTIFACT_STANDARD.md`](ARTIFACT_STANDARD.md) | Artifact lifecycle, ownership, metadata, validation, versioning — specializes Constitution principle 3. |
+| [`ARTIFACT_STANDARD.md`](ARTIFACT_STANDARD.md) | Artifact lifecycle, ownership, metadata, validation, versioning — specializes Constitution principle 1. |
 | [`REVIEW_STANDARD.md`](REVIEW_STANDARD.md) | Self Review and Peer Review mechanics, required checklist categories, blocking vs. non-blocking findings, review output format. |
 | [`AUDIT_STANDARD.md`](AUDIT_STANDARD.md) | The universal rule behind `audit-agent`: independent evaluation, evidence-cited findings, and the non-negotiable "never fixes work" boundary. |
 | [`APPROVAL_STANDARD.md`](APPROVAL_STANDARD.md) | The universal rule behind `approval-agent`: package assembly, decision capture, and the non-negotiable "never approves itself" boundary. |
@@ -41,5 +41,5 @@ and is not listed in `skills/index.json`'s roster) — it is the shared rulebook
   exist under `skills/`).
 - It does not modify `orchestrator`, any existing skill, any workflow, or
   `PROJECT_CONSTITUTION.md`.
-- It grants no skill new authority — adding a skill still requires the Constitution Principle 8
+- It grants no skill new authority — adding a skill still requires the Constitution Section 7
   proposal-review process.

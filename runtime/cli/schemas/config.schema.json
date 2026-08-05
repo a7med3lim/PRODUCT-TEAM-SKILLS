@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/cli/config.schema.json",
+  "title": "config.yaml Schema (Phase 0.5 CLI configuration, any tier)",
+  "description": "Schema for a single-tier config.yaml (Global/User/Workspace/Project, per runtime/cli/CONFIG.md). Every key belongs to exactly one of four namespaces; no other namespace is valid, per CONFIG.md's Governance Boundary.",
+  "type": "object",
+  "properties": {
+    "output": {
+      "type": "object",
+      "properties": {
+        "format": { "type": "string", "enum": ["text", "json"] },
+        "color": { "type": "string", "enum": ["auto", "always", "never"] }
+      },
+      "additionalProperties": false
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "default": { "type": "string", "enum": ["claude", "chatgpt", "gemini", "cursor", "qwen", "local-models"] }
+      },
+      "additionalProperties": false
+    },
+    "project": {
+      "type": "object",
+      "description": "Project tier only. Written by runtime/cli/INIT_WIZARD.md Phase 2; never a project-context.yaml/workflow-plan.yaml field.",
+      "properties": {
+        "language": { "type": "string", "minLength": 2 },
+        "workspace_path": { "type": "string" },
+        "extensions": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["custom-skills", "custom-workflows", "custom-playbooks", "custom-knowledge"] }
+        },
+        "ai_providers": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["claude", "chatgpt", "gemini", "cursor", "qwen", "local-models"] }
+        },
+        "figma_enabled": { "type": "boolean" },
+        "git_init": { "type": "string", "enum": ["init", "skip"] },
+        "output_path": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

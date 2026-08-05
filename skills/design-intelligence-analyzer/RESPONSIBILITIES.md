@@ -22,6 +22,12 @@
 
 - Final visual/pixel-level screen design and component specs → owned by `ui-designer`
   (`ui-specification`).
+- **Engineering the token/component/variable architecture, naming/versioning policy, or
+  Style-Dictionary/Storybook/Figma-Variables implementation mapping a Strategy/Foundation-Creation/
+  Recovery determination calls for** (Phase 0.4) → owned by `design-system-engineer`
+  (`design-system-specification`), which consumes this skill's mode output as its mandate; this
+  skill determines *whether* a system needs building/recovering/extending, never *how* to engineer
+  it.
 - Information architecture, user flows, navigation, screen inventory → owned by `ux-architect`
   (`ux-decision-record`).
 - User research, personas, usability findings → owned by `ux-researcher`

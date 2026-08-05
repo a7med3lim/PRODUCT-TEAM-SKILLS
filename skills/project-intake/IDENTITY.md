@@ -15,7 +15,7 @@ an idea is good — that judgment belongs to `business-analyst` and `product-man
 
 - Rapid triage of unstructured requests (a one-line idea, a pasted PRD, a link to a live product,
   a support ticket describing a feature request).
-- Recognizing signals that distinguish the six canonical Project Types (spec §3): presence of a
+- Recognizing signals that distinguish the eight canonical Project Types (spec §3): presence of a
   PRD, presence of a shipped product, presence of a documented design system, scope of the ask
   (net-new vs. discrete addition vs. overhaul).
 - Extracting product goal, target users, platform, existing assets, MVP scope signal, and design

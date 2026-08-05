@@ -1,0 +1,108 @@
+{
+  "phase": "1.1",
+  "phase_name": "Runtime Integration Alignment Audit",
+  "audit_only": true,
+  "files_modified_besides_this_report": [],
+  "created_at": "2026-08-06T00:00:00Z",
+  "current_architecture_status": {
+    "flow": "Human -> Entry Layer -> AI Team CLI -> Project Manifest -> Project Context -> Orchestrator -> Workflow -> Skills -> Artifacts -> Runtime (specified, not implemented)",
+    "headline_finding": "Runtime Engine specification contains no authority violation and no redesign of anything upstream; every gap found is a cross-reference/documentation gap, not a contract violation"
+  },
+  "integration_matrix": [
+    { "area": "Constitution", "status": "aligned", "notes": "every Runtime Authority Contract item traces to a correctly-numbered principle" },
+    { "area": "Orchestrator", "status": "one_directional_gap", "notes": "Runtime bounds itself around Orchestrator correctly; skills/orchestrator/* has zero references back to Runtime (F1)" },
+    { "area": "Entry Layer", "status": "aligned_out_of_scope", "notes": "no Runtime references either direction, correctly -- entry-layer runs pre-Runtime" },
+    { "area": "CLI", "status": "partial", "notes": "2/7 commands mapped (status, continue); 2/7 correctly unmapped (start, intake); 3/7 missing a mapping that should exist (init, create, open) (F2)" },
+    { "area": "Project Manifest", "status": "partial", "notes": "ownership boundary correct; workflow_id/workflow_plan_version tracked in two files with no explicit cross-file authority rule (F3)" },
+    { "area": "Project Context", "status": "aligned", "notes": "remains project-intake's governed artifact, Runtime never duplicates it" },
+    { "area": "Skills Contracts", "status": "aligned_minor_gap", "notes": "17/17 have input/output/artifact-ownership contracts; 16/17 have null artifact_governance field in skill-manifest.json, harmless to Runtime (F4)" },
+    { "area": "Workflow Definitions", "status": "aligned_minor_gap", "notes": "11/11 have entry/skills/artifacts/approval fields; none has explicit exit_condition (F5); 3 workflows' entry conditions require DECISION_RULES.md too (F6)" },
+    { "area": "Artifact Registry", "status": "aligned", "notes": "31/31 have owner, consumers, approval_required; lifecycle and validation requirements correctly satisfied by shared standard + schema pointer, not per-entry fields" },
+    { "area": "Documentation System", "status": "gap", "notes": "docs/ (system-map, knowledge index, documentation rules) has zero references to runtime/engine/ (F7)" }
+  ],
+  "check_1_authority_boundaries": {
+    "result": "no violations found",
+    "runtime_does_not_decide": true,
+    "runtime_does_not_own_business_logic": true,
+    "runtime_does_not_generate_artifacts": true,
+    "runtime_only_enforces_contracts": true,
+    "modules_with_explicit_boundary_never_rules": "10/10, 24 total rules"
+  },
+  "check_2_state_ownership": {
+    "project_context": { "owner": "project-intake", "duplication": false, "sync_rule_present": true },
+    "project_manifest": { "owner": "CLI / Project Initialization Layer", "duplication": false, "sync_rule_present": true },
+    "runtime_state": { "owner": "Runtime Engine Execution Context Store", "duplication": "see F3", "sync_rule_present": "partial" },
+    "workflow_state": { "owner": "workflow-plan.yaml (Orchestrator), referenced not copied", "duplication": false, "sync_rule_present": true },
+    "artifact_lifecycle_state": { "owner": "Artifact Runtime Record (Runtime), authoritative over self-reported artifact status field", "duplication": "by design, resolved", "sync_rule_present": true }
+  },
+  "check_3_orchestrator_runtime_boundary_matrix": [
+    { "decision": "workflow selection", "owner": "Orchestrator" },
+    { "decision": "skill selection / sequencing", "owner": "Orchestrator" },
+    { "decision": "conflict adjudication", "owner": "Orchestrator" },
+    { "decision": "task-assignment content", "owner": "Orchestrator" },
+    { "decision": "structural/schema legality", "owner": "Runtime (Validator)" },
+    { "decision": "status-transition legality", "owner": "Runtime (State Machine)" },
+    { "decision": "execution permission", "owner": "Runtime (Gate Engine + Execution Context Store)" },
+    { "decision": "event acceptance/routing", "owner": "Runtime (Event Router)" },
+    { "decision": "cross-cutting predicate checks", "owner": "Runtime (Policy Engine)" }
+  ],
+  "check_4_skill_execution_contract": {
+    "input_contract": "17/17",
+    "output_contract": "17/17",
+    "artifact_ownership": "17/17",
+    "runtime_compatibility_flag": "none exist, by design -- Runtime treats all skills uniformly via the registry",
+    "finding_f4": "16/17 skill-manifest.json files have artifact_governance: null, only orchestrator's populated; harmless since Policy Engine reads the registry instead"
+  },
+  "check_5_workflow_runtime_readiness": {
+    "entry_condition": "11/11, with caveat F6",
+    "required_skills": "11/11",
+    "expected_artifacts": "11/11",
+    "approval_points": "11/11, counts verified: [5,5,5,5,4,4,1,0,0,0,0]",
+    "exit_condition": "0/11 -- finding F5"
+  },
+  "check_6_artifact_runtime_readiness": {
+    "owner": "31/31",
+    "lifecycle": "satisfied via universal ARTIFACT_STANDARD.md model, correctly not per-entry",
+    "approval_requirement": "31/31",
+    "consumer_list": "31/31",
+    "validation_requirements": "satisfied via schema_location pointer, correctly not per-entry",
+    "missing_fields": "none"
+  },
+  "check_7_cli_runtime_readiness": [
+    { "command": "start", "status": "correctly_unmapped" },
+    { "command": "intake", "status": "correctly_unmapped" },
+    { "command": "init", "status": "missing_mapping" },
+    { "command": "create", "status": "missing_mapping" },
+    { "command": "open", "status": "missing_mapping" },
+    { "command": "status", "status": "mapped" },
+    { "command": "continue", "status": "mapped" }
+  ],
+  "violations": [],
+  "missing_contracts": [
+    { "id": "F1", "item": "Runtime cross-reference", "location": "skills/orchestrator/* (all 20 files)", "severity": "medium" },
+    { "id": "F2", "item": "Runtime Engine mapping", "location": "runtime/cli/CLI_REFERENCE.md init/create/open sections", "severity": "low" },
+    { "id": "F3", "item": "cross-file workflow-tracking authority rule", "location": "project.manifest.schema.json / runtime-state.schema.json", "severity": "low" },
+    { "id": "F4", "item": "populated artifact_governance field", "location": "16 of 17 skill-manifest.json files", "severity": "low" },
+    { "id": "F5", "item": "explicit exit_condition field", "location": "all 11 workflows/*/workflow.json", "severity": "low" },
+    { "id": "F6", "item": "self-sufficiency note for 3 workflows", "location": "migration, design-system-only, existing-product workflow files", "severity": "low" },
+    { "id": "F7", "item": "Runtime Engine cross-reference", "location": "docs/system-map/, docs/KNOWLEDGE_INDEX.md", "severity": "medium" }
+  ],
+  "required_fixes_recommended_not_applied": [
+    "add Runtime-aware note to docs/system-map/README.md and docs/KNOWLEDGE_INDEX.md (closes F7)",
+    "add init/create/open Runtime Engine mapping notes to CLI_REFERENCE.md (closes F2)",
+    "add explicit cross-file authority statement for workflow_id/workflow_plan_version (closes F3)",
+    "add exit_condition field or derivation statement to GATE_MODEL.md/ARCHITECTURE.md (closes F5)",
+    "add cross-reference from 3 affected workflows' WORKFLOW.md to DECISION_RULES.md (closes F6)",
+    "F1 and F4 recommended to remain open -- F1 requires touching skills/orchestrator/*, barred without separate governance decision; F4 is pre-existing and unrelated to Runtime correctness"
+  ],
+  "fixes_applied_this_phase": false,
+  "waiting_for_approval": true,
+  "runtime_readiness_score": 89,
+  "readiness_breakdown": {
+    "authority_boundary_compliance": 25,
+    "state_ownership_clarity": 18,
+    "orchestrator_runtime_boundary": 17,
+    "skill_workflow_artifact_contract_completeness": 20,
+    "cli_integration": 9
+  }
+}

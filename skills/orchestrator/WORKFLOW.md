@@ -62,6 +62,47 @@ is out of scope for this task).
 2.3. Trigger `project-lifecycle-manager` to initialize project state (`mvp-plan` seed,
      `project_id` if newly minted).
 
+2.4. **Existing Project Analyzer invocation (Existing Product / Existing Design System only).**
+     IF `project-context.project_type` is `"existing_product"` or `"existing_design_system"` THEN
+     assign `existing-project-analyzer` before proceeding to step 3, carrying whatever
+     `existing_system_material` was supplied with the original request. Receive
+     `existing-project-analysis` back (or a blocking escalation if no material was supplied — see
+     `skills/existing-project-analyzer/DECISION_RULES.md`). This step is **not a governed gate**
+     (`approval_required: false`) — it proceeds directly once received, and its output becomes
+     optional grounding context for `business-analyst`, `design-intelligence-analyzer`,
+     `technology-advisor`, `ux-architect`, `ui-designer`, and `design-system-engineer`, whichever
+     of those run later in the plan. Never invoked for Idea, PRD, Feature Request, or Redesign
+     projects.
+
+2.5. **Existing Project Decision Point (Phase 0.4).** Once `existing-project-analysis` is
+     received at 2.4, read `project-context.requested_scope` (per
+     `skills/project-intake/DECISION_RULES.md`'s Derivation rules; absent is treated as
+     `"full_evolution"`) and select how much of the rest of the pipeline actually runs, per
+     `DECISION_RULES.md`'s Existing Project Decision Point rule:
+     - **`product_audit`** — terminal. Do not proceed to step 3's workflow-template selection.
+       Route `existing-project-analysis` through `audit-agent` (self-review only, not a
+       Constitution gate — see `existing-project-analyzer/ARTIFACT_RULES.md`), then go directly to
+       step 9 (Complete) with `existing-project-analysis` as the sole deliverable.
+     - **`documentation_recovery`** — run `design-intelligence-analyzer` in **Recovery mode** only
+       (no `business-analyst`, `product-manager`, `ux-researcher`, `ux-architect`, `ui-designer`),
+       then go to step 9 (Complete) with `existing-project-analysis` +
+       `design-intelligence-report` as the deliverables.
+     - **`migration`** — select the `migration` workflow template (`workflows/migration/`) instead
+       of `existing-product` at step 3.1.
+     - **`design_system_extraction`** — select the `design-system-only` workflow template
+       (`workflows/design-system-only/`) instead of `existing-product` at step 3.1, seeding it
+       with the already-produced `existing-project-analysis` (skip that workflow's own
+       `existing-project-analyzer` step only in this entry path, since it already ran here).
+     - **`ai_workflow_improvement`** — run `design-intelligence-analyzer` only if
+       `existing-project-analysis.system_category` includes design-system-relevant findings;
+       otherwise skip directly to assigning `prompt-engineer` (per its Phase 0.4 direct-entry
+       capability — see `skills/prompt-engineer/INPUT_CONTRACT.md`), carrying
+       `existing-project-analysis` as the feature-description source instead of a `prd`. Terminal
+       at `ai-prompt-engineering-package`; go to step 9.
+     - **`product_enhancement` / `full_evolution`** — proceed to step 3 and select the
+       `existing-product` workflow template as before Phase 0.4 (unchanged, default, backward
+       compatible).
+
 ## 3. Plan
 
 3.1. Select the workflow template matching `project-context.project_type` (see
@@ -131,7 +172,11 @@ directly, and the human remains the sole authority who can render an approval ou
 6.4. **Human Approval.** Present `approval-package` to the human — this is the artifact and
      structural summary the human reviews, now assembled by `approval-agent` rather than authored
      by `orchestrator` directly. Hold all downstream assignment for steps depending on this
-     artifact until the human responds.
+     artifact until the human responds. *(Phase 1.2 note: this "hold" is what Runtime's Gate
+     Engine (`runtime/engine/modules/03-gate-engine.md`) exists to enforce mechanically —
+     `orchestrator` still decides to hold; Runtime is what makes a downstream assignment actually
+     illegal to issue while the gate is open, per `runtime/engine/GATE_MODEL.md`'s invariant. This
+     is an enforcement backstop, not a change to who decides what.)*
 
 6.5. Once the human responds, assemble a second `task-assignment` for `approval-agent` (its
      second invocation for this gate), carrying the human's raw response. Receive
@@ -162,29 +207,75 @@ directly, and the human remains the sole authority who can render an approval ou
      before treating the Figma Hand-Off packaging step as unblocked:
      - Assemble a `task-assignment` for `design-prompt-generator` carrying the now-approved
        `ui-specification` and, when available, `design-intelligence-report`/`ux-decision-record`/
-       `technology-recommendation`. Receive `design-generation-prompt` back.
+       `technology-recommendation`/`business-analysis`/`prd`/`ux-research-package` and any
+       not-yet-universally-produced optional artifacts (`user-psychology-profile`,
+       `brand-guidelines`, `localization-rules`) this project has. Also carry `target_engines`
+       and `component_generation_requested` if the project or task requested any conditional
+       output. Receive `design-generation-prompt` back always, plus whichever of
+       `figma-design-prompt`/`implementation-context`/`component-generation-guide` were requested
+       (see `skills/design-prompt-generator/OUTPUT_CONTRACT.md`).
      - **`design-prompt-generator` is a transformation layer, not a design authority.** It
-       consumes the approved `ui-specification` and produces `design-generation-prompt` — a
-       mode-selected, execution-ready instruction that prepares the specification for Figma
-       execution/hand-off. It does not revise, extend, or re-decide anything `ui-designer` already
-       decided, and it does not replace any `ui-designer` responsibility (visual direction,
-       component mapping, tokens, screen specs, or authorship of the Figma Hand-Off package
-       itself remain `ui-designer`'s alone).
+       consumes the approved `ui-specification` (and whatever optional context is supplied) and
+       produces `design-generation-prompt` — a mode-selected, execution-ready instruction that
+       prepares the specification for Figma execution/hand-off — plus, only when requested,
+       derivative artifacts for Figma AI/MCP workflows, external AI coding tools, or external AI
+       UI generators. It does not revise, extend, or re-decide anything `ui-designer` (or any
+       other producing skill) already decided, and it does not replace any `ui-designer`
+       responsibility (visual direction, component mapping, tokens, screen specs, or authorship of
+       the Figma Hand-Off package itself remain `ui-designer`'s alone).
      - **This step introduces no new approval gate, no new audit stage, and no human approval
-       checkpoint.** `design-generation-prompt` carries `approval_required: false`,
+       checkpoint**, for any of the four artifacts. Each carries `approval_required: false`,
        `audit_required: false` in `artifacts/registry/artifact-registry.json` — `orchestrator`
-       does not route it to 6.1–6.5 the way a gated artifact is routed; it proceeds directly to
-       step 4 once received, same as any other non-gated step's output (e.g.
+       does not route any of them to 6.1–6.5 the way a gated artifact is routed; they proceed
+       directly to step 4 once received, same as any other non-gated step's output (e.g.
        `design-intelligence-analyzer`'s `design-intelligence-report`).
-     - Only once `design-generation-prompt` is received does `orchestrator` assign `ui-designer`'s
-       Figma Hand-Off packaging step (which now consumes both `ui-specification` and
-       `design-generation-prompt`) as unblocked at step 4. The real execution order for this
-       portion of the workflow is therefore: `ui-designer` (→ `ui-specification`, gated) →
-       `design-prompt-generator` (→ `design-generation-prompt`, not gated) → `ui-designer` (→
-       `figma-hand-off-package`, not a separate gate).
+     - Only once `design-generation-prompt` (and any requested conditional artifacts) are received
+       does `orchestrator` assign `ui-designer`'s Figma Hand-Off packaging step (which now
+       consumes `ui-specification`, `design-generation-prompt`, and, if produced,
+       `figma-design-prompt` as an optional supplement) as unblocked at step 4. The real execution
+       order for this portion of the workflow is therefore: `ui-designer` (→ `ui-specification`,
+       gated) → `design-prompt-generator` (→ `design-generation-prompt` always, plus any
+       requested conditional artifacts, none gated) → `ui-designer` (→ `figma-hand-off-package`,
+       not a separate gate).
+     - `figma-design-prompt`, `implementation-context`, and `component-generation-guide` are never
+       produced unconditionally — `design-prompt-generator` produces each only per its stated
+       precondition in `skills/design-prompt-generator/INPUT_CONTRACT.md`. `orchestrator` never
+       requests a conditional artifact the project has no actual use for.
+     - `design-prompt-generator` cannot be invoked before the UI Specification gate resolves
+       `approved`/`approved_with_conditions` — there is no earlier trigger for this step.
      - This sub-step does not apply to any other gate (Business Analysis, Product Management, UX
        Research, UX Architecture) — it is specific to the artifact chain that follows
        `ui-specification`.
+
+6.9. **Design System Engineer invocation (conditional on a design-system mandate).** IF
+     `design-intelligence-report.mode` is `foundation-creation`, `recovery`, or `strategy`, OR the
+     project explicitly requests design-system engineering, THEN assign
+     `design-system-engineer` — typically after `design-intelligence-analyzer` and alongside or
+     after `ui-designer`. Assemble its `task-assignment` carrying `design_intelligence_report` and,
+     when available, `ui_specification`/`technology_recommendation`/`existing_project_analysis`/
+     `brand_guidelines`/`localization_rules`. Receive `design-system-specification` back.
+     - **Not a governed gate** (`approval_required: false`) — proceeds directly once received.
+     - `design-system-engineer` is never invoked without a confirmed mandate — a project with
+       `design_system_status: "documented"` and no Strategy/Foundation-Creation/Recovery output
+       and no explicit request does not trigger this step.
+     - `design-system-specification`, once received, becomes optional grounding context for
+       `ui-designer` (never a replacement for `ui-specification`) and, optionally,
+       `design-prompt-generator`.
+
+6.10. **Prompt Engineer invocation (conditional on an LLM/AI feature in `prd`).** IF an approved
+      `prd` names a feature requiring an LLM/AI capability THEN assign `prompt-engineer` — after
+      `product-manager`, one invocation per such feature. Assemble its `task-assignment` naming the
+      specific feature (`ai_feature_id`) and carrying, when available,
+      `technology_recommendation`/`brand_guidelines`/`ui_specification`/`ux_decision_record`.
+      Receive `ai-prompt-engineering-package` back.
+      - **Not a governed gate** (`approval_required: false`) — proceeds directly once received.
+      - `prompt-engineer` never produces, consumes, or is confused with any of
+        `design-prompt-generator`'s four artifacts — the two skills' mandates never overlap (see
+        `skills/prompt-engineer/RESPONSIBILITIES.md`'s boundary note). `orchestrator` never routes
+        a design/Figma/code-generation-tool prompt request to `prompt-engineer`, and never routes
+        an in-product AI-feature prompt request to `design-prompt-generator`.
+      - `ai-prompt-engineering-package` is handed to the external development process
+        implementing the feature — outside this system's roster.
 
 ## 7. Resolve conflict
 
@@ -213,7 +304,11 @@ directly, and the human remains the sole authority who can render an approval ou
 ## 9. Complete
 
 9.1. When all required workflow steps are `approved` and no pending gates or conflicts remain,
-     set `project-status.phase` to `complete`.
+     set `project-status.phase` to `complete`. *(Phase 1.2 note: the underlying
+     "approved"/"no pending gates" facts this check reads are Runtime's Artifact Lifecycle
+     Manager and Gate Engine records (`runtime/engine/modules/07-artifact-lifecycle-manager.md`,
+     `03-gate-engine.md`), not `orchestrator`'s own narration — this is the same enforcement
+     backstop noted at Step 6.4, applied to the completion check instead of a single gate.)*
 
 9.2. Emit final `project-status.md` + `project-status.json` summarizing the full artifact set
      delivered, including the `ui-designer` `figma-hand-off` package.

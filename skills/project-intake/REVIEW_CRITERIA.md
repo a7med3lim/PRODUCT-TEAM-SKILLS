@@ -5,7 +5,7 @@ reject a `project-context` artifact.
 
 ## Approve when
 
-- `project_type` is one of the six canonical values (or `unknown` only with a clear, justified
+- `project_type` is one of the eight canonical values (or `unknown` only with a clear, justified
   open question), and the `classification.rationale` cites concrete evidence from
   `raw_request_excerpt`.
 - All six required context dimensions are present as fields, with `"unknown"` used honestly where

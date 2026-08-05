@@ -1,0 +1,14 @@
+{
+  "doc_type": "cli-quick-start",
+  "title": "CLI Quick Start",
+  "md_source": "runtime/cli/QUICK_START.md",
+  "executable": false,
+  "steps": [
+    { "step": 1, "command": "ai-team init", "action": "bootstrap a project" },
+    { "step": 2, "command": "ai-team status", "action": "check what got created" },
+    { "step": 3, "command": "ai-team workflows --project-type <type>; ai-team artifacts", "action": "see the full plan" },
+    { "step": 4, "command": "ai-team continue", "action": "advance the workflow" },
+    { "step": 5, "command": "ai-team open <project-name>; ai-team status; ai-team continue", "action": "come back later" }
+  ],
+  "example_reference": "runtime/cli/examples/idea-new-product/"
+}

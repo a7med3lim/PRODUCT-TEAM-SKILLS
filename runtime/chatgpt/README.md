@@ -34,9 +34,9 @@ incrementally, one skill's files at a time, as the orchestrator's routing calls 
 
 Same manual pattern: there is no live read of `workflows/<id>/workflow.json`. A user (or Custom
 GPT configuration) uploads or pastes the relevant workflow's files when the orchestrator's loaded
-`WORKFLOW.md`/`DECISION_RULES.md` indicate which of the 8 workflows
+`WORKFLOW.md`/`DECISION_RULES.md` indicate which of the 11 workflows
 (`new-product`, `existing-prd`, `existing-product`, `redesign`, `feature-request`, `ux-only`,
-`ui-only`, `figma-handoff`) applies, consulting `architecture/workflow-map.md`'s selection table
+`ui-only`, `figma-handoff`, `design-system-only`, `migration`, `prompt-engineering-only`) applies, consulting `architecture/workflow-map.md`'s selection table
 themselves if the orchestrator's own loaded files don't make the choice obvious. Nothing in this
 adapter is specified to fetch that mapping automatically.
 
@@ -51,14 +51,14 @@ ChatGPT's chat interface is a valid delivery mechanism for that same free text.
 ## Where Outputs Are Stored
 
 ChatGPT has no persistent filesystem and no `projects/` workspace equivalent. Artifacts a skill
-produces (its `.md`+`.json` pair, per `PROJECT_CONSTITUTION.md` Principle 3) are rendered inline
+produces (its `.md`+`.json` pair, per `PROJECT_CONSTITUTION.md` Principle 1) are rendered inline
 in the conversation, or downloaded via whatever file-download affordance ChatGPT's interface
 offers at the time (e.g. downloading a generated file from the chat) — not written into any
 structure resembling `runtime/workspace-generator.md`'s `projects/<name>/` layout. Carrying
 artifacts forward is manual: `docs/installation/chatgpt.md`'s Common Mistakes section notes that
 ChatGPT has no built-in concept of `project-status` or `workflow-plan`, so a user is responsible
 for pasting or re-uploading completed artifacts into later conversations or Project sessions so
-the next skill has grounded input, per `PROJECT_CONSTITUTION.md` Principle 7.
+the next skill has grounded input, per `PROJECT_CONSTITUTION.md` Principle 6.
 
 ## Known Limitations
 
@@ -72,12 +72,12 @@ the next skill has grounded input, per `PROJECT_CONSTITUTION.md` Principle 7.
 - **No enforced approval gates.** As `docs/installation/chatgpt.md` notes, ChatGPT will not
   automatically pause at the `prd` / `ux-decision-record` / `ui-specification` gates the way a
   more integrated tool might; a user must actively review each artifact before continuing, per
-  `PROJECT_CONSTITUTION.md` Principle 2 (see also `runtime/shared/README.md`'s shared
+  `PROJECT_CONSTITUTION.md` Principle 3 (see also `runtime/shared/README.md`'s shared
   human-approval requirement, which applies regardless of this limitation).
 
 ## Future Improvements
 
-- A Custom GPT pre-loaded with the full skill set (all 10 skills' `SKILL.md` files and supporting
+- A Custom GPT pre-loaded with the full skill set (all 17 skills' `SKILL.md` files and supporting
   contracts) as static knowledge, reducing per-conversation upload friction to only the artifacts
   produced during the session itself.
 - Actions integration (ChatGPT's mechanism for calling external APIs) that could write artifact

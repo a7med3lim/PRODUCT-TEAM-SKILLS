@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/prompt-engineer/input.schema.json",
+  "title": "prompt-engineer Input Schema",
+  "description": "Input contract: a task-assignment envelope carrying exactly one scope source (prd, product-embedded entry, or feature_description, Phase 0.4 direct entry) naming an LLM/AI feature, plus optional grounding context.",
+  "type": "object",
+  "required": ["task_assignment"],
+  "oneOf": [
+    { "required": ["prd"] },
+    { "required": ["feature_description"] }
+  ],
+  "properties": {
+    "task_assignment": {
+      "type": "object",
+      "required": ["task_id", "project_id", "assigned_skill"],
+      "properties": {
+        "task_id": { "type": "string" },
+        "project_id": { "type": "string" },
+        "assigned_skill": { "const": "prompt-engineer" },
+        "ai_feature_id": { "type": "string", "description": "The prd feature id (or, for direct entry, a synthesized id) this invocation engineers prompts for." }
+      },
+      "additionalProperties": true
+    },
+    "prd": { "type": "object" },
+    "feature_description": {
+      "type": "object",
+      "required": ["description", "source"],
+      "properties": {
+        "description": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "enum": ["project-context", "existing-project-analysis"] }
+      },
+      "additionalProperties": false
+    },
+    "technology_recommendation": { "type": ["object", "null"] },
+    "brand_guidelines": { "type": ["object", "null"] },
+    "ui_specification": { "type": ["object", "null"] },
+    "ux_decision_record": { "type": ["object", "null"] },
+    "live_evaluation_results": { "type": ["object", "null"] }
+  },
+  "additionalProperties": false
+}

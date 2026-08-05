@@ -1,0 +1,47 @@
+{
+  "doc_type": "runtime-engine-overview",
+  "md_source": "runtime/engine/README.md",
+  "executable": false,
+  "phase": "1",
+  "is_a_redesign": false,
+  "governing_documents": [
+    "reports/archive/runtime-architecture-blueprint.md",
+    "reports/archive/runtime-contract-design.md",
+    "reports/archive/runtime-foundation-alignment.md",
+    "reports/archive/runtime-persistence-model.md",
+    "reports/archive/runtime-transformation-plan.md"
+  ],
+  "runtime_does": ["validates", "coordinates", "tracks execution", "enforces contracts", "manages state", "manages approvals", "routes events"],
+  "runtime_does_not": ["create artifacts", "make business decisions", "replace orchestrator", "replace workflows"],
+  "contents": [
+    { "file": "ARCHITECTURE.md", "covers": "mediation-layer diagram, component boundaries, integration boundaries" },
+    { "file": "RUNTIME_STATE.md", "covers": "canonical execution state model (Persistence Model 1)" },
+    { "file": "ARTIFACT_LIFECYCLE.md", "covers": "four-value status lifecycle" },
+    { "file": "GATE_MODEL.md", "covers": "five mandatory gates" },
+    { "file": "APPROVAL_MODEL.md", "covers": "four-value approval-agent outcome vocabulary" },
+    { "file": "EVENT_MODEL.md", "covers": "four canonical events" },
+    { "file": "VALIDATION_PIPELINE.md", "covers": "Validator -> Policy -> Gate -> Execution sequence" },
+    { "file": "PERSISTENCE.md", "covers": "six persistence models mapped onto ten modules and CLI generated files" },
+    { "file": "modules/", "covers": "one specification page per Runtime module (10)" },
+    { "file": "schemas/", "covers": "JSON Schemas for every Runtime-owned record type" },
+    { "file": "examples/", "covers": "worked JSON instances" }
+  ],
+  "module_reconciliation": [
+    { "module": "State Machine", "status": "unchanged", "source": "Contract 1" },
+    { "module": "Execution Context Store", "status": "unchanged", "source": "Contract 4" },
+    { "module": "Gate Engine", "status": "unchanged", "source": "Contract 2, absorbs Approval Manager" },
+    { "module": "Event Router", "status": "unchanged", "source": "Contract 3" },
+    { "module": "Policy Engine", "status": "unchanged, additive Project Manifest input", "source": "Contract 5" },
+    { "module": "Validator", "status": "unchanged", "source": "Contract 6" },
+    { "module": "Artifact Lifecycle Manager", "status": "named explicitly for the first time", "source": "Persistence Model 2 (Artifact Runtime Record)" },
+    { "module": "Execution Logger", "status": "named explicitly for the first time, closes a real gap", "source": "Persistence Model 4 (Event Store), successor to History Manager" },
+    { "module": "Recovery Manager", "status": "named explicitly for the first time", "source": "Persistence Models 5 (Lock) and 6 (Retry/Recovery)" },
+    { "module": "Runtime API", "status": "new -- the one genuinely new specification", "source": "formalizes Architecture Blueprint Sections 7-8's informal boundary description" }
+  ],
+  "boundary_statement": {
+    "executable": false,
+    "implementation_language_chosen": false,
+    "files_outside_runtime_engine_modified": "only stale-count corrections, disclosed in reports/phase-1/phase-1-runtime-implementation-report.md",
+    "constitution_orchestrator_workflows_root_runtime_docs_modified": false
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/existing-project-analyzer/input.schema.json",
+  "title": "existing-project-analyzer Input Schema",
+  "description": "Input contract: a task-assignment envelope carrying an Existing Product/Existing Design System project-context, plus whatever material describes the existing system.",
+  "type": "object",
+  "required": ["task_assignment", "project_context"],
+  "properties": {
+    "task_assignment": {
+      "type": "object",
+      "required": ["task_id", "project_id", "assigned_skill"],
+      "properties": {
+        "task_id": { "type": "string" },
+        "project_id": { "type": "string" },
+        "assigned_skill": { "const": "existing-project-analyzer" },
+        "reason": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "project_context": {
+      "type": "object",
+      "required": ["project_type"],
+      "properties": {
+        "project_type": { "type": "string", "enum": ["existing_product", "existing_design_system"] },
+        "description": { "type": "string" },
+        "platforms": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "existing_system_material": {
+      "type": ["object", "null"],
+      "description": "Whatever documentation, exports, descriptions, screenshots, or code excerpts describe the existing system."
+    },
+    "business_analysis": { "type": ["object", "null"] },
+    "design_intelligence_report": { "type": ["object", "null"] }
+  },
+  "additionalProperties": false
+}

@@ -33,6 +33,13 @@ Used by `orchestrator` or a human reviewer to approve or reject a `ux-research-p
 - The package omits the evidence-limitation disclosure.
 - Schema validation fails, or `.md`/`.json` content diverges.
 
+## user-psychology-profile — approve when
+- Every entry across all eight categories cites a `source` resolving to `prd`,
+  `business-analysis`, or this skill's own `ux-research-package`.
+- Empty categories are left empty with a corresponding `open_gaps` entry, not filled with
+  plausible-sounding but unsourced content.
+- Nothing contradicts `ux-research-package`'s own `research_insights`.
+
 ## Rejection handling
 On rejection, `orchestrator` returns the package to `ux-researcher` with the specific criterion
 failed; `ux-researcher` re-enters `WORKFLOW.md` from the relevant step rather than restarting from

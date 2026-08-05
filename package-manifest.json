@@ -1,7 +1,7 @@
 {
   "package_name": "ai-product-team-skills-system",
   "display_name": "AI Product Team Skills System",
-  "version": "1.2.0",
+  "version": "1.4.0",
   "description": "A model-agnostic AI Skills Framework that turns any capable AI model into a complete product team.",
   "license": "MIT",
   "repository": "https://github.com/a7med3lim/PRODUCT-TEAM-SKILLS",
@@ -11,7 +11,7 @@
       "id": "full-team",
       "name": "Full Team Installation",
       "default": true,
-      "description": "Install all 14 skills as a complete product team.",
+      "description": "Install all 17 skills as a complete product team.",
       "skills": "see default_team in skills/index.json",
       "guide": "docs/installation/install-full-team.md"
     },
@@ -23,11 +23,13 @@
       "guide": "docs/installation/install-single-skill.md"
     }
   ],
-  "available_skills": 14,
-  "available_workflows": 8,
+  "available_skills": 17,
+  "available_workflows": 11,
   "skills_index": "skills/index.json",
   "artifact_registry": "artifacts/registry/artifact-registry.json",
   "workflows_directory": "workflows/",
+  "cli_specification": "runtime/cli/README.md",
+  "entry_layer_specification": "entry-layer/README.md",
   "governance": "PROJECT_CONSTITUTION.md",
   "compatible_agents": [
     {

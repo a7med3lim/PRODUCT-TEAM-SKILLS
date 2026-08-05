@@ -66,9 +66,11 @@ apply to them.
    happens after approval.)*
 9. `design-prompt-generator` — consumes the now-approved `ui-specification` (and, optionally,
    `design-intelligence-report`); produces `design-generation-prompt`, a mode-selected, execution-
-   ready AI design instruction. **Not a governed gate** — it transforms already-approved content,
-   introduces no new design decision, and requires no separate human approval. *(Stages 1, 2, 7
-   only.)*
+   ready AI design instruction, plus, only if requested via `target_engines`/
+   `component_generation_requested`, any of `figma-design-prompt`, `implementation-context`,
+   `component-generation-guide` (each a strict derivative, never independent design intent).
+   **Not a governed gate** — it transforms already-approved content, introduces no new design
+   decision, and requires no separate human approval. *(Stages 1, 2, 7 only.)*
 10. `ui-designer` — consumes `ui-specification` and `design-generation-prompt`; populates the
     Figma Hand-Off package. **Not a separately governed gate** — this content was already approved
     as part of step 8's gate; this step only assembles the package. *(Stages 1, 2, 7 only.)*

@@ -1,7 +1,7 @@
 # References — Reference Philosophy v1.0
 
 Defines how skills ground domain claims in real, named practice — operationalizing Constitution
-Principle 7 ("no AI-generated decisions without context") for the specific case of *domain
+Principle 6 ("no AI-generated decisions without context") for the specific case of *domain
 knowledge* rather than project-supplied input.
 
 ## Reference Philosophy

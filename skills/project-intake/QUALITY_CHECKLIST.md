@@ -3,7 +3,7 @@
 Self-applied by `project-intake` before emitting `project-context` (WORKFLOW.md step 8).
 
 - [ ] Entire raw request (and all attachments) was read before extraction began.
-- [ ] `project_type` is exactly one of the six canonical values, or `unknown` with a justified
+- [ ] `project_type` is exactly one of the eight canonical values, or `unknown` with a justified
       open question — never a made-up or hybrid type.
 - [ ] `classification.confidence` and `classification.rationale` are both present and the
       rationale cites specific evidence from `raw_request_excerpt`.

@@ -1,0 +1,28 @@
+{
+  "identity": {
+    "user_request_id": "b3f1c2a0-1a2b-4c3d-9e4f-5a6b7c8d9e0f",
+    "created_at": "2026-08-01T09:12:00Z"
+  },
+  "intent": {
+    "raw_request": "I want to build a SaaS product for scheduling contractor jobs.",
+    "detected_intent": "new_product",
+    "confidence": 0.93
+  },
+  "project": {
+    "project_name": "Contractor Scheduler",
+    "project_type": "idea",
+    "requested_scope": null,
+    "domain": "field services",
+    "platform": "web"
+  },
+  "preferences": {
+    "language": "en",
+    "brand": null,
+    "technology_preferences": []
+  },
+  "references": {
+    "existing_repository": null,
+    "existing_design_files": null,
+    "documentation": null
+  }
+}

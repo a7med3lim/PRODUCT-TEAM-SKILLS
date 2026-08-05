@@ -18,7 +18,7 @@ can run it."* The four properties below are why that claim holds regardless of l
 `package-manifest.json` (repo root), `skills/index.json`, and each skill's
 `skills/<name>/skill-manifest.json` are plain, tool-agnostic JSON. None of them reference a
 specific AI tool, API, or execution environment — they describe package metadata, the catalog of
-10 skills, and per-skill inputs/outputs/`next_skills`/`compatible_agents` in a format any adapter
+17 skills, and per-skill inputs/outputs/`next_skills`/`compatible_agents` in a format any adapter
 can parse the same way, whether that "parsing" happens by Claude Code reading the file directly
 from disk (`runtime/claude/README.md`), or by a human pasting its contents into ChatGPT
 (`runtime/chatgpt/README.md`). The adapter changes *how the bytes get into context*; it never
@@ -38,7 +38,7 @@ upload/paste (ChatGPT, Gemini, Qwen, local models).
 
 ## The Shared Artifact Contract
 
-`PROJECT_CONSTITUTION.md` Principle 3 requires that "every artifact any skill produces ships as a
+`PROJECT_CONSTITUTION.md` Principle 1 requires that "every artifact any skill produces ships as a
 human-readable `.md` projection and a machine-readable `.json` projection, both carrying identical
 content." This requirement does not vary by adapter. Whether an artifact ends up written to a real
 `projects/<name>/` workspace folder (as `runtime/claude/README.md` and `runtime/cursor/README.md`
@@ -48,11 +48,11 @@ conversation with no persistent storage (as `runtime/chatgpt/README.md` and
 pair with identical content in both. An adapter may differ in *where* it puts that pair, or
 whether it can persist it at all — it may never differ in *whether* the pair exists. This is what
 makes an artifact usable by a person and consumable by the next skill, or by a different host
-model entirely, per Principle 3's own reasoning.
+model entirely, per Principle 1's own reasoning.
 
 ## The Shared Human-Approval Requirement
 
-`PROJECT_CONSTITUTION.md` Principle 2 requires that no `prd`, `ux-decision-record`, or
+`PROJECT_CONSTITUTION.md` Principle 3 requires that no `prd`, `ux-decision-record`, or
 `ui-specification` reaches `approved` status without an explicit human approval event, recorded by
 `project-lifecycle-manager` in `approval-log`, per the gate placements documented in
 `architecture/workflow-map.md`. No adapter may auto-approve past one of these gates on a user's

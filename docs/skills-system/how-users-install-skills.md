@@ -5,10 +5,11 @@ single skill for narrower, advanced use.
 
 ## Full Team Installation (Default)
 
-Loads all 10 skills from [`skills/index.json`](../../skills/index.json)'s `default_team` list —
+Loads all 17 skills from [`skills/index.json`](../../skills/index.json)'s `default_team` list —
 `orchestrator`, `project-intake`, `project-lifecycle-manager`, `business-analyst`,
 `design-intelligence-analyzer`, `technology-advisor`, `product-manager`, `ux-researcher`,
-`ux-architect`, `ui-designer` — so the complete Product → UX → UI → Handoff pipeline and all 8
+`ux-architect`, `ui-designer`, `design-prompt-generator`, `audit-agent`, `approval-agent`,
+`project-delivery-generator` — so the complete Product → UX → UI → Handoff pipeline and all 8
 workflows are available. This is the right choice for almost every real project. Full guide:
 [`docs/installation/install-full-team.md`](../installation/install-full-team.md).
 

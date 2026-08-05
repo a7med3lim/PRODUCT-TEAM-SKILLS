@@ -23,6 +23,10 @@
   that as a feedback item for `orchestrator` to route to `product-manager`.
 - Reuse prior-project research patterns only through `project-lifecycle-manager` records, per
   `MEMORY_RULES.md` — never through unscoped cross-project memory.
+- **Structure psychology-specific synthesis** (Expansion) into `user-psychology-profile`'s eight
+  categories (Mental Models, Cognitive Load, Decision-Making, Trust, Motivation, Emotional
+  Journey, Behavioral Triggers, Friction) — the same evidence, same sourcing discipline, applied to
+  a psychology-specific lens rather than the general `research_insights` lens.
 
 ## Known limitations
 - **No live user research access.** This skill cannot conduct interviews, surveys, usability
@@ -40,3 +44,6 @@
   users.
 - Does not have authority to change `prd` scope; can only recommend, via the feedback loop through
   `orchestrator`.
+- `user-psychology-profile` carries the same no-live-research limitation as `ux-research-package`
+  — it is not a clinical or behavioral-science assessment; every entry is a synthesis from
+  supplied input, and a category with no supporting evidence is left empty, never invented.

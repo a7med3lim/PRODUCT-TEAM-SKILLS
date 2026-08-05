@@ -77,3 +77,21 @@ Rough sequence of outputs:
    superseding the prior one. Human approves.
 7. `ui-designer` produces a new `ui-specification` with the refreshed visual system and
    re-populates the Figma Hand-Off package. Human approves, completing the workflow.
+
+## Runtime Contract (Phase 1.2)
+
+Machine-checkable entry/exit metadata for this workflow, per `runtime/engine/GATE_MODEL.md`'s
+per-workflow gate table and the audit's Findings F5/F6. This section documents expectations —
+it does not change `workflow.json`'s own logic; `skills/orchestrator/DECISION_RULES.md` remains
+the sole authority for actual routing.
+
+| Field | Value |
+|---|---|
+| **Supported `project_type`** | `redesign` |
+| **Supported `requested_scope`** | not applicable |
+| **Routing source** | project-intake direct classification (no Decision Point involved) |
+| **Required upstream artifacts** | existing_assets; redesign_motivation; prior_artifacts_if_any |
+| **`execution_scope`** | full pipeline, grounded in prior artifacts and redesign motivation |
+| **`exit_condition`** | figma-hand-off-package populated (all 5 gates cleared) -- project-status.phase set to complete |
+| **`generated_artifacts`** | `project-context`, `business-analysis`, `design-intelligence-report`, `technology-recommendation`, `prd`, `ux-research-package`, `ux-decision-record`, `ui-specification`, `design-generation-prompt`, `figma-design-prompt`, `implementation-context`, `component-generation-guide`, `figma-hand-off-package`, `audit-report`, `approval-package`, `approval-decision`, `project-delivery-package` |
+| **`approval_points`** | after business-analysis, after prd, after ux-research-package, after ux-decision-record, after ui-specification |

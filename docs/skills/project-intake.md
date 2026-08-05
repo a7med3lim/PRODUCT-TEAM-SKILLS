@@ -3,7 +3,7 @@
 ## Role
 
 The **Intake Analyst** — the team's first responder. `project-intake` is the first point of
-contact for any incoming request. It classifies the request into exactly one of six canonical
+contact for any incoming request. It classifies the request into exactly one of eight canonical
 Project Types (Idea, PRD, Existing Product, Existing Design System, Feature Request, Redesign),
 collects the minimum viable context needed to run the rest of the pipeline, and packages it into
 the Project Context Artifact. It is the *only* skill authorized to perform project-type

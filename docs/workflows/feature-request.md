@@ -71,3 +71,21 @@ Rough sequence of outputs:
    button and card components, and re-populates the affected Figma Hand-Off stages. Human
    approves.
 7. `project-lifecycle-manager` creates the new project version, completing the workflow.
+
+## Runtime Contract (Phase 1.2)
+
+Machine-checkable entry/exit metadata for this workflow, per `runtime/engine/GATE_MODEL.md`'s
+per-workflow gate table and the audit's Findings F5/F6. This section documents expectations —
+it does not change `workflow.json`'s own logic; `skills/orchestrator/DECISION_RULES.md` remains
+the sole authority for actual routing.
+
+| Field | Value |
+|---|---|
+| **Supported `project_type`** | `feature_request` |
+| **Supported `requested_scope`** | not applicable |
+| **Routing source** | project-intake direct classification (no Decision Point involved) |
+| **Required upstream artifacts** | existing_project_id_if_any |
+| **`execution_scope`** | partial pipeline, affected stages only (business-analyst conditional) |
+| **`exit_condition`** | figma-hand-off-package populated for affected stages (4 gates cleared) -- project-status.phase set to complete |
+| **`generated_artifacts`** | `project-context`, `change-request`, `business-analysis`, `prd`, `ux-decision-record`, `ui-specification`, `design-generation-prompt`, `figma-design-prompt`, `implementation-context`, `component-generation-guide`, `figma-hand-off-package`, `audit-report`, `approval-package`, `approval-decision`, `project-delivery-package` |
+| **`approval_points`** | after business-analysis (when business-analyst runs), after updated prd, after updated ux-decision-record, after updated ui-specification |

@@ -13,10 +13,10 @@ version per [`docs/VERSIONING.md`](VERSIONING.md)'s repo-level semver policy —
 | Check | Status |
 |---|---|
 | All JSON files valid | ✅ Confirmed — every `.json` file in the repository parses cleanly (fresh check, this task). |
-| Version consistency | ✅ `package-manifest.json` (`1.2.0`), `README.md`, `CHANGELOG.md`, `ROADMAP.md`, `docs/VERSIONING.md`, and `RELEASE_NOTES_v1.2.0.md` all agree on `v1.2.0`. |
+| Version consistency | ✅ `package-manifest.json` (`1.2.0`), `README.md`, `CHANGELOG.md`, `ROADMAP.md`, `docs/VERSIONING.md`, and `reports/archive/RELEASE_NOTES_v1.2.0.md` all agree on `v1.2.0`. |
 | Architecture consistency | ✅ `skills/index.json` (14), `artifacts/registry/artifact-registry.json` (22), `package-manifest.json` (`available_skills: 14`), and all four `architecture/*.md` files agree. |
-| No broken relative links | ✅ Checked `README.md` and `RELEASE_NOTES_v1.2.0.md` — zero broken relative links. |
-| Release notes present | ✅ `RELEASE_NOTES_v1.0.0.md`, `RELEASE_NOTES_v1.1.0.md` (historical, untouched), `RELEASE_NOTES_v1.2.0.md` (new). |
+| No broken relative links | ✅ Checked `README.md` and `reports/archive/RELEASE_NOTES_v1.2.0.md` — zero broken relative links. |
+| Release notes present | ✅ `reports/archive/RELEASE_NOTES_v1.0.0.md`, `reports/archive/RELEASE_NOTES_v1.1.0.md` (historical, untouched), `reports/archive/RELEASE_NOTES_v1.2.0.md` (new). |
 | Changelog current | ✅ `CHANGELOG.md` gained a new `[1.2.0]` entry, prepended above the unmodified `[1.1.0]`/`[1.0.0]` history. |
 | Constitution untouched | ✅ `PROJECT_CONSTITUTION.md` — zero diff from this release-prep task. |
 | No governance/architecture/skill/workflow/artifact change in this task | ✅ Confirmed — this task's own diff is limited to `.gitignore`, `CHANGELOG.md`, `README.md`, `ROADMAP.md`, `docs/VERSIONING.md`, `package-manifest.json`, and the four new/output files. |
@@ -54,7 +54,7 @@ without changing what any existing skill decides or owns.
   ownership, or approval authority — verified by an independent post-implementation governance
   audit.
 
-Full details: [`RELEASE_NOTES_v1.2.0.md`](https://github.com/a7med3lim/PRODUCT-TEAM-SKILLS/blob/main/RELEASE_NOTES_v1.2.0.md)
+Full details: [`reports/archive/RELEASE_NOTES_v1.2.0.md`](https://github.com/a7med3lim/PRODUCT-TEAM-SKILLS/blob/main/RELEASE_NOTES_v1.2.0.md)
 and [`CHANGELOG.md`](https://github.com/a7med3lim/PRODUCT-TEAM-SKILLS/blob/main/CHANGELOG.md).
 
 ### Upgrading from v1.1.0

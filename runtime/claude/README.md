@@ -41,8 +41,9 @@ access Claude behaves like any other chat-only model with respect to discovery.
 Once the orchestrator's files are loaded, workflow discovery follows the pipeline in
 `runtime/architecture.md`: Claude Code can read any `workflows/<id>/workflow.json` directly, or
 read `architecture/workflow-map.md`'s project-type-to-workflow selection table to determine which
-of the 8 workflows (`new-product`, `existing-prd`, `existing-product`, `redesign`,
-`feature-request`, `ux-only`, `ui-only`, `figma-handoff`) applies to the current request, per the
+of the 11 workflows (`new-product`, `existing-prd`, `existing-product`, `redesign`,
+`feature-request`, `ux-only`, `ui-only`, `figma-handoff`, `design-system-only`, `migration`,
+`prompt-engineering-only`) applies to the current request, per the
 orchestrator's own `DECISION_RULES.md`. This is the same filesystem-read mechanism as skill
 discovery — no separate workflow-discovery step exists beyond reading the relevant JSON or
 Markdown file when the orchestrator's logic calls for it.
@@ -63,7 +64,7 @@ Claude Code, having filesystem access, can write real files: the specification i
 `runtime/workspace-generator.md` describes a `projects/<product-name>/` folder structure that a
 Claude Code session could materialize on disk as skills produce artifacts, with each artifact's
 `.md`+`.json` pair (per `artifacts/registry/artifact-registry.md` and
-`PROJECT_CONSTITUTION.md` Principle 3) written into the appropriate subfolder.
+`PROJECT_CONSTITUTION.md` Principle 1) written into the appropriate subfolder.
 
 Claude.ai or the API without file-writing tools have no equivalent — artifacts remain
 in-conversation text (the `.md` and `.json` projections rendered inline in the chat) unless the

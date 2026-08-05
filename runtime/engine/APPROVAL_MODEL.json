@@ -1,0 +1,19 @@
+{
+  "doc_type": "runtime-engine-approval-model",
+  "md_source": "runtime/engine/APPROVAL_MODEL.md",
+  "canonical_source": "skills/approval-agent/OUTPUT_CONTRACT.md",
+  "outcomes": ["approved", "approved_with_conditions", "rejected", "deferred"],
+  "rejected_vocabularies": [
+    { "source": "PROJECT_CONSTITUTION.md Section 5", "values": ["Approved", "Needs Revision", "Rejected", "Blocked"] },
+    { "source": "skills/orchestrator/INPUT_CONTRACT.md (stale)", "values": ["approve", "reject", "request_changes"] }
+  ],
+  "branch_logic": [
+    { "outcome": "approved", "effect": "in_review -> approved" },
+    { "outcome": "approved_with_conditions", "effect": "in_review -> approved, conditions carried forward" },
+    { "outcome": "rejected", "effect": "in_review -> draft, re-enter at Audit once revised" },
+    { "outcome": "deferred", "effect": "in_review -> in_review (no-op), gate remains open" }
+  ],
+  "invariant": "Runtime never infers, defaults, or times out to an outcome",
+  "payload_shape_requirement": "human_gate_response event payload must already be a structured approval-decision object, never a raw human reply",
+  "owning_modules": ["Gate Engine (modules/03-gate-engine.md)", "Event Router (modules/04-event-router.md)"]
+}

@@ -194,7 +194,10 @@
       "step": 4,
       "skill": "design-prompt-generator",
       "produces": [
-        "design-generation-prompt"
+        "design-generation-prompt",
+        "figma-design-prompt",
+        "implementation-context",
+        "component-generation-guide"
       ],
       "lifecycle_stages": [
         {
@@ -215,7 +218,8 @@
           "actor": "orchestrator",
           "next_step": 5
         }
-      ]
+      ],
+      "conditional_produces_note": "figma-design-prompt, implementation-context, and component-generation-guide are produced only when target_engines/component_generation_requested request them (see skills/design-prompt-generator/INPUT_CONTRACT.md Preconditions); design-generation-prompt is always produced."
     },
     {
       "step": 5,
@@ -292,6 +296,9 @@
     "technology-recommendation",
     "ui-specification",
     "design-generation-prompt",
+    "figma-design-prompt",
+    "implementation-context",
+    "component-generation-guide",
     "figma-hand-off-package",
     "audit-report",
     "approval-package",

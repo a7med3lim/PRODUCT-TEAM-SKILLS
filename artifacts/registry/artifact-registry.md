@@ -63,7 +63,7 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
   technology-advisor, product-manager, ux-researcher, ux-architect, ui-designer
 - **Version:** 1.0
 - **Schema location:** `skills/project-intake/OUTPUT_SCHEMA.json`
-- **Description:** The classified project type (one of the six canonical types), product goal,
+- **Description:** The classified project type (one of the eight canonical types), product goal,
   target users, platforms, existing assets, MVP scope notes, and design system status. The single
   source every downstream skill trusts for classification — never re-derived downstream.
 - **Governance:** approval_required: false · audit_required: false · blocking: false ·
@@ -177,6 +177,32 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
   review_stage: audit_agent_review · approval_stage: human_approval — one of the five
   `PROJECT_CONSTITUTION.md` Section 8 gates.
 
+### brand-guidelines
+
+- **Owner skill:** product-manager
+- **Producer:** product-manager
+- **Consumers:** ui-designer, design-prompt-generator, prompt-engineer
+- **Version:** 1.0
+- **Schema location:** `skills/product-manager/OUTPUT_SCHEMA.json`
+- **Description:** Brand personality, voice, values, visual tone (advisory, not tokens), and
+  communication principles — produced alongside `prd`, per the Brand Foundation phase.
+- **Governance:** approval_required: false · audit_required: false · blocking: false ·
+  review_stage: self_review · approval_stage: none — reviewed as supporting context wherever
+  `prd` is reviewed, not a standalone gate.
+
+### localization-rules
+
+- **Owner skill:** product-manager
+- **Producer:** product-manager
+- **Consumers:** ui-designer, design-prompt-generator
+- **Version:** 1.0
+- **Schema location:** `skills/product-manager/OUTPUT_SCHEMA.json`
+- **Description:** Target languages, RTL/LTR, date/time/currency/number formats, and
+  localization-specific accessibility rules — produced alongside `prd`, per the Localization
+  Foundation phase.
+- **Governance:** approval_required: false · audit_required: false · blocking: false ·
+  review_stage: self_review · approval_stage: none.
+
 ## ux-researcher artifacts
 
 ### ux-research-package
@@ -191,6 +217,19 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
 - **Governance:** approval_required: true · audit_required: true · blocking: true ·
   review_stage: audit_agent_review · approval_stage: human_approval — one of the five
   `PROJECT_CONSTITUTION.md` Section 8 gates.
+
+### user-psychology-profile
+
+- **Owner skill:** ux-researcher
+- **Producer:** ux-researcher
+- **Consumers:** ux-architect, design-prompt-generator
+- **Version:** 1.0
+- **Schema location:** `skills/ux-researcher/OUTPUT_SCHEMA.json`
+- **Description:** Mental Models, Cognitive Load, Decision-Making, Trust, Motivation, Emotional
+  Journey, Behavioral Triggers, and Friction analyses, synthesized from the same evidence base as
+  `ux-research-package` — produced alongside it, per the UX Research Psychology Expansion.
+- **Governance:** approval_required: false · audit_required: false · blocking: false ·
+  review_stage: self_review · approval_stage: none.
 
 ## ux-architect artifacts
 
@@ -311,9 +350,10 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
 > Added per `docs/design-prompt-generator-impact-report.md` (Phase 4.1) and
 > `docs/design-prompt-generator-implementation-report.md` (Phase 4.1.2), as an additive extension
 > to the frozen v1.0 skill roster (`docs/architecture-freeze-declaration.md`), per
-> `PROJECT_CONSTITUTION.md` Section 9/Section 10. Not yet wired into any `workflows/*/workflow.json`
-> or `architecture/*.md` — see `docs/design-prompt-generator-workflow-impact.md` for the
-> recommended, not-yet-authorized placement.
+> `PROJECT_CONSTITUTION.md` Section 9/Section 10. Wired into `skills/orchestrator/WORKFLOW.md` Step
+> 6.8 and every `workflows/*/workflow.json` that already includes `design-prompt-generator`.
+> Expanded from one artifact to four (three conditional) per the Design Prompt Generator First-
+> Class Capability architecture task — see `reports/archive/design-prompt-generator-capability-expansion.md`.
 
 ### design-generation-prompt
 
@@ -327,13 +367,61 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
 - **Description:** Mode-selected, execution-ready AI design instruction transformed from an
   approved `ui-specification` (plus optional `design-intelligence-report`/`ux-decision-record`/
   `technology-recommendation` context), for external AI design-generation tools (Figma AI, Claude,
-  Figma Make, MCP-based workflows, future engines). Every directive traceable to its upstream
-  source field — never invented.
+  GPT, Gemini, Lovable, v0, Bolt, Cursor, Figma Make, MCP-based workflows, future engines). Every
+  directive traceable to its upstream source field — never invented. Always produced; the
+  vendor-agnostic core that the three artifacts below always derive from.
 - **Governance:** approval_required: false · audit_required: false · blocking: false ·
   review_stage: self_review · approval_stage: none — a mechanical transformation of
   already-approved `ui-specification` content, not itself a new Constitution Section 8 decision
-  gate; it is reviewed as part of the Figma Hand-Off package's own review once wired into a
-  workflow.
+  gate; it is reviewed as part of the Figma Hand-Off package's own review.
+
+### figma-design-prompt (conditional)
+
+- **Owner skill:** design-prompt-generator
+- **Producer:** design-prompt-generator
+- **Consumers:** Figma AI / Figma MCP workflows, ui-designer (optional supplement, never a
+  replacement for the Figma Hand-Off package), human (review)
+- **Version:** 1.0
+- **Produced when:** `target_engines` includes a Figma-targeting value (e.g. `"figma-ai"`)
+- **Schema location:** `skills/design-prompt-generator/OUTPUT_SCHEMA.json`
+- **Description:** A Figma-specific rendering of `design-generation-prompt` — project overview,
+  business goal, target users, psychology/journey, flows/navigation, screens/components/
+  hierarchy, design tokens, states/variants, interactions/motion, accessibility, localization,
+  responsive/platform rules, constraints, and acceptance criteria — never introducing design
+  intent absent from `design-generation-prompt`. Optional inputs it doesn't have (psychology,
+  brand, localization) are recorded `absent_by_design`/`null` with a reason, never fabricated.
+- **Governance:** approval_required: false · audit_required: false · blocking: false ·
+  review_stage: self_review · approval_stage: none.
+
+### implementation-context (conditional)
+
+- **Owner skill:** design-prompt-generator
+- **Producer:** design-prompt-generator
+- **Consumers:** external AI coding tools (Cursor, v0, Bolt, Lovable, and similar),
+  technology-advisor (review), human (review)
+- **Version:** 1.0
+- **Produced when:** `target_engines` names a code-generation-capable target
+- **Schema location:** `skills/design-prompt-generator/OUTPUT_SCHEMA.json`
+- **Description:** Technology context (from `technology-recommendation`, when supplied),
+  component technical notes, and state-management notes, derived from
+  `design-generation-prompt` — never a framework-specific opinion this skill has no authority to
+  originate.
+- **Governance:** approval_required: false · audit_required: false · blocking: false ·
+  review_stage: self_review · approval_stage: none.
+
+### component-generation-guide (conditional)
+
+- **Owner skill:** design-prompt-generator
+- **Producer:** design-prompt-generator
+- **Consumers:** external AI UI generators, ui-designer (review), human (review)
+- **Version:** 1.0
+- **Produced when:** `component_generation_requested` is `true`
+- **Schema location:** `skills/design-prompt-generator/OUTPUT_SCHEMA.json`
+- **Description:** Per-component breakdown (variants, states, props/slots, interaction rules, and
+  hierarchy notes) sourced from `ui-specification`'s component mapping, derived from
+  `design-generation-prompt`.
+- **Governance:** approval_required: false · audit_required: false · blocking: false ·
+  review_stage: self_review · approval_stage: none.
 
 ## project-delivery-generator artifacts
 
@@ -361,6 +449,69 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
   `audit-agent` pass specifically verifies the Executive Summary section's traceability, per the
   approved governance decision (`docs/project-delivery-layer-governance-decision.md`, Section 4).
   Not a new Constitution Section 8 gate.
+
+## existing-project-analyzer artifacts
+
+> Added per the "Complete the Missing Architecture" task's Phase D — a new skill closing the
+> "analyze an existing system" gap for `"Existing Product"`/`"Existing Design System"` projects.
+
+### existing-project-analysis
+
+- **Owner skill:** existing-project-analyzer
+- **Producer:** existing-project-analyzer
+- **Consumers:** business-analyst, design-intelligence-analyzer, technology-advisor, ux-architect,
+  ui-designer, design-system-engineer, project-lifecycle-manager
+- **Version:** 1.0
+- **Schema location:** `skills/existing-project-analyzer/OUTPUT_SCHEMA.json`
+- **Description:** Evidence-traceable analysis of an existing SaaS/website/mobile app/design
+  system/codebase — Gap Analysis, Technical Analysis, UX Audit, UI Audit, Architecture Report,
+  Dependency Map, Improvement Roadmap, Migration Report. Produced only for Existing Product/
+  Existing Design System project types, before `business-analyst` runs.
+- **Governance:** approval_required: false · audit_required: false · blocking: false ·
+  review_stage: self_review · approval_stage: none — reviewed as supporting context wherever the
+  downstream artifacts it informs are reviewed, not a standalone gate.
+
+## design-system-engineer artifacts
+
+> Added per the "Complete the Missing Architecture" task's Phase E — a new skill engineering the
+> token/component/variable architecture a design-system mandate calls for.
+
+### design-system-specification
+
+- **Owner skill:** design-system-engineer
+- **Producer:** design-system-engineer
+- **Consumers:** ui-designer, design-prompt-generator
+- **Version:** 1.0
+- **Schema location:** `skills/design-system-engineer/OUTPUT_SCHEMA.json`
+- **Description:** Engineered Token Architecture, Component Architecture, Variable Architecture,
+  Implementation Mapping (Style Dictionary/Storybook/Figma Variables), Engineering Guide,
+  Migration Guide, and Governance Policy. Produced only when a design-system mandate exists
+  (`design-intelligence-report` Strategy/Foundation-Creation/Recovery, or explicit request) —
+  never a screen-level decision, which remains `ui-designer`'s.
+- **Governance:** approval_required: false · audit_required: false · blocking: false ·
+  review_stage: self_review · approval_stage: none.
+
+## prompt-engineer artifacts
+
+> Added per the "Complete the Missing Architecture" task's Phase F — a new skill engineering the
+> prompt layer for a product feature that itself needs an LLM/AI capability. **Never overlaps**
+> `design-prompt-generator`'s artifacts (external design/code-generation-tool prompts) — see
+> `skills/prompt-engineer/RESPONSIBILITIES.md`'s boundary note.
+
+### ai-prompt-engineering-package
+
+- **Owner skill:** prompt-engineer
+- **Producer:** prompt-engineer
+- **Consumers:** external development process implementing the AI feature (outside this system's
+  roster)
+- **Version:** 1.0
+- **Schema location:** `skills/prompt-engineer/OUTPUT_SCHEMA.json`
+- **Description:** System/Developer/User Prompt, Prompt Chains, Evaluation Prompt, Tool-Calling
+  Prompt, Structured Output Prompt, Prompt Templates, Prompt Library entry, Few-Shot Examples,
+  Role Prompts, Prompt Testing, and Prompt Quality Report for one approved `prd` feature requiring
+  an LLM/AI capability. One instance per AI feature.
+- **Governance:** approval_required: false · audit_required: false · blocking: false ·
+  review_stage: self_review · approval_stage: none.
 
 ## Registry Maintenance
 

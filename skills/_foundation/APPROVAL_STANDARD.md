@@ -1,7 +1,7 @@
 # Approval Standard v1.0
 
 Defines the universal rule set governing the human-approval-gate mechanism required by
-`PROJECT_CONSTITUTION.md` principle 2. The concrete implementation already exists as
+`PROJECT_CONSTITUTION.md` principle 3. The concrete implementation already exists as
 `skills/approval-agent/`; this document states the rule *in general* so any future
 approval-facilitating skill (or a revision of `approval-agent` itself) is built against the same
 non-negotiable boundary.
@@ -23,7 +23,8 @@ one defined gate:
 
 **Approval Agent never approves itself. Human owns approval.**
 
-This is the direct operational form of Constitution Principle 2. Concretely:
+This is the direct operational form of Constitution Principles 3 (Human In The Loop) and 5 (No
+Self Approval). Concretely:
 - An approval role never infers a "yes" from silence, a timeout, or an apparently obvious case —
   every gate stays open until an actual human response is captured.
 - An approval role never rounds a qualified response up to an unconditional approval (a "looks
@@ -39,7 +40,7 @@ This is the direct operational form of Constitution Principle 2. Concretely:
 
 ## Boundary: Facilitation vs. System of Record
 
-Constitution Principle 2 requires the human approval event be "recorded by
+Constitution Principle 3 requires the human approval event be "recorded by
 `project-lifecycle-manager` in `approval-log`." An approval role's job ends at producing a clean,
 structured decision object — it hands that object to `orchestrator`, which routes it to
 `project-lifecycle-manager` for permanent logging. The approval role itself:

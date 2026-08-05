@@ -1,0 +1,53 @@
+{
+  "doc_type": "entry-layer-output-contract",
+  "md_source": "entry-layer/OUTPUT_CONTRACT.md",
+  "produces": "entry_request",
+  "recommendation_only": true,
+  "schema_ref": "entry-layer/schemas/entry-request.schema.json",
+  "shape": {
+    "identity": {
+      "user_request_id": { "type": "string (uuid)", "required": true },
+      "created_at": { "type": "string (iso8601)", "required": true }
+    },
+    "intent": {
+      "raw_request": { "type": "string", "required": true },
+      "detected_intent": {
+        "type": "string enum",
+        "required": true,
+        "values": ["new_product", "existing_product_improvement", "product_migration", "design_system_only", "design_audit", "prompt_engineering", "ai_workflow_improvement"],
+        "notes": "recommendation only"
+      },
+      "confidence": { "type": "number", "range": [0.0, 1.0], "required": true, "notes": "informational only, never a gate condition" }
+    },
+    "project": {
+      "project_name": { "type": "string", "required": false },
+      "project_type": {
+        "type": "string enum",
+        "required": true,
+        "notes": "recommendation only",
+        "values": ["idea", "prd", "existing_product", "existing_design_system", "feature_request", "redesign", "design_system_only", "prompt_engineering_request"]
+      },
+      "requested_scope": {
+        "type": "string enum or null",
+        "required": false,
+        "notes": "meaningful only for existing_product/existing_design_system; recommendation only",
+        "values": ["product_audit", "product_enhancement", "migration", "design_system_extraction", "documentation_recovery", "full_evolution", "ai_workflow_improvement"]
+      },
+      "domain": { "type": "string", "required": false },
+      "platform": { "type": "string", "required": false }
+    },
+    "preferences": {
+      "language": { "type": "string", "required": false },
+      "brand": { "type": "string", "required": false },
+      "technology_preferences": { "type": "array of strings", "required": false, "notes": "advisory only, Constitution Principle 8" }
+    },
+    "references": {
+      "existing_repository": { "type": "string (url) or null", "required": false },
+      "existing_design_files": { "type": "array of strings (url) or null", "required": false },
+      "documentation": { "type": "array of strings (url) or null", "required": false }
+    }
+  },
+  "not_the_same_as": ["project-context (owned by project-intake)", "project.manifest.json (owned by CLI)", "workflow plan (owned by orchestrator)"],
+  "consumers": ["ai-team start (runtime/cli/CLI_REFERENCE.md)", "ai-team intake"],
+  "not_consumed_directly_by": ["orchestrator", "any skill"]
+}

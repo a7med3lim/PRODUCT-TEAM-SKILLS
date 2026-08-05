@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/runtime/engine/gate-record.schema.json",
+  "title": "Gate Record Schema",
+  "description": "Schema for one Gate Record (reports/archive/runtime-persistence-model.md Model 3), implementing reports/archive/runtime-contract-design.md's Gate Contract (Contract 2). One record per artifact-instance-that-carries-a-gate-or-audit-obligation.",
+  "type": "object",
+  "required": ["gate_id", "related_artifact_record_id", "gate_type", "current_state"],
+  "properties": {
+    "gate_id": { "type": "string", "minLength": 1, "description": "Runtime-internal identifier for this specific gate instance. A new artifact version gets a new gate record, never a reused one." },
+    "related_artifact_record_id": { "type": "string", "description": "Reference to the Artifact Runtime Record (Model 2) this gate governs." },
+    "gate_type": {
+      "type": "string",
+      "enum": ["human_approval", "audit_required", "informational"],
+      "description": "Exactly one, never blended. See GATE_MODEL.md's three gate types."
+    },
+    "required_conditions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "human_approval: audit pass/conditional_pass, then approval-decision. audit_required: audit verdict alone. informational: none."
+    },
+    "current_state": {
+      "type": "string",
+      "enum": ["not_yet_reached", "open_pending_audit", "open_pending_approval", "cleared", "rejected_returned", "deferred_held"]
+    },
+    "decision_history_ref": { "type": ["string", "null"], "description": "Pointer into the Event Store for every audit-report/approval-decision event concerning this gate -- never embedded here." }
+  },
+  "additionalProperties": false
+}

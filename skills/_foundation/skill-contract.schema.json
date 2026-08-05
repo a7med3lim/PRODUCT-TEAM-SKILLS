@@ -87,7 +87,7 @@
     },
     "approval_required": {
       "type": "boolean",
-      "description": "True if this skill's primary artifact is a Constitution Principle 2 human-approval gate."
+      "description": "True if this skill's primary artifact is a Constitution Principle 3 human-approval gate."
     },
     "compatible_agents": {
       "type": "array",

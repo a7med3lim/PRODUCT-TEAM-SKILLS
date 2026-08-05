@@ -159,7 +159,7 @@ Downstream targets: every other skill in the roster. Full rules:
 `skills/_foundation/HANDOFF_STANDARD.md`.
 
 ### Human Approval Requirements
-**Not a Principle 2 gate itself.** `workflow-plan`, `task-assignment`, and `project-status` are
+**Not a Principle 3 gate itself.** `workflow-plan`, `task-assignment`, and `project-status` are
 not among the five domain artifacts named as mandatory human-approval gates. This skill is
 instead responsible for *triggering* `approval-agent` at each of those five gates and holding
 downstream work until a human decision is recorded — per

@@ -1,0 +1,81 @@
+{
+  "name": "Existing Project Analyzer",
+  "version": "0.2.0",
+  "role": "Existing System Analyst",
+  "description": "Analyzes an existing SaaS product, website, mobile app, design system, or codebase into a single evidence-traceable analysis before any new-project skill reasons about it.",
+  "inputs": [
+    "project-context.md",
+    "project-context.json",
+    "business-analysis.md",
+    "business-analysis.json",
+    "design-intelligence-report.md",
+    "design-intelligence-report.json"
+  ],
+  "outputs": [
+    "existing-project-analysis.md",
+    "existing-project-analysis.json"
+  ],
+  "next_skills": [
+    "business-analyst"
+  ],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/existing-project-analyzer/SKILL.md",
+    "input_schema": "skills/existing-project-analyzer/INPUT_SCHEMA.json",
+    "output_schema": "skills/existing-project-analyzer/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  },
+  "skill_id": "existing-project-analyzer",
+  "mission": "Analyzes an existing SaaS product, website, mobile app, design system, or codebase into a single evidence-traceable analysis before any new-project skill reasons about it.",
+  "responsibilities": [
+    "System categorization",
+    "Gap Analysis",
+    "Technical Analysis",
+    "UX Audit / UI Audit",
+    "Architecture Report",
+    "Dependency Map",
+    "Improvement Roadmap",
+    "Migration Report"
+  ],
+  "non_responsibilities": [
+    "Detailed design-system token/component audit -> owned by design-intelligence-analyzer",
+    "Technology/migration-path recommendation -> owned by technology-advisor",
+    "Redesigning flows/screens/components -> owned by ux-architect/ui-designer",
+    "Setting business goals/product scope -> owned by business-analyst/product-manager",
+    "Design system engineering -> owned by design-system-engineer",
+    "Approving any artifact -> owned by the human, facilitated by approval-agent",
+    "Independently auditing any artifact -> owned by audit-agent",
+    "Classifying the project type -> owned by project-intake",
+    "Routing work, invoking other skills -> owned by orchestrator",
+    "Tracking versioning/change requests -> owned by project-lifecycle-manager",
+    "Executing any migration/refactor -> outside this system's roster"
+  ],
+  "dependencies": [
+    "project-intake"
+  ],
+  "artifacts": [
+    "existing-project-analysis"
+  ],
+  "quality_checks": [
+    "REVIEW_CRITERIA.md",
+    "QUALITY_CHECKLIST.md"
+  ],
+  "handoff_targets": [
+    "business-analyst",
+    "design-intelligence-analyzer",
+    "technology-advisor",
+    "ux-architect",
+    "ui-designer",
+    "design-system-engineer",
+    "prompt-engineer",
+    "orchestrator"
+  ],
+  "approval_required": false
+}

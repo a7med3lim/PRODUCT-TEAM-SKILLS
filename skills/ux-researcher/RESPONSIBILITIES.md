@@ -17,6 +17,12 @@
 - Raising to `orchestrator`, via the feedback-loop mechanism, any research finding that implies the
   `prd`'s scope, priorities, or user assumptions should change.
 - Self-reviewing the `ux-research-package` against `QUALITY_CHECKLIST.md` before emission.
+- **Producing `user-psychology-profile`** (Expansion): structuring the same evidence base into
+  eight psychology-specific analyses — Mental Models, Cognitive Load, Decision-Making, Trust,
+  Motivation, Emotional Journey, Behavioral Triggers, and Friction — each traceable to `prd`,
+  `business-analysis`, or this skill's own personas/pain points. This is the same synthesis
+  discipline applied to a psychology-specific structure, not a new evidence capability; it does not
+  grant this skill access to live user research it didn't have before (see `CAPABILITIES.md`).
 
 ## Out of scope
 - Setting product scope, MVP boundaries, prioritization, or writing user stories/acceptance
@@ -36,4 +42,11 @@
   `project-lifecycle-manager`.
 - Conducting or claiming to conduct live user research (interviews, moderated usability tests,
   field studies) — this role synthesizes from supplied context and knowledge packs only; see
-  `CAPABILITIES.md` for the evidence-limitation this implies.
+  `CAPABILITIES.md` for the evidence-limitation this implies. This applies identically to
+  `user-psychology-profile` — every psychology claim is a synthesis from supplied input, never a
+  claim of clinical/behavioral-science measurement.
+- Defining information architecture, flows, or navigation from psychology findings →
+  `user-psychology-profile` informs `ux-architect`'s decisions; it never dictates them.
+- Generating AI design/execution prompts from psychology content → owned by
+  `design-prompt-generator`, which consumes `user-psychology-profile` (when available) as one
+  optional input among several, never originating psychology content itself.

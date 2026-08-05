@@ -1,0 +1,83 @@
+{
+  "name": "Design System Engineer",
+  "version": "0.1.0",
+  "role": "Design Systems Engineering Lead",
+  "description": "Engineers the token architecture, component architecture, variable architecture, and implementation mapping (Style Dictionary, Storybook, Figma Variables) a design-system mandate calls for.",
+  "inputs": [
+    "project-context.md",
+    "project-context.json",
+    "design-intelligence-report.md",
+    "design-intelligence-report.json",
+    "ui-specification.md",
+    "ui-specification.json",
+    "technology-recommendation.md",
+    "technology-recommendation.json",
+    "existing-project-analysis.md",
+    "existing-project-analysis.json",
+    "brand-guidelines.md",
+    "brand-guidelines.json",
+    "localization-rules.md",
+    "localization-rules.json"
+  ],
+  "outputs": [
+    "design-system-specification.md",
+    "design-system-specification.json"
+  ],
+  "next_skills": [
+    "ui-designer"
+  ],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/design-system-engineer/SKILL.md",
+    "input_schema": "skills/design-system-engineer/INPUT_SCHEMA.json",
+    "output_schema": "skills/design-system-engineer/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  },
+  "skill_id": "design-system-engineer",
+  "mission": "Engineers the token architecture, component architecture, variable architecture, and implementation mapping a design-system mandate calls for.",
+  "responsibilities": [
+    "Token Architecture",
+    "Component Architecture",
+    "Variable Architecture",
+    "Implementation Mapping (Style Dictionary / Storybook / Figma Variables)",
+    "Design System Governance",
+    "Engineering Guide",
+    "Migration Guide"
+  ],
+  "non_responsibilities": [
+    "Screen-level visual/token/component decisions -> owned by ui-designer",
+    "Design-system audit/recovery/strategy determination -> owned by design-intelligence-analyzer",
+    "Technology/framework stack recommendation -> owned by technology-advisor",
+    "Existing-system overall technical/UX/UI analysis -> owned by existing-project-analyzer",
+    "Brand/localization definition -> owned by product-manager",
+    "Approving any artifact -> owned by the human, facilitated by approval-agent",
+    "Independently auditing any artifact -> owned by audit-agent",
+    "Classifying the project type -> owned by project-intake",
+    "Routing work, invoking other skills -> owned by orchestrator",
+    "Tracking versioning/change requests -> owned by project-lifecycle-manager",
+    "Executing any migration/build -> outside this system's roster"
+  ],
+  "dependencies": [
+    "design-intelligence-analyzer"
+  ],
+  "artifacts": [
+    "design-system-specification"
+  ],
+  "quality_checks": [
+    "REVIEW_CRITERIA.md",
+    "QUALITY_CHECKLIST.md"
+  ],
+  "handoff_targets": [
+    "ui-designer",
+    "design-prompt-generator",
+    "orchestrator"
+  ],
+  "approval_required": false
+}

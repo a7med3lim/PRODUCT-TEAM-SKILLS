@@ -1,8 +1,8 @@
 # PROJECT_CONSTITUTION.md
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 **Ratified:** 2026-07-29
-**Effective Date:** 2026-07-29
+**Effective Date:** 2026-07-30
 
 This document is the governing charter of the AI Product Team Skills Framework. Every agent,
 workflow, artifact, and extension in this system — present and future — operates under the
@@ -39,7 +39,7 @@ ends and accountability transfers to a person.
 ## 2. Core Principles
 
 These principles are immutable. No agent, workflow, artifact contract, or extension may violate
-one without first amending this document through the Change Management process in Section 9.
+one without first amending this document through the Change Management process in Section 7.
 
 ### Principle 1 — Artifact First
 Every agent must produce defined artifacts. No agent's work is complete until it has emitted its
@@ -86,22 +86,20 @@ future extension may grant Technology Advisor (or any newly introduced advisory 
 authority to set the technology stack — its recommendation is always accepted or rejected by the
 agent holding actual product or design authority, and that decision is always recorded.
 
-## 3. Agent Authority Model
+## 3. Authority Boundaries
 
-| Agent | Owns | Does Not Own |
-|---|---|---|
-| **Orchestrator** | Intent understanding, workflow selection, agent assignment, dependency management, triggering reviews/audits/approval gates, conflict resolution, revision handling | Business, product, UX, or UI decisions; final approval authority; any agent's ownership boundary |
-| **Project Intake** | Classifying the incoming request into a canonical project type; capturing goal, users, platform, existing assets, MVP signal, design-system status | Evaluating business viability; defining product scope; any downstream analysis |
-| **Project Lifecycle Manager** | MVP staging, versioning, change-request lifecycle, decision records, approval history (system of record) | Defining MVP content; judging technical or design merit; granting approval authority |
-| **Business Analyst** | Problem analysis, business goals, stakeholders, risks, opportunities | Product scope/prioritization; UX or UI decisions; technology choices |
-| **Product Manager** | Product strategy, MVP definition, feature prioritization, user stories, acceptance criteria, the PRD | Business-case derivation; UX research or architecture; visual design; technology origination |
-| **Design Intelligence Analyzer** | Design system audit, recovery, foundation creation, and platform/UI-library strategy | Final visual specs; information architecture; product strategy; technology stack choice |
-| **Technology Advisor** | Framework, UI-library, and architecture recommendations, each with reason/alternative/trade-offs | Final stack selection; design tokens or visual specs; product scope |
-| **UX Researcher** | User needs, personas, pain points, confidence-tagged research insights | Product scope; information architecture; visual design |
-| **UX Architect** | Information architecture, user flows, navigation, screen inventory, UX rules, the UX Decision Record | Visual design, component styling, design tokens; product scope; user research |
-| **UI Designer** | Visual direction, component mapping, screen specifications, design tokens, the UI Specification, Figma Hand-Off authorship | Information architecture; product strategy; technology selection; final human approval |
-| **Audit Agent** | Independent, evidence-cited audit of any artifact against its producing agent's own review criteria, plus structural, traceability, and ownership-boundary checks | Fixing or editing the artifact under audit; deciding the consequence of a failed audit; granting approval |
-| **Approval Agent** | Assembling the approval package, summarizing the decision at stake, capturing the human's decision and any conditions | Approving anything itself; judging the artifact's substantive merit; maintaining the permanent approval ledger |
+Every agent in this framework holds exactly one named responsibility, established in that agent's
+own contract — never enumerated in this document. No agent may claim decision rights over another
+agent's owned concern, and no two agents may claim the same concern simultaneously (Principle 2).
+Where two agents' work sits adjacent, the owning agent's own contract states the boundary
+explicitly and names who owns the adjacent concern.
+
+This document deliberately does not enumerate the current roster of agents or map responsibility
+to any specific one of them — doing so would tie this charter to whichever agents exist today.
+The current mapping of responsibility to agent is maintained at the Skill Contract Layer (each
+agent's own contract), not here. A future agent roster may grow, shrink, or be renamed entirely
+without requiring any change to this section, provided every agent in that roster still satisfies
+the boundary rule above and the Extension Rules in Section 8.
 
 ## 4. Artifact Governance
 
@@ -123,138 +121,45 @@ agent, regardless of how sound its content is.
 
 ### Artifact Lifecycle
 
-```
-Draft
-  ↓
-Review
-  ↓
-Audit
-  ↓
-Approval
-  ↓
-Approved
-  ↓
-Consumed by next agent
-```
+Every artifact moves through a fixed, non-skippable status progression from first draft to a
+final, approved state. This document establishes the requirement that such a progression exists,
+is never skipped, and is never regressed except by a materially revised artifact re-entering as a
+new version at the beginning of the progression — never an edit to an already-approved instance
+in place. The specific named states and their exact transition rules are defined authoritatively
+at the Runtime/Artifact Standard layer, not restated here, so that this document remains
+independent of any one state-machine implementation.
 
-An artifact never skips a stage. It never regresses from `Approved` back to `Draft` — a
-materially revised artifact is a new version, re-entering at `Draft`, not an edit to the approved
-instance in place.
+## 5. Review Policy
 
-## 5. Review System
+Every artifact must pass an independent, evidence-cited audit before it may reach a human approval
+decision (Principle 4) — an artifact presented to a human without a completed audit has skipped a
+mandatory step, not taken an acceptable shortcut.
 
-Every agent, after completing its work, passes its artifact through five stages before that
-artifact is considered ready for the next agent:
+Every review this framework performs — whether self-applied by the producing agent, raised by a
+peer, independently audited, or ultimately decided by a human — resolves to exactly one of a
+small, fixed, closed set of outcomes. An open-ended, unresolved, or partially-recorded review has
+not completed under this policy; there is no outcome outside that closed set, and no review may be
+treated as complete without one.
 
-1. **Self Review** — the producing agent checks its own output against its own stated quality
-   bar.
-2. **Peer Review** — an adjacent or downstream agent may dispute the artifact's sufficiency,
-   raised through Orchestrator.
-3. **Audit Agent Review** — an independent, evidence-cited pass against the producing agent's own
-   review criteria (Principle 4 — mandatory before any approval gate).
-4. **Approval Package** — Approval Agent assembles a neutral summary of the artifact, what
-   changed, open questions, and audit findings, for the human.
-5. **Human Decision** — the human renders the actual verdict.
+The specific review stages an artifact passes through and the exact outcome vocabulary that closed
+set contains are defined at the Skill Contract Layer, not restated here — this keeps the policy
+(independent audit is mandatory; outcomes are closed and unambiguous) stable regardless of how the
+implementing stages or exact vocabulary evolve.
 
-**Possible outcomes** of this system, at any of its later stages:
+## 6. Human Approval Authority
 
-- **Approved** — the artifact clears review and may proceed.
-- **Needs Revision** — a specific, named defect must be corrected before re-review.
-- **Rejected** — the artifact's direction is declined; the producing agent must re-approach the
-  work, not merely patch it.
-- **Blocked** — the artifact cannot proceed pending an external dependency, a missing input, or an
-  unresolved conflict.
+**Human owns final approval**, without exception. No agent, including any coordinating or
+facilitating role, may substitute its own judgment for a human's at an approval gate, infer or
+default an approval outcome from silence, or round a conditional response up to an unconditional
+one or an ambiguous response down to a definite one. No artifact reaches its approved state
+(Section 4) without an explicit human decision on record.
 
-No outcome other than these four is valid. An artifact with no recorded outcome has not completed
-the Review System.
+Any agent whose role is to facilitate this decision (assembling a summary, capturing the human's
+response, structuring it into a record) may do exactly that and nothing more — it may never
+approve anything itself, on any theory that a case is obvious or urgent. The specific mechanics of
+that facilitation are defined at the Skill Contract Layer, not restated here.
 
-## 6. Approval Governance
-
-**Approval Agent can:**
-- Prepare the approval package.
-- Summarize the decision at stake, neutrally and without recommendation.
-- Collect the human's feedback and structure it into a decision record.
-
-**Approval Agent cannot:**
-- Approve anything, under any circumstance, including an apparently obvious case.
-- Infer, default, or time out to an approval outcome from silence.
-- Round a conditional response up to an unconditional approval, or an ambiguous response down to
-  a definite one.
-
-**Human owns final approval**, without exception. No agent, including Orchestrator, may substitute
-its own judgment for a human's at an approval gate, and no artifact reaches `Approved` status
-(Section 4) without a human decision on record.
-
-## 7. Orchestrator Rules
-
-**Orchestrator's responsibilities:**
-- Understand intent — interpret the incoming request sufficiently to route it correctly.
-- Select workflow — choose the sequence of agents appropriate to the project's classified type.
-- Assign agents — invoke each agent with exactly the inputs its contract requires.
-- Manage dependencies — never assign an agent whose required upstream artifacts are incomplete.
-- Trigger reviews — ensure Peer Review occurs wherever a dispute is raised.
-- Trigger audits — ensure Audit Agent runs before every approval gate, per Principle 4.
-- Manage approval gates — sequence Approval Agent's package assembly and decision capture at
-  every required transition.
-- Handle revisions — route a `Needs Revision` or `Rejected` outcome back to the producing agent
-  with the reviewing party's feedback attached.
-
-**Orchestrator cannot:**
-- Create business, product, UX, or UI decisions of its own — it routes and sequences, it does not
-  originate domain content.
-- Override human approval, under any justification.
-- Change any agent's ownership boundary — the Agent Authority Model in Section 3 is not
-  Orchestrator's to amend; only the Change Management process in Section 9 may alter it.
-
-## 8. Standard Product Flow
-
-The following is the official lifecycle every full-pipeline project follows, from a raw idea to a
-build-ready hand-off:
-
-```
-User Idea
-  ↓
-Orchestrator
-  ↓
-Discovery
-  ↓
-Business Analyst
-  ↓
-Audit
-  ↓
-Approval
-  ↓
-Product Manager
-  ↓
-Audit
-  ↓
-Approval
-  ↓
-UX Researcher
-  ↓
-Audit
-  ↓
-Approval
-  ↓
-UX Architect
-  ↓
-Audit
-  ↓
-Approval
-  ↓
-UI Designer
-  ↓
-Audit
-  ↓
-Approval
-  ↓
-Figma Handoff Prompt
-```
-
-Every domain agent's output is audited before it is approved, and approved before the next agent
-begins — no stage in this sequence may be skipped, reordered, or collapsed into another.
-
-## 9. Change Management
+## 7. Change Management
 
 Any modification to Skills, Agents, Workflows, or Artifact Contracts requires the following
 sequence, in order, before it takes effect:
@@ -269,45 +174,58 @@ Approval
 Implementation
 ```
 
-A **Proposal** states the change and its impact on the Agent Authority Model, the artifact
-lifecycle, and any workflow sequencing it touches. **Review** examines that impact against every
+A **Proposal** states the change and its impact on the Authority Boundaries in Section 3, the
+artifact lifecycle, and any workflow sequencing it touches. **Review** examines that impact against every
 principle in Section 2. **Approval** is a human decision, recorded per Section 6. Only after
 approval does **Implementation** proceed. No change to this document, to an agent's ownership
 boundary, or to an artifact's required contract is made silently.
 
-## 10. Extension Rules
+## 8. Extension Rules
 
 A future agent may be added to this framework only when its definition supplies all of the
 following:
 
 - **Mission** — why the agent exists and what outcome it is accountable for.
-- **Responsibilities** — its owned dimensions, stated with the same precision as Section 3's
-  table, including an explicit non-responsibilities list naming every adjacent agent it does not
-  override.
+- **Responsibilities** — its owned dimensions, stated with the same precision required of every
+  existing agent's own contract, including an explicit non-responsibilities list naming every
+  adjacent agent it does not override.
 - **Inputs** — exactly what artifacts and context it requires to begin work.
 - **Outputs** — exactly what artifact(s) it produces.
 - **Artifact ownership** — which artifact family or families it, and only it, is authorized to
   emit.
-- **Review rules** — how Self Review, Peer Review, and Audit Agent Review apply to its output.
-- **Handoff rules** — how its output reaches the next agent, always mediated by Orchestrator, never
-  agent-to-agent directly.
-- **Approval rules** — whether its output requires a human approval gate, and if so, how Approval
-  Agent facilitates it.
+- **Review rules** — how self-review, peer review, and independent audit review apply to its
+  output.
+- **Handoff rules** — how its output reaches the next agent, always mediated through the
+  framework's coordinating role, never agent-to-agent directly.
+- **Approval rules** — whether its output requires a human approval gate, and if so, how that
+  decision is facilitated.
 
 A proposed agent lacking any one of these eight elements is incomplete and may not be admitted to
 the framework, regardless of the quality of its domain expertise. Admission itself follows the
-Change Management process in Section 9.
+Change Management process in Section 7.
 
 ---
 
-These ten sections are the floor, not the ceiling. Later phases may add capability, but none may
+These eight sections are the floor, not the ceiling. Later phases may add capability, but none may
 violate a principle, boundary, or rule established here without first amending this document
-through Section 9.
+through Section 7.
 
 ## Change History
 
 | Version | Date | Change |
 |---|---|---|
+| 1.1.0 | 2026-07-30 | Constitution Hardening (Runtime Phase 0.3). Removed implementation detail
+that had accumulated in this charter: the current 12-agent roster table (former Section 3),
+the six-stage artifact lifecycle diagram (former Section 4 subsection), the five-stage named
+review sequence and four-value outcome list (former Section 5), the Approval Agent-specific
+can/cannot list (former Section 6), the Orchestrator-specific responsibilities section (former
+Section 7, removed entirely), and the Standard Product Flow diagram naming a Figma-specific
+terminal deliverable (former Section 8, removed entirely). Each removed item's underlying policy
+is preserved in this document at a principle level; its specific, current-state implementation
+now lives at the Skill Contract Layer or Runtime/Artifact Standard layer, per
+`reports/archive/constitution-hardening-plan.md`. Sections renumbered accordingly (former Section 9 → 7, former
+Section 10 → 8); Sections 1, 2, and the policy content of 3–6 are otherwise unchanged in
+substance. No principle in Section 2 was added, removed, or altered. |
 | 1.0.0 | 2026-07-29 | Ratified. Metadata (Version, Ratified, Effective Date, this Change History
 section) added per Phase 3.6 — Repository Synchronization; no principle, boundary, or rule in
 Sections 1–10 was altered. |

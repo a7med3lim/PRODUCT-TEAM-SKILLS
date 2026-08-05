@@ -1,148 +1,281 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ai-product-team-skills/schemas/design-prompt-generator/output.schema.json",
-  "title": "design-generation-prompt Output Schema",
-  "description": "JSON projection of the design-generation-prompt artifact produced by design-prompt-generator.",
-  "type": "object",
-  "required": [
-    "artifact_type", "skill", "version", "project_id", "created_at", "status",
-    "mode", "mode_rationale", "source_refs", "design_intent", "prompt_directives",
-    "constraints", "engine_adaptations", "open_questions"
+  "title": "design-prompt-generator Output Schema",
+  "description": "JSON projection of the four artifacts design-prompt-generator may produce: design-generation-prompt (always), figma-design-prompt (conditional), implementation-context (conditional), component-generation-guide (conditional).",
+  "oneOf": [
+    { "$ref": "#/$defs/design_generation_prompt" },
+    { "$ref": "#/$defs/figma_design_prompt" },
+    { "$ref": "#/$defs/implementation_context" },
+    { "$ref": "#/$defs/component_generation_guide" }
   ],
-  "properties": {
-    "artifact_type": { "const": "design-generation-prompt" },
-    "skill": { "const": "design-prompt-generator" },
-    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-    "project_id": { "type": "string" },
-    "created_at": { "type": "string", "format": "date-time" },
-    "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
-    "mode": { "type": "string", "enum": ["reuse-existing", "new-foundation", "extend-existing"] },
-    "mode_rationale": { "type": "string", "minLength": 1 },
-    "source_refs": {
+  "$defs": {
+    "artifact_ref": {
       "type": "object",
-      "required": ["ui_specification"],
+      "required": ["project_id", "version"],
       "properties": {
-        "ui_specification": {
+        "project_id": { "type": "string" },
+        "version": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "design_generation_prompt": {
+      "type": "object",
+      "required": [
+        "artifact_type", "skill", "version", "project_id", "created_at", "status",
+        "mode", "mode_rationale", "source_refs", "design_intent", "prompt_directives",
+        "constraints", "engine_adaptations", "open_questions"
+      ],
+      "properties": {
+        "artifact_type": { "const": "design-generation-prompt" },
+        "skill": { "const": "design-prompt-generator" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "project_id": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+        "mode": { "type": "string", "enum": ["reuse-existing", "new-foundation", "extend-existing"] },
+        "mode_rationale": { "type": "string", "minLength": 1 },
+        "source_refs": {
           "type": "object",
-          "required": ["project_id", "version"],
+          "required": ["ui_specification"],
           "properties": {
-            "project_id": { "type": "string" },
-            "version": { "type": "string" }
+            "ui_specification": { "$ref": "#/$defs/artifact_ref" },
+            "design_intelligence_report": { "oneOf": [{ "$ref": "#/$defs/artifact_ref" }, { "type": "null" }] },
+            "ux_decision_record": { "oneOf": [{ "$ref": "#/$defs/artifact_ref" }, { "type": "null" }] },
+            "technology_recommendation": { "oneOf": [{ "$ref": "#/$defs/artifact_ref" }, { "type": "null" }] }
           },
           "additionalProperties": false
         },
-        "design_intelligence_report": {
-          "type": ["object", "null"],
+        "design_intent": {
+          "type": "object",
+          "description": "Mode-dependent, target-agnostic summary of what the prompt instructs. Shape must match the sibling 'mode' field exactly.",
           "properties": {
-            "project_id": { "type": "string" },
-            "version": { "type": "string" }
+            "reuse": { "type": "array", "items": { "type": "string" } },
+            "preserve": { "type": "array", "items": { "type": "string" } },
+            "avoid": { "type": "array", "items": { "type": "string" } },
+            "create": { "type": "array", "items": { "type": "string" } },
+            "responsive_rules": { "type": "array", "items": { "type": "string" } },
+            "accessibility_requirements": { "type": "array", "items": { "type": "string" } },
+            "identified_gaps": { "type": "array", "items": { "type": "string" } },
+            "extend": { "type": "array", "items": { "type": "string" } },
+            "maintain_consistency": { "type": "array", "items": { "type": "string" } },
+            "avoid_duplication": { "type": "array", "items": { "type": "string" } }
           },
           "additionalProperties": false
         },
-        "ux_decision_record": {
-          "type": ["object", "null"],
-          "properties": {
-            "project_id": { "type": "string" },
-            "version": { "type": "string" }
-          },
-          "additionalProperties": false
+        "prompt_directives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["directive", "category", "source"],
+            "properties": {
+              "directive": { "type": "string", "minLength": 1 },
+              "category": { "type": "string", "enum": ["tokens", "components", "layout", "accessibility", "responsive", "patterns"] },
+              "source": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
         },
-        "technology_recommendation": {
-          "type": ["object", "null"],
-          "properties": {
-            "project_id": { "type": "string" },
-            "version": { "type": "string" }
-          },
-          "additionalProperties": false
-        }
+        "constraints": { "type": "array", "items": { "type": "string" } },
+        "engine_adaptations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["engine", "notes"],
+            "properties": {
+              "engine": { "type": "string" },
+              "notes": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "open_questions": { "type": "array", "items": { "type": "string" } }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "mode": { "const": "reuse-existing" } } },
+          "then": { "properties": { "design_intent": { "required": ["reuse", "preserve", "avoid"] } } }
+        },
+        {
+          "if": { "properties": { "mode": { "const": "new-foundation" } } },
+          "then": { "properties": { "design_intent": { "required": ["create", "responsive_rules", "accessibility_requirements"] } } }
+        },
+        {
+          "if": { "properties": { "mode": { "const": "extend-existing" } } },
+          "then": { "properties": { "design_intent": { "required": ["identified_gaps", "extend", "maintain_consistency", "avoid_duplication"] } } }
+        }
+      ]
     },
-    "design_intent": {
+    "figma_design_prompt": {
       "type": "object",
-      "description": "Mode-dependent, target-agnostic summary of what the prompt instructs. Shape must match the sibling 'mode' field exactly.",
+      "required": [
+        "artifact_type", "skill", "version", "project_id", "created_at", "status",
+        "source_ref", "project_overview", "experience_context", "screens_and_components",
+        "design_tokens", "states_and_variants", "interactions_and_motion", "accessibility",
+        "localization", "responsive_and_platform", "constraints", "acceptance_criteria",
+        "open_questions"
+      ],
       "properties": {
-        "reuse": { "type": "array", "items": { "type": "string" } },
-        "preserve": { "type": "array", "items": { "type": "string" } },
-        "avoid": { "type": "array", "items": { "type": "string" } },
-        "create": { "type": "array", "items": { "type": "string" } },
-        "responsive_rules": { "type": "array", "items": { "type": "string" } },
-        "accessibility_requirements": { "type": "array", "items": { "type": "string" } },
-        "identified_gaps": { "type": "array", "items": { "type": "string" } },
-        "extend": { "type": "array", "items": { "type": "string" } },
-        "maintain_consistency": { "type": "array", "items": { "type": "string" } },
-        "avoid_duplication": { "type": "array", "items": { "type": "string" } }
+        "artifact_type": { "const": "figma-design-prompt" },
+        "skill": { "const": "design-prompt-generator" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "project_id": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+        "source_ref": {
+          "type": "object",
+          "required": ["artifact_type", "project_id", "version"],
+          "properties": {
+            "artifact_type": { "const": "design-generation-prompt" },
+            "project_id": { "type": "string" },
+            "version": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "project_overview": {
+          "type": "object",
+          "required": ["business_goal", "target_users", "brand_reference"],
+          "properties": {
+            "business_goal": { "type": "object" },
+            "target_users": { "type": "array" },
+            "brand_reference": { "oneOf": [{ "type": "object" }, { "type": "null" }] }
+          }
+        },
+        "experience_context": {
+          "type": "object",
+          "required": ["user_journey", "flows", "navigation"],
+          "properties": {
+            "user_journey": { "oneOf": [{ "type": "object" }, { "type": "null" }] },
+            "flows": { "type": "array" },
+            "navigation": { "type": "object" }
+          }
+        },
+        "screens_and_components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["screen_name", "components", "component_hierarchy", "source_ref"],
+            "properties": {
+              "screen_name": { "type": "string" },
+              "components": { "type": "array" },
+              "component_hierarchy": { "type": "string" },
+              "source_ref": { "type": "string" }
+            }
+          }
+        },
+        "design_tokens": {
+          "type": "object",
+          "required": ["color", "typography", "spacing", "icons"],
+          "properties": {
+            "color": { "type": "array" },
+            "typography": { "type": "array" },
+            "spacing": { "type": "array" },
+            "icons": { "type": "array" }
+          }
+        },
+        "states_and_variants": { "type": "array" },
+        "interactions_and_motion": { "type": "array" },
+        "accessibility": { "type": "array" },
+        "localization": {
+          "type": "object",
+          "properties": {
+            "rtl_ltr": { "type": ["string", "null"] },
+            "locale_rules": { "type": "array" },
+            "absent_by_design": { "type": "boolean" },
+            "reason": { "type": "string" }
+          }
+        },
+        "responsive_and_platform": { "type": "object" },
+        "constraints": { "type": "array", "items": { "type": "string" } },
+        "acceptance_criteria": { "type": "array" },
+        "open_questions": { "type": "array", "items": { "type": "string" } }
       },
       "additionalProperties": false
     },
-    "prompt_directives": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["directive", "category", "source"],
-        "properties": {
-          "directive": { "type": "string", "minLength": 1 },
-          "category": {
-            "type": "string",
-            "enum": ["tokens", "components", "layout", "accessibility", "responsive", "patterns"]
+    "implementation_context": {
+      "type": "object",
+      "required": [
+        "artifact_type", "skill", "version", "project_id", "created_at", "status",
+        "source_ref", "technology_context", "component_technical_notes",
+        "state_management_notes", "constraints", "open_questions"
+      ],
+      "properties": {
+        "artifact_type": { "const": "implementation-context" },
+        "skill": { "const": "design-prompt-generator" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "project_id": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+        "source_ref": {
+          "type": "object",
+          "required": ["artifact_type", "project_id", "version"],
+          "properties": {
+            "artifact_type": { "const": "design-generation-prompt" },
+            "project_id": { "type": "string" },
+            "version": { "type": "string" }
           },
-          "source": { "type": "string", "minLength": 1 }
+          "additionalProperties": false
         },
-        "additionalProperties": false
-      }
-    },
-    "constraints": {
-      "type": "array",
-      "items": { "type": "string" }
-    },
-    "engine_adaptations": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["engine", "notes"],
-        "properties": {
-          "engine": { "type": "string" },
-          "notes": { "type": "string" }
+        "technology_context": {
+          "type": "object",
+          "properties": {
+            "framework": { "type": ["string", "null"] },
+            "ui_library": { "type": ["string", "null"] },
+            "architecture_notes": { "type": "array" },
+            "absent_by_design": { "type": "boolean" },
+            "reason": { "type": "string" }
+          }
         },
-        "additionalProperties": false
-      }
+        "component_technical_notes": { "type": "array" },
+        "state_management_notes": { "type": "array" },
+        "constraints": { "type": "array", "items": { "type": "string" } },
+        "open_questions": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
     },
-    "open_questions": {
-      "type": "array",
-      "items": { "type": "string" }
+    "component_generation_guide": {
+      "type": "object",
+      "required": [
+        "artifact_type", "skill", "version", "project_id", "created_at", "status",
+        "source_ref", "components", "hierarchy_notes", "open_questions"
+      ],
+      "properties": {
+        "artifact_type": { "const": "component-generation-guide" },
+        "skill": { "const": "design-prompt-generator" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "project_id": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+        "source_ref": {
+          "type": "object",
+          "required": ["artifact_type", "project_id", "version"],
+          "properties": {
+            "artifact_type": { "const": "design-generation-prompt" },
+            "project_id": { "type": "string" },
+            "version": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["component_name", "variants", "states", "props_or_slots", "interaction_rules", "source_ref"],
+            "properties": {
+              "component_name": { "type": "string" },
+              "variants": { "type": "array" },
+              "states": { "type": "array" },
+              "props_or_slots": { "type": "array" },
+              "interaction_rules": { "type": "array" },
+              "source_ref": { "type": "string" }
+            }
+          }
+        },
+        "hierarchy_notes": { "type": "string" },
+        "open_questions": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
     }
-  },
-  "additionalProperties": false,
-  "allOf": [
-    {
-      "if": { "properties": { "mode": { "const": "reuse-existing" } } },
-      "then": {
-        "properties": {
-          "design_intent": {
-            "required": ["reuse", "preserve", "avoid"]
-          }
-        }
-      }
-    },
-    {
-      "if": { "properties": { "mode": { "const": "new-foundation" } } },
-      "then": {
-        "properties": {
-          "design_intent": {
-            "required": ["create", "responsive_rules", "accessibility_requirements"]
-          }
-        }
-      }
-    },
-    {
-      "if": { "properties": { "mode": { "const": "extend-existing" } } },
-      "then": {
-        "properties": {
-          "design_intent": {
-            "required": ["identified_gaps", "extend", "maintain_consistency", "avoid_duplication"]
-          }
-        }
-      }
-    }
-  ]
+  }
 }

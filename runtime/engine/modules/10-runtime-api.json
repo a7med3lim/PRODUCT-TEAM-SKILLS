@@ -1,0 +1,30 @@
+{
+  "doc_type": "runtime-module-spec",
+  "md_source": "runtime/engine/modules/10-runtime-api.md",
+  "module_number": 10,
+  "module_name": "Runtime API",
+  "genuinely_new": true,
+  "formalizes": "reports/archive/runtime-architecture-blueprint.md Sections 7-8 (informal boundary description)",
+  "technology_agnostic": true,
+  "no_protocol_specified": true,
+  "owns": "no contract of its own -- a surface over Contracts 1-6",
+  "operations": [
+    { "name": "submit_artifact", "caller": "Adapter Layer", "consumes": "artifact pair", "produces": "PASS/FAIL", "routes_to": "Validator -> State Machine -> Artifact Lifecycle Manager -> Execution Context Store -> Gate Engine -> Event Router" },
+    { "name": "submit_assignment", "caller": "Orchestrator", "consumes": "drafted task-assignment", "produces": "PASS/FAIL", "routes_to": "Validator -> Policy Engine" },
+    { "name": "submit_event", "caller": "Adapter Layer / Orchestrator", "consumes": "one of four canonical events", "produces": "routing acknowledgment or FAIL", "routes_to": "Validator -> Event Router -> (per event type)" },
+    { "name": "query_state", "caller": "Orchestrator, future CLI", "consumes": "project_id", "produces": "current Runtime State record", "routes_to": "Execution Context Store (read-only)" },
+    { "name": "query_gate_status", "caller": "Orchestrator, future CLI", "consumes": "artifact reference", "produces": "Gate Record", "routes_to": "Gate Engine (read-only)" },
+    { "name": "query_history", "caller": "future CLI, Recovery Manager", "consumes": "project_id + optional filter", "produces": "ordered Event Store slice", "routes_to": "Execution Logger (read-only)" },
+    { "name": "check_policy", "caller": "any module", "consumes": "proposed action description", "produces": "PASS/FAIL with predicate cited", "routes_to": "Policy Engine" }
+  ],
+  "failure_conditions": [
+    "caller invokes an unexposed operation",
+    "caller attempts to bypass this surface and address an internal module directly"
+  ],
+  "recovery_strategy": "unrecognized operation refused with valid operation list; direct-access attempt refused and logged as boundary-violation event",
+  "boundary_never": [
+    "add a capability not already present in Contracts 1-6",
+    "skip the Validation Pipeline for any operation"
+  ],
+  "cli_relationship": "ai-team status/continue are the first described callers of query_state/query_gate_status"
+}

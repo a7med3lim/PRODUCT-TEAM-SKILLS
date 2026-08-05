@@ -1,0 +1,14 @@
+{
+  "doc_type": "cli-examples-index",
+  "title": "CLI Generated-File Examples",
+  "md_source": "runtime/cli/examples/README.md",
+  "executable": false,
+  "examples": [
+    { "dir": "idea-new-product", "project_type": "idea", "requested_scope": null, "workflow_id": "new-product" },
+    { "dir": "existing-product-migration", "project_type": "existing_product", "requested_scope": "migration", "workflow_id": "migration" },
+    { "dir": "design-system-only", "project_type": "design_system_only", "requested_scope": null, "workflow_id": "design-system-only" }
+  ],
+  "validation_method": "Python standard library json.load for JSON files; manual structural review against schema field lists for YAML files (jsonschema/PyYAML not available in this environment)",
+  "phase_0_5_5_files_added_per_example": [".ai-team/project.manifest.json", ".ai-team/project-context.json"],
+  "phase_1_related_examples": "runtime/engine/examples/ -- Gate Record, Artifact Runtime Record, and Event Store entries for the same kind of transition these examples' execution_state fields represent"
+}

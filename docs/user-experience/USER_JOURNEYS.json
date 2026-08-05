@@ -1,0 +1,88 @@
+{
+  "doc_type": "user-journeys",
+  "md_source": "docs/user-experience/USER_JOURNEYS.md",
+  "stage_sequence": [
+    "User Intent", "Entry Layer Detection", "Required Questions", "Project Manifest Creation",
+    "Project Context Creation", "Workflow Selection", "Skills Execution", "Artifacts Produced",
+    "Approval Points", "Completion"
+  ],
+  "journeys": [
+    {
+      "id": 1, "name": "New Product", "user_intent": "I want to build a SaaS platform.",
+      "detected_intent": "new_product", "project_type": "idea", "requested_scope": null,
+      "workflow": "new-product",
+      "skills_execution": ["orchestrator", "project-intake", "project-lifecycle-manager", "business-analyst", "design-intelligence-analyzer", "technology-advisor", "product-manager", "ux-researcher", "ux-architect", "ui-designer", "design-prompt-generator", "audit-agent", "approval-agent", "project-delivery-generator"],
+      "artifacts_produced": ["project-context", "business-analysis", "design-intelligence-report", "technology-recommendation", "prd", "ux-research-package", "ux-decision-record", "ui-specification", "design-generation-prompt", "figma-design-prompt", "implementation-context", "component-generation-guide", "figma-hand-off-package", "audit-report", "approval-package", "approval-decision", "project-delivery-package"],
+      "approval_points": ["after business-analysis", "after prd", "after ux-research-package", "after ux-decision-record", "after ui-specification"],
+      "completion": "project-delivery-package produced"
+    },
+    {
+      "id": 2, "name": "Existing Product Improvement", "user_intent": "I have an existing app and want improvements.",
+      "detected_intent": "existing_product_improvement", "project_type": "existing_product", "requested_scope": null,
+      "decision_point": "requested_scope absent -> pre-Phase-0.4 default -> proceed to existing-product workflow",
+      "workflow": "existing-product",
+      "skills_execution": ["orchestrator", "project-intake", "existing-project-analyzer", "project-lifecycle-manager", "business-analyst", "design-intelligence-analyzer", "technology-advisor", "product-manager", "ux-researcher", "ux-architect", "ui-designer", "design-prompt-generator", "audit-agent", "approval-agent", "project-delivery-generator"],
+      "artifacts_produced": ["project-context", "existing-project-analysis", "business-analysis", "design-intelligence-report", "technology-recommendation", "prd", "ux-research-package", "ux-decision-record", "ui-specification", "design-generation-prompt", "figma-design-prompt", "implementation-context", "component-generation-guide", "figma-hand-off-package", "audit-report", "approval-package", "approval-decision", "project-delivery-package"],
+      "approval_points": ["after business-analysis", "after prd", "after ux-research-package", "after ux-decision-record", "after ui-specification"],
+      "completion": "project-delivery-package produced"
+    },
+    {
+      "id": 3, "name": "Product Migration", "user_intent": "I need to migrate my product from Angular to React.",
+      "detected_intent": "product_migration", "project_type": "existing_product", "requested_scope": "migration",
+      "decision_point": "requested_scope == migration -> select migration workflow instead of existing-product",
+      "workflow": "migration",
+      "skills_execution": ["orchestrator", "project-lifecycle-manager", "technology-advisor", "design-system-engineer"],
+      "artifacts_produced": ["technology-recommendation", "design-system-specification"],
+      "approval_points": [],
+      "approval_points_note": "none -- non-gated, advisory-output workflow per Constitution Principle 8 (Technology Advisory Only)",
+      "completion": "migration plan delivered; no project-delivery-package"
+    },
+    {
+      "id": 4, "name": "Design System Only", "user_intent": "I need to build a design system.",
+      "detected_intent": "design_system_only", "project_type": "design_system_only", "requested_scope": null,
+      "workflow": "design-system-only",
+      "skills_execution": ["orchestrator", "project-intake", "project-lifecycle-manager", "design-intelligence-analyzer", "design-system-engineer"],
+      "artifacts_produced": ["project-context", "design-intelligence-report", "design-system-specification"],
+      "approval_points": [],
+      "approval_points_note": "none -- reviewed via design-system-engineer's own REVIEW_CRITERIA.md/QUALITY_CHECKLIST.md, not a Constitution gate",
+      "completion": "design-system-specification delivered"
+    },
+    {
+      "id": 5, "name": "Design Audit", "user_intent": "Audit my current design system.",
+      "detected_intent": "design_audit", "project_type": "existing_design_system", "project_type_alt": "existing_product (disambiguated by project-intake)", "requested_scope": "product_audit",
+      "decision_point": "requested_scope == product_audit -> terminate after existing-project-analysis",
+      "workflow": "existing-product (short-circuited at step 1)",
+      "skills_execution": ["orchestrator", "project-intake", "existing-project-analyzer", "project-lifecycle-manager"],
+      "artifacts_produced": ["project-context", "existing-project-analysis"],
+      "approval_points": [],
+      "approval_points_note": "none -- decision point terminates before any gated artifact",
+      "completion": "existing-project-analysis delivered as audit result"
+    },
+    {
+      "id": 6, "name": "Prompt Engineering", "user_intent": "I need better prompts for my AI agent.",
+      "detected_intent": "prompt_engineering", "project_type": "prompt_engineering_request", "requested_scope": null,
+      "note": "corrected mapping per Phase 0.6 entry-layer/DECISION_RULES.md",
+      "workflow": "prompt-engineering-only",
+      "skills_execution": ["orchestrator", "project-intake", "project-lifecycle-manager", "prompt-engineer"],
+      "artifacts_produced": ["project-context", "ai-prompt-engineering-package"],
+      "approval_points": [],
+      "completion": "ai-prompt-engineering-package delivered"
+    },
+    {
+      "id": 7, "name": "AI Workflow Improvement", "user_intent": "I want to improve my AI automation workflow.",
+      "detected_intent": "ai_workflow_improvement", "project_type": "existing_product", "requested_scope": "ai_workflow_improvement",
+      "decision_point": "requested_scope == ai_workflow_improvement -> route directly to prompt-engineer, skip business-analyst/product-manager/UX/UI",
+      "workflow": "existing-product (rerouted to prompt-engineer)",
+      "skills_execution": ["orchestrator", "project-intake", "existing-project-analyzer", "project-lifecycle-manager", "prompt-engineer"],
+      "artifacts_produced": ["project-context", "existing-project-analysis", "ai-prompt-engineering-package"],
+      "approval_points": [],
+      "approval_points_note": "none -- route terminates before any gated artifact",
+      "completion": "ai-prompt-engineering-package delivered, informed by existing project analysis"
+    }
+  ],
+  "cross_cutting_notes": [
+    "ai-team start is optional and pre-fills only; a human may skip straight to ai-team init",
+    "entry_request's classification is never final; project-intake always re-applies its own rules",
+    "only journeys 1 and 2 reach a Constitution-gated approval point; the other 5 are intentionally narrower/advisory/short-circuited"
+  ]
+}

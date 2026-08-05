@@ -10,7 +10,7 @@ workflows — not general advice — so each entry names the file/rule that actu
 existing product gets treated as greenfield, or a request that explicitly asked for "just the UX
 deliverable" gets run through the full pipeline into UI.
 
-**Likely Cause:** Either `project-intake` misclassified `project_type` against the six canonical
+**Likely Cause:** Either `project-intake` misclassified `project_type` against the eight canonical
 types (`idea`, `prd`, `existing_product`, `existing_design_system`, `feature_request`,
 `redesign`), or the raw request contained an explicit scope-narrowing statement (e.g. "UX only")
 that `orchestrator` failed to record as a `workflow_override` on `workflow-plan`, so it fell

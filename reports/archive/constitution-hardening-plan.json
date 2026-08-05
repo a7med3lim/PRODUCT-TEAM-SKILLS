@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "constitution-hardening-plan",
+  "mode": "read_only_review",
+  "files_modified": false,
+  "files_created_besides_this_pair": false,
+  "audited_files": [
+    "PROJECT_CONSTITUTION.md",
+    "PROJECT_CONSTITUTION.json (confirmed absent)",
+    "skills/_foundation/ (all 14 files)",
+    "skills/_foundation/ARTIFACT_STANDARD.md",
+    "artifacts/registry/artifact-registry.md",
+    "artifacts/registry/artifact-registry.json",
+    "runtime/runtime-components.md (Artifact Manager section)",
+    "skills/_foundation/CONSTITUTION_CHECK_STANDARD.md"
+  ],
+  "governing_frame": "Constitution defines truth. Runtime enforces truth. Orchestrator executes within truth. Skills produce artifacts.",
+
+  "part_1_constitution_hardening": {
+    "current_state": "PROJECT_CONSTITUTION.md v1.0.0, 313 lines, 10 sections plus Change History",
+    "migration_map": [
+      { "section": "1. Mission", "classification": "A", "destination": null, "reason": "Purpose/rationale narrative, no implementation named" },
+      { "section": "2. Core Principles (all 8)", "classification": "A", "destination": null, "reason": "Immutable behavioral invariants" },
+      { "section": "3. Agent Authority Model - concept", "classification": "A", "destination": null, "reason": "Already fully covered by Principle 2" },
+      { "section": "3. Agent Authority Model - 12-row table", "classification": "D", "destination": "each skill's own RESPONSIBILITIES.md (already duplicated there); summary index optionally at architecture/skill-dependency-map.md", "reason": "Names today's specific roster and per-agent boundaries - implementation detail, not invariant principle" },
+      { "section": "4. Artifact Governance - seven required properties", "classification": "A", "destination": null, "reason": "Policy about what makes any artifact valid" },
+      { "section": "4. Artifact Governance - six-stage lifecycle diagram", "classification": "C", "destination": "skills/_foundation/ARTIFACT_STANDARD.md (already the canonical, implemented four-value model per reports/archive/runtime-foundation-alignment.md Conflict 1)", "reason": "State-machine specification, Runtime's State Machine Contract governing subject" },
+      { "section": "5. Review System - audit-before-approval policy", "classification": "A", "destination": null, "reason": "Restates Principle 4" },
+      { "section": "5. Review System - five-stage sequence detail", "classification": "D", "destination": "skills/_foundation/REVIEW_STANDARD.md, AUDIT_STANDARD.md", "reason": "Process detail duplicating those standards; outcome vocabulary needs reconciling per Conflict 2" },
+      { "section": "6. Approval Governance - human owns final approval", "classification": "A", "destination": null, "reason": "Restates Principles 3/5" },
+      { "section": "6. Approval Governance - Approval Agent can/cannot list", "classification": "D", "destination": "skills/approval-agent/RESPONSIBILITIES.md", "reason": "Near-duplicate of that skill's own contract" },
+      { "section": "7. Orchestrator Rules (entire section)", "classification": "D", "destination": "skills/orchestrator/RESPONSIBILITIES.md, DECISION_RULES.md", "reason": "Near-verbatim duplicate of that skill's own contract" },
+      { "section": "8. Standard Product Flow (entire section)", "classification": "C (primary), B (secondary)", "destination": "Runtime's Workflow Execution responsibility (executable shape); architecture/workflow-map.md (descriptive form, already correct there)", "reason": "Specific 5-phase pipeline sequence, plus a tool-specific 'Figma Handoff Prompt' terminal-step assumption that should be dropped, not relocated" },
+      { "section": "9. Change Management", "classification": "A", "destination": null, "reason": "Meta-process for how the framework itself evolves" },
+      { "section": "10. Extension Rules", "classification": "A", "destination": null, "reason": "Requirements checklist, valid regardless of current roster" },
+      { "section": "Change History (footer)", "classification": "A", "destination": null, "reason": "Charter-document housekeeping" }
+    ],
+    "allow_list_verification": {
+      "governance_principles": "present (S1, S2)",
+      "authority_philosophy": "present (S2 Principle 2, S3 concept)",
+      "human_approval_policy": "present (S4/S6 policy statements, S5 outcome-set policy)",
+      "general_agent_boundary_rules": "present (S2, S3 concept)",
+      "change_management": "present (S9)",
+      "extension_rules": "present (S10)",
+      "result": "once migrated per the map above, allow-list is satisfied exactly with nothing left over"
+    },
+    "remove_list_verification": {
+      "current_skill_roster": "found in S3 table, mapped to D",
+      "specific_agent_responsibilities": "found in S6/S7 itemized lists, mapped to D",
+      "specific_workflow_sequences": "found in S8, mapped to C/B",
+      "runtime_state_machines": "found in S4 lifecycle diagram, mapped to C",
+      "implementation_details": "none found beyond the above",
+      "tool_specific_assumptions": "found in S8's 'Figma Handoff Prompt' terminal label, flagged for removal not relocation"
+    }
+  },
+
+  "part_2_dual_artifact_contract": {
+    "entity_status": [
+      { "entity": "PROJECT_CONSTITUTION", "md": true, "json": false, "status": "missing" },
+      { "entity": "Skill definitions (14)", "md": true, "json": "partial - skill-manifest.json exists but is not literally named SKILL.json and is not content-identical", "status": "present, different pattern than task's example implies" },
+      { "entity": "Workflow definitions (8)", "md": true, "json": true, "status": "present, fully" },
+      { "entity": "Artifact registry", "md": true, "json": true, "status": "present, fully" },
+      { "entity": "Produced artifacts (22 families)", "md": true, "json": true, "status": "present, fully, content-identical by explicit ARTIFACT_STANDARD.md requirement" },
+      { "entity": "skills/_foundation/ standards (11 md documents)", "md": true, "json": "only 2 of 11 have a schema (CONSTITUTION_CHECK_STANDARD.md, SKILL_CONTRACT_STANDARD.md)", "status": "missing for 9 of 11" }
+    ],
+    "missing_json_list": [
+      "PROJECT_CONSTITUTION.json",
+      "skills/_foundation/ARTIFACT_STANDARD.md (no schema)",
+      "skills/_foundation/REVIEW_STANDARD.md (no schema)",
+      "skills/_foundation/AUDIT_STANDARD.md (no schema)",
+      "skills/_foundation/APPROVAL_STANDARD.md (no schema)",
+      "skills/_foundation/HANDOFF_STANDARD.md (no schema)",
+      "skills/_foundation/VERSIONING_STANDARD.md (no schema)",
+      "skills/_foundation/SKILL_STANDARD.md (no schema)",
+      "skills/_foundation/SKILL_FILE_STANDARD.md (no schema)",
+      "skills/_foundation/REFERENCES.md (no schema)"
+    ],
+    "two_pattern_finding": {
+      "pattern_a": "content-identical projection, used for produced instances (22 artifact families, artifact registry) - .md and .json are the same content in two renderings, per ARTIFACT_STANDARD.md's explicit parity rule",
+      "pattern_b": "narrative + structured index, used for static definitions (skill contracts, workflow definitions) - .md is rich human-authored prose, .json is a compact structured summary for machine discovery, NOT content-identical by design",
+      "implication": "Constitution and the 9 unschematized _foundation standards fall into Pattern B's category - fixing the gap means giving them a structured-index .json, not a content-identical mirror of the prose"
+    },
+    "schema_inconsistencies": [
+      "skill-manifest.json carries both a legacy field set (name-as-id, role, description, next_skills, compatible_agents, references) and the v1.0 field set (skill_id, mission, responsibilities[], non_responsibilities[], approval_required, etc.) side by side, by explicit disclosed design choice - a Runtime Policy Engine must read only the v1.0 fields, never the legacy ones, since next_skills and handoff_targets are explicitly not guaranteed identical"
+    ],
+    "metadata_mismatches": [
+      "orchestrator/OUTPUT_CONTRACT.md's constitution-check artifact notes constitution_version_checked_against is 'unversioned until PROJECT_CONSTITUTION.md has its own version field' - but PROJECT_CONSTITUTION.md now carries Version: 1.0.0 in its header, making this note stale"
+    ],
+    "runtime_consumption_gaps": [
+      "No machine-readable Constitution exists for any Runtime component to read - every Constitution-derived check is currently only checkable via LLM prose reading",
+      "9 unschematized _foundation standards mean the Policy Engine has no machine-readable source for ARTIFACT_STANDARD.md, REVIEW_STANDARD.md, or AUDIT_STANDARD.md's rules"
+    ]
+  },
+
+  "part_3_runtime_impact": {
+    "required_fields": [
+      { "field": "principles[] (id, number, name, immutable: true)", "purpose": "correct-by-construction principle citation, closing the citation-drift defect found across runtime/error-handling.md, runtime/execution-lifecycle.md, REVIEW_STANDARD.md, AUDIT_STANDARD.md", "consumer": "Policy Engine" },
+      { "field": "mandatory_gates[] (ordered artifact type names)", "purpose": "canonical gate list, resolving the 3-vs-5-gate conflict at the source", "consumer": "Gate Engine, Constitution Check" },
+      { "field": "artifact_lifecycle_states[]", "purpose": "canonical four-value state enum, pointing at ARTIFACT_STANDARD.md as authoritative rather than restating Section 4's six-stage diagram", "consumer": "State Machine Contract" },
+      { "field": "approval_outcome_vocabulary[]", "purpose": "canonical four-outcome vocabulary, one authoritative list instead of three disagreeing ones", "consumer": "Gate Engine" },
+      { "field": "authority_boundary_rule", "purpose": "the rule only (single responsibility, no overlap) - never the current roster, which belongs to Skill Contract Layer", "consumer": "Policy Engine" },
+      { "field": "change_management_states[]", "purpose": "proposal/review/approval/implementation stage tracking", "consumer": "Policy Engine (low priority, no current component needs this yet)" },
+      { "field": "extension_requirements[]", "purpose": "the 8 named required elements for a new agent, as a structural completeness checklist", "consumer": "Validation Contract" },
+      { "field": "version, ratified_date, effective_date", "purpose": "machine-comparable version, replacing the free-text 'unversioned' note in orchestrator/OUTPUT_CONTRACT.md", "consumer": "Constitution Check" }
+    ],
+    "explicit_exclusions": "no skill roster, no per-agent responsibility table, no workflow sequence, no lifecycle diagram restated in Constitution's own words rather than pointing at ARTIFACT_STANDARD.md - the JSON form must inherit the same hardening as the .md, or the migration recreates Part 1's problems in a second file"
+  },
+
+  "risks": [
+    {
+      "risk": "Building a Policy Engine against runtime/ documents' existing principle citations before correcting the citation drift would encode wrong-numbered rules",
+      "severity": "high",
+      "mitigation": "Correct the four known mislabels (error-handling.md x3, execution-lifecycle.md x1, REVIEW_STANDARD.md x1, AUDIT_STANDARD.md x1) as a separable, independent fix before or alongside this migration"
+    },
+    {
+      "risk": "Conflating Pattern A (content-identical) and Pattern B (structured index) could lead to over-engineering PROJECT_CONSTITUTION.json as a full content mirror, or under-engineering it as a bare stub",
+      "severity": "medium",
+      "mitigation": "Explicit approval checkpoint (Part 4, item 2) before choosing which pattern applies"
+    },
+    {
+      "risk": "Moving Section 8's flow diagram out of the Constitution could be read as removing a governance guarantee (that the pipeline is fixed) rather than relocating its representation",
+      "severity": "medium",
+      "mitigation": "Ensure architecture/workflow-map.md and the Runtime Workflow Execution responsibility both retain the equivalent guarantee before Section 8 is removed from the Constitution, not after"
+    },
+    {
+      "risk": "skill-manifest.json's dual legacy/v1.0 field sets could cause a naively-built Runtime component to read the wrong (legacy) field",
+      "severity": "medium",
+      "mitigation": "Any Runtime component consuming skill-manifest.json must explicitly target v1.0 fields only, documented as a build requirement before implementation begins"
+    }
+  ],
+
+  "approval_checkpoints": [
+    "1. Approve or amend Part 1's migration map before any content is relocated",
+    "2. Approve the two-pattern distinction (Pattern A vs Pattern B) before deciding whether PROJECT_CONSTITUTION.json and the 9 unschematized _foundation standards get a content-identical or structured-index .json",
+    "3. Approve Part 3's field list before any schema is drafted",
+    "4. Approve the citation-drift correction as its own separable fix, independent of the rest of this migration",
+    "5. Only after 1-4 are approved does Implementation begin - no implementation step is proposed, scheduled, or estimated in this plan"
+  ],
+
+  "final_status": "Read-only review complete. No file modified, created, deleted, or renamed besides this report pair. Awaiting approval per Constitution Section 9's Change Management process before any Implementation phase begins."
+}

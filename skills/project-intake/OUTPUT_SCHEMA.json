@@ -23,8 +23,23 @@
         "existing_design_system",
         "feature_request",
         "redesign",
+        "design_system_only",
+        "prompt_engineering_request",
         "unknown"
       ]
+    },
+    "requested_scope": {
+      "type": "string",
+      "enum": [
+        "product_audit",
+        "product_enhancement",
+        "migration",
+        "design_system_extraction",
+        "documentation_recovery",
+        "full_evolution",
+        "ai_workflow_improvement"
+      ],
+      "description": "Meaningful only when project_type is existing_product/existing_design_system (Phase 0.4). Narrows what the existing-project-analyzer decision point runs beyond analysis. Absent/omitted is treated as full_evolution — the pre-Phase-0.4 default behavior, preserved for backward compatibility."
     },
     "classification": {
       "type": "object",

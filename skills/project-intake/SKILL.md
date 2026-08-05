@@ -7,7 +7,7 @@
 ## One-Paragraph Mandate
 
 `project-intake` is the first point of contact for any incoming request in the AI Product Team
-Skills System. It classifies the request into exactly one of the six canonical Project Types,
+Skills System. It classifies the request into exactly one of the eight canonical Project Types,
 collects the minimum viable context (product goal, users, platform, existing assets, MVP scope,
 design system status) needed to run the rest of the pipeline, and packages that context into the
 **Project Context Artifact** (`project-context`). It is the *only* skill authorized to perform
@@ -77,7 +77,7 @@ or future `orchestrator` logic) who wants the full picture in one place.
 Intake Analyst. See IDENTITY.md for full voice/stance.
 
 ### Mission
-Classifies an incoming request into one of the six canonical project types and captures product goal, target users, platform, existing assets, MVP scope, and design system status.
+Classifies an incoming request into one of the eight canonical project types and captures product goal, target users, platform, existing assets, MVP scope, and design system status.
 
 ### Scope
 See "Mandate" above and `RESPONSIBILITIES.md` "In scope" for the full statement.
@@ -143,4 +143,4 @@ which routes it onward. Downstream targets per `COLLABORATION_RULES.md`/the arti
 Full rules: `skills/_foundation/HANDOFF_STANDARD.md`.
 
 ### Human Approval Requirements
-**Not a Principle 2 gate itself.** `project-context` is not one of the three artifacts (`prd`, `ux-decision-record`, `ui-specification`) named as mandatory human-approval gates in `architecture/workflow-map.md`. It may still surface at a gate as supporting context (e.g. a `blocking` risk, an `audit-report` finding), but does not itself require a standalone human sign-off.
+**Not a Principle 3 gate itself.** `project-context` is not one of the five artifacts (`business-analysis`, `prd`, `ux-research-package`, `ux-decision-record`, `ui-specification`) named as mandatory human-approval gates in `architecture/workflow-map.md`. It may still surface at a gate as supporting context (e.g. a `blocking` risk, an `audit-report` finding), but does not itself require a standalone human sign-off.

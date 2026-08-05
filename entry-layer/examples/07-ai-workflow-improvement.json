@@ -1,0 +1,28 @@
+{
+  "identity": {
+    "user_request_id": "b9f7c8a6-707f-4293-f4af-102132435465",
+    "created_at": "2026-08-01T10:02:00Z"
+  },
+  "intent": {
+    "raw_request": "I want to improve my AI automation workflow for lead qualification.",
+    "detected_intent": "ai_workflow_improvement",
+    "confidence": 0.86
+  },
+  "project": {
+    "project_name": "Lead Qualification Automation",
+    "project_type": "existing_product",
+    "requested_scope": "ai_workflow_improvement",
+    "domain": "sales automation",
+    "platform": null
+  },
+  "preferences": {
+    "language": "en",
+    "brand": null,
+    "technology_preferences": []
+  },
+  "references": {
+    "existing_repository": null,
+    "existing_design_files": null,
+    "documentation": null
+  }
+}

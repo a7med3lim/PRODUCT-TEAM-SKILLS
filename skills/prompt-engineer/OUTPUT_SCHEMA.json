@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/prompt-engineer/output.schema.json",
+  "title": "prompt-engineer Output Schema",
+  "description": "JSON projection of the ai-prompt-engineering-package artifact produced by prompt-engineer.",
+  "type": "object",
+  "required": [
+    "artifact_type", "skill", "version", "project_id", "created_at", "status",
+    "source_feature_ref", "target_model_context", "system_prompt", "developer_prompt",
+    "user_prompt", "prompt_chains", "evaluation_prompt", "tool_calling_prompt",
+    "structured_output_prompt", "prompt_templates", "prompt_library_entry",
+    "few_shot_examples", "role_prompts", "prompt_optimization", "agent_prompt_definition",
+    "prompt_testing", "prompt_quality_report", "open_questions"
+  ],
+  "properties": {
+    "artifact_type": { "const": "ai-prompt-engineering-package" },
+    "skill": { "const": "prompt-engineer" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project_id": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] },
+    "source_feature_ref": { "type": "string", "minLength": 1 },
+    "target_model_context": {
+      "type": ["object", "null"],
+      "properties": {
+        "provider": { "type": "string" },
+        "model": { "type": "string" },
+        "api": { "type": ["string", "null"] }
+      }
+    },
+    "system_prompt": {
+      "type": "object",
+      "required": ["content", "rationale", "source"],
+      "properties": {
+        "content": { "type": "string" },
+        "rationale": { "type": "string" },
+        "source": { "type": "string" }
+      }
+    },
+    "developer_prompt": {
+      "type": "object",
+      "required": ["content", "rationale", "source"],
+      "properties": {
+        "content": { "type": "string" },
+        "rationale": { "type": "string" },
+        "source": { "type": "string" }
+      }
+    },
+    "user_prompt": {
+      "type": "object",
+      "required": ["content", "rationale", "source"],
+      "properties": {
+        "content": { "type": "string" },
+        "rationale": { "type": "string" },
+        "source": { "type": "string" }
+      }
+    },
+    "prompt_chains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["chain_name", "steps", "purpose"],
+        "properties": {
+          "chain_name": { "type": "string" },
+          "steps": { "type": "array", "items": { "type": "string" } },
+          "purpose": { "type": "string" }
+        }
+      }
+    },
+    "evaluation_prompt": {
+      "type": "object",
+      "required": ["content", "evaluation_criteria", "source"],
+      "properties": {
+        "content": { "type": "string" },
+        "evaluation_criteria": { "type": "array", "items": { "type": "string" } },
+        "source": { "type": "string" }
+      }
+    },
+    "tool_calling_prompt": {
+      "type": ["object", "null"],
+      "properties": {
+        "tools": { "type": "array", "items": { "type": "string" } },
+        "invocation_rules": { "type": "string" }
+      }
+    },
+    "structured_output_prompt": {
+      "type": ["object", "null"],
+      "properties": {
+        "output_schema_description": { "type": "string" },
+        "format": { "type": "string" }
+      }
+    },
+    "prompt_templates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["template_name", "template_content", "variables"],
+        "properties": {
+          "template_name": { "type": "string" },
+          "template_content": { "type": "string" },
+          "variables": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "prompt_library_entry": {
+      "type": "object",
+      "required": ["entry_name", "description", "reuse_scope"],
+      "properties": {
+        "entry_name": { "type": "string" },
+        "description": { "type": "string" },
+        "reuse_scope": { "const": "project" }
+      }
+    },
+    "few_shot_examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["input", "expected_output", "source"],
+        "properties": {
+          "input": { "type": "string" },
+          "expected_output": { "type": "string" },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "role_prompts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role_name", "prompt_content", "source"],
+        "properties": {
+          "role_name": { "type": "string" },
+          "prompt_content": { "type": "string" },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "prompt_optimization": {
+      "type": "object",
+      "required": ["baseline_version", "iterations", "final_recommendation"],
+      "properties": {
+        "baseline_version": { "type": "string", "description": "The prompt version (system/developer/user, by name) this optimization pass started from." },
+        "iterations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["change", "rationale", "outcome"],
+            "properties": {
+              "change": { "type": "string" },
+              "rationale": { "type": "string" },
+              "outcome": { "type": "string", "description": "Observed or expected effect; 'not yet tested' if no live_evaluation_results were supplied for this iteration." }
+            }
+          }
+        },
+        "final_recommendation": { "type": "string" }
+      },
+      "description": "Empty iterations array and a final_recommendation of 'no optimization pass requested' when this invocation is a first pass, not a refinement of a prior package — never fabricated iterations."
+    },
+    "agent_prompt_definition": {
+      "type": ["object", "null"],
+      "properties": {
+        "agent_role": { "type": "string" },
+        "goal": { "type": "string" },
+        "available_tools": { "type": "array", "items": { "type": "string" } },
+        "planning_prompt": { "type": "string" },
+        "termination_conditions": { "type": "array", "items": { "type": "string" } },
+        "source": { "type": "string" }
+      },
+      "description": "Null when the AI feature is a single-turn capability, not a multi-step autonomous agent — this field is never populated with generic agent boilerplate absent a stated agentic requirement in the scope source (prd feature or feature_description)."
+    },
+    "prompt_testing": {
+      "type": "object",
+      "required": ["test_design", "results", "source"],
+      "properties": {
+        "test_design": { "type": "string" },
+        "results": { "type": "array", "items": { "type": "string" } },
+        "source": { "type": "string" }
+      }
+    },
+    "prompt_quality_report": {
+      "type": "object",
+      "required": ["summary", "passed", "known_limitations"],
+      "properties": {
+        "summary": { "type": "string" },
+        "passed": { "type": "array", "items": { "type": "string" } },
+        "known_limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "open_questions": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

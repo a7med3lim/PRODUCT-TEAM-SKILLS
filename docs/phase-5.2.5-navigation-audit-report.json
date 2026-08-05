@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "phase-5.2.5-navigation-audit-report",
+  "mode": "implementation_documentation_navigation_and_crosslinking_only",
+  "governance_files_modified": false,
+  "architecture_files_modified": false,
+  "skill_contracts_modified": false,
+  "workflow_json_modified": false,
+  "artifact_registry_modified": false,
+  "package_manifest_modified": false,
+  "skills_index_json_modified": false,
+  "skills_created": false,
+  "artifacts_created": false,
+  "workflows_modified": false,
+  "governance_changed": false,
+  "files_created": [
+    { "file": "docs/reference/README.md", "summary": "Section index for the four link-only pages, plus where-to-go-next pointers to docs/development/ and docs/concepts/" },
+    { "file": "docs/reference/architecture.md", "summary": "Link-only, points to architecture/" },
+    { "file": "docs/reference/artifact-registry.md", "summary": "Link-only, points to artifacts/registry/" },
+    { "file": "docs/reference/governance.md", "summary": "Link-only, points to PROJECT_CONSTITUTION.md" },
+    { "file": "docs/reference/runtime-specification.md", "summary": "Link-only, points to runtime/, preserves its specification-only framing" },
+    { "file": "docs/documentation-map.md", "summary": "Single-page user journey diagram plus 11-row Area/Purpose/Audience/Entry-Point table" }
+  ],
+  "files_updated": [
+    { "file": "README.md", "change": "Documentation Index reordered into journey order; added pointer to docs/documentation-map.md; pre-existing rows preserved below" },
+    { "file": "docs/README.md", "change": "Replaced Phase 1 placeholder with real top-level index covering all 11 required areas plus an Other Documentation section for pre-existing areas" },
+    { "file": "docs/development/README.md", "change": "Added cross-link to docs/reference/README.md" },
+    { "file": "docs/quick-start/README.md", "change": "Added Where-to-go-next section linking to examples/ and docs/user-guides/; corrected stale 3-gate reference" },
+    { "file": "docs/quick-start/01-first-project.md", "change": "Corrected stale 'after all three gates' summary line without fabricating checkpoint content the guide doesn't narrate" },
+    { "file": "docs/examples/README.md", "change": "Replaced a second, previously-uncaught Phase 1 placeholder (distinct from root examples/README.md) with a real pointer page" },
+    { "file": "docs/advanced/README.md", "change": "Corrected 'docs/reference/ planned but not yet published' note to link to the real section created in this phase" }
+  ],
+  "link_validation": {
+    "method": "custom relative-link resolver across all 13 files created/updated in this phase, excluding http(s) and same-file anchors",
+    "result": "pass",
+    "broken_links": 0
+  },
+  "navigation_improvements": [
+    "No documentation section is a dead end: getting-started -> quick-start/concepts/installation; quick-start -> examples/user-guides; examples -> user-guides/delivery-package guide; development -> contributing/reference; reference -> development/concepts",
+    "docs/README.md went from dead-end placeholder to a real 11-area index",
+    "README.md Documentation Index reordered to match first-time user journey",
+    "docs/documentation-map.md gives a single-page overview of the whole documentation surface"
+  ],
+  "stale_reference_search": {
+    "patterns_searched": ["10 skills", "3 gates", "three gates", "20 artifacts", "planned but not yet published"],
+    "scope": "entire repository, all .md files",
+    "fixed_this_phase": [
+      {
+        "file": "docs/advanced/README.md",
+        "finding": "docs/reference/ index is planned but not yet published",
+        "classification": "stale - directly caused by this phase's own Task 1",
+        "fix": "replaced with real link to docs/reference/README.md"
+      },
+      {
+        "file": "docs/quick-start/README.md",
+        "finding": "three human approval gates",
+        "classification": "stale - same class Phase 5.2.2 fixed elsewhere, this file was missed",
+        "fix": "corrected to five-gate model with link to docs/concepts/governance-and-approval.md"
+      },
+      {
+        "file": "docs/quick-start/01-first-project.md",
+        "finding": "after all three gates",
+        "classification": "stale, but guide's own walked steps only narrate 3 of 5 checkpoints",
+        "fix": "corrected summary line without fabricating two new checkpoint narratives; added pointer to full five-gate model"
+      },
+      {
+        "file": "docs/examples/README.md",
+        "finding": "Worked-example documentation. Placeholder - Phase 1.",
+        "classification": "stale - second, distinct placeholder file missed by Phase 5.2.2's fix of root examples/README.md",
+        "fix": "replaced with real pointer page"
+      }
+    ],
+    "classified_valid_historical_not_fixed": [
+      "CHANGELOG.md", "reports/archive/RELEASE_NOTES_v1.0.0.md", "reports/archive/RELEASE_NOTES_v1.1.0.md", "reports/archive/RELEASE_NOTES_v1.2.0.md",
+      "ROADMAP.md", "README.md Release History table", "reports/archive/AUDIT_REPORT.md",
+      "all docs/*-report.md and docs/*-phase*.md files including this project's own Phase 5.2.2/5.2.3/5.2.4 reports",
+      "docs/repository-snapshot/*.md", "docs/release/*.md",
+      "skills/orchestrator/DECISION_RULES.md (also out of modification scope regardless)"
+    ],
+    "classified_stale_but_out_of_scope_flagged_for_future_phase": [
+      "docs/installation/install-full-team.md", "docs/installation/README.md", "docs/installation/qwen.md",
+      "docs/skills-system/how-users-install-skills.md", "docs/skills-system/how-ai-agents-discover-skills.md",
+      "docs/architecture/README.md", "docs/architecture/artifact-registry.md", "docs/architecture/skill-dependency-graph.md",
+      "runtime/README.md", "runtime/architecture.md", "runtime/installation-lifecycle.md", "runtime/future-cli.md",
+      "runtime/shared/README.md", "runtime/chatgpt/README.md", "runtime/gemini/README.md"
+    ],
+    "reason_for_deferral": "correcting these requires a content/data decision (specifically whether skills/index.json's default_team should include design-prompt-generator) that is outside navigation/link-audit scope and outside this phase's permitted file modifications"
+  },
+  "governance_validation": [
+    { "check": "constitution_diff", "method": "git diff --stat PROJECT_CONSTITUTION.md", "result": "pass", "detail": "empty diff" },
+    { "check": "architecture_diff", "method": "git diff --stat architecture/", "result": "pass", "detail": "empty diff" },
+    { "check": "skills_diff", "method": "git diff --stat skills/", "result": "pass", "detail": "empty diff" },
+    { "check": "workflow_json_diff", "method": "git diff --stat -- 'workflows/*/workflow.json'", "result": "pass", "detail": "empty diff" },
+    { "check": "artifact_registry_diff", "method": "git diff --stat artifacts/registry/", "result": "pass", "detail": "empty diff" },
+    { "check": "package_manifest_diff", "method": "git diff --stat package-manifest.json", "result": "pass", "detail": "empty diff" },
+    { "check": "skills_index_json_diff", "method": "git diff --stat skills/index.json", "result": "pass", "detail": "empty diff - untouched despite being relevant to the flagged finding" }
+  ],
+  "issues_found": [
+    {
+      "issue": "skills/index.json's default_team list (13 entries) omits design-prompt-generator while including audit-agent, approval-agent, and project-delivery-generator",
+      "severity": "medium",
+      "resolution": "not fixed - flagged for a maintainer decision on whether the omission is intentional; outside this phase's scope and permitted file list"
+    }
+  ],
+  "final_status": "All Phase 5.2.5 objectives are met. docs/reference/ exists in full as link-only pages, root and docs/-level navigation now follow the user journey, every previously-dead-end section has a forward link, docs/documentation-map.md provides the single-page overview requested, and the repository-wide stale-reference sweep found and fixed four genuinely stale in-scope references while explicitly classifying and deferring ten files whose correction requires a real content decision outside navigation/link-audit scope. No governed file was touched. Ready for Phase 5.2.6."
+}

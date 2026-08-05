@@ -1,0 +1,74 @@
+{
+  "name": "Prompt Engineer",
+  "version": "0.2.0",
+  "role": "AI/LLM Prompt Engineer",
+  "description": "Engineers and tests the prompt layer (system/developer/user prompts, chains, tool calling, structured output, few-shot examples, role prompts) for an approved product feature that itself requires an LLM/AI capability. Never produces a prompt for an external design/code-generation tool \u2014 that remains design-prompt-generator's exclusive mandate.",
+  "inputs": [
+    "prd.md",
+    "prd.json",
+    "technology-recommendation.md",
+    "technology-recommendation.json",
+    "brand-guidelines.md",
+    "brand-guidelines.json",
+    "ui-specification.md",
+    "ui-specification.json",
+    "ux-decision-record.md",
+    "ux-decision-record.json"
+  ],
+  "outputs": [
+    "ai-prompt-engineering-package.md",
+    "ai-prompt-engineering-package.json"
+  ],
+  "next_skills": [],
+  "compatible_agents": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "qwen",
+    "local-models",
+    "cursor"
+  ],
+  "references": {
+    "full_definition": "skills/prompt-engineer/SKILL.md",
+    "input_schema": "skills/prompt-engineer/INPUT_SCHEMA.json",
+    "output_schema": "skills/prompt-engineer/OUTPUT_SCHEMA.json",
+    "artifact_registry": "artifacts/registry/artifact-registry.json"
+  },
+  "skill_id": "prompt-engineer",
+  "mission": "Engineers and tests the prompt layer for an approved product feature that itself requires an LLM/AI capability.",
+  "responsibilities": [
+    "System / Developer / User Prompt",
+    "Prompt Chains",
+    "Evaluation Prompt / Prompt Testing / Prompt Quality Report",
+    "Tool-Calling Prompt / Structured Output Prompt",
+    "Prompt Templates / Prompt Library entry",
+    "Few-Shot Examples / Role Prompts"
+  ],
+  "non_responsibilities": [
+    "Any design/code-generation-tool prompt -> owned entirely by design-prompt-generator",
+    "Deciding whether the product needs an AI feature -> owned by product-manager",
+    "Choosing the AI provider/model -> owned by technology-advisor",
+    "Deciding how an AI feature surfaces visually -> owned by ux-architect/ui-designer",
+    "Brand voice/localization definition -> owned by product-manager",
+    "Approving any artifact -> owned by the human, facilitated by approval-agent",
+    "Independently auditing any artifact -> owned by audit-agent",
+    "Classifying the project type -> owned by project-intake",
+    "Routing work, invoking other skills -> owned by orchestrator",
+    "Tracking versioning/change requests -> owned by project-lifecycle-manager",
+    "Deploying/executing prompts in a live system -> outside this system's roster"
+  ],
+  "dependencies": [
+    "product-manager"
+  ],
+  "artifacts": [
+    "ai-prompt-engineering-package"
+  ],
+  "quality_checks": [
+    "REVIEW_CRITERIA.md",
+    "QUALITY_CHECKLIST.md"
+  ],
+  "handoff_targets": [
+    "orchestrator"
+  ],
+  "approval_required": false
+}

@@ -17,7 +17,7 @@ v1.2.0:...`), not assumed from its own release notes:
 - `git show v1.2.0:artifacts/registry/artifact-registry.json` → **21 artifacts**, not 22.
 - `git ls-tree -r v1.2.0 --name-only | grep project-delivery-generator` → **zero files**.
 
-This means `RELEASE_NOTES_v1.2.0.md` (already published, untouched by this task) describes a
+This means `reports/archive/RELEASE_NOTES_v1.2.0.md` (already published, untouched by this task) describes a
 14-skill/22-artifact state that the `v1.2.0` commit does not actually contain. This is a
 pre-existing discrepancy in an already-published release, not something introduced here. Per the
 task's explicit rule ("Do not modify v1.2.0"), this is disclosed rather than corrected — `v1.2.0`
@@ -56,7 +56,7 @@ New, untracked files (`project-delivery-generator`-specific):
 - `docs/project-delivery-generator-post-implementation-audit.md` / `.json`
 
 New, produced by this task:
-- `RELEASE_NOTES_v1.3.0.md`
+- `reports/archive/RELEASE_NOTES_v1.3.0.md`
 - `docs/release-v1.3.0-report.md` (this file)
 - `docs/release-v1.3.0-report.json`
 - `CHANGELOG.md` (new `[1.3.0]` entry prepended above the unmodified `[1.2.0]` entry)
@@ -75,8 +75,8 @@ into this one.
 
 **Not touched at all:** `package-manifest.json` (still reads `1.2.0` — a version bump was not in
 this task's stated deliverable list, so none was made; flagged here rather than silently applied),
-`README.md`, `docs/VERSIONING.md`, `.gitignore`, `RELEASE_NOTES_v1.0.0.md`,
-`RELEASE_NOTES_v1.1.0.md`, `RELEASE_NOTES_v1.2.0.md`.
+`README.md`, `docs/VERSIONING.md`, `.gitignore`, `reports/archive/RELEASE_NOTES_v1.0.0.md`,
+`reports/archive/RELEASE_NOTES_v1.1.0.md`, `reports/archive/RELEASE_NOTES_v1.2.0.md`.
 
 ## 3. Validation Performed
 

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/runtime/engine/runtime-event.schema.json",
+  "title": "Runtime Event Schema",
+  "description": "Schema for one entry in the Event Store (reports/archive/runtime-persistence-model.md Model 4), implementing reports/archive/runtime-contract-design.md's Event Contract (Contract 3). Every field name and enum value is copied verbatim from those two documents; this schema adds no new rule.",
+  "type": "object",
+  "required": ["event_id", "event_type", "source", "payload", "timestamp", "project_id"],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1, "description": "Unique, immutable. Never reused or reassigned." },
+    "event_type": {
+      "type": "string",
+      "enum": ["artifact_completed", "human_gate_response", "change_request", "conflict_raised"],
+      "description": "Exactly one of the four canonical types. No other value is valid."
+    },
+    "source": { "type": "string", "minLength": 1, "description": "The actor or component that emitted this event." },
+    "payload": {
+      "oneOf": [
+        {
+          "title": "artifact_completed payload",
+          "type": "object",
+          "required": ["artifact_type", "skill", "version", "project_id", "status"],
+          "properties": {
+            "artifact_type": { "type": "string" },
+            "skill": { "type": "string" },
+            "version": { "type": "string" },
+            "project_id": { "type": "string" },
+            "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "human_gate_response payload (a structured approval-decision, never a raw reply)",
+          "type": "object",
+          "required": ["outcome", "approver", "decided_at"],
+          "properties": {
+            "outcome": { "type": "string", "enum": ["approved", "approved_with_conditions", "rejected", "deferred"] },
+            "approver": { "type": "string" },
+            "decided_at": { "type": "string", "format": "date-time" },
+            "conditions": { "type": ["string", "null"] },
+            "reason": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "change_request payload",
+          "type": "object",
+          "required": ["description"],
+          "properties": {
+            "description": { "type": "string" },
+            "affected_artifacts": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "conflict_raised payload",
+          "type": "object",
+          "required": ["objecting_skill", "disputed_artifact_reference", "objection"],
+          "properties": {
+            "objecting_skill": { "type": "string" },
+            "disputed_artifact_reference": { "type": "string" },
+            "objection": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "timestamp": { "type": "string", "format": "date-time", "description": "When the event was accepted by the Validator -- authoritative for ordering." },
+    "project_id": { "type": "string", "description": "Correlation back to the Project Execution Context (Model 1)." },
+    "related_gate_id": { "type": ["string", "null"], "description": "Reference to a Gate Record (Model 3), where applicable." },
+    "related_artifact_record_id": { "type": ["string", "null"], "description": "Reference to an Artifact Runtime Record (Model 2), where applicable." }
+  },
+  "additionalProperties": false
+}

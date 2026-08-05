@@ -1,0 +1,23 @@
+{
+  "doc_type": "cli-faq-troubleshooting",
+  "title": "FAQ & Troubleshooting",
+  "md_source": "runtime/cli/FAQ_TROUBLESHOOTING.md",
+  "executable": false,
+  "consolidation_note": "FAQ and Troubleshooting are combined in one document/file pair, since every troubleshooting entry is an FAQ answer with a recovery step attached.",
+  "faq_topics": [
+    "why ai-team not apt",
+    "can continue skip a gate",
+    "why yaml vs json for generated files",
+    "can workflow-plan.yaml be hand-edited",
+    "what happens to project-context.yaml once the real artifact exists",
+    "how to add a new AI provider option"
+  ],
+  "troubleshooting_symptoms": [
+    "ai-team open fails: generated files missing/invalid",
+    "ai-team continue reports blocked_on_gate",
+    "ai-team init --non-interactive exits with insufficient answer error",
+    "ai-team config set fails",
+    "two generated files disagree",
+    "a workflow isn't reachable from my project_type"
+  ]
+}

@@ -2,7 +2,7 @@
 
 Phase 4 adds machine-readable discovery metadata alongside the existing skill definitions, so an
 AI agent (or a host application acting on an agent's behalf) can enumerate what's available
-without opening and parsing all 10 skills' full file sets first.
+without opening and parsing all 17 skills' full file sets first.
 
 ## The Discovery Layer
 

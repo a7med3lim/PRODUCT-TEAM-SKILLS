@@ -1,0 +1,18 @@
+{
+  "doc_type": "runtime-engine-validation-pipeline",
+  "md_source": "runtime/engine/VALIDATION_PIPELINE.md",
+  "pipeline": ["Validator", "Policy", "Gate", "Execution"],
+  "detailed_reconciliation": [
+    { "stage": "Validator", "contract": "Validation Contract (6)", "module": "Validator (modules/06)" },
+    { "stage": "Policy", "contract": "Runtime Authority Contract (5)", "module": "Policy Engine (modules/05)", "note": "consulted here and cross-cuttingly elsewhere" },
+    { "stage": "Gate", "contract": "State Machine (1) -> Execution Context (4) -> Gate (2)", "modules": ["State Machine (01)", "Artifact Lifecycle Manager (07)", "Execution Context Store (02)", "Gate Engine (03)"] },
+    { "stage": "Execution", "contract": "Event Contract (3)", "module": "Event Router (modules/04)" }
+  ],
+  "stages_detail": {
+    "validator": "schema validity, .md/.json parity, six tracking fields, legal status transition, task-assignment input match",
+    "policy": "registry governance fields + Constitution-derived predicates, cited on failure",
+    "gate": "transition legality + state recording + gate-open check",
+    "execution": "permitted action reported to Orchestrator via Event Router, never a command"
+  },
+  "invariant": "validation is binary and immediate; no provisionally valid state"
+}

@@ -1,6 +1,6 @@
 # Quality Checklist — design-prompt-generator
 
-Self-applied by design-prompt-generator before emitting `design-generation-prompt`. All boxes must
+Self-applied by design-prompt-generator before emitting any of its four artifacts. All boxes must
 be checkable "yes" before handoff to `orchestrator`.
 
 ## Mode discipline
@@ -30,3 +30,16 @@ be checkable "yes" before handoff to `orchestrator`.
 - [ ] Tracking fields (`artifact_type`, `skill`, `version`, `project_id`, `created_at`, `status`)
       are all present and correct.
 - [ ] On regeneration, `version` was incremented per `ARTIFACT_RULES.md`'s semver policy.
+
+## Conditional artifacts (only when produced)
+- [ ] `figma-design-prompt` was produced only because `target_engines` included a Figma-targeting
+      value; `implementation-context` only because `target_engines` named a code-generation-capable
+      target; `component-generation-guide` only because `component_generation_requested` was
+      `true` — none was produced by default.
+- [ ] Every produced conditional artifact's `source_ref` resolves to the exact
+      `design-generation-prompt` instance it renders.
+- [ ] No conditional artifact introduces design intent absent from `design-generation-prompt`.
+- [ ] Every field with no supplied upstream artifact is marked `absent_by_design`/`null` with a
+      stated reason — never fabricated.
+- [ ] Each produced conditional artifact's `.md`/`.json` pair is content-identical and validates
+      against its `$defs` entry in `OUTPUT_SCHEMA.json`.

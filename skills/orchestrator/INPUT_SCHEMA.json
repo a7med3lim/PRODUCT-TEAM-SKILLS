@@ -18,17 +18,34 @@
           "items": {
             "type": "object",
             "properties": {
-              "name": { "type": "string" },
-              "type": { "type": "string" },
-              "uri": { "type": "string" }
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "uri": {
+                "type": "string"
+              }
             },
-            "required": ["name", "uri"]
+            "required": [
+              "name",
+              "uri"
+            ]
           }
         }
       },
       "anyOf": [
-        { "required": ["text"] },
-        { "required": ["attachments"] }
+        {
+          "required": [
+            "text"
+          ]
+        },
+        {
+          "required": [
+            "attachments"
+          ]
+        }
       ]
     },
     "project_id": {
@@ -37,29 +54,61 @@
     },
     "resume_signal": {
       "type": "string",
-      "enum": ["artifact_completed", "human_gate_response", "change_request", "conflict_raised"],
+      "enum": [
+        "artifact_completed",
+        "human_gate_response",
+        "change_request",
+        "conflict_raised"
+      ],
       "description": "Reason the orchestrator is being re-entered on an in-flight project. Requires project_id."
     },
     "completed_artifact_ref": {
       "type": "object",
       "description": "Present when resume_signal == artifact_completed.",
       "properties": {
-        "task_assignment_id": { "type": "string" },
-        "artifact_type": { "type": "string" },
-        "skill": { "type": "string" },
-        "artifact_uri": { "type": "string" }
+        "task_assignment_id": {
+          "type": "string"
+        },
+        "artifact_type": {
+          "type": "string"
+        },
+        "skill": {
+          "type": "string"
+        },
+        "artifact_uri": {
+          "type": "string"
+        }
       },
-      "required": ["task_assignment_id", "artifact_type", "skill"]
+      "required": [
+        "task_assignment_id",
+        "artifact_type",
+        "skill"
+      ]
     },
     "human_response": {
       "type": "object",
       "description": "Present when resume_signal == human_gate_response.",
       "properties": {
-        "gate_artifact_type": { "type": "string" },
-        "decision": { "type": "string", "enum": ["approve", "reject", "request_changes"] },
-        "feedback": { "type": "string" }
+        "gate_artifact_type": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "approved_with_conditions",
+            "rejected",
+            "deferred"
+          ]
+        },
+        "feedback": {
+          "type": "string"
+        }
       },
-      "required": ["gate_artifact_type", "decision"]
+      "required": [
+        "gate_artifact_type",
+        "decision"
+      ]
     },
     "change_request_text": {
       "type": "string",
@@ -69,47 +118,112 @@
       "type": "object",
       "description": "Present when resume_signal == conflict_raised.",
       "properties": {
-        "raised_by_skill": { "type": "string" },
-        "disputed_artifact_type": { "type": "string" },
-        "disputed_artifact_ref": { "type": "string" },
-        "objection": { "type": "string" }
+        "raised_by_skill": {
+          "type": "string"
+        },
+        "disputed_artifact_type": {
+          "type": "string"
+        },
+        "disputed_artifact_ref": {
+          "type": "string"
+        },
+        "objection": {
+          "type": "string"
+        }
       },
-      "required": ["raised_by_skill", "disputed_artifact_type", "objection"]
+      "required": [
+        "raised_by_skill",
+        "disputed_artifact_type",
+        "objection"
+      ]
     }
   },
   "allOf": [
     {
       "if": {
-        "properties": { "resume_signal": { "const": "artifact_completed" } },
-        "required": ["resume_signal"]
+        "properties": {
+          "resume_signal": {
+            "const": "artifact_completed"
+          }
+        },
+        "required": [
+          "resume_signal"
+        ]
       },
-      "then": { "required": ["project_id", "completed_artifact_ref"] }
+      "then": {
+        "required": [
+          "project_id",
+          "completed_artifact_ref"
+        ]
+      }
     },
     {
       "if": {
-        "properties": { "resume_signal": { "const": "human_gate_response" } },
-        "required": ["resume_signal"]
+        "properties": {
+          "resume_signal": {
+            "const": "human_gate_response"
+          }
+        },
+        "required": [
+          "resume_signal"
+        ]
       },
-      "then": { "required": ["project_id", "human_response"] }
+      "then": {
+        "required": [
+          "project_id",
+          "human_response"
+        ]
+      }
     },
     {
       "if": {
-        "properties": { "resume_signal": { "const": "change_request" } },
-        "required": ["resume_signal"]
+        "properties": {
+          "resume_signal": {
+            "const": "change_request"
+          }
+        },
+        "required": [
+          "resume_signal"
+        ]
       },
-      "then": { "required": ["project_id", "change_request_text"] }
+      "then": {
+        "required": [
+          "project_id",
+          "change_request_text"
+        ]
+      }
     },
     {
       "if": {
-        "properties": { "resume_signal": { "const": "conflict_raised" } },
-        "required": ["resume_signal"]
+        "properties": {
+          "resume_signal": {
+            "const": "conflict_raised"
+          }
+        },
+        "required": [
+          "resume_signal"
+        ]
       },
-      "then": { "required": ["project_id", "conflict_report"] }
+      "then": {
+        "required": [
+          "project_id",
+          "conflict_report"
+        ]
+      }
     }
   ],
   "anyOf": [
-    { "required": ["request"] },
-    { "required": ["project_id", "resume_signal"] }
+    {
+      "required": [
+        "request"
+      ]
+    },
+    {
+      "required": [
+        "project_id",
+        "resume_signal"
+      ]
+    }
   ],
   "additionalProperties": false
 }

@@ -1,0 +1,15 @@
+{
+  "doc_type": "cli-output-formatting-spec",
+  "title": "CLI Output Formatting",
+  "md_source": "runtime/cli/OUTPUT_FORMATTING.md",
+  "executable": false,
+  "modes": ["text", "json"],
+  "same_underlying_data_both_modes": true,
+  "table_columns": {
+    "skills": ["Name", "Role", "Category", "Doc Page"],
+    "workflows": ["ID", "Purpose", "Trigger Project Types"],
+    "artifacts": ["Name", "Owner Skill", "Status", "Governance"],
+    "config_list": ["Key", "Tier", "Value"]
+  },
+  "error_json_shape": { "error": { "condition": "string", "message": "string", "recovery": "string" } }
+}

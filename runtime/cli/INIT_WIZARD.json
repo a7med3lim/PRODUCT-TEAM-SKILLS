@@ -1,0 +1,27 @@
+{
+  "doc_type": "cli-init-wizard",
+  "title": "Initialization Wizard — ai-team init",
+  "md_source": "runtime/cli/INIT_WIZARD.md",
+  "executable": false,
+  "phase_1_project_classification": {
+    "questions": ["Q1", "Q2", "Q2a", "Q2b", "Q2c", "Q2d", "Q2e", "Q3", "Q4", "Q5", "Q6", "Q7"],
+    "maps_to": "skills/project-intake/INPUT_CONTRACT.md and DECISION_RULES.md classification/requested_scope rules",
+    "wizard_never_classifies": true
+  },
+  "phase_2_environment_output_configuration": {
+    "questions": ["Q8", "Q9", "Q10", "Q11", "Q12", "Q13", "Q14", "Q15 (review)", "Q16 (generate)"],
+    "writes_to": "CONFIG.md Project tier only",
+    "never_feeds_project_intake": true
+  },
+  "non_interactive_flags": [
+    "--goal", "--has-product", "--design-system-documented", "--scope", "--has-prd",
+    "--prompt-engineering-only", "--design-system-only", "--change-type", "--users",
+    "--platforms", "--existing-assets", "--mvp-notes", "--language", "--workspace",
+    "--extensions", "--ai-provider", "--figma", "--git", "--output"
+  ],
+  "out_of_scope": [
+    "Classifying project_type or deriving requested_scope",
+    "Selecting the workflow",
+    "Producing any governed artifact directly"
+  ]
+}

@@ -48,8 +48,11 @@ invoke `ux-researcher` by default, so it has no UX Research gate (see "Skills In
 6. `ui-designer` — updates only the affected portions of `ui-specification`, reusing existing
    components/tokens per the existing system. *(Full 7-stage sequence — governed gate.)*
 7. `design-prompt-generator` — consumes the now-approved (updated) `ui-specification`; produces
-   `design-generation-prompt`. **Not a governed gate** — a transformation of already-approved
-   content, no new human approval. *(Stages 1, 2, 7 only.)*
+   `design-generation-prompt`, plus, only if requested via `target_engines`/
+   `component_generation_requested`, any of `figma-design-prompt`, `implementation-context`,
+   `component-generation-guide` (each a strict derivative, never independent design intent).
+   **Not a governed gate** — a transformation of already-approved content, no new human approval.
+   *(Stages 1, 2, 7 only.)*
 8. `ui-designer` — consumes `ui-specification` and `design-generation-prompt`; re-populates only
    the affected Figma Hand-Off stages. **Not a separately governed gate.** *(Stages 1, 2, 7 only.)*
 9. `project-lifecycle-manager` — creates the new version once all approvals land. *(Stages 1, 2,

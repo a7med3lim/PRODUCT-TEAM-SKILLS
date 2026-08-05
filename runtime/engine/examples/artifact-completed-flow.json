@@ -1,0 +1,48 @@
+{
+  "_scenario": "product-manager returns a completed prd artifact pair; it passes validation, moves to in_review, and its gate opens pending audit.",
+  "event": {
+    "event_id": "evt-0000047",
+    "event_type": "artifact_completed",
+    "source": "product-manager",
+    "payload": {
+      "artifact_type": "prd",
+      "skill": "product-manager",
+      "version": "1.0",
+      "project_id": "proj-shiftsync-001",
+      "status": "in_review"
+    },
+    "timestamp": "2026-08-05T14:02:11Z",
+    "project_id": "proj-shiftsync-001",
+    "related_gate_id": "gate-proj-shiftsync-001-prd-v1",
+    "related_artifact_record_id": "arr-proj-shiftsync-001-prd-v1"
+  },
+  "resulting_artifact_runtime_record": {
+    "artifact_record_id": "arr-proj-shiftsync-001-prd-v1",
+    "artifact_type": "prd",
+    "skill": "product-manager",
+    "version": "1.0",
+    "project_id": "proj-shiftsync-001",
+    "lifecycle_status": "in_review",
+    "audit_status": "pending",
+    "approval_status": "pending",
+    "owner_skill": "product-manager",
+    "consumers": ["ux-researcher", "ux-architect", "ui-designer", "orchestrator"],
+    "registry_reference": "artifacts/registry/artifact-registry.json#prd",
+    "content_reference": "projects/shiftsync/product/prd.md"
+  },
+  "resulting_gate_record": {
+    "gate_id": "gate-proj-shiftsync-001-prd-v1",
+    "related_artifact_record_id": "arr-proj-shiftsync-001-prd-v1",
+    "gate_type": "human_approval",
+    "required_conditions": ["audit_pass_or_conditional_pass", "recorded_approval_decision"],
+    "current_state": "open_pending_audit",
+    "decision_history_ref": null
+  },
+  "resulting_runtime_state_excerpt": {
+    "project_id": "proj-shiftsync-001",
+    "workflow_id": "new-product",
+    "execution_state": "blocked_on_gate",
+    "active_steps": ["gate:prd"],
+    "history_ref": "evt-0000047"
+  }
+}

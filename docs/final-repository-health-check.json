@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "final-repository-health-check",
+  "phase": "4.1.8",
+  "mode": "read_only_audit",
+  "purpose": "Verify all repository layers are consistent before Phase 4.2 (Product Delivery Layer), following Architecture Freeze v1.0, the design-prompt-generator integration arc, and the Constitution governance cleanup.",
+  "executive_summary": "Every layer audited is internally consistent and matches the currently implemented system. No stale wording, no ownership conflicts, no gate-count drift, and no unauthorized authority were found. One long-standing, previously disclosed gap (default_team exclusion) is confirmed still present, not newly discovered.",
+  "audit_scope": [
+    "Constitution Alignment",
+    "Architecture Synchronization (architecture/*.md)",
+    "Skill Registry Integrity (skills/index.json, 13 skill-manifest.json files, 20 required contract files per skill)",
+    "Workflow Integrity (8 workflows/*/workflow.json files)",
+    "Artifact Governance (artifacts/registry/artifact-registry.json)",
+    "Orchestrator Awareness (skill-manifest.json, WORKFLOW.md, handoff_targets)",
+    "Phase 4.2 Delivery Readiness"
+  ],
+  "findings": {
+    "constitution_alignment": {
+      "single_active_authority": true,
+      "no_amendment_ambiguity": true,
+      "section_8_gates_match_workflow_gates": true,
+      "section_9_change_management_respected": true,
+      "no_unauthorized_authority_gained": true,
+      "gated_artifact_count": 6,
+      "gated_artifacts": ["business-analysis", "prd", "ux-research-package", "ux-decision-record", "ui-specification", "figma-hand-off-package"]
+    },
+    "architecture_synchronization": {
+      "skill_count_current": true,
+      "skill_count_documented": 13,
+      "artifact_count_current": true,
+      "artifact_count_documented": 21,
+      "design_prompt_generator_documented_in": ["system-overview.md", "skill-dependency-map.md", "workflow-map.md", "artifact-flow.md"],
+      "workflow_diagrams_match_reality": true,
+      "stale_wording_found": false,
+      "stale_wording_note": "one 'target state' match is a negation ('not a target state'), confirmed intentional, not stale"
+    },
+    "skill_registry_integrity": {
+      "total_skills": 13,
+      "duplicate_skill_names": "none",
+      "duplicate_responsibility_strings_across_skills": "none",
+      "orphan_skills": "none",
+      "skills_missing_required_contract_files": "none",
+      "required_files_per_skill": 20
+    },
+    "workflow_integrity": {
+      "gate_counts": [
+        { "workflow": "new-product", "required": 5, "actual": 5, "match": true, "design_prompt_generator_wired": true },
+        { "workflow": "existing-prd", "required": 5, "actual": 5, "match": true, "design_prompt_generator_wired": true },
+        { "workflow": "existing-product", "required": 5, "actual": 5, "match": true, "design_prompt_generator_wired": true },
+        { "workflow": "redesign", "required": 5, "actual": 5, "match": true, "design_prompt_generator_wired": true },
+        { "workflow": "feature-request", "required": 4, "actual": 4, "match": true, "design_prompt_generator_wired": true },
+        { "workflow": "ux-only", "required": 4, "actual": 4, "match": true, "design_prompt_generator_wired": false, "note": "correct by design - never produces ui-specification" },
+        { "workflow": "ui-only", "required": 1, "actual": 1, "match": true, "design_prompt_generator_wired": true },
+        { "workflow": "figma-handoff", "required": 0, "actual": 0, "match": true, "design_prompt_generator_wired": true }
+      ],
+      "all_gate_counts_match": true,
+      "design_prompt_generator_placement_correct": true,
+      "no_workflow_bypasses_orchestrator": true,
+      "human_approval_authority_unchanged": true
+    },
+    "artifact_governance": {
+      "total_artifacts": 21,
+      "each_artifact_has_one_owner": true,
+      "duplicate_artifact_ownership": "none",
+      "design_generation_prompt_governance": {
+        "approval_required": false,
+        "audit_required": false,
+        "blocking": false,
+        "review_stage": "self_review",
+        "approval_stage": "none"
+      },
+      "governance_values_match_required": true
+    },
+    "orchestrator_awareness": {
+      "handoff_targets_includes_design_prompt_generator": true,
+      "workflow_md_documents_invocation": true,
+      "workflow_md_step": "6.8",
+      "missing_references": "none",
+      "hidden_dependencies": "none"
+    }
+  },
+  "issues": [
+    {
+      "id": "default-team-exclusion",
+      "severity": "low",
+      "blocking": false,
+      "description": "skills/index.json's default_team array still does not include design-prompt-generator (12 entries, unchanged).",
+      "status": "previously disclosed since Phase 4.1.3.2, not newly discovered",
+      "recommendation": "Address in a future, explicitly-scoped housekeeping phase; does not block Phase 4.2."
+    }
+  ],
+  "risk_level": "LOW",
+  "risk_level_rationale": "No finding rises above a known, tracked documentation-completeness item. No governance contradiction, ownership conflict, gate-count drift, or constitutional violation found anywhere in the seven audited areas.",
+  "phase_4_2_readiness_decision": "READY",
+  "phase_4_2_readiness_rationale": {
+    "delivery_layer_components_mapped_to_existing_artifacts": {
+      "Executive Summary": "synthesizable from business-analysis + prd",
+      "Approved Requirements": "prd (status: approved) + approval-log entries",
+      "UX Documentation": "ux-research-package + ux-decision-record",
+      "UI Specification": "ui-specification (already exists, already gated)",
+      "Design Prompt": "design-generation-prompt (already exists, already non-gated by design)",
+      "Figma Hand-Off": "figma-hand-off-package (already exists)",
+      "Decisions History": "decision-record-<n> (already exists, append-only, owned by project-lifecycle-manager)",
+      "Approval History": "approval-log (already exists, append-only, owned by project-lifecycle-manager)"
+    },
+    "no_existing_gate_ownership_or_authority_needs_to_change": true,
+    "precedent_for_additive_non_gated_layer": "design-prompt-generator was admitted this way in Phase 4.1, and this audit confirms that addition left every prior gate count, ownership boundary, and Constitution principle intact",
+    "open_item_unrelated_to_phase_4_2_scope": true,
+    "recommendation": "Proceed to Phase 4.2 under the same discipline used for design-prompt-generator - a read-only impact analysis before any implementation, explicit scoping of allowed files, and a governance decision on whether any new Delivery Layer artifact requires its own gate (expected answer, by analogy: no) before implementation proceeds."
+  },
+  "validation": {
+    "no_files_modified": true,
+    "json_valid": true,
+    "all_references_exist": true,
+    "constitution_remains_authoritative": true,
+    "architecture_matches_implementation": true,
+    "workflows_match_governance": true,
+    "ready_not_ready_decision_justified": true
+  }
+}

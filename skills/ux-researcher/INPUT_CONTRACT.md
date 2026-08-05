@@ -7,10 +7,10 @@
   target-user description.
 - **`project_id`**: the active project's identifier, supplied via `task-assignment`, used to tag
   the emitted `ux-research-package`.
-- **`project_type`**: one of the six canonical project types (Idea, PRD, Existing Product,
-  Existing Design System, Feature Request, Redesign), supplied via `project-context` /
+- **`project_type`**: one of the canonical project types (`idea`, `prd`, `existing_product`,
+  `existing_design_system`, `feature_request`, `redesign`), supplied via `project-context` /
   `task-assignment`. Informs how much the researcher can assume about existing users (e.g.,
-  Existing Product implies real usage context may be referenced if supplied, even though no live
+  `existing_product` implies real usage context may be referenced if supplied, even though no live
   research is conducted here).
 
 ## Optional inputs

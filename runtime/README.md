@@ -9,7 +9,7 @@ here (see [`future-cli.md`](./future-cli.md)) is available to run today.
 ## What "Runtime" Means Here
 
 The AI Product Team Skills System (`PRODUCT-TEAM-SKILLS`) ships as a set of Markdown/JSON
-contracts: 10 skills, 8 workflows, an artifact registry, and a Phase 4 packaging layer
+contracts: 17 skills, 11 workflows, an artifact registry, and a Phase 4 packaging layer
 (`package-manifest.json`, `skills/index.json`, per-skill `skill-manifest.json`). None of that
 defines *how a specific AI tool actually loads those files, runs a skill, and writes an
 artifact to disk*. "Runtime" is the missing layer in between: the specification of what a host
@@ -22,7 +22,7 @@ does not build it.
 This layer is **strictly additive** to the frozen v1.0.0 governed architecture and the v1.1.0
 packaging layer. Producing it did not touch:
 
-- any of the 18 canonical contract files in any `skills/<name>/` folder (`SKILL.md` …
+- any of the 20 canonical contract files in any `skills/<name>/` folder (`SKILL.md` …
   `VERSION.md`)
 - any file under `workflows/`
 - `artifacts/registry/artifact-registry.md` / `.json`
@@ -42,6 +42,7 @@ Start with [`architecture.md`](./architecture.md) for the end-to-end pipeline (U
 
 | Document | Covers |
 |---|---|
+| [`engine/`](./engine/README.md) | **Phase 1.** The Runtime Engine specification: ten modules (State Machine, Execution Context Store, Gate Engine, Event Router, Policy Engine, Validator, Artifact Lifecycle Manager, Execution Logger, Recovery Manager, Runtime API), the canonical state/artifact-lifecycle/gate/approval/event/validation/persistence models, and JSON Schemas — the enforcement layer sitting between Orchestrator's decisions and everything they touch. |
 | [`architecture.md`](./architecture.md) | The full runtime pipeline, stage by stage, with citations to the real repo mechanism governing each stage and a Mermaid flowchart. |
 | [`execution-lifecycle.md`](./execution-lifecycle.md) | What happens during a single skill invocation, from `task-assignment` to a written artifact pair. |
 | [`installation-lifecycle.md`](./installation-lifecycle.md) | What happens when a user installs the package into a given AI tool, from `package-manifest.json` to a ready session. |

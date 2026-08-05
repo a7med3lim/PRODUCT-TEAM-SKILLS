@@ -1,0 +1,28 @@
+{
+  "identity": {
+    "user_request_id": "c4a2d3b1-2b3c-4d4e-af5a-6b7c8d9e0f10",
+    "created_at": "2026-08-01T09:20:00Z"
+  },
+  "intent": {
+    "raw_request": "I have an existing app and want improvements, here's the repo: https://github.com/acme/fieldapp",
+    "detected_intent": "existing_product_improvement",
+    "confidence": 0.87
+  },
+  "project": {
+    "project_name": "FieldApp",
+    "project_type": "existing_product",
+    "requested_scope": null,
+    "domain": "field services",
+    "platform": "mobile"
+  },
+  "preferences": {
+    "language": "en",
+    "brand": "Acme",
+    "technology_preferences": []
+  },
+  "references": {
+    "existing_repository": "https://github.com/acme/fieldapp",
+    "existing_design_files": null,
+    "documentation": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/runtime/engine/lock-record.schema.json",
+  "title": "Lock Record Schema",
+  "description": "Schema for one Lock Record (reports/archive/runtime-persistence-model.md Model 5), concurrency protection owned by the Recovery Manager module.",
+  "type": "object",
+  "required": ["resource_id", "resource_type", "lock_owner", "lock_type", "expiration"],
+  "properties": {
+    "resource_id": { "type": "string", "minLength": 1, "description": "What is being protected -- a specific workflow step, artifact instance, or gate." },
+    "resource_type": {
+      "type": "string",
+      "enum": ["step", "artifact", "gate"],
+      "description": "The lock's scope must be named explicitly; a lock never implicitly covers more than the one resource identified."
+    },
+    "lock_owner": { "type": "string", "description": "Which operation currently holds the lock." },
+    "lock_type": { "type": "string", "const": "exclusive", "description": "Always exclusive -- no read-lock/write-lock distinction in this model." },
+    "expiration": { "type": "string", "format": "date-time", "description": "A bounded lifetime -- no lock persists indefinitely." },
+    "recovery_behavior": {
+      "type": "string",
+      "const": "on_expiration_without_release_reclaim_and_treat_interrupted_operation_as_failed",
+      "description": "On expiration without explicit release, the lock is reclaimed and the interrupted operation is treated as failed."
+    }
+  },
+  "additionalProperties": false
+}

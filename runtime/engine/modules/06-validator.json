@@ -1,0 +1,22 @@
+{
+  "doc_type": "runtime-module-spec",
+  "md_source": "runtime/engine/modules/06-validator.md",
+  "module_number": 6,
+  "module_name": "Validator",
+  "owns": "Contract 6 (Validation Contract)",
+  "inputs": ["produced artifact pair", "drafted task-assignment", "workflow definition", "package/skill manifest"],
+  "outputs": ["validated pass", "validation failure report"],
+  "dependencies": [],
+  "feeds": "every module in the system",
+  "validation_targets": [
+    { "target": "artifact pair", "checks": ["schema validity", ".md/.json parity", "six tracking fields present", "legal status transition"] },
+    { "target": "task-assignment", "checks": ["inputs[] exactly matches INPUT_CONTRACT.md"] },
+    { "target": "workflow definition", "checks": ["execution_order references only skills_involved", "sequential numbering, no cycle", "produces entries in generated_artifacts"] },
+    { "target": "package/skill manifest", "checks": ["valid JSON", "required fields present", "referenced paths resolve"] }
+  ],
+  "recovery_strategy": "schema-invalid artifact returned to producer as draft; malformed workflow/manifest halts before assignment; failed task-assignment returned to Orchestrator",
+  "boundary_never": [
+    "judge domain quality",
+    "accept a provisionally valid result"
+  ]
+}

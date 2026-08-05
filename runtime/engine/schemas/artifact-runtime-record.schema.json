@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-product-team-skills/schemas/runtime/engine/artifact-runtime-record.schema.json",
+  "title": "Artifact Runtime Record Schema",
+  "description": "Schema for one Artifact Runtime Record (reports/archive/runtime-persistence-model.md Model 2). Never stores artifact content -- only metadata about the artifact's identity and runtime-tracked status. Owned by the Artifact Lifecycle Manager module.",
+  "type": "object",
+  "required": ["artifact_record_id", "artifact_type", "skill", "version", "project_id", "lifecycle_status", "audit_status", "approval_status"],
+  "properties": {
+    "artifact_record_id": { "type": "string", "minLength": 1, "description": "Runtime-internal identifier, distinct from but resolvable to artifact_type+version+project_id." },
+    "artifact_type": { "type": "string", "description": "Must match one of the 31 entries in artifacts/registry/artifact-registry.json." },
+    "skill": { "type": "string", "description": "Producer skill -- checked against the registry's declared owner_skill (a mismatch is a Policy Engine failure)." },
+    "version": { "type": "string" },
+    "project_id": { "type": "string" },
+    "lifecycle_status": {
+      "type": "string",
+      "enum": ["draft", "in_review", "approved", "superseded"],
+      "description": "The four-value State Machine Contract enum. No other value permitted."
+    },
+    "audit_status": {
+      "type": "string",
+      "enum": ["not_required", "pending", "pass", "conditional_pass", "fail"]
+    },
+    "approval_status": {
+      "type": "string",
+      "enum": ["not_required", "pending", "approved", "approved_with_conditions", "rejected", "deferred"]
+    },
+    "owner_skill": { "type": "string", "description": "Copied from the registry, for Policy Engine checks without a second lookup." },
+    "consumers": { "type": "array", "items": { "type": "string" } },
+    "registry_reference": { "type": "string", "description": "Pointer to this artifact type's entry in artifacts/registry/artifact-registry.json." },
+    "content_reference": { "type": ["string", "null"], "description": "Pointer to where the .md/.json pair lives in the Project Workspace -- a location, never the content itself." }
+  },
+  "additionalProperties": false
+}

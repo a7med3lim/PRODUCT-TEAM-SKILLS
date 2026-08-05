@@ -147,4 +147,4 @@ which routes it onward. Downstream targets per `COLLABORATION_RULES.md`/the arti
 Full rules: `skills/_foundation/HANDOFF_STANDARD.md`.
 
 ### Human Approval Requirements
-**Required.** This skill's primary artifact (`ux-decision-record`) is a `PROJECT_CONSTITUTION.md` Principle 2 human-approval gate. It does not reach `approved` status without an explicit human decision, facilitated by `approval-agent` and logged by `project-lifecycle-manager` in `approval-log`.
+**Required.** This skill's primary artifact (`ux-decision-record`) is a `PROJECT_CONSTITUTION.md` Principle 3 human-approval gate. It does not reach `approved` status without an explicit human decision, facilitated by `approval-agent` and logged by `project-lifecycle-manager` in `approval-log`.

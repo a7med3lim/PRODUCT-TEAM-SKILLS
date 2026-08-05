@@ -1,0 +1,23 @@
+{
+  "doc_type": "runtime-engine-artifact-lifecycle",
+  "md_source": "runtime/engine/ARTIFACT_LIFECYCLE.md",
+  "canonical_source": "skills/_foundation/ARTIFACT_STANDARD.md",
+  "states": ["draft", "in_review", "approved", "superseded"],
+  "additional_states_permitted": false,
+  "transitions": [
+    { "from": null, "to": "draft", "trigger": "first emission, passing Validator" },
+    { "from": "draft", "to": "in_review", "trigger": "Self Review completes, no blocking finding" },
+    { "from": "in_review", "to": "approved", "trigger": "no gate + audit pass, OR gate + human approved/approved_with_conditions" },
+    { "from": "in_review", "to": "draft", "trigger": "audit fail, or human rejected" },
+    { "from": "in_review", "to": "in_review", "trigger": "human deferred (no-op, held)" },
+    { "from": "approved", "to": "superseded", "trigger": "a newer version of the same artifact family reaches approved" }
+  ],
+  "invariants": [
+    "no state ever skipped, in either direction",
+    "exactly one approved (non-superseded) instance per artifact family per project_id",
+    "a materially revised approved artifact is always a new version instance entering at draft",
+    "on disagreement, the Artifact Lifecycle Manager's record is authoritative"
+  ],
+  "owning_module": "Artifact Lifecycle Manager (modules/07-artifact-lifecycle-manager.md)",
+  "applies_contract": "State Machine (modules/01-state-machine.md)"
+}

@@ -4,40 +4,81 @@
   "title": "orchestrator Output Schema",
   "description": "Union schema for the orchestrator's four artifacts: workflow-plan, task-assignment, project-status, constitution-check. Each instance is exactly one of these, selected by artifact_type. constitution-check formalizes the shape already provisionally defined in skills/_foundation/constitution-check.schema.json (see docs/orchestrator-contract-phase3.4.1-report.md); this file is now the authoritative schema for it.",
   "oneOf": [
-    { "$ref": "#/$defs/workflowPlan" },
-    { "$ref": "#/$defs/taskAssignment" },
-    { "$ref": "#/$defs/projectStatus" },
-    { "$ref": "#/$defs/constitutionCheck" }
+    {
+      "$ref": "#/$defs/workflowPlan"
+    },
+    {
+      "$ref": "#/$defs/taskAssignment"
+    },
+    {
+      "$ref": "#/$defs/projectStatus"
+    },
+    {
+      "$ref": "#/$defs/constitutionCheck"
+    }
   ],
   "$defs": {
     "envelope": {
       "type": "object",
       "properties": {
-        "artifact_type": { "type": "string" },
-        "skill": { "type": "string", "const": "orchestrator" },
-        "version": { "type": "string" },
-        "project_id": { "type": "string" },
-        "created_at": { "type": "string", "format": "date-time" },
-        "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded"] }
+        "artifact_type": {
+          "type": "string"
+        },
+        "skill": {
+          "type": "string",
+          "const": "orchestrator"
+        },
+        "version": {
+          "type": "string"
+        },
+        "project_id": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "in_review",
+            "approved",
+            "superseded"
+          ]
+        }
       },
-      "required": ["artifact_type", "skill", "version", "project_id", "created_at", "status"]
+      "required": [
+        "artifact_type",
+        "skill",
+        "version",
+        "project_id",
+        "created_at",
+        "status"
+      ]
     },
     "workflowPlan": {
       "allOf": [
-        { "$ref": "#/$defs/envelope" },
+        {
+          "$ref": "#/$defs/envelope"
+        },
         {
           "type": "object",
           "properties": {
-            "artifact_type": { "const": "workflow-plan" },
+            "artifact_type": {
+              "const": "workflow-plan"
+            },
             "project_type": {
               "type": "string",
               "enum": [
-                "Idea",
-                "PRD",
-                "Existing Product",
-                "Existing Design System",
-                "Feature Request",
-                "Redesign"
+                "idea",
+                "prd",
+                "existing_product",
+                "existing_design_system",
+                "feature_request",
+                "redesign",
+                "design_system_only",
+                "prompt_engineering_request"
               ]
             },
             "steps": {
@@ -46,31 +87,73 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "step_id": { "type": "string" },
-                  "skill": { "type": "string" },
-                  "required_inputs": { "type": "array", "items": { "type": "string" } },
-                  "produces": { "type": "array", "items": { "type": "string" } },
-                  "condition": { "type": "string" },
-                  "parallel_group": { "type": ["string", "null"] },
-                  "gate_after": { "type": "boolean" }
+                  "step_id": {
+                    "type": "string"
+                  },
+                  "skill": {
+                    "type": "string"
+                  },
+                  "required_inputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "produces": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "condition": {
+                    "type": "string"
+                  },
+                  "parallel_group": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "gate_after": {
+                    "type": "boolean"
+                  }
                 },
-                "required": ["step_id", "skill", "required_inputs", "produces", "condition", "gate_after"]
+                "required": [
+                  "step_id",
+                  "skill",
+                  "required_inputs",
+                  "produces",
+                  "condition",
+                  "gate_after"
+                ]
               }
             },
-            "rationale": { "type": "string" }
+            "rationale": {
+              "type": "string"
+            }
           },
-          "required": ["project_type", "steps", "rationale"]
+          "required": [
+            "project_type",
+            "steps",
+            "rationale"
+          ]
         }
       ]
     },
     "taskAssignment": {
       "allOf": [
-        { "$ref": "#/$defs/envelope" },
+        {
+          "$ref": "#/$defs/envelope"
+        },
         {
           "type": "object",
           "properties": {
-            "artifact_type": { "const": "task-assignment" },
-            "task_assignment_id": { "type": "string" },
+            "artifact_type": {
+              "const": "task-assignment"
+            },
+            "task_assignment_id": {
+              "type": "string"
+            },
             "assigned_skill": {
               "type": "string",
               "enum": [
@@ -85,22 +168,46 @@
                 "ui-designer"
               ]
             },
-            "workflow_step_id": { "type": "string" },
-            "objective": { "type": "string" },
+            "workflow_step_id": {
+              "type": "string"
+            },
+            "objective": {
+              "type": "string"
+            },
             "inputs": {
               "type": "array",
               "items": {
                 "type": "object",
                 "properties": {
-                  "artifact_type": { "type": "string" },
-                  "reference": { "type": "string" },
-                  "status": { "type": "string" }
+                  "artifact_type": {
+                    "type": "string"
+                  },
+                  "reference": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  }
                 },
-                "required": ["artifact_type", "reference"]
+                "required": [
+                  "artifact_type",
+                  "reference"
+                ]
               }
             },
-            "expected_output": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-            "constraints": { "type": "array", "items": { "type": "string" } }
+            "expected_output": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "constraints": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           },
           "required": [
             "task_assignment_id",
@@ -115,11 +222,15 @@
     },
     "projectStatus": {
       "allOf": [
-        { "$ref": "#/$defs/envelope" },
+        {
+          "$ref": "#/$defs/envelope"
+        },
         {
           "type": "object",
           "properties": {
-            "artifact_type": { "const": "project-status" },
+            "artifact_type": {
+              "const": "project-status"
+            },
             "phase": {
               "type": "string",
               "enum": [
@@ -137,25 +248,55 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "artifact_type": { "type": "string" },
-                  "skill": { "type": "string" },
-                  "status": { "type": "string" },
-                  "version": { "type": "string" }
+                  "artifact_type": {
+                    "type": "string"
+                  },
+                  "skill": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "string"
+                  }
                 },
-                "required": ["artifact_type", "skill", "status", "version"]
+                "required": [
+                  "artifact_type",
+                  "skill",
+                  "status",
+                  "version"
+                ]
               }
             },
-            "pending_assignments": { "type": "array", "items": { "type": "string" } },
-            "pending_approvals": { "type": "array", "items": { "type": "string" } },
+            "pending_assignments": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "pending_approvals": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
             "blockers": {
               "type": "array",
               "items": {
                 "type": "object",
                 "properties": {
-                  "reason": { "type": "string" },
-                  "blocking_step_id": { "type": "string" }
+                  "reason": {
+                    "type": "string"
+                  },
+                  "blocking_step_id": {
+                    "type": "string"
+                  }
                 },
-                "required": ["reason", "blocking_step_id"]
+                "required": [
+                  "reason",
+                  "blocking_step_id"
+                ]
               }
             },
             "open_conflicts": {
@@ -163,11 +304,21 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "raised_by_skill": { "type": "string" },
-                  "disputed_artifact_type": { "type": "string" },
-                  "objection": { "type": "string" }
+                  "raised_by_skill": {
+                    "type": "string"
+                  },
+                  "disputed_artifact_type": {
+                    "type": "string"
+                  },
+                  "objection": {
+                    "type": "string"
+                  }
                 },
-                "required": ["raised_by_skill", "disputed_artifact_type", "objection"]
+                "required": [
+                  "raised_by_skill",
+                  "disputed_artifact_type",
+                  "objection"
+                ]
               }
             }
           },
@@ -184,16 +335,40 @@
     },
     "constitutionCheck": {
       "allOf": [
-        { "$ref": "#/$defs/envelope" },
+        {
+          "$ref": "#/$defs/envelope"
+        },
         {
           "type": "object",
           "properties": {
-            "artifact_type": { "const": "constitution-check" },
-            "workflow_id_checked": { "type": "string" },
-            "gate_list_checked": { "type": "array", "items": { "type": "string" } },
-            "constitution_version_checked_against": { "type": "string" },
-            "result": { "type": "string", "enum": ["pass", "fail"] },
-            "failure_reason": { "type": ["string", "null"] }
+            "artifact_type": {
+              "const": "constitution-check"
+            },
+            "workflow_id_checked": {
+              "type": "string"
+            },
+            "gate_list_checked": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "constitution_version_checked_against": {
+              "type": "string"
+            },
+            "result": {
+              "type": "string",
+              "enum": [
+                "pass",
+                "fail"
+              ]
+            },
+            "failure_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
           },
           "required": [
             "workflow_id_checked",

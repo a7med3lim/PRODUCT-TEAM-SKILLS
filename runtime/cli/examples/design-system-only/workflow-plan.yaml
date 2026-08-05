@@ -1,0 +1,37 @@
+artifact_type: workflow-plan
+schema: runtime/cli/schemas/workflow-plan.schema.json
+project_id: proj-example-brandkit-tokens
+version: "1.0"
+created_at: "2026-07-31T11:00:15Z"
+status: draft
+project_type: design_system_only
+workflow_id: design-system-only
+steps:
+  - step_id: "1"
+    skill: project-intake
+    required_inputs: []
+    produces: ["project-context"]
+    condition: required
+    parallel_group: null
+    gate_after: false
+  - step_id: "2"
+    skill: design-intelligence-analyzer
+    required_inputs: ["project-context"]
+    produces: ["design-intelligence-report"]
+    condition: "conditional:foundation-creation mode, no existing system referenced"
+    parallel_group: null
+    gate_after: false
+  - step_id: "3"
+    skill: design-system-engineer
+    required_inputs: ["design-intelligence-report"]
+    produces: ["design-system-specification"]
+    condition: required
+    parallel_group: null
+    gate_after: false
+rationale: >
+  project_type "design_system_only" maps directly to the design-system-only workflow per
+  architecture/workflow-map.md's Selection Logic table -- no business-analyst, product-manager,
+  ux-researcher, ux-architect, or ui-designer step, since there is no product to define
+  business/UX/UI scope for. design-intelligence-analyzer and design-system-engineer
+  responsibilities remain strictly separate per workflows/design-system-only/workflow.json's
+  own owns/does_not_own fields.

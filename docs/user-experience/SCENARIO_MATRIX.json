@@ -1,0 +1,93 @@
+{
+  "doc_type": "scenario-matrix",
+  "md_source": "docs/user-experience/SCENARIO_MATRIX.md",
+  "scenarios": [
+    {
+      "id": 1, "name": "New Product",
+      "entry_experience": "ai-team start \"I want to build a SaaS platform\" (or direct ai-team init)",
+      "classification": { "project_type": "idea", "requested_scope": null },
+      "project_init": "Full Bootstrap (BOOTSTRAP.md steps 1-9)",
+      "workflow": "new-product",
+      "expected_artifacts_count": 17,
+      "expected_artifacts_sample": ["prd", "ui-specification", "project-delivery-package"],
+      "human_checkpoints": ["business-analysis", "prd", "ux-research-package", "ux-decision-record", "ui-specification"],
+      "doc_references": ["entry-layer/DECISION_RULES.md#1", "workflows/new-product/"]
+    },
+    {
+      "id": 2, "name": "Existing Product",
+      "entry_experience": "ai-team start \"I have an existing app and want improvements\"",
+      "classification": { "project_type": "existing_product", "requested_scope": null },
+      "project_init": "Full Bootstrap",
+      "workflow": "existing-product",
+      "expected_artifacts_count": 18,
+      "expected_artifacts_sample": ["existing-project-analysis", "prd", "ui-specification"],
+      "human_checkpoints": ["business-analysis", "prd", "ux-research-package", "ux-decision-record", "ui-specification"],
+      "doc_references": ["entry-layer/DECISION_RULES.md#2", "workflows/existing-product/"]
+    },
+    {
+      "id": 3, "name": "Migration",
+      "entry_experience": "ai-team start \"I need to migrate my product from Angular to React\"",
+      "classification": { "project_type": "existing_product", "requested_scope": "migration" },
+      "project_init": "Full Bootstrap, rerouted at Decision Point",
+      "workflow": "migration",
+      "expected_artifacts_count": 2,
+      "expected_artifacts_sample": ["technology-recommendation", "design-system-specification"],
+      "human_checkpoints": [],
+      "human_checkpoints_note": "none, advisory non-gated per Constitution Principle 8",
+      "doc_references": ["entry-layer/DECISION_RULES.md#3", "skills/orchestrator/DECISION_RULES.md", "workflows/migration/"]
+    },
+    {
+      "id": 4, "name": "Design System Only",
+      "entry_experience": "ai-team start \"I need to build a design system\"",
+      "classification": { "project_type": "design_system_only", "requested_scope": null },
+      "project_init": "Full Bootstrap",
+      "workflow": "design-system-only",
+      "expected_artifacts_count": 2,
+      "expected_artifacts_sample": ["design-intelligence-report", "design-system-specification"],
+      "human_checkpoints": [],
+      "human_checkpoints_note": "none, reviewed via design-system-engineer's own criteria",
+      "doc_references": ["entry-layer/DECISION_RULES.md#4", "workflows/design-system-only/"]
+    },
+    {
+      "id": 5, "name": "Design Audit",
+      "entry_experience": "ai-team start \"Audit my current design system\"",
+      "classification": { "project_type": "existing_design_system or existing_product", "requested_scope": "product_audit" },
+      "project_init": "Full Bootstrap, short-circuited at Decision Point",
+      "workflow": "existing-product (terminated after step 1)",
+      "expected_artifacts_count": 1,
+      "expected_artifacts_sample": ["existing-project-analysis"],
+      "human_checkpoints": [],
+      "human_checkpoints_note": "none, terminates before any gate",
+      "doc_references": ["entry-layer/DECISION_RULES.md#5", "skills/orchestrator/DECISION_RULES.md"]
+    },
+    {
+      "id": 6, "name": "Prompt Engineering",
+      "entry_experience": "ai-team start \"I need better prompts for my AI agent\"",
+      "classification": { "project_type": "prompt_engineering_request", "requested_scope": null, "note": "corrected mapping" },
+      "project_init": "Full Bootstrap",
+      "workflow": "prompt-engineering-only",
+      "expected_artifacts_count": 1,
+      "expected_artifacts_sample": ["ai-prompt-engineering-package"],
+      "human_checkpoints": [],
+      "doc_references": ["entry-layer/DECISION_RULES.md#6", "workflows/prompt-engineering-only/"]
+    },
+    {
+      "id": 7, "name": "AI Workflow Improvement",
+      "entry_experience": "ai-team start \"I want to improve my AI automation workflow\"",
+      "classification": { "project_type": "existing_product", "requested_scope": "ai_workflow_improvement" },
+      "project_init": "Full Bootstrap, rerouted at Decision Point",
+      "workflow": "existing-product (rerouted to prompt-engineer)",
+      "expected_artifacts_count": 2,
+      "expected_artifacts_sample": ["existing-project-analysis", "ai-prompt-engineering-package"],
+      "human_checkpoints": [],
+      "human_checkpoints_note": "none, terminates before any gate",
+      "doc_references": ["entry-layer/DECISION_RULES.md#7", "skills/orchestrator/DECISION_RULES.md"]
+    }
+  ],
+  "reading_notes": [
+    "Entry Experience always has ai-team init as a valid direct alternative",
+    "Classification is always a project-intake output; Entry Layer detection is a recommendation only",
+    "'None' checkpoints do not mean unreviewed -- every artifact passes its producing skill's own review criteria; it means no Constitution-mandated gate applies",
+    "Scenarios 3, 5, and 7 are all instances of the same Existing Project Decision Point mechanism"
+  ]
+}

@@ -91,7 +91,7 @@ reference the other, not duplicate it.
 Author files in this order — each one depends on decisions made in the previous:
 1. `IDENTITY.md` and `MISSION.md` (who, why).
 2. `RESPONSIBILITIES.md` (the ownership boundary — check every other skill's "Out of scope"
-   section first, per Constitution Principle 4).
+   section first, per Constitution Principle 2).
 3. `CAPABILITIES.md`.
 4. `INPUT_CONTRACT.md` / `INPUT_SCHEMA.json`, then `OUTPUT_CONTRACT.md` / `OUTPUT_SCHEMA.json`.
 5. `DECISION_RULES.md`, `COLLABORATION_RULES.md`, `MEMORY_RULES.md`, `ARTIFACT_RULES.md`.

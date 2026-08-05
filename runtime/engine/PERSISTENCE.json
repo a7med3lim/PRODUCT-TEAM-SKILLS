@@ -1,0 +1,31 @@
+{
+  "doc_type": "runtime-engine-persistence",
+  "md_source": "runtime/engine/PERSISTENCE.md",
+  "source_document": "reports/archive/runtime-persistence-model.md",
+  "model_to_module_map": [
+    { "model": "1. Project Execution Context", "owning_module": "Execution Context Store (modules/02)", "schema": "runtime/cli/schemas/runtime-state.schema.json (reused, not duplicated)" },
+    { "model": "2. Artifact Runtime Record", "owning_module": "Artifact Lifecycle Manager (modules/07)", "schema": "schemas/artifact-runtime-record.schema.json" },
+    { "model": "3. Gate Record", "owning_module": "Gate Engine (modules/03)", "schema": "schemas/gate-record.schema.json" },
+    { "model": "4. Event Store", "owning_module": "Execution Logger (modules/08)", "schema": "schemas/runtime-event.schema.json" },
+    { "model": "5. Lock", "owning_module": "Recovery Manager (modules/09)", "schema": "schemas/lock-record.schema.json" },
+    { "model": "6. Retry and Recovery", "owning_module": "Recovery Manager (modules/09)", "schema": "schemas/retry-record.schema.json" }
+  ],
+  "storage_boundary": {
+    "runtime_owns": ["Model 1", "Model 2", "Model 3", "Model 4", "Model 5", "Model 6"],
+    "runtime_never_owns": ["artifact content", "domain decisions", "workflow definitions", "skill knowledge"]
+  },
+  "persistence_invariants": [
+    "state cannot be overwritten without a valid transition",
+    "history is append-only",
+    "artifacts are immutable by version",
+    "human decisions are immutable records",
+    "runtime state can be rebuilt from history"
+  ],
+  "cli_generated_file_relationship": [
+    { "file": "runtime-state.json", "model": "Model 1" },
+    { "file": "project-context.yaml/.json", "model": "not a Runtime model, project-intake's own artifact" },
+    { "file": "workflow-plan.yaml", "model": "not a Runtime model, orchestrator's own artifact, referenced not duplicated" },
+    { "file": "project.manifest.json", "model": "not a Runtime model, CLI-owned, read-only for Policy Engine" }
+  ],
+  "new_generated_files_introduced": false
+}

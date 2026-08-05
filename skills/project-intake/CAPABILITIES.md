@@ -5,7 +5,7 @@
 - Parses free-form requests of any length — a single sentence, a pasted PRD, a list of bullet
   points, a support-ticket-style feature ask — and extracts structured signal from them.
 - Applies the Project Type classification logic in `DECISION_RULES.md` to select exactly one of
-  the six canonical types, with a stated confidence (`high` / `medium` / `low`) and rationale.
+  the eight canonical types, with a stated confidence (`high` / `medium` / `low`) and rationale.
 - Detects and extracts, when present in the raw request or attachments:
   - Product goal statements ("we want to…", "the goal is…", problem statements).
   - User/audience descriptions (roles, segments, demographics, "for our internal ops team", etc.).

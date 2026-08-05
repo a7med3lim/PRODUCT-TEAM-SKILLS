@@ -1,0 +1,24 @@
+{
+  "doc_type": "runtime-module-spec",
+  "md_source": "runtime/engine/modules/09-recovery-manager.md",
+  "module_number": 9,
+  "module_name": "Recovery Manager",
+  "named_explicitly_for_first_time": true,
+  "owns": ["Persistence Model 5 (Lock)", "Persistence Model 6 (Retry and Recovery)"],
+  "inputs": ["resource-lock request", "Gate Engine-reported rejection"],
+  "outputs": ["Lock Record (granted or refused)", "Retry Record (updated)"],
+  "dependencies": ["Execution Context Store (02)", "Gate Engine (03)", "Execution Logger (08)"],
+  "feeds": ["Gate Engine (03)", "Execution Context Store (02)"],
+  "failure_conditions": [
+    "concurrent lock attempts on same resource",
+    "lock expires without explicit release",
+    "rejection count crosses escalation threshold"
+  ],
+  "recovery_strategy": "second lock requester refused and told what holds it; expired lock reclaimed, interrupted operation treated as failed; threshold crossing escalates to human conversation",
+  "boundary_never": [
+    "grant a lock without expiration",
+    "resume an interrupted operation mid-way",
+    "invent a retry threshold beyond the explicit existing rule"
+  ],
+  "lock_type": "exclusive only"
+}

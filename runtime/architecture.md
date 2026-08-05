@@ -91,20 +91,21 @@ in `compatible_agents`. The Package Loader runtime component (see
 ### 5. Skill Discovery — NEW
 
 **Not governed by any existing file beyond the indexes it reads.** Skill Discovery is the runtime
-act of reading `skills/index.json` (the discovery catalog naming all 10 skills, their roles,
+act of reading `skills/index.json` (the discovery catalog naming all 17 skills, their roles,
 categories, dependencies, and outputs) and then, for each skill actually needed, its individual
 `skills/<name>/skill-manifest.json` (declaring `inputs`, `outputs`, `next_skills`,
 `compatible_agents`). This is where the runtime decides which skill contract files (`SKILL.md`
-and the other 17 canonical files) actually need to be loaded into the AI tool's context for the
-current run, rather than loading all 10 skills' full contracts unconditionally. The Skill Loader
+and the other canonical files) actually need to be loaded into the AI tool's context for the
+current run, rather than loading all 17 skills' full contracts unconditionally. The Skill Loader
 runtime component performs this stage.
 
 ### 6. Workflow Selection — governed
 
 **Governed by `architecture/workflow-map.md`.** Once `project-intake` classifies the request into
-one of the six canonical project types (`idea`, `prd`, `existing_product`,
-`existing_design_system`, `feature_request`, `redesign`), `orchestrator` maps that type to a
-default workflow per the table in `architecture/workflow-map.md` (e.g. `idea` → `new-product`,
+one of the eight canonical project types (`idea`, `prd`, `existing_product`,
+`existing_design_system`, `feature_request`, `redesign`, `design_system_only`,
+`prompt_engineering_request`), `orchestrator` maps that type to a default workflow per the table
+in `architecture/workflow-map.md` (e.g. `idea` → `new-product`,
 `feature_request` → `feature-request`). If the raw request explicitly scopes the deliverable
 narrower than the default workflow would produce, `orchestrator` may instead select `ux-only`,
 `ui-only`, or `figma-handoff`, each gated by a precondition documented in that workflow's own
@@ -131,17 +132,15 @@ sequences in (`project-intake`, `project-lifecycle-manager`, `design-intelligenc
 `ui-designer`), the skill reads the inputs its own `INPUT_CONTRACT.md` declares (validated
 against `INPUT_SCHEMA.json`) and produces the artifact its own `OUTPUT_CONTRACT.md` declares
 (validated against `OUTPUT_SCHEMA.json`). This is unchanged, existing behavior; the runtime layer
-only specifies how a host tool would mechanically load those 18 canonical files per skill and
+only specifies how a host tool would mechanically load those 20 canonical files per skill and
 execute against them (see the Skill Loader component).
 
 ### 9. Artifacts — governed
 
 **Governed by `artifacts/registry/artifact-registry.md` / `.json`.** Every artifact produced is a
-`<name>.md` + `<name>.json` pair per the 16 canonical artifact names (`workflow-plan`,
-`task-assignment`, `project-status`, `project-context`, `mvp-plan`, `change-request`,
-`decision-record`, `approval-log`, `design-intelligence-report`, `technology-recommendation`,
-`business-analysis`, `prd`, `ux-research-package`, `ux-decision-record`, `ui-specification`,
-`figma-hand-off-package`). The registry names the owning skill, producer, and consumers of each;
+`<name>.md` + `<name>.json` pair per the 31 canonical artifact families registered there (see
+`docs/artifacts/ARTIFACT_CATALOG.md` for the complete, reader-friendly list). The registry names
+the owning skill, producer, and consumers of each;
 the runtime layer's Artifact Manager component is specified to validate produced pairs against
 their schema and track `status` transitions, but invents no new artifact shape.
 
@@ -178,7 +177,7 @@ Workspace's `figma-hand-off/` folder (or exported as a bundle — see `exports/`
 | Skill Discovery | **Yes** | `skills/index.json`, `skills/<name>/skill-manifest.json` |
 | Workflow Selection | No | `architecture/workflow-map.md` |
 | Orchestrator | No | `skills/orchestrator/SKILL.md`, `WORKFLOW.md`, `DECISION_RULES.md` |
-| Skills | No | each skill's 18 canonical contract files |
+| Skills | No | each skill's 20 canonical contract files |
 | Artifacts | No | `artifacts/registry/artifact-registry.md` / `.json` |
 | Project Workspace | Partly (builds on existing) | `docs/release/project-workspace-model.md`, `runtime/workspace-generator.md` |
 | Figma Hand-Off | No | `skills/ui-designer/ARTIFACT_RULES.md`, `WORKFLOW.md`, `templates/figma-hand-off/` |

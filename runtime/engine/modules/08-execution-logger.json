@@ -1,0 +1,24 @@
+{
+  "doc_type": "runtime-module-spec",
+  "md_source": "runtime/engine/modules/08-execution-logger.md",
+  "module_number": 8,
+  "module_name": "Execution Logger",
+  "named_explicitly_for_first_time": true,
+  "closes_gap": "History Manager was never explicitly re-homed in the Architecture Blueprint's Section 3 absorption table",
+  "owns": "Persistence Model 4 (Event Store)",
+  "inputs": ["every accepted event from Event Router", "every status transition from Artifact Lifecycle Manager and Gate Engine"],
+  "outputs": ["Event Store entry per accepted event", "superseded-artifact snapshots"],
+  "dependencies": ["Event Router (04)", "Artifact Lifecycle Manager (07)", "Gate Engine (03)"],
+  "read_by": ["Recovery Manager (09)", "Runtime API (10)"],
+  "failure_conditions": [
+    "new artifact version written before predecessor archived",
+    "audit log and actual artifact history diverge",
+    "attempt to edit or delete an accepted event"
+  ],
+  "recovery_strategy": "archive-before-overwrite hard precondition; artifact state (Artifact Lifecycle Manager) authoritative on divergence; edit/delete always refused, correction is a new event",
+  "boundary_never": [
+    "accept a non-append write",
+    "originate an event itself"
+  ],
+  "rebuild_invariant": "every other Runtime-owned record is re-derivable by replaying this module's event sequence"
+}

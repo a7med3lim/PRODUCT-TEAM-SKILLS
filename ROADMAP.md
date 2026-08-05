@@ -63,7 +63,7 @@ All of the above. See [`CHANGELOG.md`](CHANGELOG.md) and
 ## v1.1.0 — Packaging & Distribution Release
 
 All of Phase 4, on top of the unchanged v1.0.0 architecture. See [`CHANGELOG.md`](CHANGELOG.md)
-and [`RELEASE_NOTES_v1.1.0.md`](RELEASE_NOTES_v1.1.0.md).
+and [`reports/archive/RELEASE_NOTES_v1.1.0.md`](RELEASE_NOTES_v1.1.0.md).
 
 ## Phase 4.1 — Design Prompt Generator & Governance Hardening ✓ Complete
 
@@ -97,9 +97,24 @@ and [`RELEASE_NOTES_v1.1.0.md`](RELEASE_NOTES_v1.1.0.md).
 
 All of Phases 4.1–4.2, on top of the unchanged v1.1.0 architecture: 14 skills, 22 artifacts, 8
 workflows, 5 audited human-approval gates. See [`CHANGELOG.md`](CHANGELOG.md) and
-[`RELEASE_NOTES_v1.2.0.md`](RELEASE_NOTES_v1.2.0.md).
+[`reports/archive/RELEASE_NOTES_v1.2.0.md`](RELEASE_NOTES_v1.2.0.md).
 
-## Future Phases (v1.3, planned, not yet scoped in detail)
+## v1.3.0 — Delivery Layer Commit Completion
+
+Committed the `project-delivery-generator` implementation (skill, artifact, workflow
+integrations) that had been designed in Phase 4.2 but was left uncommitted when `v1.2.0` was
+tagged. No change to anything already published in `v1.2.0`. See
+[`CHANGELOG.md`](CHANGELOG.md) and [`reports/archive/RELEASE_NOTES_v1.3.0.md`](RELEASE_NOTES_v1.3.0.md).
+
+## v1.3.1 — Public Documentation Hardening Release
+
+Phase 5.2: closed the documentation gaps identified in the Phase 5.1 audit (empty
+`docs/getting-started/`/`concepts/`/`advanced/`, four undocumented skills, missing developer and
+delivery-package guides, broken/dead-end navigation, stale gate-count and skill-count
+references). No architecture, skill contract, workflow, or artifact registry change. See
+[`CHANGELOG.md`](CHANGELOG.md) and `docs/phase-5.2.7-cleanup-report.md`.
+
+## Future Phases (v1.4, planned, not yet scoped in detail)
 
 - **Knowledge & Playbook Content** — populate `knowledge/` (design systems, UI libraries, UX
   patterns, accessibility, platforms, technology, industries, product management) and
