@@ -22,7 +22,7 @@ intelligence mode differs.
 - If `existing_design_system`: pointers to the documented system (component library, token
   source, style guide).
 
-## Governed Lifecycle (per `docs/governance-wiring-plan.md` Section 2)
+## Governed Lifecycle (per `docs/governance/governance-wiring-plan.md` Section 2)
 
 Every step below now carries the same seven-stage lifecycle defined in
 `workflows/new-product/WORKFLOW.md` and `architecture/workflow-map.md`'s "Per-Gate Governed
@@ -84,12 +84,12 @@ Specification) carry the full sequence; `project-intake`, `design-intelligence-a
 
 Sequential, with steps 4/5 parallel. Identical shape to `new-product`; the substantive difference
 is entirely inside `design-intelligence-analyzer`'s mode selection and `ui-designer`'s reuse
-discipline (see `PROJECT_CONSTITUTION.md` principle 6: existing design systems must be reused
+discipline (see `PROJECT_CONSTITUTION.md` principle 7: existing design systems must be reused
 before creating new foundations), plus the new step-2 decision point described above.
 
 ## Human Approval Points
 
-Five gates (expanded from three, per `docs/governance-wiring-plan.md` Section 2):
+Five gates (expanded from three, per `docs/governance/governance-wiring-plan.md` Section 2):
 
 - After `business-analysis`. **New in this revision.**
 - After `prd`.

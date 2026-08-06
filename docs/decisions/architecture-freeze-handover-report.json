@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "architecture-freeze-handover-report",
+  "phase": "3.8",
+  "mode": "read_only",
+  "purpose": "Describe what exists in the repository today, after Architecture Freeze v1.0 (Phase 3.7).",
+  "repository_structure": {
+    "note": "The requested review list assumed agents/ and constitution/ as top-level directories; neither exists separately. Agents are implemented as skills/; the constitution is the root file PROJECT_CONSTITUTION.md.",
+    "areas": [
+      { "path": "skills/", "purpose": "12 agent definitions (Markdown/JSON contracts) plus skills/_foundation/ (shared contract standard) and skills/index.json.", "ownership_boundary": "Each skill's directory is that skill's sole authority for its own contract files; no skill edits another's.", "maturity": "Frozen (v1.0) — all 12 skills contract-complete, migrated to v1.0 Foundation Contract." },
+      { "path": "workflows/", "purpose": "8 named execution paths through the skill roster, each a workflow.json + WORKFLOW.md pair.", "ownership_boundary": "Sequences existing skills; grants no new authority.", "maturity": "Frozen (v1.0) — all 8 workflows carry lifecycle_stages and the correct gate count for scope." },
+      { "path": "artifacts/registry/", "purpose": "Single catalog of every artifact family with producer/consumer/version/schema/governance metadata.", "ownership_boundary": "Descriptive, not authoritative over production rights (that lives in each skill's OUTPUT_CONTRACT.md).", "maturity": "Frozen (v1.0) — 20/20 artifacts carry complete governance metadata; top-level constitution_version/governance_version present." },
+      { "path": "architecture/", "purpose": "Four documents explaining how the pieces relate: system-overview.md, skill-dependency-map.md, workflow-map.md, artifact-flow.md.", "ownership_boundary": "Descriptive only.", "maturity": "Frozen (v1.0) — synchronized to current implementation as of Phase 3.6, no stale wording remains." },
+      { "path": "PROJECT_CONSTITUTION.md", "purpose": "Immutable governing charter: 8 Core Principles, Agent Authority Model, Artifact Governance, Review System, Approval Governance, Orchestrator Rules, Standard Product Flow, Change Management, Extension Rules.", "ownership_boundary": "Supersedes every other document; only its own Section 9 process may amend it.", "maturity": "Frozen (v1.0.0), ratified and effective 2026-07-29." },
+      { "path": "docs/", "purpose": "All process/phase reports and this handover — the project's own audit trail.", "ownership_boundary": "Descriptive/historical, not authoritative over architecture.", "maturity": "Mature — 20+ phase reports on record, Phase 1 through Phase 3.7." },
+      { "path": "templates/, extensions/, playbooks/, knowledge/, examples/, config/, runtime/, scripts/", "purpose": "Present in the repository but not covered by this task's requested review list.", "ownership_boundary": "n/a", "maturity": "Not assessed in this report." }
+    ]
+  },
+  "frozen_architecture_summary": {
+    "pipeline": ["User", "Constitution", "Orchestrator", "Project Intake", "Workflow Selection", "Constitution Check", "Specialized Skills", "Artifact Creation", "Audit Agent", "Approval Agent", "Human Approval", "Project Lifecycle Manager", "Next Stage"],
+    "stage_responsibilities": {
+      "User": "Originates the raw request (idea, existing PRD, existing product, redesign, feature request, or partial-scope request).",
+      "Constitution": "PROJECT_CONSTITUTION.md is the standing authority every downstream stage operates under.",
+      "Orchestrator": "Receives the request, mediates every handoff. Never originates domain content, never overrides human approval.",
+      "Project Intake": "Classifies the request into one of six canonical project types; emits project-context.",
+      "Workflow Selection": "orchestrator maps the classified project_type to a default or narrower partial-scope workflow.",
+      "Constitution Check": "orchestrator validates the selected workflow's gate list against Constitution Section 8; pass allows execution, fail blocks and escalates to human.",
+      "Specialized Skills": "Domain skills execute in the sequence the selected workflow specifies.",
+      "Artifact Creation": "Each skill emits its owned artifact as a .md+.json pair, self-reviewed first.",
+      "Audit Agent": "For each of the five gated artifacts (and figma-hand-off-package), runs an independent evidence-cited audit; a fail routes back to the producer.",
+      "Approval Agent": "Assembles a neutral approval-package summary, never a recommendation.",
+      "Human Approval": "The human renders one of four outcomes; approval-agent structures it into approval-decision.",
+      "Project Lifecycle Manager": "Logs the approval-decision into approval-log; tracks mvp-plan, change-request, decision-record.",
+      "Next Stage": "orchestrator resumes: proceeds, loops back, or holds, until workflow completion."
+    },
+    "matches": ["architecture/system-overview.md Pipeline Shape", "architecture/artifact-flow.md Flow Diagram"]
+  },
+  "agent_inventory": [
+    { "skill": "orchestrator", "version": "0.2.0", "mission": "Routes incoming requests, selects the workflow, sequences and assigns skills, tracks project state, manages human approval gates, resolves conflicts.", "owned_artifacts": ["workflow-plan", "task-assignment", "project-status", "constitution-check"], "consumed_artifacts": ["project-context", "mvp-plan", "change-request", "approval-log", "prd", "ui-specification"], "approval_authority": "none (approval_required: false)", "limitations": ["does not classify project type", "does not produce domain artifact content", "does not maintain the lifecycle ledger", "does not decide technology-recommendation acceptance", "does not audit design systems", "does not make the approve/reject call"] },
+    { "skill": "project-intake", "version": "0.1.0", "mission": "Classifies an incoming request into one of six canonical project types; captures product goal, users, platform, existing assets, MVP scope, design-system status.", "owned_artifacts": ["project-context"], "consumed_artifacts": [], "approval_authority": "none", "limitations": ["does not evaluate business viability", "does not define MVP scope", "does not audit design systems", "does not recommend technology", "does not conduct research", "does not define IA", "does not produce visual design", "does not track approvals/versions", "does not route work"] },
+    { "skill": "project-lifecycle-manager", "version": "0.1.0", "mission": "Owns MVP staging, versioning, change requests, decision records, and approval history — the system's persistent ledger.", "owned_artifacts": ["mvp-plan", "change-request", "decision-record", "approval-log"], "consumed_artifacts": ["workflow-plan", "project-status", "approval-decision"], "approval_authority": "none (logs the outcome, does not grant it)", "limitations": ["does not define MVP content", "does not judge technology-recommendation technical merit", "does not evaluate UX/UI quality", "does not classify project type", "does not route work", "does not produce aggregate reporting"] },
+    { "skill": "business-analyst", "version": "0.1.1", "mission": "Turns the raw request into a structured business problem — problem analysis, business goals, stakeholders, risks, opportunities.", "owned_artifacts": ["business-analysis (gated, Section 8 gate 1 of 5)"], "consumed_artifacts": ["project-context"], "approval_authority": "none at skill level; artifact is registry-gated", "limitations": ["does not define MVP scope", "does not run user research", "does not define IA", "does not do visual design", "does not recommend technology", "does not audit design systems", "does not classify project type", "does not track lifecycle", "does not route work", "does not audit or approve its own artifact"] },
+    { "skill": "product-manager", "version": "0.1.0", "mission": "Owns product strategy, MVP 1-4 definition, feature prioritization, user stories, acceptance criteria. Authors the PRD.", "owned_artifacts": ["prd (gated, Section 8 gate 2 of 5)"], "consumed_artifacts": ["project-context", "mvp-plan", "change-request", "design-intelligence-report", "technology-recommendation", "business-analysis"], "approval_authority": "approval_required: true at skill level", "limitations": ["does not derive business goals/risk", "does not classify project type", "does not run research", "does not define IA", "does not do visual design", "does not originate technology recommendations", "does not audit design systems", "does not track versioning", "does not route work or manage gates"] },
+    { "skill": "technology-advisor", "version": "0.1.0", "mission": "Recommends framework, UI library, and architecture choices, always with Reason/Alternative/Trade-offs. Advisory only.", "owned_artifacts": ["technology-recommendation (ungated, advisory)"], "consumed_artifacts": ["project-context"], "approval_authority": "none — explicitly advisory only", "limitations": ["does not hold final stack-selection authority", "does not record accept/reject outcomes", "does not do detailed system/API design", "does not do design tokens/visual specs", "does not classify project type", "does not derive business goals", "does not decide whether it runs at all", "does not do sequencing/timeline estimation"] },
+    { "skill": "design-intelligence-analyzer", "version": "0.1.0", "mission": "Audits an existing design system, recovers implicit patterns, creates a grounded design foundation, or sets platform/UI-library strategy, depending on mode.", "owned_artifacts": ["design-intelligence-report (ungated)"], "consumed_artifacts": ["project-context", "business-analysis (foundation-creation mode)"], "approval_authority": "none", "limitations": ["does not do final visual/pixel-level design", "does not define IA", "does not do user research", "does not recommend technology/backend architecture", "does not derive business goals", "does not do product strategy/PRD", "does not classify project type", "does not track lifecycle", "does not invoke other skills or resolve conflicts"] },
+    { "skill": "ux-researcher", "version": "0.1.0", "mission": "Surfaces user needs, personas, pain points, confidence-tagged research insights synthesized from upstream artifacts.", "owned_artifacts": ["ux-research-package (gated, Section 8 gate 3 of 5)"], "consumed_artifacts": ["project-context", "business-analysis", "prd"], "approval_authority": "none at skill level; artifact is registry-gated", "limitations": ["does not set product scope", "does not define business goals", "does not define IA", "does not do visual design", "does not edit prd directly", "does not audit design systems", "does not recommend technology", "does not track lifecycle", "does not conduct live primary research"] },
+    { "skill": "ux-architect", "version": "0.1.0", "mission": "Owns information architecture, user flows, navigation, screen inventory, UX rules. Authors the UX Decision Record.", "owned_artifacts": ["ux-decision-record (gated, Section 8 gate 4 of 5)"], "consumed_artifacts": ["project-context", "change-request", "design-intelligence-report", "prd", "ux-research-package"], "approval_authority": "approval_required: true at skill level", "limitations": ["does not do visual design/styling", "does not do component-to-code mapping/design tokens", "does not audit design systems", "does not do user research", "does not set product scope/PRD", "does not derive business goals", "does not choose technology", "does not track versioning/decision records", "does not gate approvals or resolve conflicts"] },
+    { "skill": "ui-designer", "version": "0.1.0", "mission": "Owns visual direction, component mapping, screen specifications, design tokens, UI rules. Produces the Figma Hand-Off package.", "owned_artifacts": ["ui-specification (gated, Section 8 gate 5 of 5)", "figma-hand-off-package (shares the gated step)"], "consumed_artifacts": ["project-context", "change-request", "design-intelligence-report", "technology-recommendation", "prd", "ux-decision-record"], "approval_authority": "approval_required: true at skill level", "limitations": ["does not classify project type", "does not define IA", "does not audit/recover design systems", "does not select the technology stack", "does not do user research", "does not set product scope/PRD", "does not track lifecycle", "does not produce the actual Figma file or working code", "does not route work or grant final approval"] },
+    { "skill": "audit-agent", "version": "0.1.0", "mission": "Runs an independent, cited audit of any artifact against its producing skill's own review criteria, plus structural, traceability, ownership-boundary checks. Advisory only.", "owned_artifacts": ["audit-report (ungated, internal governance artifact)"], "consumed_artifacts": ["target artifact + producing skill's REVIEW_CRITERIA.md/QUALITY_CHECKLIST.md/OUTPUT_SCHEMA.json/RESPONSIBILITIES.md"], "approval_authority": "none — advisory only", "limitations": ["does not audit design-system visual patterns specifically", "does not facilitate human approval", "does not record approval outcomes/decision records", "does not decide pipeline consequences of its own findings", "does not judge a producing skill's in-authority judgment calls", "does not classify project type", "does not route work", "never edits the artifact it audits"] },
+    { "skill": "approval-agent", "version": "0.1.0", "mission": "Assembles neutral approval packages and structures the human's decision at every documented gate. Never approves on the human's behalf.", "owned_artifacts": ["approval-package (ungated)", "approval-decision (ungated)"], "consumed_artifacts": ["target artifact + optional audit-report"], "approval_authority": "none — explicitly and absolutely prohibited from approving/inferring/defaulting/rounding an outcome", "limitations": ["does not maintain the long-term approval-log", "does not decide when a gate occurs", "does not independently audit artifact quality", "does not judge substantive merit", "does not do unrelated lifecycle tracking", "does not route work", "does not classify project type"] }
+  ],
+  "ownership_conflict_check": {
+    "method": "Cross-checked all 12 skills' artifacts fields against artifacts/registry/artifact-registry.json's owner_skill field for all 20 registered artifacts.",
+    "result": "no_conflicts",
+    "detail": "Every artifact maps to exactly one owning skill; no name is claimed by two skills' manifests."
+  },
+  "workflow_inventory": [
+    { "workflow": "new-product", "purpose": "Full pipeline for a raw idea (idea project type).", "lifecycle_stages": "7-stage sequence (Creation, Self Review, Audit, Approval Package, Human Approval, PLM Record, Next) on every gated step.", "approval_gates": 5, "gate_list": ["business-analysis", "prd", "ux-research-package", "ux-decision-record", "ui-specification"], "audit_points": 5, "final_artifact": "ui-specification (+ Figma Hand-Off packaging)" },
+    { "workflow": "existing-prd", "purpose": "Full pipeline starting from a supplied PRD (prd project type); adds fidelity check against source PRD.", "lifecycle_stages": "Same 7-stage sequence as new-product.", "approval_gates": 5, "gate_list": ["business-analysis", "prd (incl. fidelity to supplied source PRD)", "ux-research-package", "ux-decision-record", "ui-specification"], "audit_points": 5, "final_artifact": "ui-specification (+ Figma Hand-Off)" },
+    { "workflow": "existing-product", "purpose": "Full pipeline for an existing shipped product.", "lifecycle_stages": "Same 7-stage sequence.", "approval_gates": 5, "gate_list": ["business-analysis", "prd", "ux-research-package", "ux-decision-record", "ui-specification"], "audit_points": 5, "final_artifact": "ui-specification (+ Figma Hand-Off)" },
+    { "workflow": "redesign", "purpose": "Full pipeline for a redesign request.", "lifecycle_stages": "Same 7-stage sequence.", "approval_gates": 5, "gate_list": ["business-analysis", "prd", "ux-research-package", "ux-decision-record", "ui-specification"], "audit_points": 5, "final_artifact": "ui-specification (+ Figma Hand-Off)" },
+    { "workflow": "feature-request", "purpose": "Change-scoped pipeline; skips ux-researcher/design-intelligence-analyzer by default.", "lifecycle_stages": "7-stage sequence on each of its 4 gated steps.", "approval_gates": 4, "gate_list": ["business-analysis (conditional)", "updated prd", "updated ux-decision-record", "updated ui-specification"], "audit_points": 4, "final_artifact": "ui-specification (new version) (+ Figma Hand-Off)" },
+    { "workflow": "ux-only", "purpose": "Partial-scope: full research/strategy pipeline, terminating before UI.", "lifecycle_stages": "7-stage sequence on each of its 4 gated steps.", "approval_gates": 4, "gate_list": ["business-analysis", "prd", "ux-research-package", "ux-decision-record (final)"], "audit_points": 4, "final_artifact": "ux-decision-record" },
+    { "workflow": "ui-only", "purpose": "Partial-scope: UI design against an existing, approved upstream artifact.", "lifecycle_stages": "7-stage sequence on its single gated step.", "approval_gates": 1, "gate_list": ["ui-specification (sole gate)"], "audit_points": 1, "final_artifact": "ui-specification" },
+    { "workflow": "figma-handoff", "purpose": "Partial-scope: packaging only, against an already-approved ui-specification.", "lifecycle_stages": "3-stage sequence only (Skill Execution, Self Review, Next Skill Handoff) — no gate by design.", "approval_gates": 0, "gate_list": [], "audit_points": 0, "final_artifact": "figma-hand-off-package" }
+  ],
+  "workflow_alignment_confirmation": "Every full-pipeline workflow's 5-gate list matches PROJECT_CONSTITUTION.md Section 8 exactly; feature-request's 4, ux-only's 4, ui-only's 1, and figma-handoff's 0 match architecture/workflow-map.md and orchestrator/DECISION_RULES.md. All 8 workflows align with frozen governance.",
+  "artifact_governance_state": {
+    "total_artifact_count": 20,
+    "artifact_families_by_owner": {
+      "orchestrator": ["workflow-plan", "task-assignment", "project-status", "constitution-check"],
+      "project-intake": ["project-context"],
+      "project-lifecycle-manager": ["mvp-plan", "change-request", "decision-record", "approval-log"],
+      "business-analyst": ["business-analysis"],
+      "product-manager": ["prd"],
+      "technology-advisor": ["technology-recommendation"],
+      "design-intelligence-analyzer": ["design-intelligence-report"],
+      "ux-researcher": ["ux-research-package"],
+      "ux-architect": ["ux-decision-record"],
+      "ui-designer": ["ui-specification", "figma-hand-off-package"],
+      "audit-agent": ["audit-report"],
+      "approval-agent": ["approval-package", "approval-decision"]
+    },
+    "ownership_model": "Every artifact has exactly one owner_skill; no duplicate names; no owner outside the 12-skill roster.",
+    "approval_model": "5 artifacts carry approval_required: true (business-analysis, prd, ux-research-package, ux-decision-record, ui-specification) plus figma-hand-off-package (shares the gate). All other 14 carry approval_required: false.",
+    "audit_model": "The same 5 domain-gated artifacts carry audit_required: true. figma-hand-off-package carries audit_required: false (audit-report.consumes names ui-specification, not the package). constitution-check carries audit_required: false by design but blocking: true. All other 13 carry audit_required: false, blocking: false.",
+    "lifecycle_movement": "Every artifact passes Creation -> Self Review as baseline. Only the 6 gated artifacts continue to Audit Agent Review -> Approval Agent Package -> Human Approval -> Project Lifecycle Manager Record. The other 14 stop at Self Review (review_stage: self_review, approval_stage: none). constitution-check is the sole deliberate exception (review_stage: none, approval_stage: none, blocking: true)."
+  },
+  "constitution_state": {
+    "version": "1.0.0",
+    "ratified": "2026-07-29",
+    "effective_date": "2026-07-29",
+    "principles": ["Artifact First", "Single Responsibility", "Human In The Loop", "Audit Before Approval", "No Self Approval", "Traceable Decisions", "Design System Reuse First", "Technology Advisory Only"],
+    "approval_model": "Five-stage Review System (Self Review, Peer Review, Audit Agent Review, Approval Package, Human Decision); four valid outcomes (Approved, Needs Revision, Rejected, Blocked); Approval Agent never approves/infers/defaults/rounds an outcome; human owns final approval without exception.",
+    "change_management": "Proposal -> Review -> Approval -> Implementation, in order, for any change to Skills, Agents, Workflows, or Artifact Contracts.",
+    "extension_rules": "A new agent may be admitted only with all eight of Mission, Responsibilities, Inputs, Outputs, Artifact ownership, Review rules, Handoff rules, Approval rules; admission follows Section 9.",
+    "change_history": "One entry recorded (Phase 3.6): v1.0.0 ratification, adding Version/Ratified/Effective Date metadata and the Change History section; no principle altered.",
+    "architecture_follows_constitution": "confirmed — workflow-map.md's five gates, system-overview.md's Pipeline Shape, and skill-dependency-map.md's Core Chain all trace to Constitution Section 8 and Section 3 with no divergence; registry's constitution_version/governance_version (1.0.0) match the constitution's own Version 1.0.0."
+  },
+  "frozen_decisions": [
+    "Human remains final approval authority",
+    "Orchestrator does not own domain decisions",
+    "Agents cannot self-approve",
+    "Artifact-first approach",
+    "Audit before approval",
+    "Registry as source of truth",
+    "Constitution Check precedes execution",
+    "No skill invokes another skill directly",
+    "Technology Advisor is advisory only",
+    "Design System Reuse First"
+  ],
+  "known_limitations": [
+    "Coding execution agents",
+    "Runtime deployment",
+    "MCP automation",
+    "Project Context Layer (beyond the existing project-context artifact)",
+    "Product Specification Layer (rejected for v1.0 scope per docs/governance/spec-kit-alignment-report.md)"
+  ],
+  "phase_4_starting_point": {
+    "name": "Product Execution Layer",
+    "builds_on": "The frozen v1.0 foundation (12 skills, 8 workflows, 20 artifacts, Constitution Check -> Audit -> Approval -> Human Approval -> PLM sequence) without altering it, per Constitution Section 9.",
+    "expected_future_areas": ["Project Context", "Specification Layer", "Planning Layer", "Implementation Preparation"]
+  },
+  "validation": {
+    "no_files_modified": true,
+    "markdown_json_synchronized": true,
+    "all_references_point_to_existing_files": true,
+    "no_contradictions_with_architecture_freeze_v1_0": true,
+    "ready_for_phase_4": true
+  }
+}

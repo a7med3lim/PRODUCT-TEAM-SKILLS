@@ -1,0 +1,132 @@
+{
+  "artifact_type": "readme-alignment-audit",
+  "phase": "1.7",
+  "mode": "READ -> ANALYZE -> REPORT ONLY",
+  "files_modified": [],
+  "subject": "README.md",
+  "compared_against": [
+    "PROJECT_CONSTITUTION.md", "runtime/", "runtime-governance/", "entry-layer/",
+    "runtime/cli/", "skills/", "workflows/", "artifacts/", "docs/system-map/",
+    "docs/KNOWLEDGE_INDEX.md", "RELEASE_NOTES_v1.4.0.md"
+  ],
+  "readme_readiness_score": 76,
+  "score_out_of": 100,
+  "score_rationale": "Content is largely accurate, well-organized, and honest about specification-only vs. real components. Two defects dominate the deduction: incorrect governance-principle citations throughout (a trust issue given the project's core premise is verifiable governance) and an Architecture Overview that omits Entry Layer, CLI, and Runtime Engine (v1.4.0's three headline architectural additions), leaving the primary architecture explanation incomplete relative to current reality.",
+  "strengths": [
+    {
+      "id": "S1",
+      "summary": "Product positioning is clear, accurate, and not exaggerated -- explains the problem and value proposition without hype language; correctly maintains 'Governed AI Product Team Infrastructure' identity, no spec-driven-development framing found."
+    },
+    {
+      "id": "S2",
+      "summary": "All skill/workflow/artifact/project-type counts are accurate and internally consistent: 17 skills, 11 workflows, 31 artifacts, 8 canonical project types; verified against skills/index.json, workflows/, artifacts/registry/artifact-registry.json."
+    },
+    {
+      "id": "S3",
+      "summary": "Zero broken internal links -- all 100 non-external links independently re-verified to resolve."
+    },
+    {
+      "id": "S4",
+      "summary": "Supported Project Types table is complete and accurate, including the requested_scope: migration reroute note, matching skills/orchestrator/DECISION_RULES.md and docs/system-map/WORKFLOW_MAP.md."
+    },
+    {
+      "id": "S5",
+      "summary": "Installation section is honest about current reality -- correctly describes the only functional installation path today (manual skill loading) and does not overclaim CLI availability, matching runtime/README.md's own disclaimer."
+    },
+    {
+      "id": "S6",
+      "summary": "Documentation Index is comprehensive, well-ordered for a first-time user's journey, and matches the real docs/ folder structure with no orphaned or mismatched entries."
+    },
+    {
+      "id": "S7",
+      "summary": "Release History table is accurate for the current v1.4.0 row (correctly scoped to Phases 0.4-1.4.3) and correctly preserves historical rows without rewriting them."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "severity": "Critical",
+      "title": "Governance principle citations are wrong throughout README",
+      "description": "Direct comparison of every PROJECT_CONSTITUTION.md principle citation in README against the current 8-principle text finds all checked citations incorrect: principle 7 cited for 'grounding' (actual: Principle 6 Traceable Decisions); principle 6 cited for 'design system reuse' (actual: Principle 7 Design System Reuse First) -- these two are literally swapped; principle 2 cited for 'human approval gate' (actual: Principle 3 Human In The Loop); principle 3 cited for '.md+.json artifact format' (actual: Principle 3 is Human In The Loop, unrelated); principle 5 cited for 'technology-advisor never decides' (actual: Principle 8 Technology Advisory Only).",
+      "root_cause": "reports/archive/constitution-finalization-report.md documents a real historical renumbering event ('sections renumbered old 9->7, old 10->8') during a constitution hardening pass; README's citations were written against the pre-renumbering scheme and never updated.",
+      "related_finding": "CONTRIBUTING.md also cites 'Principle 8' for 'Architecture Changes Require Proposal Review', but the current PROJECT_CONSTITUTION.md's actual Principle 8 is 'Technology Advisory Only' -- that requirement is now prose in Section 3, not a standalone numbered principle. Same root cause, flagged for consistency.",
+      "why_critical": "The project's core value proposition is governed, traceable, verifiable AI behavior. A reader verifying a governance claim by clicking through the citation finds an unrelated principle -- undermining the specific trustworthiness claim the project makes about itself.",
+      "locations": [
+        {"readme_line": 33, "claim": "nothing is invented without grounding", "cited": "Principle 7", "correct": "Principle 6 (Traceable Decisions)"},
+        {"readme_line": 36, "claim": "audits and reuses an existing design system", "cited": "Principle 6", "correct": "Principle 7 (Design System Reuse First)"},
+        {"readme_line": 39, "claim": "explicit human approval gate", "cited": "Principle 2", "correct": "Principle 3 (Human In The Loop)"},
+        {"readme_line": 57, "claim": "every artifact ships as .md + .json", "cited": "Principle 3", "correct": "Principle 1 (Artifact First) or Section 4"},
+        {"readme_line": 60, "claim": "technology-advisor recommends, never decides", "cited": "Principle 5", "correct": "Principle 8 (Technology Advisory Only)"}
+      ]
+    },
+    {
+      "id": "G2",
+      "severity": "Critical-Medium",
+      "title": "Architecture Overview omits Entry Layer, CLI, and Runtime Engine",
+      "description": "README's Architecture Overview section (the file's dedicated architecture-explanation section) describes only the pre-v1.4.0 skill-execution pipeline (orchestrator/project-intake/business-analyst.../ui-designer). Entry Layer (the pre-project-intake request-intake bridge per entry-layer/README.md), CLI (runtime/cli/'s concrete Phase 0.5 specification), and Runtime Engine (runtime/engine/'s state/gate/approval/event/persistence models) -- v1.4.0's three headline architectural additions -- appear only in the bare Repository Structure file-tree, one Documentation Index row, and the Release History summary text, never explained in prose anywhere in the file.",
+      "why_significant": "Not a factual error (nothing false stated) but a completeness gap: the file's one section whose job is explaining the architecture materially understates the current system. A reader following the intended 5-minute-understanding path (Vision -> Why -> Key Features -> Architecture Overview) would not learn these three layers exist."
+    },
+    {
+      "id": "G3",
+      "severity": "Medium",
+      "title": "Roadmap section cites a stale version number in prose",
+      "description": "Line 275: '...complete as of this v1.3.1 release. Future work focuses on...' -- never updated when every other version-bearing section (blockquote, Release History) was updated to v1.4.0. Survived every prior documentation-drift sweep because those searches targeted skill/workflow/artifact counts, not this specific 'this vX.Y.Z release' phrase.",
+      "note": "ROADMAP.md itself is a frozen historical log by this repository's own convention and was correctly not expected to change; README's summary of it is a live document and should track current version."
+    },
+    {
+      "id": "G4",
+      "severity": "Medium",
+      "title": "Quick Start does not cover 3 of the 8 canonical project types",
+      "description": "docs/quick-start/ has exactly 5 pages (first-project, existing-prd, existing-product, feature-request, redesign), all linked from README. No quick-start entry point exists for Existing Design System, Design System Only, or Prompt Engineering Request -- three of the eight canonical project types README's own Supported Project Types table lists two sections earlier."
+    },
+    {
+      "id": "G5",
+      "severity": "Low",
+      "title": "runtime/ documentation-index row undersells the CLI's actual specification depth",
+      "description": "Line 243 says '...future CLI (specification only -- no runtime code exists yet)'. Accurate when only runtime/future-cli.md's abstract sketch existed; now understates runtime/cli/'s (Phase 0.5) considerably more developed, concrete specification (Initialization Wizard, Bootstrap sequence, 10 commands, JSON Schemas, 3 worked examples). Still correctly labeled specification-only and non-executable -- just dated phrasing, not incorrect."
+    },
+    {
+      "id": "G6",
+      "severity": "Low",
+      "title": "docs/releases/release-readiness-report.md row lacks an explicit historical cue",
+      "description": "Row describes it as 'v1.0.0 release audit' without an explicit historical/as-of qualifier used elsewhere in the same table. The version label makes it inferable but a fast-skimming reader could momentarily misread it as describing the current release's audit process."
+    }
+  ],
+  "system_concepts_discoverability": {
+    "what_is_a_skill": {"answered_in_readme_prose": true, "note": "Vision + Key Features + 'The 17 Skills' table"},
+    "what_is_a_workflow": {"answered_in_readme_prose": true, "note": "Workflow Overview section, reasonably thorough"},
+    "what_is_runtime": {"answered_in_readme_prose": false, "note": "Only a docs-index row; no prose explanation of what Runtime Engine mediates or why it's separate from the skill pipeline"},
+    "what_are_artifacts": {"answered_in_readme_prose": "partial", "note": ".md+.json format stated; lifecycle (draft/in_review/approved/superseded) and registry role not explained in README itself"},
+    "what_is_governance": {"answered_in_readme_prose": "partial, undermined", "note": "Five-gate model and audit-before-approval flow explained well; backing principle citations are wrong (see G1)"},
+    "how_changes_are_controlled": {"answered_in_readme_prose": "yes, but citation-affected", "note": "Contributing section correctly describes proposal-review requirement in spirit; principle-8 citation shares G1's root cause"}
+  },
+  "getting_started_experience": {
+    "clear_first_step": true,
+    "clear_installation_path": true,
+    "tool_specific_guides_present": true,
+    "tool_specific_guides_count": 6,
+    "five_minute_understanding_test": "partial_pass",
+    "five_minute_understanding_note": "accurate picture of the pre-v1.4.0 system; incomplete picture of v1.4.0's structural additions (see G2)",
+    "documentation_findability": "good -- Documentation Index hierarchy matches real docs/ structure, no orphaned or mismatched entries found"
+  },
+  "documentation_navigation": {
+    "internal_links_checked": 100,
+    "broken_links_found": 0,
+    "folder_paths_verified_accurate": true,
+    "readme_sections_vs_docs_alignment": "good, with the coverage gaps noted in G2 and G4"
+  },
+  "recommended_improvements": [
+    "Correct every PROJECT_CONSTITUTION.md principle citation in README.md against the current 8-principle text (see G1 locations table for exact corrected numbers); apply the same fix to CONTRIBUTING.md's Principle 8 citation",
+    "Add Entry Layer, CLI, and Runtime Engine to the Architecture Overview's prose -- one sentence each on what they do and where they sit relative to the existing pipeline",
+    "Update the Roadmap section's summary sentence from 'this v1.3.1 release' to the current version",
+    "Add quick-start coverage or explicit routing notes for Existing Design System, Design System Only, and Prompt Engineering Request",
+    "Optionally refresh the runtime/ docs-index row's 'future CLI' phrasing and add a historical cue to the docs/releases/release-readiness-report.md row"
+  ],
+  "scope_confirmation": {
+    "files_modified": 0,
+    "architecture_evaluated_for_correctness": false,
+    "note": "This audit assessed README's fidelity to Runtime/Skills/Workflows/Artifacts/Orchestrator/Governance as documented elsewhere, not the correctness of those systems themselves.",
+    "spec_kit_usage": "used only as a general structural-quality reference (clear sections, concept explanations, onboarding flow) per instruction; no Spec Kit content, wording, or positioning was reviewed against or proposed for this repository. Project identity 'Governed AI Product Team Infrastructure' confirmed intact throughout README as currently written; no 'spec-driven development' framing found."
+  },
+  "next_step": "Waiting for approval. No file modifications, no commits were made during this audit."
+}

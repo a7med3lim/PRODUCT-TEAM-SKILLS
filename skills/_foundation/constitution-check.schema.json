@@ -35,7 +35,7 @@
     },
     "failure_reason": {
       "type": ["string", "null"],
-      "description": "Populated only when result is 'fail'; states which required Section 8 gate is missing from gate_list_checked."
+      "description": "Populated only when result is 'fail'; states which required Section 6 gate is missing from gate_list_checked."
     }
   },
   "additionalProperties": false

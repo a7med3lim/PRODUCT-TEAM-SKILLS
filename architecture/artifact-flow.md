@@ -33,7 +33,7 @@ Consumed downstream
 - **Audited** — `audit-agent`, invoked by `orchestrator`, produces `audit-report`: an independent,
   evidence-cited verdict (`pass`/`conditional_pass`/`fail`) against the owner skill's own
   `REVIEW_CRITERIA.md`. Mandatory before any artifact reaches a human approval gate
-  (`PROJECT_CONSTITUTION.md` Principle 4) — applies to the five Constitution Section 8 artifacts
+  (`PROJECT_CONSTITUTION.md` Principle 4) — applies to the five Constitution Section 6 artifacts
   plus `figma-hand-off-package` (which shares `ui-specification`'s gate, per the registry, even
   though it is now produced in a later, separate, non-gated step by `ui-designer` — see
   `workflow-map.md`'s "Design Prompt Generator: A Non-Gated Transformation Step"); does not apply
@@ -151,7 +151,7 @@ itself) passes through.
 
 - `design-intelligence-report` (foundation-creation mode) is grounded in `business-analysis`,
   UX context, platform, `knowledge/industries`, and `knowledge/accessibility` — never invented
-  ad hoc (`PROJECT_CONSTITUTION.md` Principle 7).
+  ad hoc (`PROJECT_CONSTITUTION.md` Principle 6).
 - `ui-specification` design tokens and component mappings are always traceable to
   `design-intelligence-report` via a `source` field — never invented by `ui-designer` directly.
 - `technology-recommendation` always carries Reason/Alternative/Trade-offs, so its acceptance or

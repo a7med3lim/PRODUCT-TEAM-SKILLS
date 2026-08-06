@@ -30,7 +30,7 @@
   `docs/workflows/`, `docs/architecture/`, `docs/faq/`, and `docs/troubleshooting/`.
 - Expanded all 6 `examples/` into complete worked projects.
 - Built open-source release infrastructure: issue templates, PR template, `SECURITY.md`,
-  `SUPPORT.md`, `docs/DISCUSSIONS.md`, `docs/RELEASE_PROCESS.md`, `docs/VERSIONING.md`, and an
+  `SUPPORT.md`, `docs/DISCUSSIONS.md`, `docs/releases/RELEASE_PROCESS.md`, `docs/VERSIONING.md`, and an
   expanded `CONTRIBUTING.md`.
 
 ## Phase 3.5 — Final Release Audit ✓ Complete
@@ -43,7 +43,7 @@
 ## v1.0.0 — First Public Release
 
 All of the above. See [`CHANGELOG.md`](CHANGELOG.md) and
-[`docs/release/release-readiness-report.md`](docs/release/release-readiness-report.md).
+[`docs/releases/release-readiness-report.md`](docs/releases/release-readiness-report.md).
 
 ## Phase 4 — Agent Skills Packaging & Distribution Layer ✓ Complete
 
@@ -112,7 +112,7 @@ Phase 5.2: closed the documentation gaps identified in the Phase 5.1 audit (empt
 `docs/getting-started/`/`concepts/`/`advanced/`, four undocumented skills, missing developer and
 delivery-package guides, broken/dead-end navigation, stale gate-count and skill-count
 references). No architecture, skill contract, workflow, or artifact registry change. See
-[`CHANGELOG.md`](CHANGELOG.md) and `docs/phase-5.2.7-cleanup-report.md`.
+[`CHANGELOG.md`](CHANGELOG.md) and `docs/phases/phase-5.2.7-cleanup-report.md`.
 
 ## Future Phases (v1.4, planned, not yet scoped in detail)
 
@@ -129,3 +129,16 @@ references). No architecture, skill contract, workflow, or artifact registry cha
 
 Future phases add capability; per `PROJECT_CONSTITUTION.md`, none may violate a principle already
 established, and any change to core architecture goes through proposal review.
+
+## Known Future Maintenance
+
+Disclosed, non-blocking items identified during acceptance review, deferred so `v1.4.0` stays
+frozen. Organizational only — no architecture, governance, or correctness impact.
+
+- **`reports/` root consolidation** — `reports/` root has grown to 34 files, including 6+
+  overlapping release-readiness/pre-release-audit-style reports (`pre-release-architecture-audit`,
+  `pre-release-final-verification`, `pre-release-remediation-report`,
+  `release-candidate-freeze-audit`, and others) with no single authoritative current-status
+  pointer. First identified in `reports/repository-freeze-audit.md` (Phase 1.10, M1/M2) and
+  reconfirmed in `reports/final-production-acceptance.md` (Phase 1.12, D2). **Status: Planned for
+  Repository Maintenance (v1.4.1).**

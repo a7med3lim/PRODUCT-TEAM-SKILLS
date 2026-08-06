@@ -17,4 +17,4 @@ GitHub-specific configuration for this repository:
 There are no GitHub Actions workflows in this directory: the repository has no build step, no
 executable code, and no dependencies to test or compile, so there is nothing for CI to run. See
 [`CONTRIBUTING.md`](../CONTRIBUTING.md) for the contribution process and
-[`docs/RELEASE_PROCESS.md`](../docs/RELEASE_PROCESS.md) for how releases are cut without one.
+[`docs/releases/RELEASE_PROCESS.md`](../docs/releases/RELEASE_PROCESS.md) for how releases are cut without one.

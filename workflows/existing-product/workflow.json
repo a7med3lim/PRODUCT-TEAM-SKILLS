@@ -618,5 +618,5 @@
     "approval-decision",
     "project-delivery-package"
   ],
-  "governed_lifecycle_note": "Every execution_order step below carries a lifecycle_stages array per docs/governance-wiring-plan.md Section 2. Gated steps (business-analyst, product-manager, ux-researcher, ux-architect, ui-designer, where present in this workflow) carry the full 7-stage sequence; non-gated steps carry only stages 1, 2, and 7, since their output is not a Constitution Section 8 approval gate."
+  "governed_lifecycle_note": "Every execution_order step below carries a lifecycle_stages array per docs/governance/governance-wiring-plan.md Section 2. Gated steps (business-analyst, product-manager, ux-researcher, ux-architect, ui-designer, where present in this workflow) carry the full 7-stage sequence; non-gated steps carry only stages 1, 2, and 7, since their output is not a Constitution Section 6 approval gate."
 }

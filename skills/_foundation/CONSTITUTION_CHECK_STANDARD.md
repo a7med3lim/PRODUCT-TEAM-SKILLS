@@ -1,7 +1,7 @@
 # Constitution Check Standard v1.0
 
 Defines the `constitution-check` artifact and the governance rule it implements. This is a
-**Phase 3.1 (Artifact Governance Layer)** addition, per `docs/spec-kit-alignment-report.md`
+**Phase 3.1 (Artifact Governance Layer)** addition, per `docs/governance/spec-kit-alignment-report.md`
 Sections 1, 5, 6, and 7 — it registers the artifact and its shape; it does **not** wire the check
 into `orchestrator`'s execution logic, any `workflow.json`, or `PROJECT_CONSTITUTION.md` itself.
 Those remain explicit, separately-authorized Phase 3.2+ work (see "Remaining Gaps," below, and
@@ -31,18 +31,18 @@ readable) and `constitution-check.json` (machine-readable, schema at
 Rule (`PROJECT_CONSTITUTION.md` Principle 1, `skills/_foundation/ARTIFACT_STANDARD.md`).
 
 - **Owner / producer:** `orchestrator` — it is the skill that selects a workflow and would run
-  this check, per `docs/spec-kit-alignment-report.md` Section 7.
+  this check, per `docs/governance/spec-kit-alignment-report.md` Section 7.
 - **Consumers:** `project-lifecycle-manager` (for the project's audit trail) and, only on a
   **failed** check, a human (via the escalation rule below).
 - **Not audited, not approved:** `constitution-check` is not itself routed to `audit-agent`
   (it *is* a check; routing it to another check would be circular) and is not one of the five
-  Constitution Section 8 content-approval gates (`approval_required: false` in the registry
+  Constitution Section 6 content-approval gates (`approval_required: false` in the registry
   entry) — it is a structural/automated validation, not a human content decision.
 
 ## What the Check Verifies
 
 For a given project, `constitution-check` records whether the workflow `orchestrator` selected
-places a human approval gate at every artifact `PROJECT_CONSTITUTION.md` Section 8 requires one
+places a human approval gate at every artifact `PROJECT_CONSTITUTION.md` Section 6 requires one
 for (Business Analysis, Product Management, UX Research, UX Architecture, UI Specification) —
 nothing more. It does not evaluate artifact *content*; that remains `audit-agent`'s job at each
 individual gate, per `AUDIT_STANDARD.md`.
@@ -56,7 +56,7 @@ Every emission carries the universal tracking fields (`artifact_type`, `skill`, 
 - `gate_list_checked` — the workflow's actual `human_approval_points` at check time.
 - `constitution_version_checked_against` — which version of `PROJECT_CONSTITUTION.md` the check
   ran against (see `PROJECT_CONSTITUTION.md`'s own self-versioning fields, once added per
-  `docs/spec-kit-alignment-report.md` Section 1 — until then, this field records "unversioned").
+  `docs/governance/spec-kit-alignment-report.md` Section 1 — until then, this field records "unversioned").
 - `result` — `pass` or `fail`.
 - `failure_reason` — populated only when `result` is `fail`; states which required gate is
   missing from `gate_list_checked`.
@@ -93,5 +93,5 @@ records that the gap exists.
 4. `PROJECT_CONSTITUTION.md` has no self-version field yet for `constitution_version_checked_against`
    to reference concretely — until it does, that field records "unversioned."
 
-Closing gaps 1–3 is Phase 3.2 of `docs/spec-kit-alignment-report.md`'s migration plan; closing gap
+Closing gaps 1–3 is Phase 3.2 of `docs/governance/spec-kit-alignment-report.md`'s migration plan; closing gap
 4 is that same report's Phase 1, tracked independently.

@@ -23,7 +23,7 @@ decision, or approval outcome.
 
 ## Pipeline Position
 After a workflow's terminal artifact is ready and approved — see
-[`docs/project-delivery-generator-implementation-report.md`](../../docs/project-delivery-generator-implementation-report.md)
+[`docs/reports/project-delivery-generator-implementation-report.md`](../../docs/reports/project-delivery-generator-implementation-report.md)
 for the specific workflows wired in this phase.
 
 ## Installing Just This Skill

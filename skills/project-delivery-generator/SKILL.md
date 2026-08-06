@@ -16,7 +16,7 @@ traceability.
 ## When this skill is invoked
 `orchestrator` invokes `project-delivery-generator` after a workflow reaches its terminal
 artifact and the relevant upstream artifacts are `approved` — see
-`docs/project-delivery-generator-implementation-report.md` for the specific workflows wired in
+`docs/reports/project-delivery-generator-implementation-report.md` for the specific workflows wired in
 this phase.
 
 ## What it produces
@@ -139,6 +139,6 @@ This skill never hands its artifact to another skill directly. It always returns
 rules: `skills/_foundation/HANDOFF_STANDARD.md`.
 
 ### Human Approval Requirements
-Not a Constitution Section 8 gate. `approval_required: false` — no human sign-off is required for
+Not a Constitution Section 6 gate. `approval_required: false` — no human sign-off is required for
 `project-delivery-package` itself; the human reviews it as the finished, already-approved-content
 compilation it is.

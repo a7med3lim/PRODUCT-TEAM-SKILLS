@@ -122,7 +122,7 @@ adheres to the versioning strategy described in [`docs/VERSIONING.md`](docs/VERS
 - A bounded set of reader-facing files (installation guides, `docs/skills-system/`,
   `docs/architecture/` explainer docs, and the `runtime/` specification layer) still describe a
   10-skill baseline; this was identified, classified, and deliberately deferred — see
-  `docs/phase-5.2.7-cleanup-report.md` for the full list and rationale.
+  `docs/phases/phase-5.2.7-cleanup-report.md` for the full list and rationale.
 - This is a **Patch** release per [`docs/VERSIONING.md`](docs/VERSIONING.md): documentation and
   metadata only, no contract-level change.
 
@@ -132,9 +132,9 @@ adheres to the versioning strategy described in [`docs/VERSIONING.md`](docs/VERS
 
 - `skills/project-delivery-generator/` (skill #14) committed to repository history. This skill was
   designed, reviewed, and reported on during Phase 4.2 (see
-  `docs/project-delivery-layer-impact-analysis.md`, `docs/project-delivery-layer-governance-decision.md`,
-  `docs/project-delivery-generator-implementation-report.md`,
-  `docs/project-delivery-generator-post-implementation-audit.md`), but the implementation itself
+  `docs/reports/project-delivery-layer-impact-analysis.md`, `docs/decisions/project-delivery-layer-governance-decision.md`,
+  `docs/reports/project-delivery-generator-implementation-report.md`,
+  `docs/reports/project-delivery-generator-post-implementation-audit.md`), but the implementation itself
   was left uncommitted when `v1.2.0` was tagged and published.
 - `project-delivery-package` registered in `artifacts/registry/` (json+md): `owner_skill:
   project-delivery-generator`, `approval_required: false`, `audit_required: true`,
@@ -158,7 +158,7 @@ adheres to the versioning strategy described in [`docs/VERSIONING.md`](docs/VERS
 - Two untracked doc pairs unrelated to this implementation
   (`docs/constitution-governance-review.*`, `docs/final-repository-health-check.*`) were
   deliberately excluded from this release's commit scope — see
-  [`docs/release-v1.3.0-report.md`](docs/release-v1.3.0-report.md).
+  [`docs/releases/release-v1.3.0-report.md`](docs/releases/release-v1.3.0-report.md).
 
 ## [1.2.0] — Phases 4.1–4.2 complete (Governance Hardening & Delivery Layer)
 
@@ -271,7 +271,7 @@ adheres to the versioning strategy described in [`docs/VERSIONING.md`](docs/VERS
   `docs/architecture/` (diagrammed, expanded architecture documentation); fully worked
   `examples/` for all 6 project scenarios; `docs/faq/` and `docs/troubleshooting/`; open-source
   release infrastructure (`.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md`,
-  `SECURITY.md`, `SUPPORT.md`, `docs/DISCUSSIONS.md`, `docs/RELEASE_PROCESS.md`,
+  `SECURITY.md`, `SUPPORT.md`, `docs/DISCUSSIONS.md`, `docs/releases/RELEASE_PROCESS.md`,
   `docs/VERSIONING.md`); expanded `CONTRIBUTING.md`.
 - **Phase 3.5 — Final Release Audit:** `docs/release/` audit set (architecture integrity, user
   journey, project workspace model, AI hand-off flow, release readiness report) validating

@@ -22,12 +22,13 @@ change before review, regardless of how good the underlying idea is.
 Read `PROJECT_CONSTITUTION.md` first. It defines eight principles every skill, workflow,
 playbook, template, and extension must conform to. Two matter most for contributors:
 
-- **Principle 3 — Every Artifact Has `.md` + `.json`.** Any artifact your contribution produces
-  must ship both projections, carrying identical content.
-- **Principle 8 — Architecture Changes Require Proposal Review.** Nothing in `skills/`,
-  `workflows/`, `artifacts/registry/`, `architecture/`, or `PROJECT_CONSTITUTION.md` itself is
-  changed silently. Additive work under `extensions/` gets a lighter review, but still requires
-  review before `orchestrator` treats it as selectable by default.
+- **Principle 1 — Artifact First.** Any artifact your contribution produces must ship both a
+  Markdown and a JSON projection, carrying identical content.
+- **Section 7 — Change Management.** Nothing in `skills/`, `workflows/`, `artifacts/registry/`,
+  `architecture/`, or `PROJECT_CONSTITUTION.md` itself is changed silently — every change follows
+  the Proposal → Review → Approval → Implementation sequence. Additive work under `extensions/`
+  gets a lighter review, but still requires review before `orchestrator` treats it as selectable
+  by default.
 
 ## Contribution Boundaries
 
@@ -36,21 +37,21 @@ touches before you start:
 
 - **Skills changes** (`skills/`) — changing a core skill's `RESPONSIBILITIES.md`,
   `INPUT_CONTRACT.md`/`OUTPUT_CONTRACT.md`, or a schema is an architecture change under
-  Principle 8 (see "What You Can Contribute" §2 below) and requires proposal review before any
-  implementation PR. Adding a wholly new skill goes through `extensions/custom-skills/` instead
-  (§1 below), not by editing `skills/` directly.
+  Section 7 — Change Management (see "What You Can Contribute" §2 below) and requires proposal
+  review before any implementation PR. Adding a wholly new skill goes through
+  `extensions/custom-skills/` instead (§1 below), not by editing `skills/` directly.
 - **Runtime changes** (`runtime/`, `runtime-governance/`) — the Runtime Engine mediates
   execution (state, gates, events, persistence) but never makes business decisions
   (`runtime/engine/ARCHITECTURE.md`'s boundary rules). Any change to a module's
   `boundary_never`/`boundary_always` list, the gate model, or the approval model is a Runtime
   architecture change. `runtime-governance/CHANGE_MANAGEMENT.md` defines Runtime's own
   change-classification process — read it first; it governs anything under `runtime/` and takes
-  precedence over the general Principle 8 process for that directory.
+  precedence over the general Section 7 process for that directory.
 - **Governance changes** (`PROJECT_CONSTITUTION.md`, `artifacts/registry/`, `architecture/`) —
   the highest review bar in the repository. A `PROJECT_CONSTITUTION.md` principle amendment is a
   breaking, major-version-level change (`docs/VERSIONING.md`) and requires explicit maintainer
   sign-off beyond standard proposal review. Artifact registry and architecture-doc changes follow
-  Principle 8's standard proposal process.
+  Section 7's standard proposal process.
 - **Documentation changes** (`docs/`, README-level files, and prose fixes elsewhere) — no
   proposal required for typo, broken-link, or clarity fixes (§3 below). A structural
   documentation change (a new doc-index page, reorganizing `docs/`) should still be flagged in
@@ -75,8 +76,9 @@ rules in detail — read the relevant one before starting:
 
 Each of those READMEs specifies: the exact file structure your addition must mirror, what it may
 and may not touch in core (`skills/`, `workflows/`, `playbooks/`, `knowledge/` are never modified
-to accommodate an extension), naming conventions, and when a `PROJECT_CONSTITUTION.md` principle
-8 proposal is required before `orchestrator` or core docs can reference it by default. Open the
+to accommodate an extension), naming conventions, and when a `PROJECT_CONSTITUTION.md` Section 7
+(Change Management) proposal is required before `orchestrator` or core docs can reference it by
+default. Open the
 proposal as a GitHub issue using the
 [Skill Proposal](.github/ISSUE_TEMPLATE/skill_proposal.md) or
 [Workflow Proposal](.github/ISSUE_TEMPLATE/workflow_proposal.md) template before you open a PR —
@@ -85,7 +87,8 @@ extensions land faster when the shape is agreed before the files exist.
 ### 2. A change to something that already exists — a core skill, workflow, or artifact contract
 
 Changing a core skill's responsibilities, an artifact's schema, workflow sequencing, or a
-`PROJECT_CONSTITUTION.md` principle is an architecture change under Principle 8. It requires a
+`PROJECT_CONSTITUTION.md` principle is an architecture change under Section 7 — Change
+Management. It requires a
 written proposal describing the change and its impact on the skill-dependency graph
 (`architecture/skill-dependency-map.md`) and the artifact-flow graph
 (`architecture/workflow-map.md`) before any PR is opened. Open the proposal using the
@@ -107,7 +110,7 @@ Every contribution — core or extension — must satisfy these before it can be
 
 - **`.md` + `.json` for every artifact.** Any new or changed artifact produced by a skill or
   workflow ships both a human-readable `.md` and a machine-readable `.json` with identical
-  content (Principle 3). Register it in `artifacts/registry/artifact-registry.md` and
+  content (Principle 1). Register it in `artifacts/registry/artifact-registry.md` and
   `artifact-registry.json`.
 - **No placeholder text.** No "TBD," "coming soon," `lorem ipsum`, empty sections left with just
   a heading, or files that exist only to satisfy a required-file-list check. If a file isn't
@@ -123,12 +126,12 @@ Every contribution — core or extension — must satisfy these before it can be
   `MEMORY_RULES.md`, `ARTIFACT_RULES.md`, `VERSION.md`, plus `templates/` and `examples/`). A
   new workflow mirrors `WORKFLOW.md` + `workflow.json`. Missing files are not filled with
   placeholders — the contribution isn't ready until every file has real content.
-- **Clear ownership.** No two skills claim authority over the same decision (Principle 4). If
+- **Clear ownership.** No two skills claim authority over the same decision (Principle 2). If
   your change touches a boundary between two skills, both `RESPONSIBILITIES.md` files must state
   the boundary explicitly.
 - **Traceable grounding.** Any non-trivial rule, token, or recommendation a skill's
   `DECISION_RULES.md`/`THINKING_FRAMEWORK.md` encodes must be traceable to an input artifact, a
-  knowledge pack, or an explicit human instruction (Principle 7) — not invented.
+  knowledge pack, or an explicit human instruction (Principle 6) — not invented.
 
 ## Submitting a Pull Request
 

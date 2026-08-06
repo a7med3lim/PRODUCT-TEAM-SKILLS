@@ -38,7 +38,7 @@ never invents content; see `DECISION_RULES.md`.
 ## Versioning and Supersession
 - First emission for a project/stage: `version: "1.0.0"`, `status: "draft"`.
 - On self-review completion: `status` may progress per `orchestrator`'s tracking, but this artifact
-  does not enter `in_review` awaiting a human approval gate the way a Section 8 artifact does,
+  does not enter `in_review` awaiting a human approval gate the way a Section 6 artifact does,
   since `approval_required: false` — it does pass through `audit_agent_review`
   (`audit_required: true`) before being considered final.
 - On regeneration (a source artifact revised via `change-request`, or a corrected source mapping

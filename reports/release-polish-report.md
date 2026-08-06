@@ -53,8 +53,8 @@ bare filename is left unprefixed — consistent with the same-directory citation
 established for `reports/phase-0/` and `reports/phase-1/` in Phase 1.4.1.
 
 **Intentionally left untouched:** citations inside other frozen historical documents (e.g.
-`docs/repository-snapshot/repository-tree.md`'s own point-in-time file listing, and
-`docs/release-preparation-report.md`'s literal historical shell-command transcript) — these are
+`docs/archive/repository-snapshot/repository-tree.md`'s own point-in-time file listing, and
+`docs/releases/release-preparation-report.md`'s literal historical shell-command transcript) — these are
 themselves frozen records and are not live navigation.
 
 **One live-doc fix beyond pure citation-path updates:** `README.md`'s "Repository Structure"

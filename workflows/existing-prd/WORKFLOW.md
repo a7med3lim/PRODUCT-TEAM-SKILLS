@@ -15,7 +15,7 @@ specification, skipping product-definition work already done outside the system.
 - `product-manager` reconciles the supplied PRD into the system's `prd` artifact shape rather than
   authoring one from scratch.
 
-## Governed Lifecycle (per `docs/governance-wiring-plan.md` Section 2)
+## Governed Lifecycle (per `docs/governance/governance-wiring-plan.md` Section 2)
 
 Every step below now carries the same seven-stage lifecycle defined in
 `workflows/new-product/WORKFLOW.md` and `architecture/workflow-map.md`'s "Per-Gate Governed
@@ -63,7 +63,7 @@ step 5 reconciles a supplied PRD instead of authoring one from a blank slate.
 
 ## Human Approval Points
 
-Five gates (expanded from three, per `docs/governance-wiring-plan.md` Section 2):
+Five gates (expanded from three, per `docs/governance/governance-wiring-plan.md` Section 2):
 
 - After `business-analysis`. **New in this revision.**
 - After `prd` (including explicit sign-off that the reconciled PRD faithfully represents the

@@ -46,7 +46,7 @@ Complete. No `business-analyst`, `product-manager`, `ux-researcher`, `ux-archite
 ## Approval Points
 
 **None.** Neither `design-intelligence-report` nor `design-system-specification` is a
-`PROJECT_CONSTITUTION.md` Section 8 gate — both carry `approval_required: false` in the artifact
+`PROJECT_CONSTITUTION.md` Section 6 gate — both carry `approval_required: false` in the artifact
 registry. A human may still read either artifact directly; no workflow step blocks on it. This is
 a deliberate, disclosed scoping decision (`reports/phase-0/phase-0.4-gap-closure-audit.md`'s Remaining Gaps
 section): adding a sixth Constitution gate would be a governance change, out of scope absent a

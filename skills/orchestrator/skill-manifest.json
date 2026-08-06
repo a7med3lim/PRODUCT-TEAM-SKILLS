@@ -75,7 +75,7 @@
       "approval_required": false,
       "audit_required": false,
       "blocking": true,
-      "note": "blocking: true means a 'fail' result halts workflow progression (a 'blocked' outcome per PROJECT_CONSTITUTION.md Section 5) pending human resolution; it is a distinct axis from approval_required (this artifact is not itself a Constitution Section 8 content-approval gate) and audit_required (routing a check to audit-agent would be circular). orchestrator/WORKFLOW.md (Step 0) and DECISION_RULES.md (the Constitution Check rule) perform this check as specified; see artifacts/registry/artifact-registry.json for the mirrored registry entry."
+      "note": "blocking: true means a 'fail' result halts workflow progression (a 'blocked' outcome per PROJECT_CONSTITUTION.md Section 5) pending human resolution; it is a distinct axis from approval_required (this artifact is not itself a Constitution Section 6 content-approval gate) and audit_required (routing a check to audit-agent would be circular). orchestrator/WORKFLOW.md (Step 0) and DECISION_RULES.md (the Constitution Check rule) perform this check as specified; see artifacts/registry/artifact-registry.json for the mirrored registry entry."
     }
   }
 }

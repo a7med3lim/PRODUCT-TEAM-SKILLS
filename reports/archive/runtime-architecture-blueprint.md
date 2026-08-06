@@ -102,7 +102,7 @@ provisionally-valid path through any module.
 Runtime draws a hard line between two kinds of storage, and owns only one of them:
 
 - **Artifact content storage** (the actual `.md`+`.json` pairs, placed in the Project Workspace
-  per `docs/release/project-workspace-model.md`'s folder mapping) — **not owned by Runtime.** This
+  per `docs/releases/project-workspace-model.md`'s folder mapping) — **not owned by Runtime.** This
   is materialized by the Workspace/Output Layer, but the *content* inside those files remains
   entirely the producing skill's authorship. Runtime's Validator inspects this content only to
   check structural conformance (schema, parity, tracking fields) — it never stores a second copy

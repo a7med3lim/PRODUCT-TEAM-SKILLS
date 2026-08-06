@@ -99,7 +99,7 @@ Continue
 Concretely: `orchestrator` receives the raw request and assigns `project-intake`, which classifies
 it into one of eight canonical project types. `orchestrator` selects the matching workflow
 (Workflow Selection) and validates that workflow's gate list against `PROJECT_CONSTITUTION.md`
-Section 8 (Constitution Check, recording a `constitution-check` artifact). Workflow Execution then
+Section 6 (Constitution Check, recording a `constitution-check` artifact). Workflow Execution then
 sequences `business-analyst` → `product-manager` (Product), `ux-researcher` → `ux-architect`
 (UX), `ui-designer` (UI) — with `design-intelligence-analyzer` and `technology-advisor` feeding in
 as needed. Once `ui-specification` is approved, `design-prompt-generator` transforms it into a
@@ -127,7 +127,7 @@ project types and partial-scope requests select a specific path through it.
    Invocation Rule.
 3. **A Constitution Check precedes workflow execution.** Once `orchestrator` selects a workflow
    (Workflow Selection), and before it assigns the first domain skill, it validates that
-   workflow's gate list against `PROJECT_CONSTITUTION.md` Section 8 and records the result as a
+   workflow's gate list against `PROJECT_CONSTITUTION.md` Section 6 and records the result as a
    `constitution-check` artifact (`skill-manifest.json`'s `artifact_governance.constitution-check`;
    `skills/_foundation/CONSTITUTION_CHECK_STANDARD.md`; registered in
    `artifacts/registry/artifact-registry.json`). A `pass` result allows Workflow Execution to
@@ -176,7 +176,7 @@ project types and partial-scope requests select a specific path through it.
    terminal artifact, compiling `project-delivery-package` — also not a gate, but the one step in
    the system that pairs `audit_required: true` with `approval_required: false`, per its own
    registry entry. `existing-prd` and `ux-only` were not wired in this phase — see
-   `docs/project-delivery-generator-implementation-report.md` for the disclosed scoping decision.
+   `docs/reports/project-delivery-generator-implementation-report.md` for the disclosed scoping decision.
 2. **`artifacts/registry/`** — the catalog of every artifact family any skill produces, with
    producer/consumer/version/schema pointers and governance metadata
    (`approval_required`/`audit_required`/`blocking`/`review_stage`/`approval_stage`), so a
@@ -202,10 +202,10 @@ and `workflows/` (Phase 4.2.4 — Project Delivery Generator Implementation, fol
 
 - Does **not** change any pre-existing skill's responsibilities, files, or logic (`ui-designer`
   and `orchestrator` were touched only for the additive, authorized wiring described in
-  `docs/project-delivery-generator-implementation-report.md`).
+  `docs/reports/project-delivery-generator-implementation-report.md`).
 - **Does** describe one newly-admitted skill and artifact this revision itself introduces:
   `project-delivery-generator` and `project-delivery-package`, added in this same phase per
-  `PROJECT_CONSTITUTION.md` Section 9/Section 10, following the impact analysis
+  `PROJECT_CONSTITUTION.md` Section 7/Section 8, following the impact analysis
   (Phase 4.2.1), governance decision (Phase 4.2.2), and implementation plan (Phase 4.2.3) that
   preceded it.
 - Does **not** modify any existing workflow's gate structure — it describes the additive,

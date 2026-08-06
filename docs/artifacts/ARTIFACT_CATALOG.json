@@ -181,7 +181,7 @@
         "design-intelligence-analyzer"
       ],
       "approval_required": true,
-      "approval_note": "Yes -- one of the five canonical Constitution Section 8 gates",
+      "approval_note": "Yes -- one of the five canonical Constitution Section 6 gates",
       "lifecycle": "draft -> in_review -> approved -> superseded",
       "description": "Problem analysis, business goals, stakeholders, risks, opportunities.",
       "review_stage": "audit_agent_review",
@@ -199,7 +199,7 @@
         "orchestrator"
       ],
       "approval_required": true,
-      "approval_note": "Yes -- one of the five canonical Constitution Section 8 gates",
+      "approval_note": "Yes -- one of the five canonical Constitution Section 6 gates",
       "lifecycle": "draft -> in_review -> approved -> superseded",
       "description": "Product strategy, MVP 1-4 staged scope, prioritized features, user stories, acceptance criteria.",
       "review_stage": "audit_agent_review",
@@ -248,7 +248,7 @@
         "product-manager (feedback loop via orchestrator)"
       ],
       "approval_required": true,
-      "approval_note": "Yes -- one of the five canonical Constitution Section 8 gates",
+      "approval_note": "Yes -- one of the five canonical Constitution Section 6 gates",
       "lifecycle": "draft -> in_review -> approved -> superseded",
       "description": "User needs, personas, pain points, confidence-tagged research insights.",
       "review_stage": "audit_agent_review",
@@ -279,7 +279,7 @@
         "ui-designer"
       ],
       "approval_required": true,
-      "approval_note": "Yes -- one of the five canonical Constitution Section 8 gates",
+      "approval_note": "Yes -- one of the five canonical Constitution Section 6 gates",
       "lifecycle": "draft -> in_review -> approved -> superseded",
       "description": "Information architecture, user flows, navigation, screen inventory, UX rules.",
       "review_stage": "audit_agent_review",
@@ -296,7 +296,7 @@
         "figma-hand-off-package (packaging step)"
       ],
       "approval_required": true,
-      "approval_note": "Yes -- one of the five canonical Constitution Section 8 gates",
+      "approval_note": "Yes -- one of the five canonical Constitution Section 6 gates",
       "lifecycle": "draft -> in_review -> approved -> superseded",
       "description": "Visual direction, component mapping, screen specs, design tokens, UI rules; always traceable to design-intelligence-report.",
       "review_stage": "audit_agent_review",
@@ -377,7 +377,7 @@
       "approval_required": false,
       "approval_note": "No -- self-review only (audit-agent may still be routed to it by orchestrator)",
       "lifecycle": "draft -> in_review -> approved (self-review terminal state; no human gate)",
-      "description": "Structural, pre-flight record that a project's selected workflow places a human approval gate at every artifact PROJECT_CONSTITUTION.md Section 8 requires one for. Does not evaluate artifact content (that remains audit-agent's job per gate).",
+      "description": "Structural, pre-flight record that a project's selected workflow places a human approval gate at every artifact PROJECT_CONSTITUTION.md Section 6 requires one for. Does not evaluate artifact content (that remains audit-agent's job per gate).",
       "review_stage": "none",
       "approval_stage": "none",
       "audit_required": false,

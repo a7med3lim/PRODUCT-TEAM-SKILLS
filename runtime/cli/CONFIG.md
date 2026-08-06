@@ -46,7 +46,7 @@ next section).
 ## The Governance Boundary (non-negotiable)
 
 `ai-team config set` is specified to **fail**, not silently accept, for any key that would:
-- Change which artifacts require a human approval gate (`PROJECT_CONSTITUTION.md` Section 8's
+- Change which artifacts require a human approval gate (`PROJECT_CONSTITUTION.md` Section 6's
   five gates are fixed; no config key exists to add, remove, or skip one).
 - Change which skill owns which responsibility (every skill's `RESPONSIBILITIES.md` is fixed by
   its own contract, not by CLI config).

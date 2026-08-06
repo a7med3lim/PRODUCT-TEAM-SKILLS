@@ -18,7 +18,7 @@ product and wants a deliberate UX/UI overhaul (not an incremental feature — se
 - If prior `ux-decision-record` / `ui-specification` artifacts exist for this `project_id`,
   `project-lifecycle-manager` supplies them as the redesign's baseline.
 
-## Governed Lifecycle (per `docs/governance-wiring-plan.md` Section 2)
+## Governed Lifecycle (per `docs/governance/governance-wiring-plan.md` Section 2)
 
 Every step below now carries the same seven-stage lifecycle defined in
 `workflows/new-product/WORKFLOW.md` and `architecture/workflow-map.md`'s "Per-Gate Governed
@@ -72,7 +72,7 @@ supersession bookkeeping through `project-lifecycle-manager` at steps 7 and 8.
 
 ## Human Approval Points
 
-Five gates (expanded from three, per `docs/governance-wiring-plan.md` Section 2):
+Five gates (expanded from three, per `docs/governance/governance-wiring-plan.md` Section 2):
 
 - After `business-analysis`. **New in this revision.**
 - After `prd` (explicit sign-off that redesign scope is understood and bounded).

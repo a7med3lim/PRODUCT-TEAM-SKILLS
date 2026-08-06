@@ -27,7 +27,7 @@ handoff from raw idea to a build-ready Figma package.
   persistent decision/approval ledger via `project-lifecycle-manager`.
 - **A 9-stage Figma Hand-Off package**, populated straight from an approved UI specification, and
   documented end to end through to external AI design tools
-  ([`docs/release/ai-handoff-flow.md`](docs/release/ai-handoff-flow.md)).
+  ([`docs/releases/ai-handoff-flow.md`](docs/releases/ai-handoff-flow.md)).
 - **8 immutable governance principles** in [`PROJECT_CONSTITUTION.md`](PROJECT_CONSTITUTION.md) —
   product-first architecture, human-in-the-loop approval, the `.md`+`.json` rule, clear skill
   ownership, advisory-only tech guidance, design-system reuse before new foundations, no
@@ -39,7 +39,7 @@ handoff from raw idea to a build-ready Figma package.
   per skill and per workflow; diagrammed architecture docs; a comprehensive FAQ and
   troubleshooting guide; and 6 fully worked example projects.
 - **Audited for release readiness** — architecture integrity, new-user journey, and AI hand-off
-  flow independently verified; see [`docs/release/release-readiness-report.md`](docs/release/release-readiness-report.md).
+  flow independently verified; see [`docs/releases/release-readiness-report.md`](docs/releases/release-readiness-report.md).
 
 ## What's In This Release
 
@@ -71,7 +71,7 @@ with [`skills/orchestrator/SKILL.md`](skills/orchestrator/SKILL.md). Full guide:
 ## Upgrading
 
 Not applicable — this is the first release. Future releases will document upgrade notes here per
-[`docs/RELEASE_PROCESS.md`](docs/RELEASE_PROCESS.md).
+[`docs/releases/RELEASE_PROCESS.md`](docs/releases/RELEASE_PROCESS.md).
 
 ## Thanks
 

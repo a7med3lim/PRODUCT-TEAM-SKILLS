@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "repository-synchronization-report",
+  "phase": "3.6",
+  "mode": "implementation",
+  "scope": [
+    "architecture/*",
+    "artifacts/registry/*",
+    "PROJECT_CONSTITUTION.md (metadata only)",
+    "docs/*"
+  ],
+  "objective": "Synchronize the repository so every layer reflects the current implemented governance model; documentation becomes the Single Source of Truth.",
+  "files_modified": [
+    {
+      "file": "architecture/system-overview.md",
+      "task": 1,
+      "change": "Rewrote Pipeline Shape to the 11-step diagram; rewrote Governing Fact 3 and the Documentation Currency footer to state Constitution Check + Audit/Approval sequence as current fact."
+    },
+    {
+      "file": "architecture/skill-dependency-map.md",
+      "task": 1,
+      "change": "Added Constitution Check as a pre-flight step in the Core Chain; added AUDIT->APPROVAL->HUMAN APPROVAL->PLM RECORD markers after all five gated artifacts; removed 'not yet executed' language."
+    },
+    {
+      "file": "architecture/workflow-map.md",
+      "task": 1,
+      "change": "Added Constitution Check as Selection Logic step 4; replaced two-column target/current table with a single current-fact Human Approval Points table."
+    },
+    {
+      "file": "architecture/artifact-flow.md",
+      "task": 1,
+      "change": "Rewrote Flow Diagram to the exact 11-step pipeline; fixed duplicate prd node; Per-Artifact Lifecycle now cites registry review_stage/approval_stage as source of truth."
+    },
+    {
+      "file": "artifacts/registry/artifact-registry.json",
+      "task": [2, 3],
+      "change": "Added approval_required, audit_required, blocking, review_stage, approval_stage to all 20 artifact entries; added top-level constitution_version and governance_version fields (1.0.0)."
+    },
+    {
+      "file": "artifacts/registry/artifact-registry.md",
+      "task": [2, 3],
+      "change": "Added Governance line to all 20 entries; added version header line; removed three stale 'not yet wired' notes."
+    },
+    {
+      "file": "PROJECT_CONSTITUTION.md",
+      "task": 4,
+      "change": "Added Version, Ratified, Effective Date metadata and a Change History section. No principle altered."
+    },
+    {
+      "file": "docs/reports/repository-synchronization-report.md",
+      "task": 5,
+      "change": "This report (new)."
+    },
+    {
+      "file": "docs/reports/repository-synchronization-report.json",
+      "task": 5,
+      "change": "This report (new)."
+    }
+  ],
+  "forbidden_paths_touched": [],
+  "governance_metadata_derivation": {
+    "gated_artifacts": {
+      "names": ["business-analysis", "prd", "ux-research-package", "ux-decision-record", "ui-specification"],
+      "approval_required": true,
+      "audit_required": true,
+      "blocking": true,
+      "review_stage": "audit_agent_review",
+      "approval_stage": "human_approval",
+      "source": "PROJECT_CONSTITUTION.md Section 8 five named gates; workflows/*/workflow.json lifecycle_stages"
+    },
+    "figma_hand_off_package": {
+      "approval_required": true,
+      "audit_required": false,
+      "blocking": true,
+      "review_stage": "audit_agent_review",
+      "approval_stage": "human_approval",
+      "note": "Shares the gated workflow step with ui-specification; audit-report.consumes names ui-specification specifically, not this package."
+    },
+    "constitution_check": {
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": true,
+      "review_stage": "none",
+      "approval_stage": "none",
+      "source": "skills/orchestrator/skill-manifest.json artifact_governance.constitution-check (Phase 3.4.1), mirrored into registry"
+    },
+    "internal_artifacts": {
+      "names": ["workflow-plan", "task-assignment", "project-status", "project-context", "mvp-plan", "change-request", "decision-record", "approval-log", "design-intelligence-report", "technology-recommendation", "audit-report", "approval-package", "approval-decision"],
+      "approval_required": false,
+      "audit_required": false,
+      "blocking": false,
+      "review_stage": "self_review",
+      "approval_stage": "none"
+    }
+  },
+  "validation_results": [
+    { "check": "every_artifact_referenced_exists", "result": "pass", "detail": "20/20 registry entries validated" },
+    { "check": "every_owner_exists", "result": "pass", "detail": "all owner_skill values map to an existing skills/<name>/skill-manifest.json" },
+    { "check": "every_consumer_exists", "result": "pass", "detail": "all named skill consumers exist; non-skill consumers (human, external Figma build tooling) expected" },
+    { "check": "no_duplicate_ownership", "result": "pass" },
+    { "check": "no_orphan_artifact", "result": "pass" },
+    { "check": "no_orphan_workflow", "result": "pass", "detail": "all 8 workflows/* directories have both workflow.json and WORKFLOW.md" },
+    { "check": "no_stale_architecture_statements", "result": "pass", "detail": "grep for stale-wording patterns across architecture/*.md and artifact-registry.md returns only one hit, a negation confirming intentional phrasing" },
+    { "check": "architecture_registry_constitution_consistency", "result": "pass", "detail": "workflow-map.md five-gate table matches orchestrator/DECISION_RULES.md; registry constitution_version/governance_version (1.0.0) matches PROJECT_CONSTITUTION.md Version 1.0.0; constitution-check governance fields match skill-manifest.json" },
+    { "check": "json_syntax_validity", "result": "pass", "detail": "artifact-registry.json parses cleanly" },
+    { "check": "scope_containment", "result": "pass", "detail": "only architecture/*, artifacts/registry/*, PROJECT_CONSTITUTION.md, docs/* touched in this phase" }
+  ],
+  "remaining_gaps": [
+    {
+      "id": "plm-collaboration-rules-stale-gate-count",
+      "file": "skills/project-lifecycle-manager/COLLABORATION_RULES.md",
+      "severity": "low",
+      "description": "States gates occur 'after prd, after ux-decision-record, and after ui-specification at minimum' — omits business-analysis and ux-research-package, stale against the current five-gate model.",
+      "in_scope_for_this_phase": false,
+      "reason_out_of_scope": "Requires editing a file under skills/, forbidden by Phase 3.6 scope."
+    },
+    {
+      "id": "orchestrator-manifest-stale-note",
+      "file": "skills/orchestrator/skill-manifest.json",
+      "severity": "low",
+      "description": "artifact_governance.constitution-check.note still states 'orchestrator/WORKFLOW.md and DECISION_RULES.md do not yet perform this check' — false as of Phase 3.4.3.",
+      "in_scope_for_this_phase": false,
+      "reason_out_of_scope": "Requires editing a file under skills/, forbidden by Phase 3.6 scope."
+    }
+  ],
+  "scores": {
+    "architecture_score": 98,
+    "governance_score": 95,
+    "readiness_score": 96
+  },
+  "final_recommendation": "READY",
+  "recommendation_rationale": "Documentation across architecture/*, artifacts/registry/*, and PROJECT_CONSTITUTION.md is now synchronized with the currently implemented governance model. All five cross-validation categories and all governance-metadata derivations pass without invented values. The two remaining gaps are narrow, prose-only staleness confined to skills/* files outside this phase's authorized scope, and do not affect governing data or system behavior."
+}

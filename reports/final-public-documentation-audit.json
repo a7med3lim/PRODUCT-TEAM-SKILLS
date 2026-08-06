@@ -1,0 +1,111 @@
+{
+  "artifact_type": "final-public-documentation-audit",
+  "phase": "1.8",
+  "mode": "READ -> ANALYZE -> REPORT ONLY",
+  "files_modified": [],
+  "scope": [
+    "README.md", "CONTRIBUTING.md", "RELEASE_NOTES_v1.4.0.md",
+    "docs/README.md", "docs/documentation-map.md", "docs/KNOWLEDGE_INDEX.md",
+    "docs/system-map/README.md", "docs/system-map/SKILL_MAP.md",
+    "docs/system-map/WORKFLOW_MAP.md", "docs/system-map/ARTIFACT_FLOW.md",
+    "docs/system-map/RUNTIME_MAP.md"
+  ],
+  "public_release_readiness_score": 88,
+  "score_out_of": 100,
+  "score_rationale": "Phase 1.7.1's remediation held up under independent re-verification: all links still resolve, every citation it touched is confirmed correct, version/count consistency is clean throughout. This audit found 2 new principle-citation errors in files outside that remediation's scope (RELEASE_NOTES_v1.4.0.md, docs/system-map/ARTIFACT_FLOW.md) -- the same defect class as the original Critical finding, now isolated to 2 occurrences instead of ~16 -- plus a Low-severity echo of the already-known Quick Start coverage gap.",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "Medium",
+      "title": "Two governance citation errors survive outside the Phase 1.7.1 remediation scope",
+      "locations": [
+        {
+          "file": "RELEASE_NOTES_v1.4.0.md",
+          "line": 22,
+          "claim": "each shipping both .md and .json projections per Principle 3",
+          "cited": "Principle 3",
+          "correct": "Principle 1 (Artifact First)",
+          "note": "Principle 3 is Human In The Loop, unrelated to artifact format"
+        },
+        {
+          "file": "docs/system-map/ARTIFACT_FLOW.md",
+          "line": 50,
+          "claim": "Of 31 artifact families, only 5 are Constitution Section 8 gates",
+          "cited": "Section 8",
+          "correct": "Section 6 (Human Approval Authority), or no section number with a pointer to the Skill Contract Layer's ARTIFACT_RULES.md files",
+          "note": "PROJECT_CONSTITUTION.md's actual Section 8 is 'Extension Rules' (8-element new-agent admission requirement), unrelated to human-approval gates. Section 6 itself explicitly defers the specific gate list to the Skill Contract Layer, not restated in the Constitution."
+        }
+      ],
+      "why_medium_not_critical": "Same defect class as the original README Critical finding, but blast radius is now small: 2 occurrences across the entire audited surface vs. ~16 before Phase 1.7.1. 10 of 12 citations checked in this audit are correct.",
+      "citations_confirmed_correct": [
+        {"file": "docs/system-map/ARTIFACT_FLOW.md", "line": 32, "claim": "audit mandatory before human review", "cited": "Constitution Principle 4", "verdict": "correct - Audit Before Approval"},
+        {"file": "docs/system-map/SKILL_MAP.md", "line": 52, "claim": "technology-advisor advisory only", "cited": "Constitution Principle 8", "verdict": "correct - Technology Advisory Only"},
+        {"file": "README.md and CONTRIBUTING.md", "count": 10, "verdict": "all correct, reconfirmed from Phase 1.7.1"},
+        {"file": "docs/KNOWLEDGE_INDEX.md", "claim": "Runtime approval authority", "cited": "Constitution Section 6", "verdict": "correct"}
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "Low",
+      "title": "docs/documentation-map.md echoes the known Quick Start coverage gap",
+      "location": {"file": "docs/documentation-map.md", "line": 30},
+      "description": "'Run Workflow -- docs/quick-start/ walks a complete first run... for each of the five entry-point project types.' Restates, from a second angle, the already-disclosed gap that only 5 of 8 canonical project types have a dedicated quick-start page (reports/readme-alignment-audit.md G4, left open by Phase 1.7.1 as out of scope). Phrasing overstates completeness slightly in a file whose job is accurate coverage mapping.",
+      "is_new_defect": false,
+      "note": "Restatement of an already-disclosed, already-scoped-for-later gap, not a new one."
+    },
+    {
+      "id": "F3",
+      "severity": "Low",
+      "title": "Entry Layer, CLI, and Runtime Engine absent from primary navigation journeys",
+      "locations": ["docs/README.md Core Journey", "docs/documentation-map.md User Journey"],
+      "description": "Both files' primary navigation flows describe only the currently-usable path (manual skill loading), consistent with the correct Phase 1.7.1 decision not to imply the CLI is runnable. Arguably correct as written, unlike the pre-1.7.1 Architecture Overview gap.",
+      "actionable": false,
+      "note": "Informational only. A reader wanting to know these specifications exist must find docs/reference/ or runtime/README.md rather than the primary journey docs."
+    }
+  ],
+  "audit_areas": {
+    "1_public_onboarding_clarity": "pass",
+    "2_architecture_explanation_accuracy": "pass",
+    "3_governance_explanation_consistency": "pass_with_2_citation_errors_noted_in_F1",
+    "4_version_consistency": "pass",
+    "5_broken_links": {"result": "pass", "total_links_checked": 214, "broken": 0},
+    "6_stale_references": "pass_aside_from_F1_and_F2",
+    "7_navigation_quality": "pass",
+    "8_first_time_contributor_experience": "pass"
+  },
+  "verification_checks": {
+    "incorrect_project_constitution_references": {"found": 2, "detail": "see F1", "ideal": 0},
+    "counts": {
+      "project_types": 8,
+      "skills": 17,
+      "workflows": 11,
+      "artifacts": 31,
+      "all_confirmed_correct": true,
+      "verified_in": ["docs/KNOWLEDGE_INDEX.md", "docs/system-map/README.md", "docs/system-map/SKILL_MAP.md", "docs/system-map/WORKFLOW_MAP.md", "docs/system-map/ARTIFACT_FLOW.md"]
+    },
+    "repository_identity": {
+      "identity_intact": true,
+      "identity_phrase": "Governed AI Product Team Infrastructure",
+      "governed_framing_present": true
+    },
+    "repositioning_check": {
+      "spec_kit_mentions": 0,
+      "spec_driven_mentions": 0,
+      "coding_assistant_mentions": 0,
+      "code_generation_framework_mentions": 0,
+      "generic_agent_framework_mentions": 0,
+      "result": "clean"
+    }
+  },
+  "recommendations": [
+    "Correct RELEASE_NOTES_v1.4.0.md line 22: 'per Principle 3' -> 'per Principle 1'",
+    "Correct docs/system-map/ARTIFACT_FLOW.md line 50: 'Constitution Section 8 gates' -> 'Constitution Section 6 (Human Approval Authority)' or remove the section number and cite the Skill Contract Layer's ARTIFACT_RULES.md files",
+    "Consider rephrasing docs/documentation-map.md line 30 from 'the five entry-point project types' to '5 of the 8 canonical project types' for accuracy",
+    "No action required for the Entry Layer/CLI/Runtime Engine navigation-placement observation -- informational only, consistent with the correct Phase 1.7.1 decision"
+  ],
+  "scope_confirmation": {
+    "files_modified": 0,
+    "relation_to_prior_phases": "read-only follow-on to reports/readme-alignment-audit.md (Phase 1.7) and reports/readme-alignment-remediation.md (Phase 1.7.1), extending verification to 5 documents those phases did not check: RELEASE_NOTES_v1.4.0.md, docs/README.md, docs/documentation-map.md, docs/KNOWLEDGE_INDEX.md, docs/system-map/"
+  },
+  "next_step": "Waiting for approval. No files were modified during this audit."
+}

@@ -51,7 +51,7 @@ its own long-term log of past decisions or approvals across a project's lifecycl
 ## Human-in-the-loop touchpoints
 
 - Logs (does not itself gate) the human approval checkpoints `orchestrator` manages after each of
-  the five `PROJECT_CONSTITUTION.md` Section 8 gates — `business-analysis`, `prd`,
+  the five `PROJECT_CONSTITUTION.md` Section 6 gates — `business-analysis`, `prd`,
   `ux-research-package`, `ux-decision-record`, and `ui-specification` — plus any additional gate
   triggered by a `change-request-<n>` that touches a `shipped` MVP stage.
 - Each of those five gates reaches this skill only after `orchestrator` has already sequenced

@@ -47,7 +47,7 @@
         ]
       },
       "intentionally_left_bare": "co-located archive-to-archive citations (e.g. runtime-architecture-blueprint.md citing runtime-contract-design.md, both now in reports/archive/), consistent with the phase-0/phase-1 co-location convention",
-      "intentionally_untouched": "citations inside other frozen historical documents (docs/repository-snapshot/repository-tree.md, docs/release-preparation-report.md)"
+      "intentionally_untouched": "citations inside other frozen historical documents (docs/archive/repository-snapshot/repository-tree.md, docs/releases/release-preparation-report.md)"
     },
     {
       "id": 2,

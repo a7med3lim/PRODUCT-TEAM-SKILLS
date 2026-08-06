@@ -33,6 +33,6 @@ or duplicate its authority.
 | Topic | Canonical source | This directory |
 |---|---|---|
 | Artifact ownership, consumers, approval flags | `artifacts/registry/artifact-registry.json` | References, does not redefine |
-| The five-gate governance model | `PROJECT_CONSTITUTION.md` Section 8, `docs/concepts/governance-and-approval.md` | References, does not redefine |
+| The five-gate governance model | `PROJECT_CONSTITUTION.md` Section 6, `docs/concepts/governance-and-approval.md` | References, does not redefine |
 | Per-artifact schema | Each owner skill's `OUTPUT_SCHEMA.json` | Points to, does not restate |
 | Artifact lifecycle vocabulary | `skills/_foundation/ARTIFACT_STANDARD.md` | References, does not redefine |

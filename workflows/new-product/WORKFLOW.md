@@ -15,7 +15,7 @@ supplied.
 - The raw user request (product idea, target users if known, platform preference if known).
 - No pre-existing artifacts required — this is the pipeline's greenfield entry point.
 
-## Governed Lifecycle (per `docs/governance-wiring-plan.md` Section 2)
+## Governed Lifecycle (per `docs/governance/governance-wiring-plan.md` Section 2)
 
 Every step below now carries an explicit seven-stage lifecycle, per
 `architecture/workflow-map.md`'s "Per-Gate Governed Flow":
@@ -35,7 +35,7 @@ Every step below now carries an explicit seven-stage lifecycle, per
    approved_with_conditions), loops back to the producing skill (on rejected — needs revision), or
    holds (on deferred/blocked).
 
-**Not every step is a governed approval gate.** Per `PROJECT_CONSTITUTION.md` Section 8 and
+**Not every step is a governed approval gate.** Per `PROJECT_CONSTITUTION.md` Section 6 and
 `architecture/workflow-map.md`'s "Five Governed Approval Gates," only the five domain artifacts
 listed there (Business Analysis, Product Management, UX Research, UX Architecture, UI
 Specification) carry the full seven-stage sequence. `project-intake`, `design-intelligence-analyzer`,
@@ -100,8 +100,8 @@ Manager Record) completes with an `approved`/`approved_with_conditions` outcome.
 
 ## Human Approval Points
 
-Five gates (expanded from three, per `docs/governance-wiring-plan.md` Section 2 and
-`PROJECT_CONSTITUTION.md` Section 8):
+Five gates (expanded from three, per `docs/governance/governance-wiring-plan.md` Section 2 and
+`PROJECT_CONSTITUTION.md` Section 6):
 
 - After `business-analysis` (business case/problem-framing sign-off). **New in this revision.**
 - After `prd` (product strategy and scope sign-off).

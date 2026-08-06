@@ -78,7 +78,7 @@ to walk through your first request.
 - **Losing the artifact trail across separate conversations.** Since ChatGPT has no built-in
   concept of this system's `project-status` or `workflow-plan` artifacts, you are responsible for
   carrying forward completed artifacts (paste or re-upload them) into later conversations or
-  Project sessions so the next skill has grounded input, per Constitution Principle 7 (no
+  Project sessions so the next skill has grounded input, per Constitution Principle 6 (no
   AI-generated decisions without context).
 - **Skipping the human approval gates because there's no UI enforcing them.** ChatGPT will not
   automatically pause at the `prd` / `ux-decision-record` / `ui-specification` gates the way a

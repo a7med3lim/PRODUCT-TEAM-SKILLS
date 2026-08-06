@@ -62,8 +62,8 @@ files inside `skills/ui-designer/`:
 Each stage's content is a direct derivation of the corresponding `ui-specification` section — never
 a separate, independently-authored source of truth. **The one exception is stage `00`**, whose
 content is a direct derivation of `design-generation-prompt` (owned by `design-prompt-generator`,
-itself derived from the approved `ui-specification` — see `docs/design-prompt-generator-impact-report.md`
-and `docs/design-prompt-generator-governance-decision.md`); `ui-designer` places that upstream
+itself derived from the approved `ui-specification` — see `docs/reports/design-prompt-generator-impact-report.md`
+and `docs/decisions/design-prompt-generator-governance-decision.md`); `ui-designer` places that upstream
 artifact's content into stage `00`, it does not author the mode/reuse-rules content itself. If
 `ui-specification` changes, the corresponding hand-off stage content must be regenerated to match;
 stage `00` is regenerated when `design-generation-prompt` is regenerated against the new

@@ -50,7 +50,7 @@ templates respectively).
    placeholder is a contract gap, not a stylistic choice.
 4. Write the new skill's **five or fewer owned dimensions** first (in `RESPONSIBILITIES.md`) and
    check every existing skill's `RESPONSIBILITIES.md` "Out of scope" section for a dimension that
-   already has an owner — per Constitution Principle 4, no two skills may claim the same decision.
+   already has an owner — per Constitution Principle 2, no two skills may claim the same decision.
 5. Register the new skill in `skills/index.json` and `package-manifest.json`'s `available_skills`
    count, and its artifact(s) in `artifacts/registry/artifact-registry.md` + `.json` — this
    template does not do that for you.

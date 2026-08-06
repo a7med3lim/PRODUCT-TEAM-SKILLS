@@ -78,7 +78,7 @@ Claude Code to consult if it needs to discover what other skills exist, per
 - **UI:** `ui-specification` — tablet-optimized component mapping and design tokens grounded in
   `design-intelligence-report`'s foundation-creation output.
 - **Figma Hand-Off:** populated 9-stage package, ready for a Figma-facing AI design tool per
-  [`docs/release/ai-handoff-flow.md`](../../docs/release/ai-handoff-flow.md).
+  [`docs/releases/ai-handoff-flow.md`](../../docs/releases/ai-handoff-flow.md).
 
 ## 8. What the User Learned About the Packaging Layer
 

@@ -59,9 +59,9 @@
   corrected source mapping.
 
 ## Human-in-the-loop touchpoints
-- This skill does not itself sit at a Constitution Section 8 human approval gate — its artifact is
+- This skill does not itself sit at a Constitution Section 6 human approval gate — its artifact is
   reviewed as part of, or ahead of, the Figma Hand-Off package's own review, per whichever workflow
-  step it is wired into (see `docs/design-prompt-generator-workflow-impact.md`).
+  step it is wired into (see `docs/reports/design-prompt-generator-workflow-impact.md`).
 - A human reviewing the Figma Hand-Off package sees this artifact's content in stage
   `00-ai-design-instructions`, as populated by `ui-designer` — this skill does not interact with
   the human directly.

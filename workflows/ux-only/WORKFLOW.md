@@ -20,7 +20,7 @@ Same as the underlying `project_type` would normally require (see `new-product`,
 `existing-prd`, `existing-product`, `redesign`, or `feature-request`), plus the explicit
 UX-only scope statement.
 
-## Governed Lifecycle (per `docs/governance-wiring-plan.md` Section 2)
+## Governed Lifecycle (per `docs/governance/governance-wiring-plan.md` Section 2)
 
 Every step below now carries the same seven-stage lifecycle defined in
 `workflows/new-product/WORKFLOW.md` and `architecture/workflow-map.md`'s "Per-Gate Governed
@@ -52,7 +52,7 @@ Sequential, identical to the first six steps of `new-product`, stopping after `u
 
 ## Human Approval Points
 
-Four gates (expanded from two, per `docs/governance-wiring-plan.md` Section 2):
+Four gates (expanded from two, per `docs/governance/governance-wiring-plan.md` Section 2):
 
 - After `business-analysis`. **New in this revision.**
 - After `prd`.

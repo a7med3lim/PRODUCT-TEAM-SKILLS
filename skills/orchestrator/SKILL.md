@@ -76,7 +76,7 @@ below already exists in this skill's own `RESPONSIBILITIES.md`, `DECISION_RULES.
 `INPUT_CONTRACT.md`, `OUTPUT_CONTRACT.md`, `ARTIFACT_RULES.md`, `COLLABORATION_RULES.md`, or
 `REVIEW_CRITERIA.md`/`QUALITY_CHECKLIST.md`; this section only re-indexes it for a reader (human
 or future `orchestrator`-invoking logic) who wants the full picture in one place. Per
-`docs/governance-wiring-plan.md` Phase 2.3, this summary covers this skill's *contract* only —
+`docs/governance/governance-wiring-plan.md` Phase 2.3, this summary covers this skill's *contract* only —
 its execution logic (`WORKFLOW.md`, `DECISION_RULES.md`'s sequencing/routing rules) is unchanged
 by this addendum and remains a separate, not-yet-authorized phase of work.
 
@@ -144,11 +144,11 @@ disputes are already routed through. Full definitions: `skills/_foundation/REVIE
 ### Audit Process
 `audit-agent`, when invoked by this skill, applies the *target* skill's own `REVIEW_CRITERIA.md`
 and `QUALITY_CHECKLIST.md` as an independent, evidence-cited second pass on that skill's artifact
-— per `docs/governance-wiring-plan.md` Section 4, this skill is responsible for triggering that
+— per `docs/governance/governance-wiring-plan.md` Section 4, this skill is responsible for triggering that
 pass before every governed approval gate (Business Analysis, Product Management, UX Research, UX
 Architecture, UI Specification), per `PROJECT_CONSTITUTION.md` Principle 4. This skill's *own*
 artifacts (`workflow-plan`, `task-assignment`, `project-status`) are not themselves Constitution
-Section 8 gates and are not routed to `audit-agent`. Full rules:
+Section 6 gates and are not routed to `audit-agent`. Full rules:
 `skills/_foundation/AUDIT_STANDARD.md`.
 
 ### Handoff Rules
@@ -163,6 +163,6 @@ Downstream targets: every other skill in the roster. Full rules:
 not among the five domain artifacts named as mandatory human-approval gates. This skill is
 instead responsible for *triggering* `approval-agent` at each of those five gates and holding
 downstream work until a human decision is recorded — per
-`docs/governance-wiring-plan.md` Section 3, the operational detail of exactly how this skill does
+`docs/governance/governance-wiring-plan.md` Section 3, the operational detail of exactly how this skill does
 so (its `WORKFLOW.md`/`DECISION_RULES.md` sequencing) is a separate, not-yet-authorized phase of
 work from this contract-only addendum.

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ai-product-team-skills/schemas/orchestrator/output.schema.json",
   "title": "orchestrator Output Schema",
-  "description": "Union schema for the orchestrator's four artifacts: workflow-plan, task-assignment, project-status, constitution-check. Each instance is exactly one of these, selected by artifact_type. constitution-check formalizes the shape already provisionally defined in skills/_foundation/constitution-check.schema.json (see docs/orchestrator-contract-phase3.4.1-report.md); this file is now the authoritative schema for it.",
+  "description": "Union schema for the orchestrator's four artifacts: workflow-plan, task-assignment, project-status, constitution-check. Each instance is exactly one of these, selected by artifact_type. constitution-check formalizes the shape already provisionally defined in skills/_foundation/constitution-check.schema.json (see docs/reports/orchestrator-contract-phase3.4.1-report.md); this file is now the authoritative schema for it.",
   "oneOf": [
     {
       "$ref": "#/$defs/workflowPlan"

@@ -21,7 +21,7 @@ full or `ux-only` workflow instead — `ui-designer` never fabricates UX structu
 - An approved `ux-decision-record` for this `project_id`.
 - `project-context` (for platform/design-system-status context).
 
-## Governed Lifecycle (per `docs/governance-wiring-plan.md` Section 2)
+## Governed Lifecycle (per `docs/governance/governance-wiring-plan.md` Section 2)
 
 The sole gate below now carries the same seven-stage lifecycle defined in
 `workflows/new-product/WORKFLOW.md` and `architecture/workflow-map.md`'s "Per-Gate Governed

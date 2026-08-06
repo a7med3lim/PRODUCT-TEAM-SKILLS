@@ -122,7 +122,7 @@ artifacts, not new artifact types.
 - **Constitution check**: `git diff` on `PROJECT_CONSTITUTION.md`/`.json` shows no changes from
   this phase's edits — no governance violation was found that would have justified one.
 - **Frozen historical reports**: unmodified (spot-checked `docs/phase-5.2.6-final-documentation-
-  audit.md`, `docs/release-v1.3.0-report.md`).
+  audit.md`, `docs/releases/release-v1.3.0-report.md`).
 - **MD/JSON parity**: every schema field added in this phase has a matching prose description in
   its skill's `*_CONTRACT.md`; every new workflow ships both `workflow.json` and `WORKFLOW.md`.
 

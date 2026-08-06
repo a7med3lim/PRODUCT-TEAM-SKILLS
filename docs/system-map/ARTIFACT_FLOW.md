@@ -47,8 +47,12 @@ routed through a human gate (it validates the workflow's *shape*, not artifact *
 
 ## Where Artifacts Are Gated vs. Not
 
-Of 31 artifact families, only **5** are Constitution Section 8 gates: `business-analysis`, `prd`,
-`ux-research-package`, `ux-decision-record`, `ui-specification`. `figma-hand-off-package` carries
+Of 31 artifact families, only **5** are gated under `PROJECT_CONSTITUTION.md` Section 6 (Human
+Approval Authority) — the Constitution establishes that human approval is required and non-
+substitutable; the specific gate list itself is defined at the Skill Contract Layer / Artifact
+Governance model (`artifacts/registry/`, each skill's `ARTIFACT_RULES.md`), not restated in the
+Constitution: `business-analysis`, `prd`, `ux-research-package`, `ux-decision-record`,
+`ui-specification`. `figma-hand-off-package` carries
 a conditional secondary check (not a sixth independent gate). `project-delivery-package` is
 audited but never gated. The remaining 24 reach a terminal `approved` state via self-review alone.
 See `docs/artifacts/ARTIFACT_CATALOG.md`'s Approval Required column for the full per-artifact

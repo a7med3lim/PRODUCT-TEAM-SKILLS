@@ -3,36 +3,270 @@
   "md_source": "docs/KNOWLEDGE_INDEX.md",
   "purpose": "Answer 'where do I find information about X?' for a human or future AI agent, without requiring prior knowledge of the repository's structure.",
   "entries": [
-    { "question": "Where is migration handled?", "answer": "skills/orchestrator/DECISION_RULES.md's Existing Project Decision Point routes requested_scope: migration to the migration workflow.", "pointers": ["workflows/migration/", "docs/workflows/migration.md", "skills/technology-advisor/", "skills/design-system-engineer/"] },
-    { "question": "Where is design system creation handled?", "answer": "design-system-engineer engineers token/component/variable architecture once design-intelligence-analyzer establishes a mandate; runs standalone via the design-system-only workflow or within migration.", "pointers": ["skills/design-system-engineer/", "docs/skills/design-system-engineer.md", "workflows/design-system-only/", "docs/workflows/design-system-only.md"] },
-    { "question": "Who owns prompts?", "answer": "Two non-overlapping owners: prompt-engineer owns the product's own runtime AI-feature prompts (ai-prompt-engineering-package); design-prompt-generator owns prompts for external design/code-generation tools acting on this framework's own artifacts (design-generation-prompt and its 3 derivatives). Neither ever produces the other's artifact type.", "pointers": ["docs/skills/prompt-engineer.md", "docs/skills/design-prompt-generator.md", "skills/prompt-engineer/RESPONSIBILITIES.md"] },
-    { "question": "Who owns UX psychology?", "answer": "ux-researcher, via the user-psychology-profile artifact (Mental Models, Cognitive Load, Decision-Making, Trust, Motivation, Emotional Journey, Behavioral Triggers, Friction) produced alongside ux-research-package.", "pointers": ["docs/skills/ux-researcher.md", "artifacts/registry/artifact-registry.json (user-psychology-profile)"] },
-    { "question": "Which artifact represents brand?", "answer": "brand-guidelines, owned by product-manager, produced alongside prd. Covers brand personality, voice, values, visual tone (advisory), and communication principles.", "pointers": ["docs/skills/product-manager.md", "artifacts/registry/artifact-registry.json (brand-guidelines)"] },
-    { "question": "Where is localization handled?", "answer": "localization-rules, owned by product-manager, produced alongside prd. Target languages, RTL/LTR, date/time/currency/number formats, localization-specific accessibility rules.", "pointers": ["docs/skills/product-manager.md", "artifacts/registry/artifact-registry.json (localization-rules)"] },
-    { "question": "Where is an existing product/codebase analyzed?", "answer": "existing-project-analyzer, invoked immediately after project-intake whenever project_type is existing_product/existing_design_system, before business-analyst.", "pointers": ["docs/skills/existing-project-analyzer.md", "workflows/existing-product/"] },
-    { "question": "Where is a design audit handled?", "answer": "requested_scope: product_audit on an existing-project entry terminates the existing-product workflow after existing-project-analysis -- no further step.", "pointers": ["skills/orchestrator/DECISION_RULES.md", "docs/user-experience/USER_JOURNEYS.md (Scenario 5)"] },
-    { "question": "Where is AI workflow improvement handled?", "answer": "requested_scope: ai_workflow_improvement reroutes directly to prompt-engineer, skipping business-analyst/product-manager/UX/UI, terminating at ai-prompt-engineering-package.", "pointers": ["skills/orchestrator/DECISION_RULES.md", "docs/user-experience/USER_JOURNEYS.md (Scenario 7)"] },
-    { "question": "How does a raw human request first enter the system?", "answer": "entry-layer/ converts free text into a recommended entry_request (never a decision); ai-team start persists it and hands off to ai-team init. project-intake always re-classifies regardless.", "pointers": ["entry-layer/README.md", "entry-layer/DECISION_RULES.md", "runtime/cli/CLI_REFERENCE.md"] },
-    { "question": "Where is the project's identity/state tracked?", "answer": "project.manifest.json (owned by the CLI, Phase 0.5.5) -- identity, classification references, architecture references, capability configuration, coarse lifecycle summary. Never a Runtime state machine.", "pointers": ["runtime/cli/project-manifest.md", "runtime/cli/schemas/project.manifest.schema.json"] },
-    { "question": "How does orchestrator pick a workflow?", "answer": "project-intake classifies into one of 8 project types; orchestrator maps type to a default workflow, narrowed by explicit scope overrides or the Existing Project Decision Point.", "pointers": ["architecture/workflow-map.md", "docs/system-map/WORKFLOW_MAP.md", "skills/orchestrator/DECISION_RULES.md"] },
-    { "question": "What are the human approval gates?", "answer": "Five Constitution Section 8 gates: after business-analysis, prd, ux-research-package, ux-decision-record, ui-specification. Every other artifact is self-review only (or additionally audited, never gated).", "pointers": ["PROJECT_CONSTITUTION.md Section 8", "docs/concepts/governance-and-approval.md", "docs/artifacts/ARTIFACT_CATALOG.md"] },
-    { "question": "Who checks quality before a human sees an artifact?", "answer": "audit-agent, an independent second check against the producing skill's own review criteria, mandatory before any of the five gated artifacts reaches approval-agent.", "pointers": ["docs/skills/audit-agent.md", "skills/_foundation/AUDIT_STANDARD.md"] },
-    { "question": "Who structures the human's approval decision?", "answer": "approval-agent -- assembles a neutral approval-package, then structures the human's raw response into approval-decision. Never approves anything itself.", "pointers": ["docs/skills/approval-agent.md", "skills/_foundation/APPROVAL_STANDARD.md"] },
-    { "question": "Where is version/change history tracked?", "answer": "project-lifecycle-manager -- the system's persistent memory: MVP staging, versioning, change-request, decision-record, approval-log, across the whole project life.", "pointers": ["docs/skills/project-lifecycle-manager.md"] },
-    { "question": "Where does an approved UI specification get turned into an AI design instruction?", "answer": "design-prompt-generator, once ui-specification reaches status: approved -- a non-gated transformation, wired into every workflow that reaches ui-specification except ux-only.", "pointers": ["docs/skills/design-prompt-generator.md"] },
-    { "question": "Where does the final delivery package get compiled?", "answer": "project-delivery-generator, after a workflow's terminal artifact is ready -- compiles already-approved artifacts into project-delivery-package. Audited but never itself gated.", "pointers": ["docs/skills/project-delivery-generator.md", "docs/user-guides/generating-a-delivery-package.md"] },
-    { "question": "What CLI commands exist?", "answer": "5 categories -- Entry (start, intake), Bootstrap (init, create, install), Session (open, continue, status), Inspection (validate, doctor, workflows, artifacts, skills), Management (config, extensions, version, help). Specification only, not executable.", "pointers": ["runtime/cli/CLI_REFERENCE.md", "docs/user-experience/COMMAND_EXPERIENCE.md"] },
-    { "question": "Is any of this actually runnable?", "answer": "No. Every skill/workflow/CLI/entry-layer/runtime-engine document is a Markdown/JSON specification; Runtime (the executable layer) is not implemented, even though its full specification (runtime/engine/) now exists (Phase 1).", "pointers": ["runtime/cli/README.md", "runtime/engine/README.md", "architecture/system-overview.md"] },
-    { "question": "How many skills, workflows, artifacts exist?", "answer": "17 skills, 11 workflows, 31 artifact families.", "pointers": ["skills/index.json", "workflows/", "artifacts/registry/artifact-registry.json"] },
-    { "question": "Where is the Constitution and its principles?", "answer": "PROJECT_CONSTITUTION.md -- 8 principles (Artifact First, Single Responsibility, Human In The Loop, Audit Before Approval, No Self Approval, Traceable Decisions, Design System Reuse First, Technology Advisory Only).", "pointers": ["PROJECT_CONSTITUTION.md"] },
-    { "question": "Where do I find every user journey end to end?", "answer": "docs/user-experience/USER_JOURNEYS.md walks all 7 supported entry scenarios from raw intent to completion.", "pointers": ["docs/user-experience/USER_JOURNEYS.md", "docs/user-experience/SCENARIO_MATRIX.md"] },
-    { "question": "Where is documentation governance defined (naming, MD/JSON pairing, versioning)?", "answer": "docs/DOCUMENTATION_RULES.md.", "pointers": ["docs/DOCUMENTATION_RULES.md"] },
-    { "question": "Where is the Runtime Engine specified?", "answer": "runtime/engine/ -- ten modules (State Machine, Execution Context Store, Gate Engine, Event Router, Policy Engine, Validator, Artifact Lifecycle Manager, Execution Logger, Recovery Manager, Runtime API), plus canonical state/lifecycle/gate/approval/event/validation models. Specification only, no code.", "pointers": ["runtime/engine/README.md", "docs/system-map/RUNTIME_MAP.md"] },
-    { "question": "What does Runtime enforce vs. what does Orchestrator decide?", "answer": "Orchestrator decides workflow selection, skill sequencing, and conflict adjudication. Runtime validates legality, enforces contracts, manages execution state, and controls lifecycle/gate transitions -- it never decides, only permits or blocks what Orchestrator proposes.", "pointers": ["runtime/engine/ARCHITECTURE.md", "skills/orchestrator/RESPONSIBILITIES.md", "docs/system-map/RUNTIME_MAP.md"] },
-    { "question": "Which file is authoritative if project.manifest.json and runtime-state.json disagree?", "answer": "Runtime State wins for active execution; the Manifest wins for project configuration.", "pointers": ["runtime/engine/RUNTIME_STATE.md", "runtime/cli/project-manifest.md"] },
-    { "question": "How does the Runtime Engine specification change safely over time?", "answer": "runtime-governance/CHANGE_MANAGEMENT.md -- three change classifications (Patch/Minor/Major), a seven-stage lifecycle (Proposal through Release), an eight-area impact analysis, and four validation gates. No Runtime change is self-approved; a human always decides.", "pointers": ["runtime-governance/CHANGE_MANAGEMENT.md", "runtime-governance/README.md"] },
-    { "question": "Who owns Runtime architecture and who can approve a change to it?", "answer": "No skill and not Runtime itself -- the same human governance process that owns PROJECT_CONSTITUTION.md. Anyone may propose a change; only a human may approve one, per Constitution Section 6, extended to Runtime specifically.", "pointers": ["runtime-governance/README.md"] },
-    { "question": "What happens to old data when a Runtime schema changes?", "answer": "Backward compatibility and migration rules govern this -- Minor changes are additive-only and never invalidate prior records; Major changes require an explicit Migration plan, never a silent break. Migrations are always forward-only, never in-place edits.", "pointers": ["runtime-governance/COMPATIBILITY.md", "runtime-governance/MIGRATION.md"] },
-    { "question": "Where is the canonical list of Runtime modules, contracts, and schemas with their versions?", "answer": "runtime-governance/RUNTIME_REGISTRY.md -- one entry per module (10), contract (6), and schema (6), with required metadata modeled on the artifact registry's own pattern.", "pointers": ["runtime-governance/RUNTIME_REGISTRY.md"] }
+    {
+      "question": "Where is migration handled?",
+      "answer": "skills/orchestrator/DECISION_RULES.md's Existing Project Decision Point routes requested_scope: migration to the migration workflow.",
+      "pointers": [
+        "workflows/migration/",
+        "docs/workflows/migration.md",
+        "skills/technology-advisor/",
+        "skills/design-system-engineer/"
+      ]
+    },
+    {
+      "question": "Where is design system creation handled?",
+      "answer": "design-system-engineer engineers token/component/variable architecture once design-intelligence-analyzer establishes a mandate; runs standalone via the design-system-only workflow or within migration.",
+      "pointers": [
+        "skills/design-system-engineer/",
+        "docs/skills/design-system-engineer.md",
+        "workflows/design-system-only/",
+        "docs/workflows/design-system-only.md"
+      ]
+    },
+    {
+      "question": "Who owns prompts?",
+      "answer": "Two non-overlapping owners: prompt-engineer owns the product's own runtime AI-feature prompts (ai-prompt-engineering-package); design-prompt-generator owns prompts for external design/code-generation tools acting on this framework's own artifacts (design-generation-prompt and its 3 derivatives). Neither ever produces the other's artifact type.",
+      "pointers": [
+        "docs/skills/prompt-engineer.md",
+        "docs/skills/design-prompt-generator.md",
+        "skills/prompt-engineer/RESPONSIBILITIES.md"
+      ]
+    },
+    {
+      "question": "Who owns UX psychology?",
+      "answer": "ux-researcher, via the user-psychology-profile artifact (Mental Models, Cognitive Load, Decision-Making, Trust, Motivation, Emotional Journey, Behavioral Triggers, Friction) produced alongside ux-research-package.",
+      "pointers": [
+        "docs/skills/ux-researcher.md",
+        "artifacts/registry/artifact-registry.json (user-psychology-profile)"
+      ]
+    },
+    {
+      "question": "Which artifact represents brand?",
+      "answer": "brand-guidelines, owned by product-manager, produced alongside prd. Covers brand personality, voice, values, visual tone (advisory), and communication principles.",
+      "pointers": [
+        "docs/skills/product-manager.md",
+        "artifacts/registry/artifact-registry.json (brand-guidelines)"
+      ]
+    },
+    {
+      "question": "Where is localization handled?",
+      "answer": "localization-rules, owned by product-manager, produced alongside prd. Target languages, RTL/LTR, date/time/currency/number formats, localization-specific accessibility rules.",
+      "pointers": [
+        "docs/skills/product-manager.md",
+        "artifacts/registry/artifact-registry.json (localization-rules)"
+      ]
+    },
+    {
+      "question": "Where is an existing product/codebase analyzed?",
+      "answer": "existing-project-analyzer, invoked immediately after project-intake whenever project_type is existing_product/existing_design_system, before business-analyst.",
+      "pointers": [
+        "docs/skills/existing-project-analyzer.md",
+        "workflows/existing-product/"
+      ]
+    },
+    {
+      "question": "Where is a design audit handled?",
+      "answer": "requested_scope: product_audit on an existing-project entry terminates the existing-product workflow after existing-project-analysis -- no further step.",
+      "pointers": [
+        "skills/orchestrator/DECISION_RULES.md",
+        "docs/user-experience/USER_JOURNEYS.md (Scenario 5)"
+      ]
+    },
+    {
+      "question": "Where is AI workflow improvement handled?",
+      "answer": "requested_scope: ai_workflow_improvement reroutes directly to prompt-engineer, skipping business-analyst/product-manager/UX/UI, terminating at ai-prompt-engineering-package.",
+      "pointers": [
+        "skills/orchestrator/DECISION_RULES.md",
+        "docs/user-experience/USER_JOURNEYS.md (Scenario 7)"
+      ]
+    },
+    {
+      "question": "How does a raw human request first enter the system?",
+      "answer": "entry-layer/ converts free text into a recommended entry_request (never a decision); ai-team start persists it and hands off to ai-team init. project-intake always re-classifies regardless.",
+      "pointers": [
+        "entry-layer/README.md",
+        "entry-layer/DECISION_RULES.md",
+        "runtime/cli/CLI_REFERENCE.md"
+      ]
+    },
+    {
+      "question": "Where is the project's identity/state tracked?",
+      "answer": "project.manifest.json (owned by the CLI, Phase 0.5.5) -- identity, classification references, architecture references, capability configuration, coarse lifecycle summary. Never a Runtime state machine.",
+      "pointers": [
+        "runtime/cli/project-manifest.md",
+        "runtime/cli/schemas/project.manifest.schema.json"
+      ]
+    },
+    {
+      "question": "How does orchestrator pick a workflow?",
+      "answer": "project-intake classifies into one of 8 project types; orchestrator maps type to a default workflow, narrowed by explicit scope overrides or the Existing Project Decision Point.",
+      "pointers": [
+        "architecture/workflow-map.md",
+        "docs/system-map/WORKFLOW_MAP.md",
+        "skills/orchestrator/DECISION_RULES.md"
+      ]
+    },
+    {
+      "question": "What are the human approval gates?",
+      "answer": "Five Constitution Section 6 gates: after business-analysis, prd, ux-research-package, ux-decision-record, ui-specification. Every other artifact is self-review only (or additionally audited, never gated).",
+      "pointers": [
+        "PROJECT_CONSTITUTION.md Section 6",
+        "docs/concepts/governance-and-approval.md",
+        "docs/artifacts/ARTIFACT_CATALOG.md"
+      ]
+    },
+    {
+      "question": "Who checks quality before a human sees an artifact?",
+      "answer": "audit-agent, an independent second check against the producing skill's own review criteria, mandatory before any of the five gated artifacts reaches approval-agent.",
+      "pointers": [
+        "docs/skills/audit-agent.md",
+        "skills/_foundation/AUDIT_STANDARD.md"
+      ]
+    },
+    {
+      "question": "Who structures the human's approval decision?",
+      "answer": "approval-agent -- assembles a neutral approval-package, then structures the human's raw response into approval-decision. Never approves anything itself.",
+      "pointers": [
+        "docs/skills/approval-agent.md",
+        "skills/_foundation/APPROVAL_STANDARD.md"
+      ]
+    },
+    {
+      "question": "Where is version/change history tracked?",
+      "answer": "project-lifecycle-manager -- the system's persistent memory: MVP staging, versioning, change-request, decision-record, approval-log, across the whole project life.",
+      "pointers": [
+        "docs/skills/project-lifecycle-manager.md"
+      ]
+    },
+    {
+      "question": "Where does an approved UI specification get turned into an AI design instruction?",
+      "answer": "design-prompt-generator, once ui-specification reaches status: approved -- a non-gated transformation, wired into every workflow that reaches ui-specification except ux-only.",
+      "pointers": [
+        "docs/skills/design-prompt-generator.md"
+      ]
+    },
+    {
+      "question": "Where does the final delivery package get compiled?",
+      "answer": "project-delivery-generator, after a workflow's terminal artifact is ready -- compiles already-approved artifacts into project-delivery-package. Audited but never itself gated.",
+      "pointers": [
+        "docs/skills/project-delivery-generator.md",
+        "docs/user-guides/generating-a-delivery-package.md"
+      ]
+    },
+    {
+      "question": "What CLI commands exist?",
+      "answer": "5 categories -- Entry (start, intake), Bootstrap (init, create, install), Session (open, continue, status), Inspection (validate, doctor, workflows, artifacts, skills), Management (config, extensions, version, help). Specification only, not executable.",
+      "pointers": [
+        "runtime/cli/CLI_REFERENCE.md",
+        "docs/user-experience/COMMAND_EXPERIENCE.md"
+      ]
+    },
+    {
+      "question": "Is any of this actually runnable?",
+      "answer": "No. Every skill/workflow/CLI/entry-layer/runtime-engine document is a Markdown/JSON specification; Runtime (the executable layer) is not implemented, even though its full specification (runtime/engine/) now exists (Phase 1).",
+      "pointers": [
+        "runtime/cli/README.md",
+        "runtime/engine/README.md",
+        "architecture/system-overview.md"
+      ]
+    },
+    {
+      "question": "How many skills, workflows, artifacts exist?",
+      "answer": "17 skills, 11 workflows, 31 artifact families.",
+      "pointers": [
+        "skills/index.json",
+        "workflows/",
+        "artifacts/registry/artifact-registry.json"
+      ]
+    },
+    {
+      "question": "Where is the Constitution and its principles?",
+      "answer": "PROJECT_CONSTITUTION.md -- 8 principles (Artifact First, Single Responsibility, Human In The Loop, Audit Before Approval, No Self Approval, Traceable Decisions, Design System Reuse First, Technology Advisory Only).",
+      "pointers": [
+        "PROJECT_CONSTITUTION.md"
+      ]
+    },
+    {
+      "question": "Where do I find every user journey end to end?",
+      "answer": "docs/user-experience/USER_JOURNEYS.md walks all 7 supported entry scenarios from raw intent to completion.",
+      "pointers": [
+        "docs/user-experience/USER_JOURNEYS.md",
+        "docs/user-experience/SCENARIO_MATRIX.md"
+      ]
+    },
+    {
+      "question": "Where is documentation governance defined (naming, MD/JSON pairing, versioning)?",
+      "answer": "docs/DOCUMENTATION_RULES.md.",
+      "pointers": [
+        "docs/DOCUMENTATION_RULES.md"
+      ]
+    },
+    {
+      "question": "Where is the Runtime Engine specified?",
+      "answer": "runtime/engine/ -- ten modules (State Machine, Execution Context Store, Gate Engine, Event Router, Policy Engine, Validator, Artifact Lifecycle Manager, Execution Logger, Recovery Manager, Runtime API), plus canonical state/lifecycle/gate/approval/event/validation models. Specification only, no code.",
+      "pointers": [
+        "runtime/engine/README.md",
+        "docs/system-map/RUNTIME_MAP.md"
+      ]
+    },
+    {
+      "question": "What does Runtime enforce vs. what does Orchestrator decide?",
+      "answer": "Orchestrator decides workflow selection, skill sequencing, and conflict adjudication. Runtime validates legality, enforces contracts, manages execution state, and controls lifecycle/gate transitions -- it never decides, only permits or blocks what Orchestrator proposes.",
+      "pointers": [
+        "runtime/engine/ARCHITECTURE.md",
+        "skills/orchestrator/RESPONSIBILITIES.md",
+        "docs/system-map/RUNTIME_MAP.md"
+      ]
+    },
+    {
+      "question": "Which file is authoritative if project.manifest.json and runtime-state.json disagree?",
+      "answer": "Runtime State wins for active execution; the Manifest wins for project configuration.",
+      "pointers": [
+        "runtime/engine/RUNTIME_STATE.md",
+        "runtime/cli/project-manifest.md"
+      ]
+    },
+    {
+      "question": "How does the Runtime Engine specification change safely over time?",
+      "answer": "runtime-governance/CHANGE_MANAGEMENT.md -- three change classifications (Patch/Minor/Major), a seven-stage lifecycle (Proposal through Release), an eight-area impact analysis, and four validation gates. No Runtime change is self-approved; a human always decides.",
+      "pointers": [
+        "runtime-governance/CHANGE_MANAGEMENT.md",
+        "runtime-governance/README.md"
+      ]
+    },
+    {
+      "question": "Who owns Runtime architecture and who can approve a change to it?",
+      "answer": "No skill and not Runtime itself -- the same human governance process that owns PROJECT_CONSTITUTION.md. Anyone may propose a change; only a human may approve one, per Constitution Section 6, extended to Runtime specifically.",
+      "pointers": [
+        "runtime-governance/README.md"
+      ]
+    },
+    {
+      "question": "What happens to old data when a Runtime schema changes?",
+      "answer": "Backward compatibility and migration rules govern this -- Minor changes are additive-only and never invalidate prior records; Major changes require an explicit Migration plan, never a silent break. Migrations are always forward-only, never in-place edits.",
+      "pointers": [
+        "runtime-governance/COMPATIBILITY.md",
+        "runtime-governance/MIGRATION.md"
+      ]
+    },
+    {
+      "question": "Where is the canonical list of Runtime modules, contracts, and schemas with their versions?",
+      "answer": "runtime-governance/RUNTIME_REGISTRY.md -- one entry per module (10), contract (6), and schema (6), with required metadata modeled on the artifact registry's own pattern.",
+      "pointers": [
+        "runtime-governance/RUNTIME_REGISTRY.md"
+      ]
+    },
+    {
+      "question": "Where are historical governance reviews, decisions, and per-phase reports kept?",
+      "answer": "Organized under docs/ by category rather than left as loose root files: governance/constitution review reports in docs/governance/, recorded governance decisions and freeze declarations in docs/decisions/, release process/checklist and audits in docs/releases/, per-skill admission reports in docs/reports/, Public Documentation Hardening sub-phase reports in docs/phases/, and superseded/point-in-time material in docs/archive/. Live, in-progress phase reports for the current release arc are tracked separately under repository-root reports/.",
+      "pointers": [
+        "docs/governance/",
+        "docs/decisions/",
+        "docs/releases/",
+        "docs/reports/",
+        "docs/phases/",
+        "docs/archive/"
+      ]
+    }
   ]
 }

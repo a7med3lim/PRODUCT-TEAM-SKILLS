@@ -9,7 +9,7 @@
   "required_inputs": [
     "raw_user_request"
   ],
-  "governed_lifecycle_note": "No step in this workflow is a PROJECT_CONSTITUTION.md Section 8 gate — ai-prompt-engineering-package is self_review only (approval_required: false), same as its product-embedded invocation.",
+  "governed_lifecycle_note": "No step in this workflow is a PROJECT_CONSTITUTION.md Section 6 gate — ai-prompt-engineering-package is self_review only (approval_required: false), same as its product-embedded invocation.",
   "skills_involved": [
     "orchestrator",
     "project-intake",

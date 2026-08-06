@@ -353,7 +353,7 @@ in any of them. The three requested new scenarios are genuinely absent, not part
   and Runtime Phase 0.3 hardening work).
 - **Old gate definitions:** none found in force. A fresh search for "three gates"/"3 gates"
   repository-wide found only matches inside frozen historical reports (`reports/archive/AUDIT_REPORT.md`,
-  `docs/governance-wiring-plan.md`) and one false-positive text match
+  `docs/governance/governance-wiring-plan.md`) and one false-positive text match
   (`skills/_foundation/SKILL_STANDARD.md`'s "Constitution Principle 3 gates," which contains the
   substring "3 gates" but is not a gate-count claim) — all correctly inert.
 - **Wrong principle references:** the 55 corrections made in Runtime Phase 0.3 hold; a fresh

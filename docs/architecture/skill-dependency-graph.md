@@ -119,7 +119,7 @@ the graph acyclic and auditable: there's no hidden skill-to-skill channel to tra
 ## Ownership non-overlap
 
 Each skill's `RESPONSIBILITIES.md` lists explicit "→ owned by `<skill>`" pointers for adjacent
-concerns, so no two skills claim the same decision (`PROJECT_CONSTITUTION.md` Principle 4). The
+concerns, so no two skills claim the same decision (`PROJECT_CONSTITUTION.md` Principle 2). The
 clearest boundary cases in the graph above:
 
 - **`technology-advisor` recommends; `product-manager`/`ui-designer` decide.** `technology-advisor`

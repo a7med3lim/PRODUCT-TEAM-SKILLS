@@ -10,8 +10,8 @@
   Contract-only: no existing field was removed or renamed, and `WORKFLOW.md`/`DECISION_RULES.md`
   (execution logic) are unchanged — this skill does not yet actually perform the Constitution
   Check or emit this artifact in practice. Minor per the semver policy below (additive,
-  backward-compatible). See `docs/orchestrator-migration-impact-report.md` for the deferred
-  execution-logic work this sets up, and `docs/orchestrator-contract-phase3.4.1-report.md` for
+  backward-compatible). See `docs/reports/orchestrator-migration-impact-report.md` for the deferred
+  execution-logic work this sets up, and `docs/reports/orchestrator-contract-phase3.4.1-report.md` for
   this change's own record.
 - **0.1.0** (Phase 2 — Core Skills Intelligence): Initial full authoring of all 18 skill files,
   `templates/`, and `examples/`. Establishes the workflow-selection logic for all six canonical

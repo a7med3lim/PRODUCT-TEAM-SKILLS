@@ -30,7 +30,7 @@ packaging layer. Producing it did not touch:
 - `PROJECT_CONSTITUTION.md`
 - any `INPUT_SCHEMA.json` / `OUTPUT_SCHEMA.json`
 - `package-manifest.json`, `skills/index.json`, or any `skill-manifest.json`
-- `docs/installation/`, `docs/skills-system/`, or `docs/release/project-workspace-model.md`
+- `docs/installation/`, `docs/skills-system/`, or `docs/releases/project-workspace-model.md`
 
 Every claim in `runtime/` cites those existing files as the governing source of truth and
 describes, in specification form only, the layer that would sit on top of them.
@@ -49,7 +49,7 @@ Start with [`architecture.md`](./architecture.md) for the end-to-end pipeline (U
 | [`runtime-components.md`](./runtime-components.md) | The 10 runtime components (Runtime Adapter, Package Loader, Skill Loader, Workflow Loader, Artifact Manager, Workspace Generator, Approval Manager, Execution Context, Output Writer, History Manager) — purpose, inputs, outputs, dependencies, failure conditions, recovery strategy for each. |
 | [`runtime-adapters.md`](./runtime-adapters.md) | What a Runtime Adapter is in general, and how the tool-specific adapters under `runtime/claude/`, `runtime/chatgpt/`, `runtime/cursor/`, `runtime/gemini/` differ, backed by `runtime/shared/`. |
 | [`error-handling.md`](./error-handling.md) | Cross-cutting failure modes (missing input, schema validation failure, approval timeout, adapter incompatibility) and how the runtime components above are specified to respond. |
-| [`workspace-generator.md`](./workspace-generator.md) | The full `projects/<product-name>/` folder layout a runtime would materialize — the union of `docs/release/project-workspace-model.md`'s artifact-to-folder mapping and the operational folders (`approvals/`, `history/`, `logs/`, `exports/`) this phase adds. |
+| [`workspace-generator.md`](./workspace-generator.md) | The full `projects/<product-name>/` folder layout a runtime would materialize — the union of `docs/releases/project-workspace-model.md`'s artifact-to-folder mapping and the operational folders (`approvals/`, `history/`, `logs/`, `exports/`) this phase adds. |
 | [`future-cli.md`](./future-cli.md) | What a command-line entry point to this runtime would do, phrased throughout as *not yet implemented*. |
 | [`compatibility-matrix.md`](./compatibility-matrix.md) | Which runtime components and adapter behaviors are specified as available, partial, or unsupported per AI tool. |
 
@@ -68,8 +68,8 @@ that tool is specified to perform file loading, prompt acceptance, and output st
 ## Relationship to Existing Documentation
 
 `runtime/` does not replace or restate `docs/installation/`, `docs/skills-system/`, or
-`docs/release/project-workspace-model.md`. Where those documents describe *what a user does* or
+`docs/releases/project-workspace-model.md`. Where those documents describe *what a user does* or
 *what a recommended layout looks like*, `runtime/` describes *what a host application would need
 to implement* to make those user-facing behaviors actually happen. `workspace-generator.md`
-explicitly cites `docs/release/project-workspace-model.md` as its prior, artifact-to-folder
+explicitly cites `docs/releases/project-workspace-model.md` as its prior, artifact-to-folder
 mapping source of truth rather than re-deriving it.

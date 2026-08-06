@@ -4,14 +4,14 @@
 
 The authoritative catalog of every artifact family produced within the AI Product Team Skills
 System. Every artifact ships as a `<name>.md` + `<name>.json` pair (§5 of the shared conventions
-— see `PROJECT_CONSTITUTION.md` principle 3). This registry is descriptive of skills that already
+— see `PROJECT_CONSTITUTION.md` principle 1). This registry is descriptive of skills that already
 exist; it does not itself grant a skill the authority to produce an artifact — that authority
 lives in the producing skill's `OUTPUT_CONTRACT.md`/`OUTPUT_SCHEMA.json`.
 
 Every entry below carries five governance metadata fields, mirrored in
 `artifacts/registry/artifact-registry.json`: `approval_required`, `audit_required`, `blocking`,
 `review_stage` (`self_review` | `audit_agent_review` | `none`), and `approval_stage`
-(`human_approval` | `none`). These are derived from `PROJECT_CONSTITUTION.md` Section 8's five
+(`human_approval` | `none`). These are derived from `PROJECT_CONSTITUTION.md` Section 6's five
 named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.json` — see
 `architecture/artifact-flow.md`.
 
@@ -160,7 +160,7 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
 - **Description:** Problem analysis, business goals, stakeholders, risks, and opportunities.
 - **Governance:** approval_required: true · audit_required: true · blocking: true ·
   review_stage: audit_agent_review · approval_stage: human_approval — one of the five
-  `PROJECT_CONSTITUTION.md` Section 8 gates.
+  `PROJECT_CONSTITUTION.md` Section 6 gates.
 
 ## product-manager artifacts
 
@@ -175,7 +175,7 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
   acceptance criteria. Files ship as `PRD.md` / `PRD.json`.
 - **Governance:** approval_required: true · audit_required: true · blocking: true ·
   review_stage: audit_agent_review · approval_stage: human_approval — one of the five
-  `PROJECT_CONSTITUTION.md` Section 8 gates.
+  `PROJECT_CONSTITUTION.md` Section 6 gates.
 
 ### brand-guidelines
 
@@ -216,7 +216,7 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
   synthesized from upstream artifacts (no live primary research).
 - **Governance:** approval_required: true · audit_required: true · blocking: true ·
   review_stage: audit_agent_review · approval_stage: human_approval — one of the five
-  `PROJECT_CONSTITUTION.md` Section 8 gates.
+  `PROJECT_CONSTITUTION.md` Section 6 gates.
 
 ### user-psychology-profile
 
@@ -245,7 +245,7 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
   states).
 - **Governance:** approval_required: true · audit_required: true · blocking: true ·
   review_stage: audit_agent_review · approval_stage: human_approval — one of the five
-  `PROJECT_CONSTITUTION.md` Section 8 gates.
+  `PROJECT_CONSTITUTION.md` Section 6 gates.
 
 ## ui-designer artifacts
 
@@ -260,7 +260,7 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
   — always traceable to `design-intelligence-report`, never invented.
 - **Governance:** approval_required: true · audit_required: true · blocking: true ·
   review_stage: audit_agent_review · approval_stage: human_approval — one of the five
-  `PROJECT_CONSTITUTION.md` Section 8 gates.
+  `PROJECT_CONSTITUTION.md` Section 6 gates.
 
 ### figma-hand-off-package
 
@@ -292,7 +292,7 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
   traceability, and ownership-boundary checks. Advisory only — never a binding verdict.
 - **Governance:** approval_required: false · audit_required: false · blocking: false ·
   review_stage: self_review · approval_stage: none — `audit-report` is itself an internal
-  governance artifact, not one of the five Section 8 gated artifacts.
+  governance artifact, not one of the five Section 6 gated artifacts.
 
 ## approval-agent artifacts
 
@@ -336,7 +336,7 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
   `skills/orchestrator/OUTPUT_CONTRACT.md`, `ARTIFACT_RULES.md`, and `skill-manifest.json`'s
   `artifact_governance.constitution-check` field.
 - **Description:** A pre-flight, per-project record that the selected workflow places a human
-  approval gate at every artifact `PROJECT_CONSTITUTION.md` Section 8 requires one for (Business
+  approval gate at every artifact `PROJECT_CONSTITUTION.md` Section 6 requires one for (Business
   Analysis, Product Management, UX Research, UX Architecture, UI Specification). Does not
   evaluate artifact content — see `skills/_foundation/CONSTITUTION_CHECK_STANDARD.md` for the
   full definition and its boundary against `audit-agent`/`approval-agent`.
@@ -347,10 +347,10 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
 
 ## design-prompt-generator artifacts
 
-> Added per `docs/design-prompt-generator-impact-report.md` (Phase 4.1) and
-> `docs/design-prompt-generator-implementation-report.md` (Phase 4.1.2), as an additive extension
-> to the frozen v1.0 skill roster (`docs/architecture-freeze-declaration.md`), per
-> `PROJECT_CONSTITUTION.md` Section 9/Section 10. Wired into `skills/orchestrator/WORKFLOW.md` Step
+> Added per `docs/reports/design-prompt-generator-impact-report.md` (Phase 4.1) and
+> `docs/reports/design-prompt-generator-implementation-report.md` (Phase 4.1.2), as an additive extension
+> to the frozen v1.0 skill roster (`docs/decisions/architecture-freeze-declaration.md`), per
+> `PROJECT_CONSTITUTION.md` Section 7/Section 8. Wired into `skills/orchestrator/WORKFLOW.md` Step
 > 6.8 and every `workflows/*/workflow.json` that already includes `design-prompt-generator`.
 > Expanded from one artifact to four (three conditional) per the Design Prompt Generator First-
 > Class Capability architecture task — see `reports/archive/design-prompt-generator-capability-expansion.md`.
@@ -372,7 +372,7 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
   vendor-agnostic core that the three artifacts below always derive from.
 - **Governance:** approval_required: false · audit_required: false · blocking: false ·
   review_stage: self_review · approval_stage: none — a mechanical transformation of
-  already-approved `ui-specification` content, not itself a new Constitution Section 8 decision
+  already-approved `ui-specification` content, not itself a new Constitution Section 6 decision
   gate; it is reviewed as part of the Figma Hand-Off package's own review.
 
 ### figma-design-prompt (conditional)
@@ -425,11 +425,11 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
 
 ## project-delivery-generator artifacts
 
-> Added per `docs/project-delivery-layer-impact-analysis.md` (Phase 4.2.1),
-> `docs/project-delivery-layer-governance-decision.md` (Phase 4.2.2),
-> `docs/project-delivery-generator-implementation-plan.md` (Phase 4.2.3), and
-> `docs/project-delivery-generator-implementation-report.md` (Phase 4.2.4), as an additive
-> extension to the frozen v1.0 skill roster, per `PROJECT_CONSTITUTION.md` Section 9/Section 10.
+> Added per `docs/reports/project-delivery-layer-impact-analysis.md` (Phase 4.2.1),
+> `docs/decisions/project-delivery-layer-governance-decision.md` (Phase 4.2.2),
+> `docs/reports/project-delivery-generator-implementation-plan.md` (Phase 4.2.3), and
+> `docs/reports/project-delivery-generator-implementation-report.md` (Phase 4.2.4), as an additive
+> extension to the frozen v1.0 skill roster, per `PROJECT_CONSTITUTION.md` Section 7/Section 8.
 
 ### project-delivery-package
 
@@ -447,8 +447,8 @@ named gates and the matching `lifecycle_stages` in each `workflows/*/workflow.js
   the registry to combine `audit_required: true` with `approval_required: false`: the underlying
   content was already approved at its own source gate (no re-approval needed), but an independent
   `audit-agent` pass specifically verifies the Executive Summary section's traceability, per the
-  approved governance decision (`docs/project-delivery-layer-governance-decision.md`, Section 4).
-  Not a new Constitution Section 8 gate.
+  approved governance decision (`docs/decisions/project-delivery-layer-governance-decision.md`, Section 4).
+  Not a new Constitution Section 6 gate.
 
 ## existing-project-analyzer artifacts
 

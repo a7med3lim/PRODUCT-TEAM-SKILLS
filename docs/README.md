@@ -43,9 +43,20 @@ purpose/audience/entry-point table covering every area below.
 - [`docs/troubleshooting/`](./troubleshooting/README.md) — common issues and how to resolve them.
 - [`docs/skills-system/`](./skills-system/README.md) — packaging/distribution layer: what a skill
   is, how skills communicate, install methods, agent discovery.
-- [`docs/release/`](./release/release-readiness-report.md) — release audits.
-- [`docs/constitution-archive/`](./constitution-archive/) — superseded Constitution amendment
-  proposals, preserved for historical record.
+- [`docs/governance/`](./governance/) — governance and constitution review reports, wiring plans,
+  and readiness assessments from prior hardening phases.
+- [`docs/decisions/`](./decisions/) — recorded governance decisions and architecture freeze
+  declarations for skill/layer admissions.
+- [`docs/releases/`](./releases/RELEASE_PROCESS.md) — the live release process and checklist, plus
+  historical release-readiness and hand-off audits.
+- [`docs/reports/`](./reports/) — per-skill impact, implementation, and completeness reports from
+  prior admission and hardening phases.
+- [`docs/phases/`](./phases/) — sub-phase reports from the Public Documentation Hardening
+  (Phase 5.2) effort.
+- [`docs/archive/`](./archive/) — superseded Constitution amendment proposals
+  ([`constitution-archive/`](./archive/constitution-archive/)), a point-in-time repository
+  snapshot ([`repository-snapshot/`](./archive/repository-snapshot/)), and a historical skill
+  audit ([`skill-audit/`](./archive/skill-audit/)), preserved for historical record.
 
 ## Repository-Root References
 

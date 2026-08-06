@@ -9,8 +9,8 @@ Version: 0.1.0
   Summary synthesis, Approved Requirements, UX Documentation, UI Specification, Design Prompt,
   Figma Handoff, Decisions History, Approval History, and a required Version Manifest. Added as an
   additive extension to the frozen v1.0 foundation per `PROJECT_CONSTITUTION.md` Section 9/Section
-  10, following the impact analysis (`docs/project-delivery-layer-impact-analysis.md`, Phase
-  4.2.1) and governance decision (`docs/project-delivery-layer-governance-decision.md`, Phase
+  10, following the impact analysis (`docs/reports/project-delivery-layer-impact-analysis.md`, Phase
+  4.2.1) and governance decision (`docs/decisions/project-delivery-layer-governance-decision.md`, Phase
   4.2.2). Scoped explicitly to avoid overlap with `business-analyst`, `product-manager`,
   `ux-researcher`, `ux-architect`, `ui-designer`, `design-prompt-generator`, `technology-advisor`,
   `design-intelligence-analyzer` (content origination), `audit-agent` (independent audit — this

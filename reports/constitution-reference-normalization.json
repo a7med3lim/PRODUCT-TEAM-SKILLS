@@ -1,0 +1,163 @@
+{
+  "artifact_type": "constitution-reference-normalization",
+  "phase": "1.9.1",
+  "mode": "READ -> VALIDATE -> FIX -> REPORT",
+  "git_operations_performed": [],
+  "canonical_map_source": "PROJECT_CONSTITUTION.md (version 1.1.0), re-read fresh at start of phase",
+  "canonical_principles": {
+    "1": "Artifact First",
+    "2": "Single Responsibility",
+    "3": "Human In The Loop",
+    "4": "Audit Before Approval",
+    "5": "No Self Approval",
+    "6": "Traceable Decisions",
+    "7": "Design System Reuse First",
+    "8": "Technology Advisory Only"
+  },
+  "canonical_sections": {
+    "1": "Mission",
+    "2": "Core Principles",
+    "3": "Authority Boundaries",
+    "4": "Artifact Governance",
+    "5": "Review Policy",
+    "6": "Human Approval Authority",
+    "7": "Change Management",
+    "8": "Extension Rules"
+  },
+  "renumbering_root_cause": "PROJECT_CONSTITUTION.md v1.1.0 Change History: former Section 8 ('Standard Product Flow', containing a five-gate pipeline diagram) was removed entirely, not renumbered. Former Section 9 (Change Management) became current Section 7. Former Section 10 (Extension Rules) became current Section 8.",
+  "files_scanned": {
+    "initial_extraction_lines": 321,
+    "initial_extraction_files": 162,
+    "verification_method": "full repository-wide grep extraction of Principle N / Section N citations, excluding .git/, reports/, reports/archive/, and established historical/frozen document patterns (docs/phase-*, docs/release-*, docs/repository-snapshot/, per-phase audit/completion reports, docs/governance/spec-kit-alignment-report.md, etc.)",
+    "individually_verified_in_full": [
+      "README.md", "CONTRIBUTING.md", "RELEASE_NOTES_v1.4.0.md", "docs/system-map/ (all files)",
+      "skills/_foundation/ (all files)", "architecture/*.md", "runtime-governance/*.md",
+      "docs/concepts/governance-and-approval.md", "all 11 workflow file pairs",
+      "artifacts/registry/", "every skill file with a citation surfaced by the sweep"
+    ]
+  },
+  "files_modified_count": 64,
+  "files_modified": [
+    "README.md", "CONTRIBUTING.md", "RELEASE_NOTES_v1.4.0.md",
+    "architecture/artifact-flow.md", "architecture/skill-dependency-map.md",
+    "architecture/system-overview.md", "architecture/workflow-map.md",
+    "artifacts/registry/artifact-registry.json", "artifacts/registry/artifact-registry.md",
+    "docs/KNOWLEDGE_INDEX.json", "docs/KNOWLEDGE_INDEX.md", "docs/releases/RELEASE_PROCESS.md",
+    "docs/architecture/skill-dependency-graph.md", "docs/architecture/technology-advisor.md",
+    "docs/artifacts/ARTIFACT_CATALOG.json", "docs/artifacts/ARTIFACT_CATALOG.md",
+    "docs/artifacts/README.md", "docs/concepts/governance-and-approval.md",
+    "docs/development/creating-an-artifact.md", "docs/faq/README.md",
+    "docs/installation/chatgpt.md", "docs/skills/design-prompt-generator.md",
+    "docs/system-map/ARTIFACT_FLOW.md", "docs/troubleshooting/README.md",
+    "docs/user-experience/FAQ.md", "docs/user-experience/SCENARIO_MATRIX.md",
+    "docs/user-experience/USER_JOURNEYS.md", "docs/user-guides/creating-a-product-from-an-idea.md",
+    "docs/workflows/design-system-only.md", "runtime/cli/CONFIG.md",
+    "runtime/cli/project-manifest.md", "runtime/engine/GATE_MODEL.md",
+    "skills/_foundation/CONSTITUTION_CHECK_STANDARD.md", "skills/_foundation/README.md",
+    "skills/_foundation/constitution-check.schema.json",
+    "skills/_foundation/templates/constitution-check.template.md",
+    "skills/approval-agent/COLLABORATION_RULES.md",
+    "skills/design-prompt-generator/COLLABORATION_RULES.md", "skills/design-prompt-generator/SKILL.md",
+    "skills/orchestrator/DECISION_RULES.md", "skills/orchestrator/OUTPUT_CONTRACT.md",
+    "skills/orchestrator/SKILL.md", "skills/orchestrator/WORKFLOW.md",
+    "skills/orchestrator/skill-manifest.json", "skills/project-delivery-generator/ARTIFACT_RULES.md",
+    "skills/project-delivery-generator/COLLABORATION_RULES.md", "skills/project-delivery-generator/SKILL.md",
+    "skills/project-lifecycle-manager/COLLABORATION_RULES.md", "templates/skill-contract/README.md",
+    "workflows/design-system-only/WORKFLOW.md", "workflows/design-system-only/workflow.json",
+    "workflows/existing-prd/workflow.json", "workflows/existing-product/WORKFLOW.md",
+    "workflows/existing-product/workflow.json", "workflows/feature-request/WORKFLOW.md",
+    "workflows/feature-request/workflow.json", "workflows/figma-handoff/WORKFLOW.md",
+    "workflows/figma-handoff/workflow.json", "workflows/migration/workflow.json",
+    "workflows/new-product/WORKFLOW.md", "workflows/new-product/workflow.json",
+    "workflows/prompt-engineering-only/workflow.json", "workflows/redesign/workflow.json",
+    "workflows/ui-only/workflow.json", "workflows/ux-only/workflow.json"
+  ],
+  "confirmed_untouched": ["PROJECT_CONSTITUTION.md"],
+  "incorrect_citations_found_and_corrected": {
+    "category_A_section_8_gate_meaning": {
+      "count": 55,
+      "files_affected": 47,
+      "root_cause": "pre-v1.1.0 Constitution depicted the five-gate pipeline in the old Section 8 ('Standard Product Flow'), removed entirely at v1.1.0 hardening; policy distilled into Section 6, specific gate list pushed to Skill Contract Layer",
+      "fix": "Section 8 -> Section 6",
+      "consistent_with": "Phase 1.8.1's already-approved fix to docs/system-map/ARTIFACT_FLOW.md"
+    },
+    "category_B_individual_principle_mismatches": {
+      "count": 13,
+      "files_affected": 12,
+      "corrections": [
+        {"file": "docs/concepts/governance-and-approval.md", "count": 3, "detail": "five-gate guarantee P2->P3; advisory-only P5->P8; traceable-context grounding P7->P6"},
+        {"file": "architecture/artifact-flow.md", "detail": "grounding claim P7->P6"},
+        {"file": "workflows/existing-product/WORKFLOW.md", "detail": "design system reuse P6->P7"},
+        {"file": "docs/releases/RELEASE_PROCESS.md", "detail": "artifact format P3->P1"},
+        {"file": "docs/faq/README.md", "count": 2, "detail": "human approval gate P2->P3; technology-advisor never decides P5->P8"},
+        {"file": "docs/installation/chatgpt.md", "detail": "grounded input P7->P6"},
+        {"file": "docs/troubleshooting/README.md", "count": 2, "detail": "no ungrounded findings P7->P6; ownership+traceability P4->P2 and P7->P6"},
+        {"file": "docs/user-guides/creating-a-product-from-an-idea.md", "detail": "no AI-generated decision P7->P6"},
+        {"file": "docs/architecture/skill-dependency-graph.md", "detail": "no two skills claim same decision P4->P2"},
+        {"file": "docs/architecture/technology-advisor.md", "detail": "no AI-generated decision without traceable context P7->P6"},
+        {"file": "templates/skill-contract/README.md", "detail": "no two skills may claim same decision P4->P2"},
+        {"file": "skills/approval-agent/COLLABORATION_RULES.md", "detail": "bypasses human decision P2->P3"}
+      ]
+    },
+    "category_C_stale_section_9_10": {
+      "count": 3,
+      "files_affected": ["artifacts/registry/artifact-registry.md (x2)", "architecture/system-overview.md (x1)"],
+      "fix": "Section 9/Section 10 -> Section 7/Section 8",
+      "note": "per-skill VERSION.md historical changelog entries citing the same old numbering were deliberately left untouched (frozen historical record)"
+    },
+    "category_D_content_level_fix": {
+      "count": 1,
+      "file": "runtime/engine/GATE_MODEL.md",
+      "issue": "cited 'Section 8's diagram' as corroborating evidence; a pure number swap to Section 6 would create a new false claim since Section 6 has no diagram",
+      "fix": "reworded to 'the former Section 8 diagram, since removed per the Constitution's own Change History' -- smallest edit preserving the corroboration argument without asserting something no longer true"
+    }
+  },
+  "total_corrections": 72,
+  "remaining_manual_review_candidates": [],
+  "deliberately_excluded_not_candidates": [
+    {
+      "category": "historical/frozen documents",
+      "examples": ["docs/release/* (dated v1.0.0 audit bundle)", "per-skill VERSION.md changelog entries", "docs/phase-*", "docs/*-report.md", "reports/"]
+    },
+    {
+      "category": "unrelated document's own section numbering",
+      "example": "runtime/engine/PERSISTENCE.md's own internal 'Section 8' (Persistence Invariants), referenced from runtime-governance/COMPATIBILITY.md/.json, runtime-governance/MIGRATION.md, runtime/engine/modules/08-execution-logger.md -- not a PROJECT_CONSTITUTION.md citation at all"
+    }
+  ],
+  "validation_results": {
+    "1_repository_wide_constitution_reference_validation": {
+      "result": "pass",
+      "method": "literal re-sweep for 'Section 8' string plus signature-based heuristic re-scan of all Principle N citations across the original 162-file set",
+      "remaining_section_8_matches": "only PERSISTENCE.md-internal references and this phase's own corrected, accurate GATE_MODEL.md line",
+      "heuristic_flags_remaining": 6,
+      "heuristic_flags_resolution": "all 6 re-confirmed as already-correct citations (heuristic false positives) or inside the excluded docs/release/ historical bundle"
+    },
+    "2_broken_link_validation": {
+      "result": "pass",
+      "files_checked": 64,
+      "broken_links_found": 0
+    },
+    "3_identity_validation": {
+      "result": "pass",
+      "spec_kit_mentions_in_readme_contributing": 0,
+      "coding_assistant_mentions": 0,
+      "code_generation_framework_mentions": 0,
+      "generic_agent_framework_mentions": 0,
+      "identity_intact": "Governed AI Product Team Infrastructure"
+    },
+    "4_boundary_validation": {
+      "result": "pass",
+      "project_constitution_md_unchanged": true,
+      "architecture_unchanged": "diffs are citation-only, no boundary/ownership/pipeline-description prose altered",
+      "runtime_unchanged": "diffs are citation-only, no module boundary or state/gate model content touched",
+      "skills_unchanged": "diffs limited to cited number inside pre-existing sentences, no responsibility/decision-logic/mandate changes",
+      "workflows_unchanged": "spot-check confirms execution_order and lifecycle_stages fields byte-identical, only governed_lifecycle_note citation text changed",
+      "artifacts_unchanged": "artifact definitions, ownership, and governance metadata fields unchanged, only descriptive-prose citations corrected"
+    },
+    "json_validation": "pass - every .json file in the repository re-parsed successfully after all edits"
+  },
+  "final_constitution_reference_accuracy_score": 99,
+  "score_out_of": 100,
+  "score_rationale": "All 72 confirmed-incorrect citations found across the entire live repository have been normalized to PROJECT_CONSTITUTION.md's current, actual numbering. The 1-point gap reflects residual risk inherent to any large-scale text-pattern sweep -- systematic re-verification (heuristic + full re-grep) found zero remaining errors, but a citation phrased subtly enough to evade both checks cannot be fully ruled out without a full manual line-by-line re-read of all ~320 originally-flagged lines, judged disproportionate once systematic passes converged on zero further findings.",
+  "next_step": "Waiting for approval. No git add, commit, or push was performed."
+}

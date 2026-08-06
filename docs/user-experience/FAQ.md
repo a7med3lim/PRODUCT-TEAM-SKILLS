@@ -96,7 +96,7 @@ review/correct the recommendation via `ai-team intake` before anything is create
 
 **Q: Why do some scenarios (Migration, Design Audit, Prompt Engineering) have no approval gate?**
 A: Only artifacts on the New Product/Existing Product Improvement path reach a
-Constitution-mandated gate (`PROJECT_CONSTITUTION.md` Section 8). The other scenarios are
+Constitution-mandated gate (`PROJECT_CONSTITUTION.md` Section 6). The other scenarios are
 intentionally narrower or advisory-only (e.g. a technology recommendation, per Constitution
 Principle 8, Technology Advisory Only) — see `SCENARIO_MATRIX.md`'s "Human Checkpoints" column and
 its reading note on what "None" actually means.

@@ -5,7 +5,7 @@ in `workflows/<workflow-id>/WORKFLOW.md` + `workflow.json`; `orchestrator`'s own
 sequence lives in `skills/orchestrator/WORKFLOW.md` and `DECISION_RULES.md`.
 
 Every `workflows/*/workflow.json` file implements the governed flow specified by
-`PROJECT_CONSTITUTION.md` Section 8 — five gates where applicable (four for `feature-request`,
+`PROJECT_CONSTITUTION.md` Section 6 — five gates where applicable (four for `feature-request`,
 one for `ui-only`, none for `figma-handoff`), each preceded by an Audit Agent pass and facilitated
 by `approval-agent`. `orchestrator`'s own execution logic implements the matching sequence: a
 Constitution Check before Workflow Execution begins (`orchestrator/WORKFLOW.md` Step 0), and the
@@ -60,7 +60,7 @@ it. See `entry-layer/DECISION_RULES.md`'s Decision Boundary.
    fails, `orchestrator` falls back to the type-appropriate default workflow and tells the human
    why).
 4. **Constitution Check.** Once a workflow is selected and `workflow-plan` is instantiated,
-   `orchestrator` validates its gate list against `PROJECT_CONSTITUTION.md` Section 8 and records
+   `orchestrator` validates its gate list against `PROJECT_CONSTITUTION.md` Section 6 and records
    a `constitution-check` artifact (see `skill-dependency-map.md`'s "Constitution Check" section;
    `orchestrator/WORKFLOW.md` Step 0). A `pass` result allows the first domain-skill assignment
    to proceed; a `fail` result blocks execution and escalates to the human.
@@ -97,7 +97,7 @@ preceding artifact.
 
 ## Per-Gate Governed Flow
 
-Per `PROJECT_CONSTITUTION.md` Section 8, every gate runs the following seven-stage flow:
+Per `PROJECT_CONSTITUTION.md` Section 6, every gate runs the following seven-stage flow:
 
 ```
 Artifact Creation
@@ -187,7 +187,7 @@ Approval History, Version Manifest). This step:
   `feature-request`, `ui-only`, `figma-handoff`. **Not wired into `existing-prd` or `ux-only`** in
   Phase 4.2.4 — `ux-only` never reaches `ui-specification`/`figma-hand-off-package`, and
   `existing-prd` was not included in the approved governance decision's analyzed workflow set; see
-  `docs/project-delivery-generator-implementation-report.md` for the disclosed scoping decision.
+  `docs/reports/project-delivery-generator-implementation-report.md` for the disclosed scoping decision.
 
 See `skill-dependency-map.md`'s "Project Delivery Generator" section for the full dependency
 detail.

@@ -19,7 +19,7 @@ v1.4.0 covers Phases 0.4 through 1.4.3, built on top of the unchanged v1.3.1 arc
   `prompt-engineering-only` — plus a `requested_scope` decision point on the orchestrator's
   existing-project path that reroutes to `migration` when appropriate.
 - **Artifacts: 22 → 31.** New artifact families for the three new skills, each shipping both
-  `.md` and `.json` projections per Principle 3.
+  `.md` and `.json` projections per Principle 1 — Artifact First.
 - **Project types: 6 → 8.** `design_system_only` and `prompt_engineering_request` added to the
   canonical `project_type` enum, each scoped only to the skills actually invoked with that value
   (verified per-skill against `workflows/*/workflow.json`'s `skills_involved`).

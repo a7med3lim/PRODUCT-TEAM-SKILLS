@@ -147,8 +147,8 @@ their schema and track `status` transitions, but invents no new artifact shape.
 ### 10. Project Workspace — new-but-derivative
 
 **Specified in [`workspace-generator.md`](./workspace-generator.md), building on
-`docs/release/project-workspace-model.md`.** Once an artifact pair exists, it needs a place to
-live for the duration of (and after) a project run. `docs/release/project-workspace-model.md`
+`docs/releases/project-workspace-model.md`.** Once an artifact pair exists, it needs a place to
+live for the duration of (and after) a project run. `docs/releases/project-workspace-model.md`
 already documents a recommended, non-mandatory `projects/<product-name>/` layout mapping each
 folder to the artifacts that belong in it. `workspace-generator.md` is this phase's fuller,
 runtime-operational view: it takes that layout as its artifact-to-folder mapping source of truth
@@ -179,5 +179,5 @@ Workspace's `figma-hand-off/` folder (or exported as a bundle — see `exports/`
 | Orchestrator | No | `skills/orchestrator/SKILL.md`, `WORKFLOW.md`, `DECISION_RULES.md` |
 | Skills | No | each skill's 20 canonical contract files |
 | Artifacts | No | `artifacts/registry/artifact-registry.md` / `.json` |
-| Project Workspace | Partly (builds on existing) | `docs/release/project-workspace-model.md`, `runtime/workspace-generator.md` |
+| Project Workspace | Partly (builds on existing) | `docs/releases/project-workspace-model.md`, `runtime/workspace-generator.md` |
 | Figma Hand-Off | No | `skills/ui-designer/ARTIFACT_RULES.md`, `WORKFLOW.md`, `templates/figma-hand-off/` |

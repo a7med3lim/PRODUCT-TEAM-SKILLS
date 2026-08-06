@@ -81,10 +81,10 @@ The 10 components, in the order they participate in a run:
 
 | | |
 |---|---|
-| **Purpose** | Materializes the `projects/<product-name>/` folder structure that holds a project run's artifacts, extending `docs/release/project-workspace-model.md`'s recommended layout with runtime-operational folders. Full specification: [`workspace-generator.md`](./workspace-generator.md). |
-| **Inputs** | The project name/id (from `project-context`); the set of artifacts produced so far (from the Artifact Manager); `docs/release/project-workspace-model.md`'s folder-to-artifact mapping. |
+| **Purpose** | Materializes the `projects/<product-name>/` folder structure that holds a project run's artifacts, extending `docs/releases/project-workspace-model.md`'s recommended layout with runtime-operational folders. Full specification: [`workspace-generator.md`](./workspace-generator.md). |
+| **Inputs** | The project name/id (from `project-context`); the set of artifacts produced so far (from the Artifact Manager); `docs/releases/project-workspace-model.md`'s folder-to-artifact mapping. |
 | **Outputs** | A folder tree per `workspace-generator.md`, with each validated artifact pair placed in the folder its registry entry maps to. |
-| **Dependencies** | Artifact Manager (only validated artifacts are placed); `docs/release/project-workspace-model.md` as the artifact-to-folder mapping source of truth. Feeds the Output Writer (target paths) and the History Manager (`versions`/`history` folders). |
+| **Dependencies** | Artifact Manager (only validated artifacts are placed); `docs/releases/project-workspace-model.md` as the artifact-to-folder mapping source of truth. Feeds the Output Writer (target paths) and the History Manager (`versions`/`history` folders). |
 | **Failure Conditions** | The target filesystem/storage location is not writable; two artifacts claim the same folder slot (e.g. a second `prd` before the first is superseded); the project name collides with an existing, differently-structured workspace. |
 | **Recovery Strategy** | On a non-writable target, the Runtime Adapter's fallback (surface content directly to the user) applies. On a folder collision from a new artifact version, defer to the History Manager to move the superseded version into `versions/` before writing the new one, rather than overwriting in place. On a project-name collision, require an explicit human decision (new project vs. continue existing) before writing anything. |
 

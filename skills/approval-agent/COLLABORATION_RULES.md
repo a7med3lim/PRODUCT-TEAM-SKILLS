@@ -35,6 +35,6 @@
 ## Human-in-the-loop touchpoints
 - This entire skill *is* a human-in-the-loop touchpoint: every invocation either assembles a
   package for a human or captures their response — there is no path through this skill that
-  bypasses an actual human decision, per Constitution Principle 2.
+  bypasses an actual human decision, per Constitution Principle 3.
 - approval-agent never proceeds past `approval-package` to `approval-decision` without a genuine
   `human_response` present in the input.

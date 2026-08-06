@@ -19,7 +19,7 @@ and is not listed in `skills/index.json`'s roster) — it is the shared rulebook
 | [`HANDOFF_STANDARD.md`](HANDOFF_STANDARD.md) | How one skill's work becomes another skill's input — always mediated by `orchestrator`. |
 | [`VERSIONING_STANDARD.md`](VERSIONING_STANDARD.md) | Semver rules at three levels: skill contract, artifact instance, and system package. |
 | [`REFERENCES.md`](REFERENCES.md) | Reference philosophy by domain category — real, named practice only, no fabricated citations. |
-| [`CONSTITUTION_CHECK_STANDARD.md`](CONSTITUTION_CHECK_STANDARD.md) + [`constitution-check.schema.json`](constitution-check.schema.json) | The `constitution-check` artifact (Phase 3.1 governance layer, per `docs/spec-kit-alignment-report.md`): a pre-flight, per-project record that a selected workflow's gate list satisfies `PROJECT_CONSTITUTION.md` Section 8. Provisional — not yet wired into `orchestrator`'s own contract or execution logic (see the standard's "Remaining Gaps"). |
+| [`CONSTITUTION_CHECK_STANDARD.md`](CONSTITUTION_CHECK_STANDARD.md) + [`constitution-check.schema.json`](constitution-check.schema.json) | The `constitution-check` artifact (Phase 3.1 governance layer, per `docs/governance/spec-kit-alignment-report.md`): a pre-flight, per-project record that a selected workflow's gate list satisfies `PROJECT_CONSTITUTION.md` Section 6. Provisional — not yet wired into `orchestrator`'s own contract or execution logic (see the standard's "Remaining Gaps"). |
 
 ## Relationship to Existing Documents
 

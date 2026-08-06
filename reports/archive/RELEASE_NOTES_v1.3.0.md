@@ -47,7 +47,7 @@ all of which was designed, reviewed, and reported on in Phase 4.2 (`docs/project
 | Orchestrator | ✅ `handoff_targets` includes `project-delivery-generator`; `WORKFLOW.md` diff is additive-only (+35 lines, 0 removed). |
 | Constitution | ✅ `PROJECT_CONSTITUTION.md` — zero diff. |
 | JSON validity | ✅ Every `.json` file in the repository parses cleanly. |
-| git status | ✅ Reviewed before commit — see `docs/release-v1.3.0-report.md` for the exact file scope. |
+| git status | ✅ Reviewed before commit — see `docs/releases/release-v1.3.0-report.md` for the exact file scope. |
 
 ## Scope Note
 

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "report": "project-delivery-generator-implementation-plan",
+  "phase": "4.2.3",
+  "mode": "read_only_planning_only",
+  "basis": "Operationalizes docs/decisions/project-delivery-layer-governance-decision.md (Phase 4.2.2) and docs/reports/project-delivery-layer-impact-analysis.md (Phase 4.2.1). Invents no new governance.",
+  "current_repository_state_at_planning_time": { "skills": 13, "artifacts": 21, "workflows": 8 },
+  "required_new_files": {
+    "skill_directory": "skills/project-delivery-generator/",
+    "core_files": ["README.md","SKILL.md","IDENTITY.md","MISSION.md","RESPONSIBILITIES.md","CAPABILITIES.md","INPUT_CONTRACT.md","INPUT_SCHEMA.json","OUTPUT_CONTRACT.md","OUTPUT_SCHEMA.json","DECISION_RULES.md","COLLABORATION_RULES.md","MEMORY_RULES.md","ARTIFACT_RULES.md","REVIEW_CRITERIA.md","QUALITY_CHECKLIST.md","THINKING_FRAMEWORK.md","WORKFLOW.md","VERSION.md","skill-manifest.json"],
+    "core_files_count": 20,
+    "subdirectories_required": ["examples", "references", "templates"],
+    "total_minimum_files": 25,
+    "structural_precedent": "skills/design-prompt-generator/",
+    "new_documentation_output": ["docs/reports/project-delivery-generator-implementation-plan.md", "docs/reports/project-delivery-generator-implementation-plan.json"],
+    "no_other_new_file_required": true
+  },
+  "required_repository_changes": [
+    { "area": "skills/", "change_type": "additive_new_directory", "detail": "skills/project-delivery-generator/" },
+    { "area": "skills/index.json", "change_type": "additive_edit", "detail": "New entry in skills array; default_team inclusion is an implementation-time judgment call" },
+    { "area": "skills/orchestrator/skill-manifest.json", "change_type": "additive_edit", "detail": "Append project-delivery-generator to handoff_targets" },
+    { "area": "skills/orchestrator/WORKFLOW.md", "change_type": "additive_edit", "detail": "New numbered sub-step documenting invocation timing, likely under Section 9 (Complete)" },
+    { "area": "artifacts/registry/artifact-registry.json", "change_type": "additive_edit", "detail": "One new entry: project-delivery-package" },
+    { "area": "artifacts/registry/artifact-registry.md", "change_type": "additive_edit", "detail": "Matching human-readable section" },
+    { "area": "workflows/*/workflow.json", "change_type": "additive_edit", "detail": "One new non-gated terminal step appended per workflow, 6-8 files depending on scoping decision" },
+    { "area": "workflows/*/WORKFLOW.md", "change_type": "additive_edit", "detail": "Matching prose description per workflow" },
+    { "area": "architecture/*.md", "change_type": "additive_edit", "detail": "Skill count 13->14, artifact count 21->22, new skill/artifact documented in all four files" },
+    { "area": "package-manifest.json", "change_type": "additive_edit", "detail": "available_skills 13->14" }
+  ],
+  "no_deletion_or_destructive_modification_required": true,
+  "skill_foundation_contract_requirements": {
+    "constitution_section_10_elements_required": ["Mission", "Responsibilities with explicit non-responsibilities", "Inputs", "Outputs", "Artifact ownership", "Review rules", "Handoff rules", "Approval rules"],
+    "all_eight_must_be_fully_specified_at_admission": true,
+    "responsibilities_out_of_scope_pointers_must_resolve_to_real_skills": true,
+    "review_criteria_traceability_criterion_must_be_specific_and_citable": true,
+    "output_schema_version_manifest_and_completeness_metadata_must_be_required_not_optional": true
+  },
+  "artifact_registry_changes": {
+    "new_entry": {
+      "name": "project-delivery-package",
+      "owner_skill": "project-delivery-generator",
+      "producer": "project-delivery-generator",
+      "consumers": ["human", "project-lifecycle-manager"],
+      "version": "1.0",
+      "schema_location": "skills/project-delivery-generator/OUTPUT_SCHEMA.json",
+      "description": "A human-facing, version-manifested compilation of already-approved artifacts (Executive Summary, Approved Requirements, UX Documentation, UI Specification, Design Prompt, Figma Handoff, Decisions History, Approval History) for one project or MVP-stage delivery scope.",
+      "approval_required": false,
+      "audit_required": true,
+      "blocking": false,
+      "review_stage": "audit_agent_review",
+      "approval_stage": "none"
+    },
+    "values_source": "carried forward verbatim from Phase 4.2.2 Section 5, no new reasoning performed in this plan",
+    "registry_count_change": "21 -> 22",
+    "existing_artifacts_requiring_change": "none"
+  },
+  "workflow_changes": {
+    "strategy": "one new, additive, non-gated terminal step appended after each workflow's current final step; no existing step split required",
+    "per_workflow": [
+      { "workflow": "new-product", "current_terminal": "ui-designer -> figma-hand-off-package", "new_step": "project-delivery-generator -> project-delivery-package, next_step: complete" },
+      { "workflow": "existing-prd", "current_terminal": "same shape", "new_step": "same additive new step", "note": "not explicitly named in Phase 4.2.2's 6 analyzed workflows - flagged as an open scoping question" },
+      { "workflow": "existing-product", "current_terminal": "same shape", "new_step": "same additive new step" },
+      { "workflow": "redesign", "current_terminal": "same shape", "new_step": "same additive new step" },
+      { "workflow": "feature-request", "current_terminal": "project-lifecycle-manager (ungated)", "new_step": "project-delivery-generator -> project-delivery-package", "open_question": "ordering relative to project-lifecycle-manager's existing version-bump step not decided - implementation must decide explicitly" },
+      { "workflow": "ui-only", "current_terminal": "ui-designer -> figma-hand-off-package", "new_step": "project-delivery-generator -> project-delivery-package (necessarily partial)" },
+      { "workflow": "figma-handoff", "current_terminal": "ui-designer -> figma-hand-off-package", "new_step": "project-delivery-generator -> project-delivery-package" },
+      { "workflow": "ux-only", "current_terminal": "n/a - terminates before ui-specification", "new_step": "not analyzed by Phase 4.2.2 - open question whether to include (more partial) delivery package or exclude entirely" }
+    ],
+    "gate_count_changes": "none anywhere - every new step is non-gated"
+  },
+  "orchestrator_changes": {
+    "skill_manifest_json": "append project-delivery-generator to handoff_targets; no other field changes needed",
+    "workflow_md": "one new additive invocation-timing sub-step, likely under Section 9 (Complete); must explicitly avoid conflating non-gated with non-audited, since this skill's output IS routed to audit-agent unlike design-prompt-generator's",
+    "decision_rules_md": "no change required - introduces no new mandatory gate, consistent with Phase 4.2.2 Section 6's no-new-authority finding"
+  },
+  "architecture_documentation_changes": [
+    { "file": "system-overview.md", "change": "13-Skill Roster -> 14-Skill Roster; add roster item 14; 21->22 artifact families; update Pipeline Shape prose; bump Documentation Currency revision" },
+    { "file": "skill-dependency-map.md", "change": "extend Core Chain diagram with final project-delivery-generator -> project-delivery-package segment; add dedicated section explicitly noting audit_required:true status; add Dependency Table row; add Ownership Non-Overlap bullet" },
+    { "file": "workflow-map.md", "change": "add 'Project Delivery Generator: A Non-Gated, Audited Transformation Step' dedicated section; update Full vs Partial Workflows prose" },
+    { "file": "artifact-flow.md", "change": "21->22 artifact families; extend Flow Diagram with new terminal segment; add to non-numbered artifact list; add Grounding Chains bullet noting the audit-agent check" }
+  ],
+  "validation_checklist_for_future_implementation": [
+    "JSON validation - all new/updated JSON files parse cleanly",
+    "Foundation Contract compliance - all 20 required files + 3 subdirectories present",
+    "Artifact ownership uniqueness - no collision with 21 existing artifact names",
+    "Skill responsibility conflict check - named only in its own RESPONSIBILITIES.md",
+    "Gate count preservation - all workflows retain exact current gate counts (5/5/5/5/4/4/1/0)",
+    "Constitution compatibility - PROJECT_CONSTITUTION.md and DECISION_RULES.md untouched, no Section 8 gate added",
+    "Freeze compatibility - all 13 existing skills show zero diff beyond additive registry/index/manifest/architecture touches",
+    "Governance value fidelity - implemented registry entry matches Section 4 exactly, no drift",
+    "Orchestrator awareness - handoff_targets includes new skill; WORKFLOW.md documents invocation timing; no new DECISION_RULES.md rule incorrectly added",
+    "Documentation synchronization - all four architecture/*.md files, both registry files, skills/index.json/package-manifest.json counts updated consistently (14 skills, 22 artifacts), zero stale 13/21 references remaining",
+    "Executive Summary traceability spot-check - worked example demonstrates every claim citing a real source field"
+  ],
+  "migration_risks": [
+    { "risk": "workflow_scoping_ambiguity", "description": "ux-only and existing-prd were not explicitly named in Phase 4.2.2's 6 analyzed workflows.", "mitigation": "Explicitly surfaced here rather than silently assumed; implementation must decide and document." },
+    { "risk": "feature_request_step_ordering", "description": "Whether project-delivery-generator runs before or after project-lifecycle-manager's version-bump step is undecided.", "mitigation": "Flagged explicitly as an implementation-time decision, not assumed either way." },
+    { "risk": "audit_required_implemented_as_human_gate_by_mistake", "description": "First artifact with audit_required:true + approval_required:false; an implementer following the more common pattern could mistakenly add a human gate.", "mitigation": "WORKFLOW.md text must explicitly avoid conflating audited with gated; validation checklist's governance-value-fidelity item catches this." },
+    { "risk": "executive_summary_criterion_vagueness", "description": "A loosely-written traceability criterion would defeat the audit_required:true safeguard's purpose.", "mitigation": "Criterion must be specific and checkable, not aspirational." },
+    { "risk": "partial_package_silent_incompleteness", "description": "Optional (rather than required) completeness metadata could let a partial package omit sections without signaling intentionality.", "mitigation": "Field must be required at schema level." },
+    { "risk": "version_manifest_omission", "description": "A loosely-implemented (free-text) version manifest would break the change-visibility/rollback mechanics Phase 4.2.2 relies on.", "mitigation": "Field must be structured and required." },
+    { "risk": "documentation_completeness_gaps_repeating", "description": "This repository has twice already had to catch stale/incomplete registry notes after the fact (constitution-check, approval-decision, found in Phase 4.1.8).", "mitigation": "All eight Section 10 elements must be specified fully at admission time, not incrementally." }
+  ],
+  "migration_risks_blocking": false,
+  "final_verdict": "READY FOR IMPLEMENTATION",
+  "final_verdict_rationale": "Every governance question this plan depends on was already resolved in Phase 4.2.2, and this plan translates each decision into a concrete, file-by-file, additive change list with no ambiguity left unflagged. The two genuine open items (ux-only/existing-prd workflow scoping, feature-request's step ordering) are narrow, explicit implementation-time decisions this repository's established discipline already handles well, mirroring how Phase 4.1.3.2 resolved equivalent scoping questions for design-prompt-generator directly during implementation."
+}

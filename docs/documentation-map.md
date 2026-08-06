@@ -55,6 +55,20 @@ Extend System
 | Examples | Pointer to the full worked example scenarios | New and existing users | [`docs/examples/README.md`](./examples/README.md) |
 | Contributing | Navigation between process rules and technical guides | Contributors | [`docs/contributing/README.md`](./contributing/README.md) |
 
+## Historical & Governance Record
+
+These areas hold point-in-time reports and decisions from prior phases of this project — not part
+of the Core Journey above, but organized and discoverable rather than left as loose root files.
+
+| Area | Purpose | Audience | Entry Point |
+|---|---|---|---|
+| Governance | Constitution/governance review reports, wiring plans, readiness assessments | Contributors, governance reviewers | [`docs/governance/`](./governance/) |
+| Decisions | Recorded governance decisions and architecture freeze declarations | Contributors, governance reviewers | [`docs/decisions/`](./decisions/) |
+| Releases | Live release process/checklist, plus historical release-readiness and hand-off audits | Contributors, release managers | [`docs/releases/RELEASE_PROCESS.md`](./releases/RELEASE_PROCESS.md) |
+| Reports | Per-skill impact, implementation, and completeness reports from prior admission phases | Contributors | [`docs/reports/`](./reports/) |
+| Phases | Sub-phase reports from the Public Documentation Hardening (Phase 5.2) effort | Contributors | [`docs/phases/`](./phases/) |
+| Archive | Superseded Constitution proposals, a repository snapshot, and a historical skill audit | Contributors | [`docs/archive/`](./archive/) |
+
 ## Related Documentation
 
 - [`README.md`](../README.md) — the repository root, whose Documentation Index links every area

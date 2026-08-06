@@ -62,7 +62,7 @@ never invents an execution instruction; see `DECISION_RULES.md`.
 - `orchestrator` is responsible for routing `design-generation-prompt` to `ui-designer`, which
   places its content into the Figma Hand-Off package's `00-ai-design-instructions` stage — this
   does not change `ui-designer`'s existing ownership of that package, per
-  `docs/design-prompt-generator-impact-report.md`'s Section 2 ownership-conflict resolution.
+  `docs/reports/design-prompt-generator-impact-report.md`'s Section 2 ownership-conflict resolution.
 - `orchestrator` routes `figma-design-prompt` to Figma AI/MCP workflows (and to `ui-designer` as an
   optional supplement, never a replacement), `implementation-context` to the requested external
   AI coding tool, and `component-generation-guide` to the requested external AI UI generator — see

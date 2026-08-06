@@ -20,4 +20,4 @@
 **{{PASS / FAIL}}**
 
 ## Failure Reason (if FAIL)
-{{Which required Constitution Section 8 gate is missing from the gate list above, or "n/a" if PASS.}}
+{{Which required Constitution Section 6 gate is missing from the gate list above, or "n/a" if PASS.}}

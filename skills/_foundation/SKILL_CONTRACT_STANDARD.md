@@ -29,7 +29,7 @@ The full machine-checkable schema lives alongside this document at
 **Amendment note (Skill Contract Migration v1.0):** `quality_checks` was originally drafted here as
 an object (`{"review_criteria": ..., "quality_checklist": ...}`). During the migration pass that
 brought all twelve existing skills onto this contract (see
-`docs/SKILL-CONTRACT-MIGRATION-REPORT.md`), it was changed to an array of filenames — simpler to
+`docs/reports/SKILL-CONTRACT-MIGRATION-REPORT.md`), it was changed to an array of filenames — simpler to
 populate consistently across twelve manifests and equally sufficient, since the containing
 directory (`skills/<skill_id>/`) is always implicit. `skill-contract.schema.json` reflects the
 array form; this is the authoritative shape going forward.
@@ -39,7 +39,7 @@ array form; this is the authoritative shape going forward.
 The twelve skills in this repository (`orchestrator` through `approval-agent`) originally shipped
 manifests written against an earlier, narrower shape: `name` (used as the id), `role`,
 `description`, `inputs`, `outputs`, `next_skills`, `compatible_agents`, `references`. The Skill
-Contract Migration (see `docs/SKILL-CONTRACT-MIGRATION-REPORT.md`) upgraded every one of them —
+Contract Migration (see `docs/reports/SKILL-CONTRACT-MIGRATION-REPORT.md`) upgraded every one of them —
 but **additively**: every legacy field was kept, byte-for-byte, and every v1.0 field was added
 alongside it in the same file. No legacy field was renamed or removed, per the migration's
 explicit compatibility rule. The conceptual correspondence between old and new fields (useful for

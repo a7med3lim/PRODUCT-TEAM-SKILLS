@@ -78,7 +78,7 @@
       "type": "array",
       "items": { "type": "string" },
       "minItems": 1,
-      "description": "Filenames of this skill's own review documents (e.g. ['REVIEW_CRITERIA.md', 'QUALITY_CHECKLIST.md']), resolved relative to skills/<skill_id>/. Array form adopted in the v1.0 migration pass (see docs/SKILL-CONTRACT-MIGRATION-REPORT.md) in place of the object form originally drafted here."
+      "description": "Filenames of this skill's own review documents (e.g. ['REVIEW_CRITERIA.md', 'QUALITY_CHECKLIST.md']), resolved relative to skills/<skill_id>/. Array form adopted in the v1.0 migration pass (see docs/reports/SKILL-CONTRACT-MIGRATION-REPORT.md) in place of the object form originally drafted here."
     },
     "handoff_targets": {
       "type": "array",

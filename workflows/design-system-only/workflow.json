@@ -22,7 +22,7 @@
   "required_inputs": [
     "raw_user_request"
   ],
-  "governed_lifecycle_note": "No step in this workflow is a PROJECT_CONSTITUTION.md Section 8 gate — design-intelligence-report and design-system-specification are both non-gated (self_review only, approval_required: false) per the artifact registry. project-intake carries stages 1, 2, 7 only.",
+  "governed_lifecycle_note": "No step in this workflow is a PROJECT_CONSTITUTION.md Section 6 gate — design-intelligence-report and design-system-specification are both non-gated (self_review only, approval_required: false) per the artifact registry. project-intake carries stages 1, 2, 7 only.",
   "skills_involved": [
     "orchestrator",
     "project-intake",
@@ -69,7 +69,7 @@
     }
   ],
   "human_approval_points": [],
-  "human_approval_points_note": "None — neither design-intelligence-report nor design-system-specification is a Constitution Section 8 gate. A human may still read either artifact; no workflow step blocks on that reading.",
+  "human_approval_points_note": "None — neither design-intelligence-report nor design-system-specification is a Constitution Section 6 gate. A human may still read either artifact; no workflow step blocks on that reading.",
   "generated_artifacts": [
     "project-context",
     "design-intelligence-report",

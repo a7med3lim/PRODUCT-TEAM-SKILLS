@@ -19,11 +19,11 @@ routes to `ui-only` (or a full workflow) instead.
 - The raw user request with explicit hand-off packaging scope.
 - An approved `ui-specification` for this `project_id`.
 
-## Governed Lifecycle (per `docs/governance-wiring-plan.md` Section 2)
+## Governed Lifecycle (per `docs/governance/governance-wiring-plan.md` Section 2)
 
 **This workflow adds no new human-approval gate** — per the wiring plan, "`figma-handoff` needs no
 change." Its packaging step produces `figma-hand-off-package`, not `ui-specification`, so it does
-not match the Constitution Section 8 gate list at all. That step, and `design-prompt-generator`'s
+not match the Constitution Section 6 gate list at all. That step, and `design-prompt-generator`'s
 step before it, each carry a minimal `lifecycle_stages` notation (Skill Execution → Self Review →
 Next Skill Handoff — stages 1, 2, and 7 only) for consistency with the other seven workflows'
 documentation — neither Approval Agent Package, Human Approval Gate, nor Project Lifecycle

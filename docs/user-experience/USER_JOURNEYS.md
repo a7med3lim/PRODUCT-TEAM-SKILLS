@@ -62,7 +62,7 @@ condensed table form of the same 7 journeys.
    `audit-report`, `approval-package`, `approval-decision`, `project-delivery-package`.
 8. **Approval Points** — after `business-analysis`, after `prd`, after `ux-research-package`,
    after `ux-decision-record`, after `ui-specification` (the five Constitution-mandated gates,
-   `PROJECT_CONSTITUTION.md` Section 8).
+   `PROJECT_CONSTITUTION.md` Section 6).
 9. **Completion** — `project-delivery-package` produced; `project.manifest.json`'s
    `lifecycle_summary` reflects the final `current_phase`/`last_completed_milestone`.
 
@@ -114,7 +114,7 @@ condensed table form of the same 7 journeys.
 7. **Artifacts Produced** — `technology-recommendation`, `design-system-specification`.
 8. **Approval Points** — none (`workflows/migration/workflow.json`'s `human_approval_points` is
    empty — a deliberately non-gated, advisory-output workflow; see
-   `PROJECT_CONSTITUTION.md` Section 8's gate list for why migration output — a technology
+   `PROJECT_CONSTITUTION.md` Section 6's gate list for why migration output — a technology
    recommendation — is advisory rather than gated, per Constitution Principle 8, Technology
    Advisory Only).
 9. **Completion** — migration plan delivered; no `project-delivery-package` (out of this

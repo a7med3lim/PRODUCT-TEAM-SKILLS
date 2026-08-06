@@ -6,14 +6,14 @@ Audit Escalation rule — decision rules only. `WORKFLOW.md`'s numbered process 
 by this revision; the rules below are not yet reflected in `WORKFLOW.md`'s step-by-step sequence
 (e.g. there is no "Step 0" there yet, and Step 6 still describes presenting artifacts directly to
 the human). That is deliberate and tracked separately — see
-`docs/orchestrator-migration-impact-report.md` Section 2 (items 4 and 5) and Section 6 (Migration
+`docs/reports/orchestrator-migration-impact-report.md` Section 2 (items 4 and 5) and Section 6 (Migration
 Order, step 5).
 
 ## Constitution Check (pre-flight, before workflow execution begins)
 
 - **IF** `orchestrator` has selected a workflow for the project (per `Workflow selection`, below)
   **THEN**, before assigning `project-intake` or any other skill, it validates the selected
-  workflow's gate list against `PROJECT_CONSTITUTION.md` Section 8's five named gates (Business
+  workflow's gate list against `PROJECT_CONSTITUTION.md` Section 6's five named gates (Business
   Analysis, Product Management, UX Research, UX Architecture, UI Specification) and records the
   result as a `constitution-check` artifact, per `skill-manifest.json`'s
   `artifact_governance.constitution-check` (owner: `orchestrator`; `approval_required: false`;

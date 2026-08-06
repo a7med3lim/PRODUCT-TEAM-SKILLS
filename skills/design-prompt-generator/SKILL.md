@@ -22,7 +22,7 @@ default, so the capability stays vendor-neutral unless a specific target is name
 
 ## When this skill is invoked
 `orchestrator` invokes `design-prompt-generator` after `ui-specification` reaches
-`status: "approved"` — see `docs/design-prompt-generator-workflow-impact.md` for the recommended
+`status: "approved"` — see `docs/reports/design-prompt-generator-workflow-impact.md` for the recommended
 workflow placement (this phase does not modify any `workflow.json`; wiring is a separate,
 not-yet-authorized change).
 
@@ -146,7 +146,7 @@ downstream skill's dispute, e.g. `ui-designer` disputing a source citation, rais
 handling." Full definitions: `skills/_foundation/REVIEW_STANDARD.md`.
 
 ### Audit Process
-Not a Constitution Section 8 gated artifact by default (see `docs/design-prompt-generator-impact-report.md`
+Not a Constitution Section 6 gated artifact by default (see `docs/reports/design-prompt-generator-impact-report.md`
 Section 3) — `audit-agent` may still be routed to it by `orchestrator` on the same terms as any
 other artifact, per `skills/_foundation/AUDIT_STANDARD.md`, if a workflow wiring decision later
 requires it.
@@ -157,6 +157,6 @@ This skill never hands its artifact to another skill directly. It always returns
 `skills/_foundation/HANDOFF_STANDARD.md`.
 
 ### Human Approval Requirements
-Not a standalone Constitution Section 8 gate. Its artifact is reviewed as part of, or ahead of,
+Not a standalone Constitution Section 6 gate. Its artifact is reviewed as part of, or ahead of,
 the Figma Hand-Off package's own human review — see
-`docs/design-prompt-generator-workflow-impact.md` for the recommended (not yet wired) placement.
+`docs/reports/design-prompt-generator-workflow-impact.md` for the recommended (not yet wired) placement.

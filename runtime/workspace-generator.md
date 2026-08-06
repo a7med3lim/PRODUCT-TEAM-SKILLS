@@ -6,9 +6,9 @@ materialize on disk for a single project run, and which future component would b
 for writing into each folder. No script, template engine, or CLI implementing any of this exists
 in this repository today.
 
-## Relationship to `docs/release/project-workspace-model.md`
+## Relationship to `docs/releases/project-workspace-model.md`
 
-[`docs/release/project-workspace-model.md`](../docs/release/project-workspace-model.md) is the
+[`docs/releases/project-workspace-model.md`](../docs/releases/project-workspace-model.md) is the
 existing, prior documentation of a recommended `projects/<product-name>/` layout, written during
 Phase 3.5. It remains the **source of truth for the artifact-to-folder mapping** of the folders it
 already covers: `project-context/`, `business/`, `product/`, `ux/`, `ui/`, `design-system/`,
@@ -56,7 +56,7 @@ runtime-operational folders this phase specifies on top of it.
 Every folder below states which runtime component (per
 [`runtime-components.md`](./runtime-components.md)) is specified to write into it, and — for the
 ten folders inherited from Phase 3.5 — which skill produces the underlying artifact per
-[`docs/release/project-workspace-model.md`](../docs/release/project-workspace-model.md) and
+[`docs/releases/project-workspace-model.md`](../docs/releases/project-workspace-model.md) and
 [`artifacts/registry/artifact-registry.md`](../artifacts/registry/artifact-registry.md).
 
 | Folder | Contents | Producing skill(s) | Writing runtime component |
@@ -117,7 +117,7 @@ single artifact. It is specified to hold a chronological log of every `task-assi
 orchestrator issued and every `project-status` snapshot emitted as the project progressed —
 the two orchestrator artifacts that, per `artifacts/registry/artifact-registry.md`, are
 "working/coordination artifacts consumed live during a run" and are explicitly called out in
-`docs/release/project-workspace-model.md` as not having a dedicated folder in the Phase 3.5 model.
+`docs/releases/project-workspace-model.md` as not having a dedicated folder in the Phase 3.5 model.
 `history/` is the runtime-operational home Phase 3.5 anticipated but did not name. The **History
 Manager** runtime component writes this folder — per `runtime-components.md`, it is "the
 runtime-side counterpart to `project-lifecycle-manager`'s persistent ledger," and `task-assignment`
@@ -151,7 +151,7 @@ than a new runtime component in its own right.
 ## What This Document Does Not Do
 
 It does not add, rename, or remove any folder from
-`docs/release/project-workspace-model.md`'s recommended layout; it does not create a `projects/`
+`docs/releases/project-workspace-model.md`'s recommended layout; it does not create a `projects/`
 folder in this repository (per that document's "Explicitly Not a Repo Change" section, which
 applies equally here); and it does not claim any of the above is implemented — the Workspace
 Generator, Output Writer, Approval Manager, History Manager, and Export action are all specified

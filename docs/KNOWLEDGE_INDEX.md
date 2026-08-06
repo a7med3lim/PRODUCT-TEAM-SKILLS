@@ -80,9 +80,9 @@ project-intake classifies into one of 8 project types; orchestrator maps type to
 
 ### What are the human approval gates?
 
-Five Constitution Section 8 gates: after business-analysis, prd, ux-research-package, ux-decision-record, ui-specification. Every other artifact is self-review only (or additionally audited, never gated).
+Five Constitution Section 6 gates: after business-analysis, prd, ux-research-package, ux-decision-record, ui-specification. Every other artifact is self-review only (or additionally audited, never gated).
 
-**See:** `PROJECT_CONSTITUTION.md Section 8`, `docs/concepts/governance-and-approval.md`, `docs/artifacts/ARTIFACT_CATALOG.md`
+**See:** `PROJECT_CONSTITUTION.md Section 6`, `docs/concepts/governance-and-approval.md`, `docs/artifacts/ARTIFACT_CATALOG.md`
 
 ### Who checks quality before a human sees an artifact?
 
@@ -191,6 +191,12 @@ Backward compatibility and migration rules govern this -- Minor changes are addi
 runtime-governance/RUNTIME_REGISTRY.md -- one entry per module (10), contract (6), and schema (6), with required metadata modeled on the artifact registry's own pattern.
 
 **See:** `runtime-governance/RUNTIME_REGISTRY.md`
+
+### Where are historical governance reviews, decisions, and per-phase reports kept?
+
+Organized under `docs/` by category rather than left as loose root files: governance/constitution review reports in `docs/governance/`, recorded governance decisions and freeze declarations in `docs/decisions/`, release process/checklist and audits in `docs/releases/`, per-skill admission reports in `docs/reports/`, Public Documentation Hardening sub-phase reports in `docs/phases/`, and superseded/point-in-time material in `docs/archive/`. Live, in-progress phase reports for the current release arc are tracked separately under repository-root `reports/`.
+
+**See:** `docs/governance/`, `docs/decisions/`, `docs/releases/`, `docs/reports/`, `docs/phases/`, `docs/archive/`
 
 ## Related Documentation
 

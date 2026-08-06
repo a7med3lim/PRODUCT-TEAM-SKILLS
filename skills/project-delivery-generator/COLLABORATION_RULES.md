@@ -36,7 +36,7 @@
   mapping.
 
 ## Human-in-the-loop touchpoints
-- This skill does not itself sit at a Constitution Section 8 human approval gate — its own
+- This skill does not itself sit at a Constitution Section 6 human approval gate — its own
   artifact carries `approval_required: false`. It IS routed to `audit-agent` (its own
   `audit_required: true`), which is a distinct, non-human-approval check.
 - A human reviewing the delivered package sees each section's actual approval status/version

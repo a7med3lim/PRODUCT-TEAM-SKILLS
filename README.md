@@ -30,13 +30,13 @@ into a real product workflow: **Product → UX → UI → Handoff**.
   mistakes compound silently. This system gives every decision an owner.
 - **AI-generated design tends to invent.** Tokens, components, and UX patterns get pulled from
   nowhere with no traceability. Here, nothing is invented without grounding — see
-  [`PROJECT_CONSTITUTION.md`](PROJECT_CONSTITUTION.md) principle 7.
+  [`PROJECT_CONSTITUTION.md`](PROJECT_CONSTITUTION.md) principle 6.
 - **Teams already have design systems.** Most AI design tools ignore that and start from a blank
   canvas every time. This system audits and reuses an existing design system before ever
-  proposing a new one (principle 6).
+  proposing a new one (principle 7).
 - **AI shouldn't ship decisions unsupervised.** Every major artifact — the PRD, the UX structure,
   the UI specification — passes through an explicit human approval gate before the next skill
-  builds on it (principle 2).
+  builds on it (principle 3).
 - **Frameworks shouldn't lock you into one vendor.** This is plain Markdown and JSON — no
   proprietary runtime. Any model that can read text and follow instructions can run it.
 
@@ -54,12 +54,12 @@ into a real product workflow: **Product → UX → UI → Handoff**.
 - **Independent audit before every human approval**: `audit-agent` runs an evidence-cited pass on
   each of the five gated artifacts before `approval-agent` ever assembles a package for the human.
 - **Every artifact ships as `.md` + `.json`** — human-readable and machine-readable, always in
-  sync (principle 3).
+  sync (principle 1).
 - **Grounded design intelligence**: four analysis modes (audit, recovery, foundation creation,
   strategy) so visual/UX decisions are always traceable to a real source.
 - **Advisory-only technology guidance**: `technology-advisor` recommends, it never decides —
   `product-manager`/`ui-designer` hold that authority, and the decision is always recorded
-  (principle 5).
+  (principle 8).
 - **Full project lifecycle tracking**: staged MVPs, versioned artifacts, change requests, and a
   persistent decision/approval ledger via `project-lifecycle-manager`.
 - **Figma Hand-Off package**: a 9-stage, build-ready deliverable populated straight from an
@@ -71,17 +71,51 @@ into a real product workflow: **Product → UX → UI → Handoff**.
 
 ## Architecture Overview
 
+A request passes through seven layers before it becomes a delivered artifact:
+
 ```
-Product → UX → UI → Handoff
+User Intent
+    ↓
+Entry Layer
+    ↓
+CLI Layer
+    ↓
+Orchestrator
+    ↓
+Runtime Engine
+    ↓
+Skills
+    ↓
+Artifacts
 ```
 
-`orchestrator` classifies the request (via `project-intake`), selects a workflow, and sequences
-the remaining skills. `business-analyst` and `product-manager` own Product; `ux-researcher` and
-`ux-architect` own UX; `ui-designer` owns UI and the Handoff package.
-`design-intelligence-analyzer` and `technology-advisor` feed in as needed, and
-`project-lifecycle-manager` tracks state throughout. Full detail:
-[`architecture/system-overview.md`](architecture/system-overview.md) and the expanded, diagrammed
-version at [`docs/architecture/`](docs/architecture/README.md).
+- **Entry Layer** (`entry-layer/`) — converts raw, unstructured user intent (e.g. *"I want to
+  build a SaaS product"*) into a structured project context, before any workflow is selected.
+  Specification only; a recommendation layer, never a decision-maker.
+- **CLI** (`runtime/cli/`) — provides controlled user interaction: initialization, project
+  bootstrap, and the generated files (`project-context.yaml`, `workflow-plan.yaml`,
+  `runtime-state.json`) every later layer reads. Specification only — no `ai-team` binary exists
+  yet; see [Installation](#installation) for how to actually run this system today.
+- **Orchestrator** (`skills/orchestrator/`) — owns workflow selection and skill coordination via
+  `project-intake`'s classification. It does not execute business logic itself; it sequences the
+  skills that do.
+- **Runtime Engine** (`runtime/engine/`) — owns execution governance: state, gate/approval
+  lifecycle, validation, and persistence, as each workflow runs. It does not make product or
+  business decisions — those stay with the skills and the human approving them. Specification
+  only, per [`runtime/README.md`](runtime/README.md).
+- **Skills** (`skills/`) — provide the 17 specialized professional capabilities
+  (`business-analyst`, `product-manager`, `ux-researcher`, `ux-architect`, `ui-designer`, and the
+  rest). Each owns its domain decisions; none manages Runtime's execution lifecycle.
+- **Artifacts** (`artifacts/registry/`) — the governed outputs every skill produces: each has an
+  owner, a version, a lifecycle status (`draft` → `in_review` → `approved` → `superseded`), and
+  schema validation, per `PROJECT_CONSTITUTION.md` principle 1.
+
+Within the Skills layer, `business-analyst` and `product-manager` own Product; `ux-researcher` and
+`ux-architect` own UX; `ui-designer` owns UI and the Handoff package; `design-intelligence-analyzer`
+and `technology-advisor` feed in as needed; `project-lifecycle-manager` tracks state throughout.
+Full detail: [`architecture/system-overview.md`](architecture/system-overview.md) and the
+expanded, diagrammed version at [`docs/architecture/`](docs/architecture/README.md). Runtime
+Engine detail: [`runtime/engine/ARCHITECTURE.md`](runtime/engine/ARCHITECTURE.md).
 
 ## Repository Structure
 
@@ -208,6 +242,21 @@ into the AI tool you're already using.
 
 ## Quick Start
 
+Every run through this system follows the same lifecycle, regardless of which project type or
+workflow it takes:
+
+```
+Intent → Project Context → Workflow Selection → Skill Execution → Artifact Validation → Lifecycle Continuation
+```
+
+You state your intent; `project-intake` turns it into a structured project context;
+`orchestrator` selects the matching workflow; each skill in that workflow executes in sequence,
+producing an artifact; every artifact is validated (audited, and — at the five governed gates —
+approved by a human) before it's accepted; `project-lifecycle-manager` records the outcome and the
+workflow continues to the next skill. This repeats until the workflow's terminal artifact is
+delivered. Full routing logic, per-workflow gate counts, and the complete workflow catalog: see
+[Workflow Overview](#workflow-overview) above and [`docs/workflows/`](docs/workflows/README.md).
+
 Run your first project end to end: [`docs/quick-start/01-first-project.md`](docs/quick-start/01-first-project.md).
 
 Other starting points: [existing PRD](docs/quick-start/02-existing-prd.md) ·
@@ -238,9 +287,9 @@ for the full map and a purpose/audience/entry-point table.
 | [`docs/troubleshooting/`](docs/troubleshooting/README.md) | Common issues and how to resolve them |
 | [`architecture/`](architecture/) | Source-of-truth architecture docs (system overview, dependency map, workflow map, artifact flow) |
 | [`artifacts/registry/`](artifacts/registry/artifact-registry.md) | Full catalog of every artifact any skill produces |
-| [`docs/release/`](docs/release/release-readiness-report.md) | v1.0.0 release audit: architecture integrity, user journey, workspace model, AI hand-off flow |
+| [`docs/releases/`](docs/releases/release-readiness-report.md) | Historical v1.0.0 release audit: architecture integrity, user journey, workspace model, AI hand-off flow |
 | [`docs/skills-system/`](docs/skills-system/README.md) | Packaging/distribution layer: what a skill is, how skills communicate, install methods, agent discovery |
-| [`runtime/`](runtime/README.md) | Runtime & installation specification: pipeline architecture, execution/installation lifecycles, runtime components, AI-tool adapters, compatibility matrix, error handling, future CLI (specification only — no runtime code exists yet) |
+| [`runtime/`](runtime/README.md) | Runtime & installation specification: pipeline architecture, execution/installation lifecycles, the Runtime Engine (`runtime/engine/`), the AI Team CLI (`runtime/cli/`), runtime components, AI-tool adapters, compatibility matrix, error handling (specification only — no runtime code exists yet) |
 | [`skills/index.json`](skills/index.json) · [`package-manifest.json`](package-manifest.json) | Machine-readable skill catalog and package metadata |
 | [`PROJECT_CONSTITUTION.md`](PROJECT_CONSTITUTION.md) | The 8 immutable governance principles |
 
@@ -259,7 +308,7 @@ Complete worked projects, from user input through every artifact to final output
 | Version | Phase(s) | Summary |
 |---|---|---|
 | **v1.4.0** (current) | Phases 0.4–1.4.3 | Existing-Project/Design-System/Prompt-Engineering flows, the AI Team CLI, Entry Layer, Project Manifest, UX Unification, full documentation completion, the Runtime Engine specification, Runtime Governance, and pre-release hardening (audit, remediation, final verification, and release polish) — 17 skills, 11 workflows, 31 artifacts, 8 canonical project types. No `PROJECT_CONSTITUTION.md` principle, skill responsibility, or workflow execution logic change. See `CHANGELOG.md` and `RELEASE_NOTES_v1.4.0.md`. |
-| **v1.3.1** | Phase 5.2 | Public Documentation Hardening — closed the documentation gaps identified in the Phase 5.1 audit: `docs/getting-started/`, `docs/concepts/`, `docs/development/`, `docs/reference/`, and `docs/contributing/` populated; all 14 skills documented; the five-gate governance model corrected everywhere it was stale; repository-wide navigation, link, and version-consistency cleanup. No architecture, skill contract, workflow, or artifact registry change. See `docs/phase-5.2.7-cleanup-report.md`. |
+| **v1.3.1** | Phase 5.2 | Public Documentation Hardening — closed the documentation gaps identified in the Phase 5.1 audit: `docs/getting-started/`, `docs/concepts/`, `docs/development/`, `docs/reference/`, and `docs/contributing/` populated; all 14 skills documented; the five-gate governance model corrected everywhere it was stale; repository-wide navigation, link, and version-consistency cleanup. No architecture, skill contract, workflow, or artifact registry change. See `docs/phases/phase-5.2.7-cleanup-report.md`. |
 | v1.3.0 | — | Delivery Layer commit completion — committed the `project-delivery-generator` implementation (skill, artifact, workflow integrations) that had been designed in Phase 4.2 but was left uncommitted when v1.2.0 was tagged. No change to anything already published in v1.2.0. See [`reports/archive/RELEASE_NOTES_v1.3.0.md`](reports/archive/RELEASE_NOTES_v1.3.0.md). |
 | v1.2.0 | Phases 4.1–4.2 | Governance Hardening & Delivery Layer — Architecture Freeze v1.0, `audit-agent`/`approval-agent` fully wired into every gate, `design-prompt-generator` (AI design execution prompts), `project-delivery-generator` (final Project Delivery Package), full architecture/registry/orchestrator synchronization. Additive on top of v1.1.0; no existing skill's responsibilities, ownership, or approval gates changed. See [`reports/archive/RELEASE_NOTES_v1.2.0.md`](reports/archive/RELEASE_NOTES_v1.2.0.md). |
 | v1.1.0 | Phase 4 | Agent Skills Packaging & Distribution Layer — per-skill manifests, `skills/index.json`, `package-manifest.json`, hybrid full-team/single-skill install, Cursor guide, `docs/skills-system/`. Purely additive on top of v1.0.0; no architecture change. See [`reports/archive/RELEASE_NOTES_v1.1.0.md`](reports/archive/RELEASE_NOTES_v1.1.0.md). |
@@ -271,16 +320,19 @@ Full history: [`CHANGELOG.md`](CHANGELOG.md).
 
 See [`ROADMAP.md`](ROADMAP.md). Summary: Phases 1–4 (foundation, skill intelligence, governance,
 documentation, final release audit, and the packaging/distribution layer), Phases 4.1–4.2
-(governance hardening and the Delivery Layer), and Phase 5.2 (public documentation hardening) are
-complete as of this v1.3.1 release. Future work focuses on populating `knowledge/` and
-`playbooks/` with real content packs, and validating the framework end to end against each
-supported model and installation path.
+(governance hardening and the Delivery Layer), Phase 5.2 (public documentation hardening), and
+Phases 0.4–1.4.3 (existing-project/design-system/prompt-engineering flows, the AI Team CLI, Entry
+Layer, Runtime Engine specification, Runtime Governance, and pre-release hardening) are complete
+as of this v1.4.0 release. Future work focuses on populating `knowledge/` and `playbooks/` with
+real content packs, and validating the framework end to end against each supported model and
+installation path.
 
 ## Contributing
 
 Contributions are welcome — new skills, workflows, playbooks, and knowledge packs have a
 sanctioned home in [`extensions/`](extensions/), and changes to the core system go through the
-proposal review process in [`PROJECT_CONSTITUTION.md`](PROJECT_CONSTITUTION.md) principle 8. Full
+proposal review process in [`PROJECT_CONSTITUTION.md`](PROJECT_CONSTITUTION.md) Section 7 (Change
+Management). Full
 guide: [`CONTRIBUTING.md`](CONTRIBUTING.md). Community standards:
 [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 

@@ -43,7 +43,7 @@ input and still carries it all the way through UX and UI to a hand-off-ready
 `ui-specification` — it does not stop after reconciling the PRD.
 
 That said, `prd` is always produced as an intermediate artifact early in every full and
-change-scoped workflow, and Constitution Principle 2 requires a human approval gate after it
+change-scoped workflow, and Constitution Principle 3 requires a human approval gate after it
 before anything downstream is assigned. In practice this means a human reviewing at that gate
 *can* choose not to approve further work and end engagement there — the system will simply hold
 all downstream assignment (per `orchestrator`'s gating step) until/unless the human proceeds. But
@@ -85,7 +85,7 @@ component or token name in that situation is explicitly prohibited by `ui-design
 
 ## Is `technology-advisor`'s recommendation binding?
 
-No. Constitution Principle 5 states this directly: `technology-advisor` never holds decision
+No. Constitution Principle 8 states this directly: `technology-advisor` never holds decision
 authority. `product-manager` and `ui-designer` decide whether to accept or reject its
 `technology-recommendation`, and whichever way they decide, that decision must be recorded as a
 `decision-record` via `project-lifecycle-manager` — including the rationale. A rejected

@@ -78,7 +78,7 @@ split**:
   verified by an independent post-implementation audit for each.
 - **`project-delivery-package` introduces a new governance pattern**: `audit_required: true` with
   `approval_required: false` — the first artifact in the registry to combine independent audit
-  with no human gate, reasoned explicitly in `docs/project-delivery-layer-governance-decision.md`.
+  with no human gate, reasoned explicitly in `docs/decisions/project-delivery-layer-governance-decision.md`.
 - **Constitution unchanged.** Zero diff to `PROJECT_CONSTITUTION.md` across the entirety of this
   release's work; Section 8's five gates and Section 9's Change Management process are exactly
   as they were.

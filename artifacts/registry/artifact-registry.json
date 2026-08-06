@@ -417,8 +417,8 @@
       "schema_location": "skills/_foundation/constitution-check.schema.json",
       "approval_required": false,
       "audit_required": false,
-      "description": "Structural, pre-flight record that a project's selected workflow places a human approval gate at every artifact PROJECT_CONSTITUTION.md Section 8 requires one for. Does not evaluate artifact content (that remains audit-agent's job per gate).",
-      "added_note": "Added in a Phase 3.1 governance-layer addition per docs/spec-kit-alignment-report.md. Provisional: schema_location points to skills/_foundation/ rather than a skill-owned OUTPUT_SCHEMA.json because skills/orchestrator/OUTPUT_CONTRACT.md, ARTIFACT_RULES.md, and skill-manifest.json do not yet formally declare this artifact (Phase 3.2 gap). Not yet wired into orchestrator/WORKFLOW.md, orchestrator/DECISION_RULES.md, architecture/*.md, or any workflow.json.",
+      "description": "Structural, pre-flight record that a project's selected workflow places a human approval gate at every artifact PROJECT_CONSTITUTION.md Section 6 requires one for. Does not evaluate artifact content (that remains audit-agent's job per gate).",
+      "added_note": "Added in a Phase 3.1 governance-layer addition per docs/governance/spec-kit-alignment-report.md. Provisional: schema_location points to skills/_foundation/ rather than a skill-owned OUTPUT_SCHEMA.json because skills/orchestrator/OUTPUT_CONTRACT.md, ARTIFACT_RULES.md, and skill-manifest.json do not yet formally declare this artifact (Phase 3.2 gap). Not yet wired into orchestrator/WORKFLOW.md, orchestrator/DECISION_RULES.md, architecture/*.md, or any workflow.json.",
       "blocking": true,
       "review_stage": "none",
       "approval_stage": "none"

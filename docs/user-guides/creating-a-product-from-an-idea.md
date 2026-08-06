@@ -52,7 +52,7 @@ into building on assumptions `product-manager` never saw.
 
 ## What "grounded, not invented" foundation creation means
 
-This is Constitution Principle 7 in practice: no AI-generated decision — a design token, a
+This is Constitution Principle 6 in practice: no AI-generated decision — a design token, a
 component choice, a prioritization call — is allowed to exist without a traceable source. For
 Foundation Creation mode specifically, `design-intelligence-analyzer` is only allowed to derive
 token starting points and component philosophy from a fixed set of grounding sources:

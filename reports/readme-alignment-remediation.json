@@ -1,0 +1,114 @@
+{
+  "artifact_type": "readme-alignment-remediation",
+  "phase": "1.7.1",
+  "mode": "CONTROLLED EDIT",
+  "scope": ["README.md", "CONTRIBUTING.md"],
+  "git_commands_run": [],
+  "files_modified": [
+    {"file": "README.md", "insertions": 92, "deletions": 37},
+    {"file": "CONTRIBUTING.md", "insertions": 37, "deletions": 37}
+  ],
+  "files_confirmed_untouched": [
+    "PROJECT_CONSTITUTION.md", "runtime/", "runtime-governance/", "entry-layer/",
+    "skills/", "workflows/", "artifacts/", "schemas"
+  ],
+  "changes_applied": {
+    "task_1_constitution_reference_correction": {
+      "readme_citations_corrected": [
+        {"claim": "nothing is invented without grounding", "was": "Principle 7", "now": "Principle 6 (Traceable Decisions)"},
+        {"claim": "audits and reuses an existing design system", "was": "Principle 6", "now": "Principle 7 (Design System Reuse First)"},
+        {"claim": "explicit human approval gate", "was": "Principle 2", "now": "Principle 3 (Human In The Loop)"},
+        {"claim": "every artifact ships as .md + .json", "was": "Principle 3", "now": "Principle 1 (Artifact First)"},
+        {"claim": "technology-advisor recommends, never decides", "was": "Principle 5", "now": "Principle 8 (Technology Advisory Only)"},
+        {"claim": "changes go through the proposal review process (Contributing section)", "was": "principle 8", "now": "Section 7 (Change Management)"}
+      ],
+      "contributing_citations_corrected": [
+        {"claim": "Every Artifact Has .md + .json (Before You Start)", "was": "Principle 3", "now": "Principle 1 - Artifact First"},
+        {"claim": "Architecture Changes Require Proposal Review (Before You Start)", "was": "Principle 8", "now": "Section 7 - Change Management"},
+        {"claim": "Skills-changes boundary", "was": "Principle 8", "now": "Section 7 (Change Management)"},
+        {"claim": "Runtime-changes boundary general process reference", "was": "Principle 8", "now": "Section 7"},
+        {"claim": "Governance-changes boundary standard proposal process", "was": "Principle 8's", "now": "Section 7's"},
+        {"claim": "Extension proposal requirement", "was": "principle 8 proposal", "now": "Section 7 (Change Management) proposal"},
+        {"claim": "core skill/workflow/artifact contract change", "was": "Principle 8", "now": "Section 7 - Change Management"},
+        {"claim": ".md + .json for every artifact (Non-Negotiables)", "was": "Principle 3", "now": "Principle 1"},
+        {"claim": "no two skills claim authority over the same decision", "was": "Principle 4", "now": "Principle 2 (Single Responsibility)"},
+        {"claim": "traceable grounding, not invented", "was": "Principle 7", "now": "Principle 6 (Traceable Decisions)"}
+      ],
+      "root_cause": "reports/archive/constitution-finalization-report.md documents a real historical section-renumbering event during a constitution hardening pass. 'Architecture Changes Require Proposal Review' is confirmed NOT one of the current 8 numbered principles -- the requirement now lives in Section 7 (Change Management), so citations were corrected to that section rather than to a nonexistent renumbered principle.",
+      "principles_content_rewritten": false
+    },
+    "task_2_architecture_overview_alignment": {
+      "section_rewritten": "README.md Architecture Overview",
+      "new_diagram": "User Intent -> Entry Layer -> CLI Layer -> Orchestrator -> Runtime Engine -> Skills -> Artifacts",
+      "responsibility_statements_added": [
+        {"layer": "Entry Layer", "statement": "converts user intent into structured project context", "source": "entry-layer/README.md"},
+        {"layer": "CLI", "statement": "provides controlled user interaction; specification-only, points to Installation for current usable path", "source": "runtime/cli/README.md, runtime/README.md"},
+        {"layer": "Orchestrator", "statement": "owns workflow selection and coordination; does not execute business logic", "source": "skills/orchestrator/RESPONSIBILITIES.md"},
+        {"layer": "Runtime Engine", "statement": "owns execution governance (state, gate/approval lifecycle, validation, persistence); does not make product/business decisions", "source": "runtime/engine/ARCHITECTURE.md"},
+        {"layer": "Skills", "statement": "provide 17 specialized capabilities; do not manage Runtime's execution lifecycle", "source": "skills/index.json"},
+        {"layer": "Artifacts", "statement": "governed outputs with owner, version, lifecycle status, schema validation", "source": "PROJECT_CONSTITUTION.md Principle 1"}
+      ],
+      "new_responsibilities_introduced": false,
+      "pre_existing_skill_level_detail_preserved": true
+    },
+    "task_3_quick_start_improvement": {
+      "lifecycle_diagram_added": "Intent -> Project Context -> Workflow Selection -> Skill Execution -> Artifact Validation -> Lifecycle Continuation",
+      "full_workflow_catalog_duplicated": false,
+      "defers_detail_to": ["#workflow-overview", "docs/workflows/"],
+      "existing_per_project_type_links_preserved": true
+    },
+    "task_4_release_context_cleanup": [
+      {"location": "README.md Roadmap section", "was": "complete as of this v1.3.1 release, phase list stopped at Phase 5.2", "now": "complete as of this v1.4.0 release, phase list extended through Phases 0.4-1.4.3"},
+      {"location": "README.md Documentation Index runtime/ row", "was": "future CLI (specification only...)", "now": "names runtime/engine/ (Runtime Engine) and runtime/cli/ (AI Team CLI) explicitly"},
+      {"location": "README.md Documentation Index docs/release/ row", "was": "v1.0.0 release audit", "now": "Historical v1.0.0 release audit"}
+    ],
+    "historical_release_rows_preserved": ["v1.3.1", "v1.3.0", "v1.2.0", "v1.1.0", "v1.0.0"],
+    "task_5_identity_preservation": {
+      "identity_maintained": "Governed AI Product Team Infrastructure",
+      "prohibited_framings_found": 0,
+      "prohibited_framings_checked": ["Spec Driven Development", "AI coding assistant", "code generation framework", "generic agent framework"]
+    }
+  },
+  "validation_results": {
+    "1_markdown_link_validation": {
+      "result": "pass",
+      "readme_links_checked": 105,
+      "readme_broken": 0,
+      "readme_link_count_change_note": "up from 100 pre-remediation due to 5 new links added in Architecture Overview",
+      "contributing_links_checked": 15,
+      "contributing_broken": 0
+    },
+    "2_constitution_reference_validation": {
+      "result": "pass",
+      "citations_checked": 10,
+      "citations_matching_actual_principle_content": 10,
+      "verification_method": "each citation's claim compared programmatically against the actual title/content of the cited principle number in PROJECT_CONSTITUTION.md"
+    },
+    "3_documentation_count_validation": {
+      "result": "pass",
+      "project_types": 8,
+      "skills": 17,
+      "workflows": 11,
+      "artifacts": 31,
+      "verification_method": "skills/index.json, workflows/ directory listing, artifacts/registry/artifact-registry.json re-counted programmatically"
+    },
+    "4_boundary_validation": {
+      "result": "pass",
+      "confirmed_untouched": ["PROJECT_CONSTITUTION.md", "runtime/", "skills/", "workflows/", "artifacts/"],
+      "verification_method": "mtime check (find -newermt) plus git status confirming only README.md and CONTRIBUTING.md modified"
+    }
+  },
+  "remaining_risks": [
+    "This remediation was not committed, staged, or pushed -- README.md and CONTRIBUTING.md differ from origin/main until a future, explicitly-approved commit",
+    "Quick Start still covers only 5 of 8 canonical project types (Existing Design System, Design System Only, Prompt Engineering Request have no dedicated quick-start page) -- flagged Medium in the original audit (G4), out of this remediation's 5 stated tasks, still open",
+    "docs/quick-start/ itself was not modified -- out of this phase's scope (README.md and CONTRIBUTING.md only)",
+    "Section 7 'Change Management' is the first section-level (not principle-level) governance citation in either file -- factually correct, but a citation-style note for any future normalization pass"
+  ],
+  "readme_readiness_score": {
+    "previous": 76,
+    "current": 92,
+    "score_out_of": 100,
+    "rationale": "Both dominant defects from the original audit are resolved: all governance-principle citations now verifiably match PROJECT_CONSTITUTION.md's current content, and the Architecture Overview now names and explains Entry Layer, CLI, and Runtime Engine alongside the pre-existing skill pipeline. The stale v1.3.1 Roadmap reference and two Low-severity phrasing items are also resolved. The remaining 8-point gap is entirely the Medium-severity Quick Start coverage gap, correctly out of this remediation's scope."
+  },
+  "next_step": "Waiting for approval. No git add, commit, or push was performed."
+}

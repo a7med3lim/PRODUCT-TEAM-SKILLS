@@ -23,7 +23,7 @@ canonical sources.
   recommendation, never shown here as final (see `USER_JOURNEYS.md`'s cross-cutting notes).
 - **Human Checkpoints** of "None" does not mean unreviewed — every artifact still passes through
   its producing skill's own `REVIEW_CRITERIA.md`/`QUALITY_CHECKLIST.md`; "None" means no
-  Constitution-mandated gate (`PROJECT_CONSTITUTION.md` Section 8) applies to that scenario's
+  Constitution-mandated gate (`PROJECT_CONSTITUTION.md` Section 6) applies to that scenario's
   terminal artifact.
 - Rows 3, 5, and 7 are all instances of the **Existing Project Decision Point**
   (`skills/orchestrator/DECISION_RULES.md`) rerouting or short-circuiting the default

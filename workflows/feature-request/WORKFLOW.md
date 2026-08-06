@@ -19,7 +19,7 @@ against a product that already has (or is building toward) an approved `prd` /
   `ux-decision-record`, and `ui-specification` for this `project_id`, retrieved via
   `project-lifecycle-manager`.
 
-## Governed Lifecycle (per `docs/governance-wiring-plan.md` Section 2)
+## Governed Lifecycle (per `docs/governance/governance-wiring-plan.md` Section 2)
 
 Every step below now carries the same seven-stage lifecycle defined in
 `workflows/new-product/WORKFLOW.md` and `architecture/workflow-map.md`'s "Per-Gate Governed
@@ -36,7 +36,7 @@ invoke `ux-researcher` by default, so it has no UX Research gate (see "Skills In
    `project-context`, this step updates it rather than starting fresh. *(Stages 1, 2, 7 only.)*
 2. `project-lifecycle-manager` — creates a `change-request` and performs impact analysis (which
    existing artifacts/screens/flows are affected), per its worked "Checkout Screen" example.
-   *(Stages 1, 2, 7 only — not a Constitution Section 8 gate.)*
+   *(Stages 1, 2, 7 only — not a Constitution Section 6 gate.)*
 3. `business-analyst` (conditional — only if the feature has non-trivial business/risk
    implications) — produces or updates `business-analysis`. *(Full 7-stage sequence — governed
    gate, when this step runs.)*
@@ -75,7 +75,7 @@ product-manager → ux-architect → ui-designer → new version.
 
 ## Human Approval Points
 
-Four gates (expanded from three, per `docs/governance-wiring-plan.md` Section 2 — one fewer than
+Four gates (expanded from three, per `docs/governance/governance-wiring-plan.md` Section 2 — one fewer than
 the full-pipeline workflows since `ux-researcher` doesn't run here by default):
 
 - After `business-analysis`, when `business-analyst` runs. **New in this revision.**

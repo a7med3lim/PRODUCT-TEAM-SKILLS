@@ -44,7 +44,7 @@ design system material and re-run `project-intake`/`design-intelligence-analyzer
 `design-intelligence-analyzer`'s `DECISION_RULES.md` routes to Recovery mode (existing product,
 no formal system — reconstruct from evidence) or Foundation Creation mode (no usable system at
 all) instead of Audit. If the gap surfaces only after the fact, `design-intelligence-analyzer`
-is required to flag it explicitly (per Principle 7 — no ungrounded findings) rather than fill it
+is required to flag it explicitly (per Principle 6 — no ungrounded findings) rather than fill it
 silently; that flag should route to `orchestrator` as ambiguity in mode selection per its
 `DECISION_RULES.md`, which may escalate to a human.
 
@@ -104,7 +104,7 @@ proceeding.
 
 **Resolution:** This is a conflict between a skill and its upstream artifact, and it has one
 defined path: the consuming skill does not silently patch, ignore, or work around the broken
-artifact (this would violate Principle 4's ownership boundaries and Principle 7's traceability).
+artifact (this would violate Principle 2's ownership boundaries and Principle 6's traceability).
 It raises the conflict to `orchestrator`, which follows `WORKFLOW.md` step 7 (Resolve Conflict):
 receive the objection and the disputed artifact reference; decide to accept (re-assign the
 upstream producing skill with the objection as context), reject (record rationale, instruct the

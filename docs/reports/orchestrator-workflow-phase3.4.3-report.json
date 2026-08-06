@@ -1,0 +1,82 @@
+{
+  "artifact_type": "orchestrator-workflow-phase3.4.3-report",
+  "title": "Orchestrator Workflow Execution Alignment - Phase 3.4.3",
+  "scope": "Execution-flow-only update to skills/orchestrator/WORKFLOW.md. No other file modified.",
+  "changed_files": [
+    {
+      "file": "skills/orchestrator/WORKFLOW.md",
+      "changes": [
+        "Added Phase 3.4.3 scope note",
+        "Added new '## 0. Constitution Check' section (5 sub-steps)",
+        "Restructured '## 6. Gate' from 4 sub-steps to 7",
+        "Corrected stale 3-gate reference in Step 3.3 to the 5-gate list already in DECISION_RULES.md"
+      ]
+    }
+  ],
+  "requirements_coverage": {
+    "1_step_0_constitution_check": {
+      "added": true,
+      "sub_steps": ["0.1 compare gate list against Constitution Section 8", "0.2 orchestrator's own action, never routed to audit-agent", "0.3 record constitution-check artifact", "0.4 PASS continue to Step 4", "0.5 FAIL block, escalate to human, no auto-correction"],
+      "discovered_inconsistency": {
+        "description": "The literal requested flow (Receive request -> Validate selected workflow) is not achievable in that order: workflow selection (Step 3) depends on project-context.project_type, which only exists after Step 2 (Classify) invokes project-intake. A workflow cannot be validated before it is selected.",
+        "resolution": "Step 0 is numbered and positioned first in the document, but its text states it actually fires once workflow-plan exists (after Step 3.2, before Step 4.1) and explains why",
+        "related_tension": "DECISION_RULES.md's Phase 3.4.2 wording ('before assigning project-intake') has the same tension; DECISION_RULES.md was out of scope for this task so it was not corrected, only flagged",
+        "disclosed_not_hidden": true
+      }
+    },
+    "2_gate_step_updated": {
+      "before_substep_count": 4,
+      "after_substep_count": 7,
+      "new_flow": [
+        "6.1 Audit Agent Review - task-assignment to audit-agent, receive audit-report",
+        "6.2 verdict branch - FAIL returns to producing skill via step 5; PASS/CONDITIONAL_PASS continues",
+        "6.3 Approval Agent Package pass 1 - task-assignment to approval-agent, receive approval-package",
+        "6.4 Human Approval - present approval-package, hold downstream work",
+        "6.5 Approval Agent Package pass 2 - task-assignment to approval-agent with human response, receive approval-decision",
+        "6.6 Project Lifecycle Manager Record - trigger project-lifecycle-manager to log approval-decision into approval-log",
+        "6.7 Continue workflow - branch on outcome (approved/approved_with_conditions proceed with conditions carried into constraints; rejected re-enters at 6.1; deferred holds)"
+      ]
+    },
+    "3_preservation_requirements": {
+      "orchestrator_remains_only_mediator": {
+        "preserved": true,
+        "evidence": "6.1, 6.3, 6.5 use the identical 'assemble a task-assignment for X, receive Y back' pattern as every pre-existing step"
+      },
+      "no_skill_directly_calls_another": {
+        "preserved": true,
+        "evidence": "Explicit preamble text in Step 6: audit-agent and approval-agent never receive the artifact except through orchestrator, never talk to each other or the producing skill directly"
+      },
+      "human_remains_final_authority": {
+        "preserved": true,
+        "evidence": "6.5 states explicitly orchestrator does not itself interpret the human's reply into an outcome; only the human's actual response, via approval-agent, produces approval-decision.outcome"
+      }
+    }
+  },
+  "validation_results": {
+    "only_workflow_md_changed": true,
+    "other_orchestrator_files_new_diff": "none - ARTIFACT_RULES.md, DECISION_RULES.md, OUTPUT_CONTRACT.md, OUTPUT_SCHEMA.json, SKILL.md, skill-manifest.json all show pre-existing M status from Phases 3.4.1-3.4.2, byte-for-byte unchanged by this task",
+    "decision_rules_md_untouched": {
+      "checked": true,
+      "diff_stat_before_this_task": "53 insertions, 3 deletions (Phase 3.4.2)",
+      "diff_stat_after_this_task": "53 insertions, 3 deletions (identical)",
+      "conclusion": "byte-for-byte unchanged"
+    },
+    "workflow_json_new_diff": "none",
+    "project_constitution_new_diff": "none",
+    "internal_consistency": {
+      "references_only_existing_names": true,
+      "checked_against": ["OUTPUT_CONTRACT.md constitution-check fields (Phase 3.4.1)", "DECISION_RULES.md Audit Escalation and Constitution Check rules (Phase 3.4.2)"]
+    },
+    "consistency_with_architecture": {
+      "checked_against": "architecture/workflow-map.md 'Per-Gate Governed Flow'",
+      "result": "WORKFLOW.md Step 6's 7 sub-steps match that document's 7-stage model, picking up at stage 3 (Audit Agent Review) since Step 5 already covers stage 1 (Artifact Creation)"
+    },
+    "format_compliance": "Markdown only; no YAML; no runtime files"
+  },
+  "remaining_gaps": [
+    "workflow-plan per-step schema (gate_after boolean) does not yet distinguish the old gate mechanism from the new 7-sub-step flow explicitly - deferred, contract files out of scope for this task",
+    "DECISION_RULES.md's 'before assigning project-intake' wording tension (see discovered_inconsistency above) is reconciled in WORKFLOW.md prose but not corrected at its source - DECISION_RULES.md out of scope",
+    "project-lifecycle-manager's own prose still names three gates - unaffected by this single-file task",
+    "workflow-plan schema field addition (docs/reports/orchestrator-migration-impact-report.md Section 6 step 6) remains the one item in that report's original migration order not yet closed"
+  ]
+}

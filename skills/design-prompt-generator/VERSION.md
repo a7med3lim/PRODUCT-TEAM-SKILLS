@@ -21,9 +21,9 @@ Version: 0.2.0
   the Design Generation Prompt Artifact (`design-generation-prompt`) covering the three generation
   modes (`reuse-existing`, `new-foundation`, `extend-existing`) that transform an approved
   `ui-specification` into an execution-ready, target-agnostic AI design-tool instruction. Added as
-  an additive extension to the frozen v1.0 skill roster (`docs/architecture-freeze-declaration.md`)
+  an additive extension to the frozen v1.0 skill roster (`docs/decisions/architecture-freeze-declaration.md`)
   per `PROJECT_CONSTITUTION.md` Section 9/Section 10, following the impact analysis in
-  `docs/design-prompt-generator-impact-report.md` (Phase 4.1). Scoped explicitly to avoid overlap
+  `docs/reports/design-prompt-generator-impact-report.md` (Phase 4.1). Scoped explicitly to avoid overlap
   with `ui-designer` (design specification authorship, Figma Hand-Off package ownership),
   `design-intelligence-analyzer` (design system audit/recovery/strategy), `ux-architect`
   (information architecture), and `technology-advisor` (technology recommendation).

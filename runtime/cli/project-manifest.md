@@ -58,7 +58,7 @@ same rule, not a second, independent one.
   (`reports/archive/runtime-persistence-model.md` §1), untouched by this phase.
 - A workflow executor — it never runs a skill, never advances a step; `orchestrator` remains the
   sole authority over sequencing.
-- A policy engine — it holds no gate logic, no approval rule; `PROJECT_CONSTITUTION.md` Section 8
+- A policy engine — it holds no gate logic, no approval rule; `PROJECT_CONSTITUTION.md` Section 6
   and `orchestrator/DECISION_RULES.md` remain exactly where they are.
 - An artifact database — `artifacts/registry/artifact-registry.json` remains the one registry;
   the manifest only points at it.

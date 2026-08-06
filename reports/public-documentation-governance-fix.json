@@ -1,0 +1,73 @@
+{
+  "artifact_type": "public-documentation-governance-fix",
+  "phase": "1.8.1",
+  "mode": "CONTROLLED EDIT",
+  "scope": ["RELEASE_NOTES_v1.4.0.md", "docs/system-map/ARTIFACT_FLOW.md"],
+  "git_commands_run": [],
+  "files_modified": [
+    {
+      "file": "RELEASE_NOTES_v1.4.0.md",
+      "change": {
+        "before": "each shipping both `.md` and `.json` projections per Principle 3.",
+        "after": "each shipping both `.md` and `.json` projections per Principle 1 — Artifact First.",
+        "line": 22
+      }
+    },
+    {
+      "file": "docs/system-map/ARTIFACT_FLOW.md",
+      "change": {
+        "before": "Of 31 artifact families, only **5** are Constitution Section 8 gates: business-analysis, prd, ux-research-package, ux-decision-record, ui-specification.",
+        "after": "Of 31 artifact families, only **5** are gated under PROJECT_CONSTITUTION.md Section 6 (Human Approval Authority) -- the Constitution establishes that human approval is required and non-substitutable; the specific gate list itself is defined at the Skill Contract Layer / Artifact Governance model (artifacts/registry/, each skill's ARTIFACT_RULES.md), not restated in the Constitution: business-analysis, prd, ux-research-package, ux-decision-record, ui-specification.",
+        "line": 50,
+        "clarification_added": "explicit two-layer distinction: Constitution defines governance principle (Section 6), Skill Contract Layer / Artifact Governance model owns the specific gate list"
+      }
+    }
+  ],
+  "files_confirmed_untouched": [
+    "PROJECT_CONSTITUTION.md", "README.md", "CONTRIBUTING.md", "runtime/",
+    "skills/", "workflows/", "artifacts/", "schemas/"
+  ],
+  "artifact_flow_logic_changed": false,
+  "surrounding_content_rewritten": false,
+  "validation_results": {
+    "1_constitution_reference_validation": {
+      "result": "pass",
+      "release_notes_citation": "Principle 1 - correct",
+      "artifact_flow_gate_citation": "Section 6 - correct",
+      "artifact_flow_preexisting_citation_untouched": "Constitution Principle 4 (line 32, Audit Before Approval) - already correct, left as-is"
+    },
+    "2_markdown_link_validation": {
+      "result": "pass",
+      "release_notes_links": {"checked": 0, "broken": 0, "note": "unchanged, file has no internal links"},
+      "artifact_flow_links": {"checked": 4, "broken": 0}
+    },
+    "3_public_docs_identity_check": {
+      "result": "pass",
+      "spec_kit_mentions": 0,
+      "spec_driven_mentions": 0,
+      "coding_assistant_mentions": 0,
+      "code_generation_framework_mentions": 0,
+      "generic_agent_framework_mentions": 0
+    },
+    "counts_unchanged": {
+      "result": "pass",
+      "project_types": 8,
+      "skills": 17,
+      "workflows": 11,
+      "artifacts": 31,
+      "note": "docs/system-map/ARTIFACT_FLOW.md still states 31 artifact families in both its opening line and the corrected gate line; neither file is a counting source for the repository-wide totals"
+    }
+  },
+  "remaining_risks": [
+    "Not committed -- no git add, commit, or push performed per instruction; both files differ from origin/main until a future approved commit",
+    "README.md and CONTRIBUTING.md remain pending from Phase 1.7.1, unrelated to this phase but still uncommitted alongside these two files -- a future commit should capture all four together",
+    "No new risks introduced by this phase's two corrections"
+  ],
+  "updated_public_release_readiness_score": {
+    "previous": 88,
+    "current": 96,
+    "score_out_of": 100,
+    "rationale": "The one Medium finding from Phase 1.8 (F1, two governance citation errors) is fully resolved. Remaining 4-point gap is the Low-severity, already-disclosed Quick Start coverage echo (F2) and the informational, non-actionable Entry Layer/CLI/Runtime Engine navigation-placement note (F3) -- neither was in this phase's two-file scope."
+  },
+  "next_step": "Waiting for approval. No git add, commit, or push was performed."
+}

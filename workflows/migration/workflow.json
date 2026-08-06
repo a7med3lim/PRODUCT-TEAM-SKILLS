@@ -11,7 +11,7 @@
   "required_inputs": [
     "existing-project-analysis"
   ],
-  "governed_lifecycle_note": "No step in this workflow is a PROJECT_CONSTITUTION.md Section 8 gate — technology-recommendation is advisory-only (never gated, existing precedent) and design-system-specification is self_review only (existing precedent, see workflows/design-system-only). No new gate is introduced.",
+  "governed_lifecycle_note": "No step in this workflow is a PROJECT_CONSTITUTION.md Section 6 gate — technology-recommendation is advisory-only (never gated, existing precedent) and design-system-specification is self_review only (existing precedent, see workflows/design-system-only). No new gate is introduced.",
   "skills_involved": [
     "orchestrator",
     "project-lifecycle-manager",

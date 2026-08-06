@@ -45,7 +45,7 @@ surface a human or script might use to trigger them, if they were ever built. Wh
 touches project workspace structure, it refers to `runtime/workspace-generator.md`; where it
 touches failure behavior, it refers to `runtime/error-handling.md`; where it touches validation,
 it refers to the same categories of check already performed manually and recorded in
-`docs/release/release-readiness-report.md`.
+`docs/releases/release-readiness-report.md`.
 
 ## 3. Commands
 
@@ -129,7 +129,7 @@ ai-team create <project-name> --type <project-type>
 
 **Expected Behavior (conceptual):** Would invoke the **Workspace Generator** to materialize the
 project folder structure described in `runtime/workspace-generator.md` (which itself unions the
-layout in `docs/release/project-workspace-model.md` with the additional runtime-operational
+layout in `docs/releases/project-workspace-model.md` with the additional runtime-operational
 folders `approvals/`, `history/`, `logs/`, `exports/`). It would not invoke the Orchestrator or run
 any skill — this command only prepares an empty, correctly shaped workspace to write into.
 
@@ -200,7 +200,7 @@ scoped to local, on-disk checks only.
 
 **Purpose:** Would check that the repository's own JSON schemas and manifests are internally
 consistent — the automated counterpart to the manual checks already recorded in
-`docs/release/release-readiness-report.md`.
+`docs/releases/release-readiness-report.md`.
 
 **Arguments (proposed):**
 ```
@@ -213,7 +213,7 @@ workflow.json` only references real skill names from the canonical ten, confirm
 `skills/index.json` and `package-manifest.json` agree on the available skill/workflow counts, and
 confirm every artifact type in `artifacts/registry/artifact-registry.json` has a matching
 `OUTPUT_SCHEMA.json` in its producing skill's folder. This mirrors, rather than replaces, the kind
-of consistency review already performed by hand for `docs/release/release-readiness-report.md`;
+of consistency review already performed by hand for `docs/releases/release-readiness-report.md`;
 `ai-team validate` would not touch or regenerate that report, only perform the same class of check on
 demand.
 

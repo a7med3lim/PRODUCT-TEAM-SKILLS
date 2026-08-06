@@ -76,7 +76,7 @@ Figma Hand-Off package's `00-ai-design-instructions` stage — introducing no ne
 - **Does not replace any `ui-designer` responsibility**, including Figma Hand-Off package
   authorship — this skill's artifact is one input `ui-designer` places into the package, not a
   takeover of it.
-- **Not a Constitution Section 8 gate.** If a directive cannot be traced to a supplied upstream
+- **Not a Constitution Section 6 gate.** If a directive cannot be traced to a supplied upstream
   field, it is not written — a real content gap is recorded in `open_questions` and escalated to
   `orchestrator`, never filled by invention.
 - See [Governance and Approval](../concepts/governance-and-approval.md) for the gate model this

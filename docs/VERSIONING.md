@@ -17,7 +17,7 @@ mature is the overall framework**, not any one skill.
   `workflows/` are complete and reference real skills and artifacts, the governance layer
   (`PROJECT_CONSTITUTION.md`, the artifact registry, `architecture/`) is in place, and the
   public-facing contribution/community surface (`CONTRIBUTING.md`, `.github/`, `SECURITY.md`,
-  `SUPPORT.md`, this doc, and `docs/RELEASE_PROCESS.md`) is complete.
+  `SUPPORT.md`, this doc, and `docs/releases/RELEASE_PROCESS.md`) is complete.
 - **`v1.1.0`** adds the Agent Skills Packaging & Distribution Layer (Phase 4) on top of the
   unchanged v1.0.0 architecture: per-skill `skill-manifest.json`/`README.md`/`references/`,
   `skills/index.json`, `package-manifest.json`, the hybrid full-team/single-skill installation
@@ -83,7 +83,7 @@ They are deliberately decoupled:
 - A skill bumping its **major** version (a breaking contract change) is an architecture change
   under `PROJECT_CONSTITUTION.md` principle 8, and does typically warrant at least a repo-level
   minor version bump, since downstream workflows and other skills may depend on the old shape —
-  see [`docs/RELEASE_PROCESS.md`](RELEASE_PROCESS.md) for how that gets reflected in a release.
+  see [`docs/releases/RELEASE_PROCESS.md`](releases/RELEASE_PROCESS.md) for how that gets reflected in a release.
 - The repo version moving does not force every skill to bump its own version — most skills stay
   at whatever version they're already at across a repo release unless their own contract
   actually changed.

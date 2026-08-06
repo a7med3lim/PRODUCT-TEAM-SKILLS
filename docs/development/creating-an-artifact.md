@@ -38,7 +38,7 @@ Every registry entry (`artifacts/registry/artifact-registry.md` + `.json`) carri
 - **Governance fields** — five independent metadata fields on every entry: `approval_required`,
   `audit_required`, `blocking`, `review_stage` (`self_review` / `audit_agent_review` / `none`),
   and `approval_stage` (`human_approval` / `none`). These are derived from
-  `PROJECT_CONSTITUTION.md` Section 8's five named gates and the matching `lifecycle_stages` in
+  `PROJECT_CONSTITUTION.md` Section 6's five named gates and the matching `lifecycle_stages` in
   each `workflows/*/workflow.json` — see `architecture/artifact-flow.md`.
 
 Every JSON projection additionally carries six required tracking fields on each instance:

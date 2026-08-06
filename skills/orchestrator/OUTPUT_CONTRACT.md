@@ -8,7 +8,7 @@ per the universal Artifact Rule. All four share the common envelope fields: `art
 **Scope note (Phase 3.4.1 — Orchestrator Contract Alignment):** the fourth artifact,
 `constitution-check`, is added here as **contract only**. `orchestrator/WORKFLOW.md` and
 `DECISION_RULES.md` do not yet perform this check or emit this artifact — that remains deferred,
-separately-authorized execution-logic work, per `docs/orchestrator-migration-impact-report.md`.
+separately-authorized execution-logic work, per `docs/reports/orchestrator-migration-impact-report.md`.
 This document now formally owns the schema previously hosted provisionally at
 `skills/_foundation/constitution-check.schema.json`; that file and
 `skills/_foundation/CONSTITUTION_CHECK_STANDARD.md` remain the universal-layer standard this
@@ -82,7 +82,7 @@ a phase or artifact state that contradicts the lifecycle manager's `approval-log
 ## `constitution-check`
 
 A structural, pre-flight record that the selected workflow's gate list satisfies
-`PROJECT_CONSTITUTION.md` Section 8. Not a Constitution Section 8 content-approval gate itself,
+`PROJECT_CONSTITUTION.md` Section 6. Not a Constitution Section 6 content-approval gate itself,
 and not routed to `audit-agent` (routing a check to another check would be circular) — see
 Governance, below. **Emission timing is not yet defined in execution logic** (see the Phase
 3.4.1 scope note above); this section defines the artifact's shape for when that logic is added.
@@ -92,9 +92,9 @@ Required fields:
 - `gate_list_checked` — the workflow's actual `human_approval_points` at check time.
 - `constitution_version_checked_against` — which version of `PROJECT_CONSTITUTION.md` the check
   ran against (`"unversioned"` until that document has its own version field — see
-  `docs/spec-kit-alignment-report.md` Section 1).
+  `docs/governance/spec-kit-alignment-report.md` Section 1).
 - `result` — `pass` or `fail`.
-- `failure_reason` — populated only when `result` is `fail`; states which required Section 8 gate
+- `failure_reason` — populated only when `result` is `fail`; states which required Section 6 gate
   is missing from `gate_list_checked`; `null` otherwise.
 
 ## Governance (all four artifacts)
@@ -107,7 +107,7 @@ Required fields:
 | `constitution-check` | false | false | **true** |
 
 - **`approval_required: false`** for `constitution-check` — it is a structural/automated
-  validation, not one of the five Constitution Section 8 content-approval gates.
+  validation, not one of the five Constitution Section 6 content-approval gates.
 - **`audit_required: false`** — this artifact is itself a check; routing it to `audit-agent` would
   be circular.
 - **`blocking: true`** — a `fail` result halts workflow progression (a `blocked` outcome per
@@ -116,6 +116,6 @@ Required fields:
   whether the artifact itself is gated or audited.
 
 Quality bar: `result` must be derived from an actual comparison of `gate_list_checked` against
-`PROJECT_CONSTITUTION.md` Section 8's five named gates — never asserted without the comparison
+`PROJECT_CONSTITUTION.md` Section 6's five named gates — never asserted without the comparison
 having been performed; `failure_reason` is required (non-null) whenever `result` is `fail`, and
 must be `null` otherwise.

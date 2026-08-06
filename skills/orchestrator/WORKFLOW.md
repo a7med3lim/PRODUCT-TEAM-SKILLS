@@ -24,7 +24,7 @@ rule's own wording pre-dates this step's insertion and is not amended here (`DEC
 is out of scope for this task).
 
 0.1. Once `workflow-plan` exists (immediately after Step 3.2, before Step 4.1's first assignment),
-     compare `workflow-plan`'s gate list against `PROJECT_CONSTITUTION.md` Section 8's five named
+     compare `workflow-plan`'s gate list against `PROJECT_CONSTITUTION.md` Section 6's five named
      gates (Business Analysis, Product Management, UX Research, UX Architecture, UI
      Specification).
 
@@ -36,7 +36,7 @@ is out of scope for this task).
      (`constitution-check.md` + `constitution-check.json`), per `OUTPUT_CONTRACT.md` and
      `skill-manifest.json`'s `artifact_governance.constitution-check`.
 
-0.4. **PASS** — the gate list satisfies Section 8 in full. Continue to Step 4.
+0.4. **PASS** — the gate list satisfies Section 6 in full. Continue to Step 4.
 
 0.5. **FAIL** — the gate list is missing a required gate. Do not proceed to Step 4 under any
      circumstance. Set `project-status.phase` to reflect a blocked state and escalate to the
@@ -345,5 +345,5 @@ directly, and the human remains the sole authority who can render an approval ou
      - This sub-step applies once per workflow completion, for every workflow this capability is
        wired into (see `architecture/workflow-map.md` for the current list) — it does not apply to
        `ux-only`, which was not wired in this phase (see
-       `docs/project-delivery-generator-implementation-report.md` for the disclosed scoping
+       `docs/reports/project-delivery-generator-implementation-report.md` for the disclosed scoping
        decision).

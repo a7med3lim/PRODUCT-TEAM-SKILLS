@@ -7,8 +7,8 @@
 `skills/orchestrator/DECISION_RULES.md`'s "Human-in-the-loop gates" section — the only source
 that states the gate count as an explicit, version-stamped rule ("expanded from three gates to
 five in Phase 3.4.2"), corroborated by `WORKFLOW.md`'s actual execution steps and
-`PROJECT_CONSTITUTION.md` Section 8's diagram (five audit/approval pairs, though it never states
-the number). `reports/archive/runtime-foundation-alignment.md` Conflict 3 identifies three stale files within
+`PROJECT_CONSTITUTION.md`'s former Section 8 diagram, since removed per the Constitution's own
+Change History (five audit/approval pairs, though it never stated the number). `reports/archive/runtime-foundation-alignment.md` Conflict 3 identifies three stale files within
 `orchestrator`'s own contract set (`RESPONSIBILITIES.md`, `COLLABORATION_RULES.md`, `MISSION.md`)
 that still say "three gates, minimum" — **not a second valid interpretation**, simply files not
 updated when the gate count changed in a prior, named phase. This model is built against

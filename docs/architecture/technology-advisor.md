@@ -37,7 +37,7 @@ together, never just the headline call:
    explicitly as a rewrite, never left implicit).
 
 This four-part shape is what turns a recommendation into an auditable artifact instead of a bare
-opinion (`PROJECT_CONSTITUTION.md` Principle 7 — no AI-generated decision without traceable
+opinion (`PROJECT_CONSTITUTION.md` Principle 6 — no AI-generated decision without traceable
 context).
 
 ## Reasoning inputs and rules

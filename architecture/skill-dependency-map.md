@@ -43,7 +43,7 @@ project-delivery-generator       → project-delivery-package          (non-gate
 The `project-delivery-generator` step above is wired into six of the eleven workflows
 (`new-product`, `existing-product`, `redesign`, `feature-request`, `ui-only`, `figma-handoff`) —
 `existing-prd` and `ux-only` were not wired in Phase 4.2.4 (see
-`docs/project-delivery-generator-implementation-report.md` for the disclosed scoping decision).
+`docs/reports/project-delivery-generator-implementation-report.md` for the disclosed scoping decision).
 
 `PLM` = `project-lifecycle-manager`. Every "AUDIT → APPROVAL → HUMAN APPROVAL → PLM RECORD" marker
 above is the same seven-sub-step sequence detailed in `orchestrator/WORKFLOW.md` Step 6 and in
@@ -63,12 +63,12 @@ skill's `MEMORY_RULES.md`).
 `orchestrator` performs this check itself — it is not a skill invocation. Once a workflow has been
 selected (Workflow Selection, from `project-context.project_type`) and before the first domain
 skill is assigned, `orchestrator` validates the selected workflow's gate list against
-`PROJECT_CONSTITUTION.md` Section 8 and records the result as a `constitution-check` artifact —
+`PROJECT_CONSTITUTION.md` Section 6 and records the result as a `constitution-check` artifact —
 per `skills/_foundation/CONSTITUTION_CHECK_STANDARD.md`,
 `artifacts/registry/artifact-registry.json`, and `skill-manifest.json`'s
 `artifact_governance.constitution-check`. Unlike `audit-agent`/`approval-agent`, this is not a
 per-artifact check repeated at every gate — it runs once per project, at workflow-selection time,
-and validates the *workflow's shape* (does its gate list satisfy Section 8?), not any artifact's
+and validates the *workflow's shape* (does its gate list satisfy Section 6?), not any artifact's
 *content*. A `pass` result allows Workflow Execution to proceed to the first domain-skill
 assignment; a `fail` result blocks it and escalates to the human — specified in
 `orchestrator/DECISION_RULES.md`'s Constitution Check rule and `orchestrator/WORKFLOW.md`'s Step 0.
@@ -112,7 +112,7 @@ any source artifact, does not replace any product/UX/UI skill's responsibility, 
 require human approval (`approval_required: false`). **Unlike `design-prompt-generator`, its
 output IS independently audited** (`audit_required: true`) — `audit-agent` checks the Executive
 Summary section's source traceability before the package is considered final, per
-`docs/project-delivery-layer-governance-decision.md`. Wired into six of the eleven workflows (all
+`docs/decisions/project-delivery-layer-governance-decision.md`. Wired into six of the eleven workflows (all
 but `existing-prd` and `ux-only`) — see `workflow-map.md`.
 
 ## The Governance Pair: `audit-agent` and `approval-agent`

@@ -26,7 +26,7 @@ every directive traceable to its upstream source.
 ## Pipeline Position
 After `ui-designer`'s `ui-specification` reaches `status: approved`, ahead of the Figma Hand-Off
 package's `00-ai-design-instructions` stage. See
-[`docs/design-prompt-generator-workflow-impact.md`](../../docs/design-prompt-generator-workflow-impact.md)
+[`docs/reports/design-prompt-generator-workflow-impact.md`](../../docs/reports/design-prompt-generator-workflow-impact.md)
 for the recommended placement — not yet wired into any `workflow.json` as of this skill's initial
 release (see this skill's `VERSION.md` changelog).
 
